@@ -1,9 +1,12 @@
 # Engineering a Galaxy interface for trustworthy biological computational analyses with AI agents
 
 ## Abstract
-AI agents can accelerate data analysis, yet trusting their performance requires accurate results that researchers can validate. Here we describe an agent interface to the Galaxy workbench through which agents plan analyses while Galaxy executes and records each job. On three biological benchmarks, agents using Galaxy scored close to agents writing and executing their own code. We demonstrate how Galaxy features can be used to increase human-interpretable insights and trust on agents.
+AI agents can accelerate data analysis, yet trusting their performance requires accurate results that researchers can validate. Here we describe an interface through which agents perform analyses using the Galaxy workbench. Across three benchmarks, agents using Galaxy achieved comparable performance to agents executing their own code. Galaxy executes tasks, records analytical operations and results, enabling researchers to inspect and rerun analyses. We demonstrate how Galaxy features can be used to increase human-interpretable insights and trust on agents.
 
 ## P1. Agents can speed up computational analyses but are not fully trusted
+AI agents can plan and execute computational biology analyses, from data retrieval to complex, multi-step data processing and interpretation [REFS]. Recent benchmarks have demonstrated these capabilities by evaluating the correctness of agents' answers to biological questions. However, final-answer accuracy captures only one aspect of analytical performance. A correct answer does not establish whether the underlying analysis was performed appropriately, whether established methods were used or whether the result can be reproduced. As agents become increasingly capable of performing computational analyses independently, reseachers need mechanisms to examine the analytical decisions and operations through which results are generated.
+
+
 AI agents now plan and execute computational biology analyses, from simple tasks to whole complex studies [REF]. However, researchers are adopting AI faster than they trust it. Agent benchmarks do little to close this gap. The scores are used as a reference of agents capability, representing model's accuracy, which is evaluated by the number of correct answers returned for given tasks. But a high-quality analysis must also be reproducible, buit from validated tools, consistent with community best practice, run at the scale the data demand, and open to inspection by the researchers who rely on it. 
 
 # P2. What agents lack to increase trust; how to bridge the gap
