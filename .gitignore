@@ -10,6 +10,7 @@ venv/
 
 # Local Codex state
 .codex/
+.cortex
 
 # Traces and secrets never go in the repo
 traces/
