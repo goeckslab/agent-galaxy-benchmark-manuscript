@@ -1,0 +1,45 @@
+model,omitted_task,tasks,galaxy,custom_code,difference,weighting,interpretation
+Pooled,none,10,67.4845679012,58.725308642,8.75925925926,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+Pooled,task-01,9,67.4211248285,58.9231824417,8.49794238683,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+Pooled,task-02,9,66.9581618656,56.1454046639,10.8127572016,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+Pooled,task-03,9,68.3470507545,55.219478738,13.1275720165,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+Pooled,task-04,9,68.1927297668,58.8305898491,9.3621399177,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+Pooled,task-05,9,67.1639231824,56.2997256516,10.8641975309,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+Pooled,task-06,9,66.8038408779,57.5342935528,9.2695473251,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+Pooled,task-07,9,66.8038408779,59.5404663923,7.2633744856,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+Pooled,task-08,9,67.8840877915,59.69478738,8.18930041152,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+Pooled,task-09,9,65.3806584362,64.2901234568,1.09053497942,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+Pooled,task-10,9,69.890260631,60.7750342936,9.11522633745,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+GPT-5.6 Sol,none,10,89.8888888889,87.9537037037,1.93518518519,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+GPT-5.6 Sol,task-01,9,88.7654320988,86.6152263374,2.15020576132,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+GPT-5.6 Sol,task-02,9,89.6913580247,87.0781893004,2.61316872428,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+GPT-5.6 Sol,task-03,9,92.0061728395,86.6152263374,5.39094650206,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+GPT-5.6 Sol,task-04,9,89.5061728395,88.8374485597,0.668724279835,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+GPT-5.6 Sol,task-05,9,89.0740740741,87.2325102881,1.84156378601,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+GPT-5.6 Sol,task-06,9,88.7654320988,87.0781893004,1.68724279835,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+GPT-5.6 Sol,task-07,9,90.1543209877,86.6152263374,3.53909465021,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+GPT-5.6 Sol,task-08,9,89.6913580247,87.5411522634,2.15020576132,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+GPT-5.6 Sol,task-09,9,88.7654320988,94.8456790123,-6.08024691358,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+GPT-5.6 Sol,task-10,9,92.4691358025,87.0781893004,5.39094650206,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+GPT-5.6 Luna,none,10,49.4814814815,33.8888888889,15.5925925926,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+GPT-5.6 Luna,task-01,9,48.4979423868,35.8024691358,12.695473251,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+GPT-5.6 Luna,task-02,9,47.1090534979,30.2469135802,16.8621399177,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+GPT-5.6 Luna,task-03,9,51.7386831276,27.0061728395,24.7325102881,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+GPT-5.6 Luna,task-04,9,51.646090535,33.950617284,17.695473251,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+GPT-5.6 Luna,task-05,9,49.1152263374,30.5555555556,18.5596707819,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+GPT-5.6 Luna,task-06,9,49.4238683128,35.3395061728,14.0843621399,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+GPT-5.6 Luna,task-07,9,47.1090534979,36.2654320988,10.8436213992,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+GPT-5.6 Luna,task-08,9,53.1275720165,35.8024691358,17.3251028807,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+GPT-5.6 Luna,task-09,9,47.1604938272,37.6543209877,9.50617283951,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+GPT-5.6 Luna,task-10,9,49.8868312757,36.2654320988,13.621399177,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+DeepSeek V4 Pro,none,10,63.0833333333,54.3333333333,8.75,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+DeepSeek V4 Pro,task-01,9,65,54.3518518519,10.6481481481,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+DeepSeek V4 Pro,task-02,9,64.0740740741,51.1111111111,12.962962963,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+DeepSeek V4 Pro,task-03,9,61.2962962963,52.037037037,9.25925925926,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+DeepSeek V4 Pro,task-04,9,63.4259259259,53.7037037037,9.72222222222,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+DeepSeek V4 Pro,task-05,9,63.3024691358,51.1111111111,12.1913580247,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+DeepSeek V4 Pro,task-06,9,62.2222222222,50.1851851852,12.037037037,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+DeepSeek V4 Pro,task-07,9,63.1481481481,55.7407407407,7.40740740741,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+DeepSeek V4 Pro,task-08,9,60.8333333333,55.7407407407,5.09259259259,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+DeepSeek V4 Pro,task-09,9,60.2160493827,60.3703703704,-0.154320987654,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended
+DeepSeek V4 Pro,task-10,9,67.3148148148,58.9814814815,8.33333333333,equal tasks; equal models and replicates within task,descriptive leave-one-task-out sensitivity; no exclusion recommended

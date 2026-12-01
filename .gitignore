@@ -8,6 +8,9 @@ __pycache__/
 .venv/
 venv/
 
+# Local Codex state
+.codex/
+
 # Traces and secrets never go in the repo
 traces/
 *.jsonl
