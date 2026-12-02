@@ -27,7 +27,7 @@
     "type": "condition-score percentile intervals"
   },
   "checked": "cohort, scoring, imaging, audit denominators, repeat weighting, archived stages, PDF bounds/fonts and workbook shapes",
-  "visual_review": "Inspect output/*_pdf_preview.png; automated checks do not establish visual quality",
+  "visual_review": "Automated checks do not establish visual quality; inspect output PNGs",
   "tool": "Cortex Code",
-  "model": "openai-gpt-6-astra"
+  "model": "claude-opus-5-5"
 }

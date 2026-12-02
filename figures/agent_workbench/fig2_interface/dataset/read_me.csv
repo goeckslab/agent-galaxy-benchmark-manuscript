@@ -1,9 +1,9 @@
 field,value
-figure,Figure 2 | Inspectable failures and interface improvements
-endpoints,"a: imaging required outputs passed; b: classified BixBench knowledge/execution failures; c: single/majority/correct-once correctness, including reconstructed-key CompBioBench diagnostics NOT official points; d: measured and approximate author-reported token-development points"
+figure,"Figure 2 | Failure sources, repeated attempts and interface engineering"
+endpoints,"a: imaging required outputs passed; b: classified BixBench knowledge/execution failures; c: single/majority/any-attempt correctness for BixBench-Verified-50 and WorkflowBench (CompBioBench reconstructed-key diagnostics kept in repeat_diagnostics only, NOT official points); d: measured and approximate author-reported token-development points"
 units,Imaging: counts and percent; audit: case counts; repeat diagnostics: percent; development: mean-token Galaxy/custom-code ratios and stage-specific correct counts
 uncertainty,"Descriptive estimates; no confidence intervals. Audit denominator excludes unresolved cases. Majority/oracle correctness uses ground truth, not deployable selection. Historical stage accuracy is not harmonized; compact-reply accuracy is missing."
 legend,../legend.md
 source_data,source_data.csv
 source_fingerprints,../../inputs.csv
-tool_model,Snowflake Cortex Code; openai-gpt-6-astra
+tool_model,Cortex Code; claude-opus-5-5

@@ -13,7 +13,7 @@ import pandas as pd
 import site_data as sd
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / "figures/benchmark_results_summary"
+BASE = ROOT / "figures/agent_workbench"
 SOURCES = BASE / "sources"
 SITE = sd.SITE
 URL = "https://goeckslab.github.io/galaxy-agent-benchmark/"

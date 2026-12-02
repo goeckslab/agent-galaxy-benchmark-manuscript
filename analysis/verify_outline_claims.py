@@ -180,7 +180,7 @@ def main():
     events = read_csv(ROOT / "data/error_taxonomy/execution_errors.csv")
     save("history_lookup_errors.csv", events[events.benchmark.isin(paper) & events.error_type.eq("Tool lookup failed for lack of history context")].groupby("condition")[["events", "runs_with_event"]].sum().reset_index())
 
-    audit = read_csv(BASE / "fig2_interface/dataset/bixbench_current_failures.csv").fillna("")
+    audit = read_csv(SOURCES / "bixbench_current_failures.csv").fillna("")
     wrong = primary.query("benchmark == 'BixBench' and item_score == 0")
     assert set(audit[KEY].itertuples(index=False, name=None)) == set(wrong[KEY].itertuples(index=False, name=None))
     save("audit_labels.csv", audit.groupby(["classification", "audit_status", "failure_category", "condition"]).size().rename("runs").reset_index())

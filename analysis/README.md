@@ -2,21 +2,18 @@
 
 Code that turns benchmark runs and traces into the numbers and tables used in the paper.
 
-## Brief Communication package
+## Manuscript figures and supplement
 
-These scripts rebuild the tables, figures and supplementary PDF in `figures/benchmark_results_summary/` from pinned sources, offline.
-The [package README](../figures/benchmark_results_summary/README.md) gives the reproduction commands and links the build journal.
+These scripts rebuild Figures 1 and 2, Supplementary Fig. 1 and the supplementary tables offline from `data/site/` and the archived inputs in `figures/agent_workbench/sources/`.
 
-- `build_benchmark_summary.py` writes every figure's tables and, unless run with `--tables-only`, draws the nine plates; it stops if its accuracy values differ from `data/accuracy_by_model.csv` (`accuracy.py`).
-- `benchmark_records.py` reads `data/site/` through `site_data.py`, the shared loader, and adds the per-run fields the package needs.
-- `extract_rerun_report.py` transcribes the authors' rerun report into `s2_reruns/dataset/report_runs.csv` and `report_effects.csv`; the PDF is held by the authors, and without it the build uses the committed transcription.
-- `check_workflow_output.py` compares the agent's and the curated workflow's yeast DESeq2 tables for Supplementary Fig. 1.
+- `build_agent_workbench_figures.py` computes and checks every plotted value, then draws Figures 1 and 2 into `figures/agent_workbench/`.
+- `build_agent_workbench_supplement.py` writes Supplementary Fig. 1, Supplementary Tables 1 and 2, Supplementary Note 1 and the supplementary information PDF into `supplement/agent_workbench/`.
+- `verify_agent_workbench_package.py --rebuild` rebuilds both, confirms the rebuild is deterministic and independently rechecks scores, intervals, audit counts, workbooks, artwork and three ground-truth spot checks.
+- `verify_outline_claims.py` holds the bootstrap used for every interval and writes the reference values in `data/outline_verification/`.
+- `benchmark_records.py` reads `data/site/` through `site_data.py`, the shared loader, and adds the per-run fields the figures need.
+- `check_workflow_output.py` compares the agent's and the curated workflow's yeast DESeq2 tables; `check_bixbench_header.py` recounts the header example in Supplementary Note 1 from public Galaxy histories.
+- `extract_agent_workbench_references.py` extracts the design-reference slide images from the authors' deck.
 - `build_results_manifest.py` writes `data/results_manifest.csv`, one row per primary run.
-- `assemble_supplement.py` places the seven supplementary vector plates with their canonical legends in `supplementary_figures.pdf`.
-- `summary_provenance.py` checks every source checksum and, with `--inventory`, rewrites the output inventory.
-- `verify_benchmark_package.py` checks the printed artwork, numerical reconciliations, source data and output inventory; `--with-manuscript` also checks the three rendered manuscript formats.
-- `catalog_benchmark_pages.py` recrawls the results website by following links, to refresh the page catalogue for a new edition.
-- `fetch_verified50_key.py` is an optional cross-check against the gated Verified-50 deposit (needs `HF_TOKEN`); its outputs are git-ignored.
 
 ## Data access and shared analyses
 
@@ -27,7 +24,7 @@ The [package README](../figures/benchmark_results_summary/README.md) gives the r
 - `site_data.py` loads `data/site/` as tidy tables, one per benchmark, applying the website's rules (use `status`, drop superseded experiments and held reruns, never treat a missing score as zero) and the paper's model and condition names.
 - `accuracy.py` computes accuracy per benchmark, model and condition, plus all models together, into `data/accuracy_by_model.csv`, and a per-benchmark summary across models into `data/accuracy_summary.csv`; it feeds `figures/sfig_accuracy_by_model`.
 - `failure_analysis/` holds one write-up per task, named `<task-id>.md`, each ending with trace references.
-- `error_taxonomy.py` gives every failed shell command and Galaxy interface call in the cached run event logs an error type, using the ordered rules in `error_rules_shell.py` and `error_rules_galaxy.py`, and counts them by condition, subcategory and run outcome into `data/error_taxonomy/`; `iwc_failed_results.py` assigns each failed IWC multi-step result its primary scorer reason. Both feed `manuscript/error_taxonomy.md`.
+- `error_taxonomy.py` gives every failed shell command and Galaxy interface call in the cached run event logs an error type, using the ordered rules in `error_rules_shell.py` and `error_rules_galaxy.py`, and counts them by condition, subcategory and run outcome into `data/error_taxonomy/`; `iwc_failed_results.py` assigns each failed IWC multi-step result its primary scorer reason. Both feed Supplementary Tables 1 and 2.
 
 Rules: every number in the paper traces to a script here or a row in `data/results_manifest.csv`.
 Verify agent-reported answers against independent ground truth, not the agent's own conclusion.

@@ -7,14 +7,14 @@
   "bixbench_classified": 45,
   "bixbench_unresolved": 4,
   "header_checked_histories": 3,
-  "supplementary_pdf_pages": 4,
-  "verification": "Frozen hashes and counts; independent existing header-check outputs; table crosswalks; token coverage and totals; sensitivity reconciliation; workbook round trips",
+  "supplementary_pdf_pages": 3,
+  "verification": "Frozen hashes and counts; independent existing header-check outputs; table crosswalks; token coverage and totals; workbook round trips",
   "limitations": [
     "Narrative causes not independently adjudicated",
     "Header histories not refetched by this build",
     "CompBioBench run-level token distributions unavailable",
     "Visual page review must be performed separately"
   ],
-  "tool": "Snowflake Cortex Code",
-  "model": "openai-gpt-6-astra"
+  "tool": "Cortex Code",
+  "model": "claude-opus-5-5"
 }

@@ -1,4 +1,4 @@
-# Supplementary Note 1 | Worked history evidence
+# Supplementary Note 1 | Identifying analytical errors through Galaxy histories
 
 ## Independently checked: a header counted as a measurement
 
@@ -10,7 +10,7 @@ The source-fingerprinted check was retrieved on 2026-11-17. This build reconcile
 
 ## Reported, not independently verified: variable-gene default
 
-WorkflowBench task-05, Galaxy, GPT-5.6 Luna replicate 1 and DeepSeek V4 Pro replicate 1 are named in narrative statement C34. That statement reports an older variable-gene tool pre-filling the top 2,000 genes, overriding requested mean and dispersion cutoffs. The page-derived table reports failures of result 5 and downstream results. Here, the history links and scorer outcomes are traceable, but the underlying job parameters and causal attribution have not been independently checked. Treat the override as a reported explanation, not an established mechanism. worked_gene_count_evidence.csv identifies the two histories. No invented job IDs or tool versions are supplied.
+WorkflowBench task-05, Galaxy, GPT-5.6 Luna replicate 1 and DeepSeek V4 Pro replicate 1 are named in narrative statement C34. That statement reports an older variable-gene tool pre-filling the top 2,000 genes, overriding requested mean and dispersion cutoffs. The page-derived table reports failures of result 5 and downstream results. The history links and scorer outcomes are traceable, but the underlying job parameters and causal attribution have not been independently checked. Treat the override as a reported explanation, not an established mechanism. worked_gene_count_evidence.csv identifies the two histories. No invented job IDs or tool versions are supplied.
 
 ## How to read the accompanying audit tables
 
@@ -20,20 +20,16 @@ Supplementary Table 1 preserves all reported page statements and their ambiguity
 
 ## Frozen cohort and score denominators
 
-This supplement uses the current BixBench experiments, official CompBioBench submissions and the scored IWC long-chain export named WorkflowBench in the manual outline. It never substitutes the older workflow-generation IWC cohort. WorkflowBench comprises ten tasks, three models, two conditions and three replicates (180 scored runs). Trial runs remain included and the frozen held-rerun list is empty. Its score is the proportion of required outputs passing each task's criteria, averaged with equal task weights, then equal model and replicate weights.
+WorkflowBench is the scored IWC long-chain export: ten tasks, three models, two conditions and three replicates (180 scored runs), not the older workflow-generation IWC cohort. Trial runs remain included and the frozen held-rerun list is empty. Its score is the proportion of required outputs passing each task's criteria, averaged with equal task weights, then equal model and replicate weights.
 
-## Token units, missingness and uncertainty
+## Token units and missingness
 
-Tokens are input plus output, including cached input once. BixBench and WorkflowBench provide individual-run measurements. CompBioBench uses public_token_usage.tsv aggregate totals and observed counts: Galaxy 1,199 of 1,200 assigned runs; custom code 1,200 of 1,200. Its displayed means use observed counts. Ratios divide pooled observed total tokens, with missing usage left missing. Outcome token summaries are descriptive and model-confounded; they do not establish that cost and correctness are unrelated. This supplement does not invent per-run CompBioBench measurements or confidence intervals.
+Tokens are input plus output, with cached input counted once. BixBench and WorkflowBench provide individual-run measurements. CompBioBench provides aggregate totals and observed counts only: Galaxy 1,199 of 1,200 assigned runs; direct code 1,200 of 1,200. Ratios divide pooled observed total tokens, with missing usage left missing. Outcome token summaries are descriptive and model-confounded.
 
-## Sensitivity and main-figure statistical methods
+## Table scope
 
-Supplementary Fig. 2 repeats equal-task score aggregation after omitting imaging and exports every leave-one-task-out estimate. This is exploratory sensitivity, not a proposal to exclude tasks. The existing outline verifier uses paired task resampling for WorkflowBench and paired dataset-cluster resampling for BixBench (200,000 bootstrap draws; seed 20261028), conditional on tested models. These are not equivalence tests. Official CompBioBench aggregate scores do not supply a paired item-level interval. See analysis/verify_outline_claims.py; this supplement does not attach difference intervals to score points.
-
-## Table scope and independent ground truth
-
-Table 1 contains 92 overlapping narrative statements, not 92 independent runs or a complete causal census. Unmentioned installation failures, substitutions, parameter mistakes or defaults are unknown, never negative labels. Table 2 retains 49 traced cases, 45 classified and four unresolved; 34 classified cases have a correct sibling attempt. Its Galaxy execution subset has 12 cases, seven judged history-visible. Only the header example has the independent history-dataset check described here; other labels remain source reconciliation.
+Supplementary Table 1 contains 92 overlapping narrative statements from the WorkflowBench task pages, not 92 independent runs or a complete causal census; unmentioned installation failures, substitutions or parameter mistakes are unknown, not absent. Supplementary Table 2 retains 49 traced BixBench cases, 45 classified and four unresolved; 34 classified cases have a correct attempt by the same model. Its Galaxy execution subset has 12 cases, seven judged identifiable from the history. Only the header example has the independent history-dataset check described above.
 
 ## Reproduction and disclosure
 
-Build with python analysis/build_agent_workbench_supplement.py. Source CSVs and per-figure Excel files accompany editable vector PDF/SVG and 450-dpi PNG previews. Every supplementary figure and its legend occupy one PDF page at 180-mm width. Tables are separate CSV/XLSX files, not compressed into unreadable PDF pages. inputs.csv records LF-normalized SHA-256 fingerprints. Tool: Snowflake Cortex Code; model: openai-gpt-6-astra. Historical source packages are read but not overwritten.
+Build with python analysis/build_agent_workbench_supplement.py and check with python analysis/verify_agent_workbench_package.py --rebuild. inputs.csv records LF-normalized SHA-256 fingerprints of every input. Tool: Cortex Code; model: claude-opus-5-5. Labels were prepared with AI assistance and await author review.

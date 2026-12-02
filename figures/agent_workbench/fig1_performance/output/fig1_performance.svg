@@ -771,7 +771,7 @@ z
    <text style="fill: #202428; font: 700 7px 'Arial'; text-anchor: start" x="8.503937" y="15.98776" transform="rotate(-0 8.503937 15.98776)">a</text>
   </g>
   <g id="text_32">
-   <text style="fill: #202428; font: 700 7px 'Arial'; text-anchor: start" x="20.409449" y="15.984478" transform="rotate(-0 20.409449 15.984478)">A shared workbench for agents and researchers</text>
+   <text style="fill: #202428; font: 700 7px 'Arial'; text-anchor: start" x="20.409449" y="15.984478" transform="rotate(-0 20.409449 15.984478)">Agents plan; Galaxy executes and records; researchers review</text>
   </g>
   <g id="text_33">
    <text style="fill: #202428; font: 700 7px 'Arial'; text-anchor: middle" x="53.858268" y="47.122924" transform="rotate(-0 53.858268 47.122924)">Agent</text>
@@ -801,8 +801,8 @@ z
    <text style="fill: #202428; font: 700 7px 'Arial'; text-anchor: middle" x="449.291339" y="47.168862" transform="rotate(-0 449.291339 47.168862)">Researcher</text>
   </g>
   <g id="text_40">
-   <text style="fill: #202428; font: 6px 'Arial'" transform="translate(427.446182 72.857172)">Inspects outputs</text>
-   <text style="fill: #202428; font: 6px 'Arial'" transform="translate(421.950089 80.921172)">Reviews parameters</text>
+   <text style="fill: #202428; font: 6px 'Arial'" transform="translate(426.11587 72.857172)">Inspects histories</text>
+   <text style="fill: #202428; font: 6px 'Arial'" transform="translate(427.502901 80.921172)">Validates results</text>
    <text style="fill: #202428; font: 6px 'Arial'" transform="translate(424.61212 88.985172)">Shares and reruns</text>
   </g>
   <g id="text_41">
@@ -845,13 +845,13 @@ z
    <text style="fill: #202428; font: 6px 'Arial'; text-anchor: middle" x="422.362205" y="248.139017" transform="rotate(-0 422.362205 248.139017)">3 attempts = 180 assigned runs</text>
   </g>
   <g id="text_54">
-   <text style="fill: #202428; font: 6px 'Arial'; text-anchor: start" x="11.338583" y="276.51313" transform="rotate(-0 11.338583 276.51313)">Same agent harness; Galaxy versus custom code. Total: 3,780 assigned runs.</text>
+   <text style="fill: #202428; font: 6px 'Arial'; text-anchor: start" x="11.338583" y="276.51313" transform="rotate(-0 11.338583 276.51313)">Same agent harness; Galaxy-mediated versus direct code execution. Total: 3,780 assigned runs.</text>
   </g>
   <g id="text_55">
    <text style="fill: #202428; font: 6px 'Arial'; text-anchor: start" x="337.322835" y="293.521004" transform="rotate(-0 337.322835 293.521004)">Galaxy</text>
   </g>
   <g id="text_56">
-   <text style="fill: #202428; font: 6px 'Arial'; text-anchor: start" x="413.858268" y="293.519598" transform="rotate(-0 413.858268 293.519598)">custom code</text>
+   <text style="fill: #202428; font: 6px 'Arial'; text-anchor: start" x="413.858268" y="293.519598" transform="rotate(-0 413.858268 293.519598)">Direct code</text>
   </g>
   <g id="text_57">
    <text style="fill: #202428; font: 700 7px 'Arial'; text-anchor: start" x="11.338583" y="310.790909" transform="rotate(-0 11.338583 310.790909)">c</text>

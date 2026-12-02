@@ -1,6 +1,6 @@
 # Error taxonomy tables
 
-Tables behind `manuscript/error_taxonomy.md`, which maps the errors agents made into two categories, knowledge and execution environment, and two groups, recorded in successful runs and prevented the correct answer.
+Tables behind Supplementary Tables 1 and 2 and the failure analysis in the manuscript. They map the errors agents made into two categories, knowledge and execution environment, and two groups, recorded in successful runs and prevented the correct answer.
 
 | File | One row per | Written by |
 |---|---|---|

@@ -22,7 +22,7 @@ from benchmark_records import ROOT, SOURCES, records
 import site_data as sd
 from verify_outline_claims import DRAWS, SEED, interval
 
-sys.path.insert(0, str(ROOT / "figures/benchmark_results_summary"))
+sys.path.insert(0, str(ROOT / "figures/agent_workbench"))
 from plot_style import C, G, GRID, INK, Plate, plt
 
 OUT = ROOT / "figures/agent_workbench"
@@ -30,6 +30,9 @@ VERIFIED = ROOT / "data/outline_verification"
 CONDITIONS = [sd.GALAXY, sd.CUSTOM]
 COLORS = {sd.GALAXY: "#012c6c", sd.CUSTOM: "#80acdd"}
 MARKERS = {sd.GALAXY: "o", sd.CUSTOM: "s"}
+LABELS = {sd.GALAXY: "Galaxy", sd.CUSTOM: "Direct code"}
+REPEAT_BENCHMARKS = ["BixBench-Verified-50", "WorkflowBench"]
+TOOL = "Cortex Code; claude-opus-5-5"
 MODELS = sd.MODELS
 MODEL_STYLES = dict(zip(MODELS, [("#2a78d6", "o"), ("#e34948", "s"),
                                 ("#1baf7a", "^"), ("#eda100", "D")]))
@@ -291,7 +294,7 @@ def prepare_stages(data, usage):
 def legend(plate, y):
     for x, condition in [(116, sd.GALAXY), (143, sd.CUSTOM)]:
         plate.mark(x, y, MARKERS[condition], COLORS[condition], COLORS[condition])
-        plate.text(x + 3, y, condition, fontsize=6)
+        plate.text(x + 3, y, LABELS[condition], fontsize=6)
 
 
 def grid(ax, axis="y"):
@@ -313,7 +316,7 @@ def save_figure(plate, name):
         assert bounds.x0 >= -1 and bounds.y0 >= -1 and bounds.x1 <= plate.fig.bbox.x1 + 1 and bounds.y1 <= plate.fig.bbox.y1 + 1, artist.get_text()
         assert 5 <= artist.get_fontsize() <= 7, (artist.get_text(), artist.get_fontsize())
     stamp = datetime(2026, 11, 30, tzinfo=timezone.utc)
-    plate.fig.savefig(folder / f"{name}.pdf", metadata={"Creator": "Cortex Code; openai-gpt-6-astra", "CreationDate": stamp, "ModDate": stamp})
+    plate.fig.savefig(folder / f"{name}.pdf", metadata={"Creator": TOOL, "CreationDate": stamp, "ModDate": stamp})
     plate.fig.savefig(folder / f"{name}.svg", metadata={"Date": "2026-11-30"})
     plate.fig.savefig(folder / f"{name}.png", dpi=450)
     plt.close(plate.fig)
@@ -321,12 +324,12 @@ def save_figure(plate, name):
 
 def figure1(tables):
     plate = Plate(171)
-    plate.heading(3, 5, "a", "A shared workbench for agents and researchers")
+    plate.heading(3, 5, "a", "Agents plan; Galaxy executes and records; researchers review")
     for x, width, heading, details in [
         (4, 30, "Agent", "Plans the analysis\nChooses tools\nSets parameters"),
         (44, 34, "Galaxy-MCP", "Discovery and skills\nDataset handling\nJob execution"),
         (88, 43, "Galaxy", "Curated tools + UDTs\nManaged dependencies\nRemote computation"),
-        (141, 35, "Researcher", "Inspects outputs\nReviews parameters\nShares and reruns"),
+        (141, 35, "Researcher", "Inspects histories\nValidates results\nShares and reruns"),
     ]:
         plate.box(x, 11, width, 28)
         plate.text(x+width/2, 16, heading, ha="center", weight="bold", fontsize=7)
@@ -345,7 +348,7 @@ def figure1(tables):
         plate.text(x+27, 73, row.benchmark, ha="center", weight="bold", fontsize=6.5)
         plate.text(x+27, 80, f"{row.tasks} tasks | {row.models} models | 2 conditions", ha="center", fontsize=6)
         plate.text(x+27, 87, f"3 attempts = {row.assigned_runs:,} assigned runs", ha="center", fontsize=6)
-    plate.text(4, 97, "Same agent harness; Galaxy versus custom code. Total: 3,780 assigned runs.", fontsize=6)
+    plate.text(4, 97, "Same agent harness; Galaxy-mediated versus direct code execution. Total: 3,780 assigned runs.", fontsize=6)
     legend(plate, 103)
     for left, letter, benchmark, title, models in [
         (14, "c", "BixBench-Verified-50", "BixBench-Verified-50", MODELS),
@@ -385,7 +388,7 @@ def figure2(tables):
     for ypos, row in enumerate(tables["imaging"].itertuples()):
         ax.barh(ypos, row.score, color=COLORS[row.condition], height=.42)
         ax.text(row.score+2, ypos, f"{row.correct}/{row.required}", va="center", fontsize=6)
-    ax.set_yticks([0, 1], CONDITIONS, fontsize=6)
+    ax.set_yticks([0, 1], [LABELS[c] for c in CONDITIONS], fontsize=6)
     ax.set_xlim(0, 116)
     ax.set_xticks([0, 50, 100], [0, 50, 100], fontsize=6)
     ax.set_xlabel("Required outputs passed (%)", fontsize=6)
@@ -402,24 +405,24 @@ def figure2(tables):
             ax.text(start+count/2, ypos, str(count), color="white" if category == "Knowledge" else INK,
                 va="center", ha="center", fontsize=6)
             start += count
-    ax.set_yticks([0, 1], CONDITIONS, fontsize=6)
+    ax.set_yticks([0, 1], [LABELS[c] for c in CONDITIONS], fontsize=6)
     ax.set_xlim(0, 25)
     ax.set_xticks([0, 12, 24], [0, 12, 24], fontsize=6)
     ax.set_xlabel("Classified failures (count)", fontsize=6)
     ax.invert_yaxis()
     grid(ax, "x")
     plate.text(94, 58, "Dark: knowledge | light: execution", fontsize=6)
-    plate.text(94, 64, "45 of 49 traced; 4 unresolved (3 Galaxy, 1 code)", fontsize=5.5)
+    plate.text(94, 64, "45 of 49 traced; 4 unresolved (3 Galaxy, 1 direct code)", fontsize=5.5)
 
-    plate.heading(3, 73, "c", "Repeated attempts: accuracy by benchmark and condition")
+    plate.heading(3, 73, "c", "Repeated attempts: single, majority and any-attempt correctness")
     for xpos, marker, face, label in [(55, "o", COLORS[sd.GALAXY], "Single"),
-            (85, "^", "white", "Majority"), (119, "s", "white", "Correct at least once")]:
+            (85, "^", "white", "Majority"), (119, "s", "white", "Any attempt correct")]:
         plate.mark(xpos, 81, marker, COLORS[sd.GALAXY], face)
         plate.text(xpos+3, 81, label, fontsize=6)
     ax = plate.axes(53, 87, 120, 46)
-    positions = [5.5, 4.5, 3.2, 2.2, .9, -.1]
+    positions = [3.2, 2.2, .4, -.6]
     row_labels = []
-    for index, benchmark in enumerate(["BixBench-Verified-50", "CompBioBench", "WorkflowBench"]):
+    for index, benchmark in enumerate(REPEAT_BENCHMARKS):
         for condition_index, condition in enumerate(CONDITIONS):
             ypos = positions[2*index+condition_index]
             row = tables["repeat"][(tables["repeat"].benchmark == benchmark) & tables["repeat"].condition.eq(condition)].iloc[0]
@@ -432,23 +435,21 @@ def figure2(tables):
                     markersize=4, markeredgewidth=.9, zorder=3)
                 ax.annotate(f"{row[metric]:.1f}", (row[metric], ypos), xytext=offset,
                     textcoords="offset points", ha=align, fontsize=5.5, color=INK)
-            row_labels.append(condition)
+            row_labels.append(LABELS[condition])
         middle = sum(positions[2*index:2*index+2])/2
-        page_y = 87 + 46*(6.15-middle)/6.95
-        plate.text(4, page_y-2, benchmark, fontsize=6, weight="bold")
-        if benchmark == "CompBioBench":
-            plate.text(4, page_y+2, "Diagnostic; NOT official", fontsize=5.5, weight="bold", color="#9d2525")
+        page_y = 87 + 46*(4-middle)/5.4
+        plate.text(4, page_y, benchmark, fontsize=6, weight="bold")
     ax.set_yticks(positions, row_labels, fontsize=5.5)
-    for tick, condition in zip(ax.get_yticklabels(), CONDITIONS*3):
+    for tick, condition in zip(ax.get_yticklabels(), CONDITIONS*2):
         tick.set_color(COLORS[condition])
-    ax.set_ylim(-.8, 6.15)
+    ax.set_ylim(-1.4, 4)
     ax.set_xlim(50, 100)
     ax.set_xticks([50, 60, 70, 80, 90, 100], [50, 60, 70, 80, 90, 100], fontsize=6)
     ax.set_xlabel("Accuracy (%)", fontsize=6)
     grid(ax, "x")
-    plate.text(4, 145, "Ground-truth diagnostics, not answer selection; CompBioBench uses the reconstructed key.", fontsize=5.5)
+    plate.text(4, 145, "Any-attempt correctness uses the ground truth; it is an upper bound, not a selection method.", fontsize=5.5)
 
-    plate.heading(3, 154, "d", "Interface development reduces Galaxy / custom-code token use")
+    plate.heading(3, 154, "d", "Interface engineering reduced Galaxy / direct-code token use")
     for xpos, model, label in zip([22, 63, 101, 137], MODELS, ["GPT-5.5", "Sol", "Luna", "DeepSeek"]):
         color, marker = MODEL_STYLES[model]
         plate.mark(xpos, 162, marker, color, color)
@@ -457,7 +458,7 @@ def figure2(tables):
     ax.axvspan(1.72, 2.28, color="#eef2f7", zorder=0)
     ax.axhline(1, color="#555559", linestyle="--", linewidth=.7)
     ax.text(2, 32, "all four models", ha="center", va="top", fontsize=5)
-    ax.text(3, 1.08, "custom code (1x)", ha="center", va="bottom", fontsize=5)
+    ax.text(3, 1.08, "direct code (1x)", ha="center", va="bottom", fontsize=5)
     for model in MODELS:
         block = tables["stages"][tables["stages"].model.eq(model)].sort_values("order")
         color, marker = MODEL_STYLES[model]
@@ -483,31 +484,23 @@ def figure2(tables):
     ax.set_xlim(-.22, 4.22)
     ax.set_yticks([1, 2, 5, 10, 20], ["1x", "2x", "5x", "10x", "20x"], fontsize=5.5)
     ax.minorticks_off()
-    ax.set_ylabel("Galaxy / custom-code\ntokens (log)", fontsize=6)
+    ax.set_ylabel("Galaxy / direct-code\ntokens (log)", fontsize=6)
     ax.set_xticks(range(5), ["Baseline", "Prompt and skills", "MCP execution", "Compact replies", "Longer waits"], fontsize=5.5)
     grid(ax)
     plate.text(4, 210, "* Approximate author reports, not run-reproduced. Sequential development, not a controlled ablation.", fontsize=5.5)
     save_figure(plate, "fig2_interface")
 
 
-FIGURE1_LEGEND = """# Figure 1 | Agents execute analyses in an inspectable workbench
+FIGURE1_LEGEND = """# Figure 1 | Galaxy enables structured execution of agent-directed analyses with comparable analytical accuracy
 
-**a,** Agent-MCP-Galaxy-researcher schematic. MCP tools and skills support discovery, parameter specification, dataset handling and job execution. Galaxy records curated-tool and user-defined-tool (UDT) jobs; UDTs are agent-written code, not curated tools. Arrows show interaction and review, not a measured causal effect. **b,** The frozen cohort contains 3,780 assigned runs: BixBench-Verified-50 (50 tasks, four models, two conditions, three attempts), CompBioBench (100 tasks, otherwise the same design) and WorkflowBench (10 multi-step tasks, three models, two conditions, three attempts). WorkflowBench is the `iwc/long-chain` export, not the older workflow-generation IWC cohort. **c,** Reviewed BixBench answer acceptance. **d,** Mean official CompBioBench submission points; each model-condition has three 100-item submissions. No interval is shown because official per-item grades needed for a paired interval are unavailable. Reconstructed per-item match labels are not substituted for official scores. **e,** Fraction of required WorkflowBench outputs passed, averaged equally over tasks and over models and attempts within tasks; tasks have different numbers of required outputs.
+**a,** Galaxy-MCP connects agent-directed planning with Galaxy-mediated execution. Agents use MCP tools and skills for tool discovery, parameter specification, dataset handling and job orchestration; Galaxy runs each job with versioned tools and managed dependencies on remote infrastructure and records its tool, version, parameters, inputs and outputs in a history accessible to researchers. When needed, agents write user-defined tools (UDTs), which Galaxy executes and records like any other job. **b,** Study design. Galaxy-mediated and direct code execution were compared on BixBench-Verified-50, CompBioBench and WorkflowBench, with four models (three on WorkflowBench) and three independent runs per task and condition (3,780 assigned runs). **c,** Final-answer accuracy on BixBench-Verified-50 by model and condition (150 runs per model and condition). **d,** Mean official score on CompBioBench by model and condition; no interval is shown because the benchmark reports aggregate submission scores. **e,** Percentage of required WorkflowBench outputs produced correctly by model and condition (GPT-5.6 Sol, GPT-5.6 Luna and DeepSeek V4 Pro; three runs each), with equal weight per task.
 
-Dark-blue circles, Galaxy; light-blue squares, custom code. Model abbreviations: 5.5, GPT-5.5; Sol, GPT-5.6 Sol; Luna, GPT-5.6 Luna; DeepSeek, DeepSeek V4 Pro; All, pooled tested models (GPT-5.5 was not tested on WorkflowBench). Points in c and e have 95% percentile **condition-score** bootstrap intervals: 200,000 resamples with seed 20261028; 33 BixBench dataset clusters or 10 WorkflowBench tasks are resampled, retaining all observations within a unit. These are not paired-difference intervals. They condition on the tested models and do not establish equivalence. Pooled Galaxy/custom-code scores are 89.5/88.3% on BixBench, 87.0/86.8 official points on CompBioBench and 67.5/58.7% on WorkflowBench. Paired-difference estimates from the existing verifier are supplied separately in the workbook, not plotted as score uncertainty.
-
-Verification: frozen-source hashes and exported totals are checked by `benchmark_records.records`; score calculations are independently reconciled to `data/outline_verification/performance.csv`. This reproduces the frozen evaluator and reference labels; it is not a new independent scientific adjudication of every answer. The existing outline verifier contains genomic-sequence, DESeq2 output and PhyKIT acceptance spot checks. Run that verifier separately to repeat those checks. Source data and interval definitions accompany the figure.
+Dark-blue circles, Galaxy; light-blue squares, direct code. 5.5, GPT-5.5; Sol, GPT-5.6 Sol; Luna, GPT-5.6 Luna; DeepSeek, DeepSeek V4 Pro; All, pooled models. Error bars in c and e, 95% percentile bootstrap intervals of each condition score (200,000 resamples, seed 20261028), resampling 33 BixBench dataset clusters or 10 WorkflowBench tasks; they are not paired-difference intervals.
 """
 
-FIGURE2_LEGEND = """# Figure 2 | Inspectable failures, repeated attempts and interface development
+FIGURE2_LEGEND = """# Figure 2 | Execution records reveal failure sources, variability across attempts and opportunities to improve the interface
 
-**a,** Required outputs passed for the multiplex-imaging WorkflowBench task: 70/81 with Galaxy and 7/81 with custom code. Each denominator comprises three models, three attempts and nine required outputs, not 81 independent tasks. These aggregate results do not isolate tool availability as a causal intervention. **b,** A pre-existing single-reviewer execution-log audit classified 45 of 49 traced BixBench incorrect answers: Galaxy, 12 knowledge and 12 execution failures; custom code, 15 knowledge and six execution failures. Four unresolved cases (three Galaxy, one custom code) remain outside the classified bars and are retained in source data and Supplementary Table 2. These are an audited subset, not all incorrect runs. The labels are reproduced, not independently re-adjudicated. Panel b uses dark blue for knowledge and light blue for execution; condition is encoded by row, not color. **c,** One horizontal plot with benchmark-by-condition rows: dark blue, Galaxy; light blue, custom code. Stage shapes follow slide 15: filled circle, single-attempt mean; open triangle, majority correctness (at least two of three attempts correct); open square, correct at least once (oracle correctness). Direct labels give percentages; pale connectors span the observed range, with an axis from 50 to 100%. These diagnostic quantities require ground truth; neither is a deployable answer-selection method or literal answer-string consensus. BixBench averages 200 task-model groups per condition. CompBioBench averages 400 task-model groups per condition using reconstructed-key labels only: single/majority/correct-once are 86.5833/87.5/92.5% for Galaxy and 88.25/89.75/96% for custom code. These are conspicuously labeled diagnostics, NOT official submission scores; the official 87.0-point endpoint in Figure 1 is not mixed into this panel. WorkflowBench averages model-output groups within each task and then weights its 10 tasks equally; its 261 groups per condition are not pooled as equally weighted outputs across tasks. No sampling intervals are implied by the connecting lines.
-
-**d,** Full-width BixBench development timeline on a logarithmic token-ratio axis. Colors and markers identify models: blue circles, GPT-5.5; red squares, GPT-5.6 Sol; green triangles, GPT-5.6 Luna; yellow diamonds, DeepSeek V4 Pro. The shaded band identifies MCP execution, with small horizontal offsets only to separate model markers; the dashed 1x line denotes equal token use. The Galaxy/custom-code ratio is the ratio of mean input-plus-output tokens per assigned run; cached input is counted once as part of input. Baseline ~20x and prompt-and-skills ~8x are approximate author reports transcribed in `data/token_optimization_rounds.csv`, not reproduced from frozen runs. Dotted GPT-5.5 links touch the approximate estimates; the measured three-replicate prompt-and-skills rerun (5.48x; rounded archived totals 446.7M/81.5M), slightly offset within that category, connects to MCP (2.81x) with a solid blue line. Frozen MCP provider totals give Sol 3.45x, Luna 6.29x and DeepSeek 3.30x; the stale slide value 3.67x is not used. No missing model stages are interpolated. Sol continues through compact replies (2.42x) and longer waits (1.53x). Sol reuses its custom-code baseline; compact replies has 50 Galaxy runs versus 150 baseline runs, so ratios use means rather than unmatched totals. CLI version, prompts and skills changed during development; this is not a controlled ablation and savings cannot be attributed separately to each modification.
-
-Historical accuracy is retained in the workbook rather than plotted as a trend: GPT-5.5 prompt-and-skills 139/150, GPT-5.5 MCP 137/150, Sol MCP 136/150, and Sol longer waits 137/150; compact-reply accuracy is unavailable. These counts use different historical scoring versions. GPT-5.5 MCP 137 and Sol MCP 136 are transcribed historical totals; only the former matches the frozen raw-status count (Sol currently has 135 raw passes). The reviewed primary key gives 140 and 139 respectively and is not substituted into this history. Long-wait records directly support 137, not unchanged accuracy across all stages. Token claims are checked against archived HTML/JSON and frozen provider totals; historical Sol MCP accuracy cannot be reconstructed from the currently frozen raw labels.
-
-Failure mechanisms and independent checks of specific history evidence are documented in the supplement. The figure reproduces existing audit labels rather than independently establishing those mechanisms. Source data retain all 49 audit rows, the imaging per-output labels, repeated-attempt aggregation definitions and stage-specific denominators.
+**a,** Required outputs produced correctly in the multiplex imaging WorkflowBench task with Galaxy's installed tools (70 of 81) and with direct code execution (7 of 81); 3 models x 3 runs x 9 outputs per condition. **b,** Classification of 45 BixBench failures traced through execution logs into knowledge errors, in which agents chose an inappropriate analytical approach, and execution errors, in which an approach was implemented incorrectly (Galaxy, n = 24; direct code, n = 21). Four traced failures with no identified agent mistake are excluded (Supplementary Table 2). One reviewer assigned the labels. **c,** Scores for single attempts (filled circle, mean), majority correctness (open triangle, at least two of three attempts correct) and any-attempt correctness (open square, at least one of three correct) on BixBench-Verified-50 and WorkflowBench, by condition. Any-attempt correctness uses the ground truth and is an upper bound, not a selection method. **d,** Interface engineering on BixBench: Galaxy-to-direct-code ratio of mean tokens per run across development stages, by model (blue circles, GPT-5.5; red squares, GPT-5.6 Sol; green triangles, GPT-5.6 Luna; yellow diamonds, DeepSeek V4 Pro). Stages: initial tests without an MCP server (baseline), refined prompts and skills, Galaxy-MCP execution (shaded; the primary experiments), compact replies, and longer intervals between job-status checks. Baseline (~20x) and the first prompt-and-skills round (~8x) are approximate author reports (dotted links); the other points are measured. The primary experiments' MCP ratios were GPT-5.5 2.81x, Sol 3.45x, Luna 6.29x and DeepSeek 3.30x. The measured GPT-5.5 prompt-and-skills rerun (5.48x) connects to MCP with a solid blue line; Sol continues through compact replies (2.42x) and longer waits (1.53x). Galaxy accuracy, under each stage's historical scoring, was 139 of 150 runs for GPT-5.5 after prompt and skills and 136-137 of 150 at the MCP and longer-wait stages; compact-reply accuracy is unavailable (source data). Development was sequential, not a controlled ablation.
 """
 
 
@@ -516,13 +509,13 @@ def write_tables(name, sheets, legend_text):
     dataset = folder / "dataset"
     dataset.mkdir(parents=True, exist_ok=True)
     if name == "fig1_performance":
-        identity = "Figure 1 | Accurate analyses through Galaxy"
+        identity = "Figure 1 | Structured execution with comparable analytical accuracy"
         endpoints = "a: conceptual architecture; b: assigned runs; c: BixBench reviewed answer acceptance; d: official CompBioBench submission points; e: WorkflowBench required outputs passed"
         units = "Scores and limits: percent; paired differences: percentage points; study design: task/model/condition/replicate/run counts"
         uncertainty = f"c,e: 95% condition-score percentile bootstrap intervals, {DRAWS} draws, seed {SEED}; BixBench dataset clusters and WorkflowBench tasks. d: no interval. Paired-difference intervals are separate, not score error bars."
     else:
-        identity = "Figure 2 | Inspectable failures and interface improvements"
-        endpoints = "a: imaging required outputs passed; b: classified BixBench knowledge/execution failures; c: single/majority/correct-once correctness, including reconstructed-key CompBioBench diagnostics NOT official points; d: measured and approximate author-reported token-development points"
+        identity = "Figure 2 | Failure sources, repeated attempts and interface engineering"
+        endpoints = "a: imaging required outputs passed; b: classified BixBench knowledge/execution failures; c: single/majority/any-attempt correctness for BixBench-Verified-50 and WorkflowBench (CompBioBench reconstructed-key diagnostics kept in repeat_diagnostics only, NOT official points); d: measured and approximate author-reported token-development points"
         units = "Imaging: counts and percent; audit: case counts; repeat diagnostics: percent; development: mean-token Galaxy/custom-code ratios and stage-specific correct counts"
         uncertainty = "Descriptive estimates; no confidence intervals. Audit denominator excludes unresolved cases. Majority/oracle correctness uses ground truth, not deployable selection. Historical stage accuracy is not harmonized; compact-reply accuracy is missing."
     metadata = pd.DataFrame([
@@ -533,7 +526,7 @@ def write_tables(name, sheets, legend_text):
         {"field": "legend", "value": "../legend.md"},
         {"field": "source_data", "value": "source_data.csv"},
         {"field": "source_fingerprints", "value": "../../inputs.csv"},
-        {"field": "tool_model", "value": "Snowflake Cortex Code; openai-gpt-6-astra"},
+        {"field": "tool_model", "value": TOOL},
     ])
     sheets = {"read_me": metadata, **sheets}
     for label, table in sheets.items():
@@ -542,7 +535,7 @@ def write_tables(name, sheets, legend_text):
         for label, table in sheets.items():
             table.to_excel(writer, sheet_name=label[:31], index=False)
         workbook = writer.book
-        workbook.properties.creator = "Cortex Code; openai-gpt-6-astra"
+        workbook.properties.creator = TOOL
         for sheet in workbook:
             sheet.freeze_panes = "A2"
             sheet.auto_filter.ref = sheet.dimensions
@@ -588,8 +581,6 @@ def verify_outputs():
         with Image.open(folder / "output" / f"{name}.png") as preview:
             assert preview.width >= 180 / 25.4 * 300
             assert preview.info["dpi"][0] >= 449
-        # Render an independent PDF preview for visual review, separate from matplotlib's PNG.
-        page.get_pixmap(matrix=fitz.Matrix(2, 2)).save(folder / "output" / f"{name}_pdf_preview.png")
         report.append(dict(figure=name, panels=panels, width_mm=180, height_mm=height,
             embedded_fonts=True, raster_images_in_pdf=0, png_dpi=450, source_workbook_checked=True))
         workbook.close()
@@ -597,8 +588,8 @@ def verify_outputs():
     (OUT / "verification.json").write_text(json.dumps(dict(figures=report,
         bootstrap=dict(draws=DRAWS, seed=SEED, type="condition-score percentile intervals"),
         checked="cohort, scoring, imaging, audit denominators, repeat weighting, archived stages, PDF bounds/fonts and workbook shapes",
-        visual_review="Inspect output/*_pdf_preview.png; automated checks do not establish visual quality",
-        tool="Cortex Code", model="openai-gpt-6-astra"), indent=2)+"\n", encoding="utf8")
+        visual_review="Automated checks do not establish visual quality; inspect output PNGs",
+        tool="Cortex Code", model="claude-opus-5-5"), indent=2)+"\n", encoding="utf8")
 
 
 def main():
@@ -610,6 +601,7 @@ def main():
     repeat_points = tables["repeat"].melt(
         id_vars=["panel", "benchmark", "condition", "endpoint", "evidence_status", "source", "weighting", "groups"],
         value_vars=["single", "majority", "oracle"], var_name="metric", value_name="accuracy_pct")
+    repeat_points = repeat_points[repeat_points.benchmark.isin(REPEAT_BENCHMARKS)].reset_index(drop=True)
     repeat_points["marker"] = repeat_points.metric.map({"single": "filled circle", "majority": "open triangle", "oracle": "open square"})
     fig2 = dict(source_data=pd.concat([tables["imaging"], tables["classification"], repeat_points, tables["stages"]], ignore_index=True),
         imaging=tables["imaging"], imaging_outputs=tables["imaging_outputs"], classifications=tables["classification"],
@@ -620,8 +612,8 @@ def main():
     figure1(tables)
     figure2(tables)
     INPUTS.update([Path(__file__).resolve(), ROOT / "analysis/benchmark_records.py", ROOT / "analysis/site_data.py",
-        ROOT / "analysis/verify_outline_claims.py", ROOT / "figures/benchmark_results_summary/plot_style.py",
-        ROOT / "manuscript/manual_outline.md", ROOT / "analysis/extract_agent_workbench_references.py",
+        ROOT / "analysis/verify_outline_claims.py", ROOT / "figures/agent_workbench/plot_style.py",
+        ROOT / "manuscript/results.qmd", ROOT / "analysis/extract_agent_workbench_references.py",
         OUT / "design_reference/README.md", OUT / "design_reference/slide15.png", OUT / "design_reference/slide20.png"])
     fingerprints = pd.DataFrame([dict(path=path.relative_to(ROOT).as_posix(),
         sha256=hashlib.sha256(path.read_bytes() if path.suffix == ".png" else path.read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
@@ -629,34 +621,32 @@ def main():
         for path in sorted(INPUTS)])
     fingerprints.to_csv(OUT / "inputs.csv", index=False, lineterminator="\n")
     verify_outputs()
-    (OUT / "README.md").write_text('''# Agent workbench main figures
+    (OUT / "README.md").write_text('''# Main figures
 
-Separate figure package aligned with `manuscript/manual_outline.md`; the historical benchmark-results package is not modified.
+Figures 1 and 2 of the manuscript (`manuscript/results.qmd`).
 
-- [Figure 1](fig1_performance/output/fig1_performance.pdf): workbench, design and performance ([legend](fig1_performance/legend.md)).
-- [Figure 2](fig2_interface/output/fig2_interface.pdf): imaging, failure classification, repeated attempts and development ([legend](fig2_interface/legend.md)).
-- Each figure includes PDF, editable-text SVG and 450-dpi PNG at 180-mm width, plus an independently rendered PDF preview, CSV source tables and a figure-specific Excel workbook.
-- `inputs.csv` fingerprints every frozen or derived numerical source and relevant builder/loader, plus the byte-exact extracted design-reference images. `verification.json` records executed numerical and artwork checks.
-- [Design reference mapping](design_reference/README.md): slide 15 supplies Figure 2c geometry/encoding; slide 20 supplies Figure 2d geometry/model styles. Extract images with `python analysis/extract_agent_workbench_references.py` when the original local deck is available; rebuilding the figures only needs the extracted images. The large original PPTX is unchanged and is not a deliverable.
-- Main condition plots use dark/light blue; Figure 2b instead uses dark/light for failure categories, explicitly keyed on the plot. Supplement colors remain unchanged and encode their own documented condition semantics.
+- [Figure 1](fig1_performance/output/fig1_performance.pdf): Galaxy-MCP, study design and accuracy on the three benchmarks ([legend](fig1_performance/legend.md)).
+- [Figure 2](fig2_interface/output/fig2_interface.pdf): imaging outputs, BixBench failure classification, repeated attempts and interface engineering ([legend](fig2_interface/legend.md)).
+- Each figure has a 180-mm PDF, an editable-text SVG and a 450-dpi PNG in `output/`, and CSV source tables plus one Excel workbook in `dataset/`. Each workbook starts with a `read_me` sheet giving endpoints, units and uncertainty.
+- `sources/` holds the archived inputs that are not in `data/site/`, with their provenance in `sources/sources_manifest.csv`.
+- `inputs.csv` fingerprints every input; `verification.json` records the checks the build ran.
+- `design_reference/` holds the slide images that fixed the layout of Figure 2c and 2d.
 
 ## Rebuild
 
-From the repository root, run `python analysis/build_agent_workbench_figures.py` (or either figure's `code/make_figure.py`). Requires repository Python packages plus numpy, openpyxl, beautifulsoup4 and pymupdf. Re-running creates only this package. To rerun the upstream numerical and ground-truth spot checks separately, use `python analysis/verify_outline_claims.py`; that command updates `data/outline_verification/`, not the historical figures.
+From the repository root, run `python analysis/build_agent_workbench_figures.py`, then `python analysis/verify_agent_workbench_package.py --rebuild` to check figures, supplement and source data together.
+Requires the repository Python packages plus numpy, openpyxl, beautifulsoup4 and pymupdf.
 
 ## Interpretation limits
 
-WorkflowBench is the multi-step `iwc/long-chain` cohort. Score intervals are recomputed from condition scores; existing paired-difference intervals are not reused as score error bars. Official CompBioBench scores have no paired intervals. Equal-task WorkflowBench weighting is used throughout. The audit includes 45 classified and four unresolved cases. Majority/oracle correctness uses ground truth, not deployable consensus. Token-development accuracy is stage-specific and historically scored, not harmonized to current reviewed labels; compact-reply accuracy is unavailable. Historical Sol MCP 136/150 is transcribed and differs from the currently frozen raw count of 135. See the complete legends and source workbook for these distinctions. No statistical equivalence or controlled optimization ablation is claimed.
+WorkflowBench is the multi-step `iwc/long-chain` cohort, with equal task weights.
+Error bars are condition-score bootstrap intervals, not paired-difference intervals; official CompBioBench scores have none.
+The BixBench audit has 45 classified and 4 unresolved cases, labelled by one reviewer.
+Majority and any-attempt correctness use the ground truth.
+Token-stage accuracy uses each stage's historical scoring; compact-reply accuracy is unavailable.
+No statistical equivalence or controlled ablation is claimed.
 
-## Build and review status
-
-The current redesign session requested both reference images and rendered outputs through the image reader, which returned image placeholders rather than visible artwork. Reference provenance is verified byte-for-byte against the local deck and artwork is checked automatically; visual fidelity and final publication review remain unverified. Earlier package review is not sign-off on this redesign. Final author review and supplementary versus Extended Data placement remain pending.
-
-The historical manuscript build was attempted with Quarto 1.1.189 and fails at `manuscript/figure-formats.lua:4` because `quarto.doc.is_format` is unavailable. Historical Quarto files and source metadata remain unchanged. The historical outline verifier also encounters a Windows integer-dtype assertion despite equal compared counts; the independent package validator repeats the relevant numerical and ground-truth checks. Run `python analysis/verify_agent_workbench_package.py --rebuild` for package validation. See the [supplement README](../../supplement/agent_workbench/README.md) for deliverables and evidence limits. This package does not establish manuscript build success or submission readiness.
-
-Each figure workbook begins with a `read_me` sheet identifying the figure, endpoints, units, uncertainty, legend and source fingerprints; the same metadata is exported as CSV.
-
-Generated using Cortex Code, model `openai-gpt-6-astra`.
+Generated with Cortex Code, model claude-opus-5-5; automated checks are not visual or author sign-off.
 ''', encoding="utf8")
     print("PASS: main-figure numerical reconciliation, rendering, PDF fonts/dimensions and source workbooks")
     print(OUT)

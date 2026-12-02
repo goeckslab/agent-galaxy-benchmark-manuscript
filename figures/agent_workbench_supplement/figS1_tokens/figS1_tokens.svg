@@ -745,7 +745,7 @@ L 173.480315 249.448819
     <text style="fill: #202428; font: 5.5px 'Arial'; text-anchor: middle" x="109.700787" y="291.968504" transform="rotate(-0 109.700787 291.968504)">Median, quartiles; 5th-95th percentiles</text>
    </g>
    <g id="text_12">
-    <text style="fill: #202428; font: 700 7px 'Arial'; text-anchor: start" x="45.92126" y="72.370079" transform="rotate(-0 45.92126 72.370079)">a  BixBench</text>
+    <text style="fill: #202428; font: 700 7px 'Arial'; text-anchor: start" x="45.92126" y="72.370079" transform="rotate(-0 45.92126 72.370079)">BixBench</text>
    </g>
   </g>
   <g id="axes_2">
@@ -1164,7 +1164,7 @@ L 331.653543 249.448819
     <text style="fill: #202428; font: 5.5px 'Arial'; text-anchor: middle" x="267.874016" y="291.968504" transform="rotate(-0 267.874016 291.968504)">Aggregate means only</text>
    </g>
    <g id="text_23">
-    <text style="fill: #202428; font: 700 7px 'Arial'; text-anchor: start" x="204.094488" y="72.370079" transform="rotate(-0 204.094488 72.370079)">b  CompBioBench</text>
+    <text style="fill: #202428; font: 700 7px 'Arial'; text-anchor: start" x="204.094488" y="72.370079" transform="rotate(-0 204.094488 72.370079)">CompBioBench</text>
    </g>
   </g>
   <g id="axes_3">
@@ -1758,7 +1758,7 @@ L 489.826772 249.448819
     <text style="fill: #202428; font: 5.5px 'Arial'; text-anchor: middle" x="426.047244" y="291.968504" transform="rotate(-0 426.047244 291.968504)">Median, quartiles; 5th-95th percentiles</text>
    </g>
    <g id="text_33">
-    <text style="fill: #202428; font: 700 7px 'Arial'; text-anchor: start" x="362.267717" y="72.370079" transform="rotate(-0 362.267717 72.370079)">c  WorkflowBench</text>
+    <text style="fill: #202428; font: 700 7px 'Arial'; text-anchor: start" x="362.267717" y="72.370079" transform="rotate(-0 362.267717 72.370079)">WorkflowBench</text>
    </g>
   </g>
   <g id="axes_4">
@@ -1934,55 +1934,58 @@ L 229.606299 405.354331
     <text style="fill: #202428; font: 6px 'Arial'" transform="translate(176.536724 325.399868)">n = 63</text>
    </g>
    <g id="text_44">
-    <text style="fill: #202428; font: 700 7px 'Arial'; text-anchor: start" x="51.023622" y="301.976378" transform="rotate(-0 51.023622 301.976378)">d  Galaxy BixBench outcomes</text>
+    <text style="fill: #202428; font: 700 7px 'Arial'; text-anchor: start" x="51.023622" y="301.976378" transform="rotate(-0 51.023622 301.976378)">b  Galaxy BixBench runs by outcome</text>
    </g>
   </g>
   <g id="text_45">
-   <text style="fill: #202428; font: 700 9px 'Arial'; text-anchor: start" x="20.409449" y="20.724947" transform="rotate(-0 20.409449 20.724947)">Supplementary Fig. 1 | Token consumption</text>
+   <text style="fill: #202428; font: 700 9px 'Arial'; text-anchor: start" x="20.409449" y="20.724947" transform="rotate(-0 20.409449 20.724947)">Supplementary Fig. 1 | Token consumption by benchmark and condition</text>
   </g>
   <g id="text_46">
-   <text style="fill: #202428; font: 700 7px 'Arial'; text-anchor: start" x="275.527559" y="306.141732" transform="rotate(-0 275.527559 306.141732)">e  Total-token ratios and coverage</text>
+   <text style="fill: #202428; font: 700 7px 'Arial'; text-anchor: start" x="20.409449" y="53.858268" transform="rotate(-0 20.409449 53.858268)">a  Tokens per run by benchmark, model and condition</text>
   </g>
   <g id="text_47">
-   <text style="fill: #202428; font: 6.5px 'Arial'" transform="translate(275.527559 313.015163)">BixBench: 4.07x</text>
-   <text style="fill: #202428; font: 6.5px 'Arial'" transform="translate(275.527559 320.937241)">Observed / assigned: 600/600 Galaxy</text>
-   <text style="fill: #202428; font: 6.5px 'Arial'" transform="translate(275.527559 328.818898)">600/600 custom code</text>
+   <text style="fill: #202428; font: 700 7px 'Arial'; text-anchor: start" x="275.527559" y="306.141732" transform="rotate(-0 275.527559 306.141732)">Galaxy / direct-code total-token ratios and coverage</text>
   </g>
   <g id="text_48">
-   <text style="fill: #202428; font: 6.5px 'Arial'" transform="translate(275.527559 349.865557)">CompBioBench: 2.48x</text>
-   <text style="fill: #202428; font: 6.5px 'Arial'" transform="translate(275.527559 357.787635)">Observed / assigned: 1199/1200 Galaxy</text>
-   <text style="fill: #202428; font: 6.5px 'Arial'" transform="translate(275.527559 365.669291)">1200/1200 custom code</text>
+   <text style="fill: #202428; font: 6.5px 'Arial'" transform="translate(275.527559 313.015163)">BixBench: 4.07x</text>
+   <text style="fill: #202428; font: 6.5px 'Arial'" transform="translate(275.527559 320.937241)">Observed / assigned: 600/600 Galaxy</text>
+   <text style="fill: #202428; font: 6.5px 'Arial'" transform="translate(275.527559 328.818898)">600/600 direct code</text>
   </g>
   <g id="text_49">
-   <text style="fill: #202428; font: 6.5px 'Arial'" transform="translate(275.527559 386.715951)">WorkflowBench: 1.47x</text>
-   <text style="fill: #202428; font: 6.5px 'Arial'" transform="translate(275.527559 394.638029)">Observed / assigned: 90/90 Galaxy</text>
-   <text style="fill: #202428; font: 6.5px 'Arial'" transform="translate(275.527559 402.519685)">90/90 custom code</text>
+   <text style="fill: #202428; font: 6.5px 'Arial'" transform="translate(275.527559 349.865557)">CompBioBench: 2.48x</text>
+   <text style="fill: #202428; font: 6.5px 'Arial'" transform="translate(275.527559 357.787635)">Observed / assigned: 1199/1200 Galaxy</text>
+   <text style="fill: #202428; font: 6.5px 'Arial'" transform="translate(275.527559 365.669291)">1200/1200 direct code</text>
   </g>
   <g id="text_50">
-   <text style="fill: #202428; font: 7px 'Arial'" transform="translate(20.409449 458.639088)">a-c, Input plus output tokens (cached input is included, not added again). BixBench and WorkflowBench boxes show individual-run</text>
-   <text style="fill: #202428; font: 7px 'Arial'" transform="translate(20.409449 467.246463)">quartiles, medians and 5th-95th percentile whiskers; extremes are not shown. Symbols distinguish conditions. CompBioBench</text>
-   <text style="fill: #202428; font: 7px 'Arial'" transform="translate(20.409449 475.853838)">symbols are published total tokens divided by observed runs; no run-level distribution is reconstructed. Models: GPT-5.5,</text>
-   <text style="fill: #202428; font: 7px 'Arial'" transform="translate(20.409449 484.461213)">GPT-5.6 Sol, GPT-5.6 Luna and DeepSeek V4 Pro; WorkflowBench excludes GPT-5.5. d, Descriptive Galaxy BixBench outcome groups,</text>
-   <text style="fill: #202428; font: 7px 'Arial'" transform="translate(20.409449 493.068588)">pooled across models; association does not test independence of token use and correctness. e, Ratios of observed total tokens,</text>
-   <text style="fill: #202428; font: 7px 'Arial'" transform="translate(20.409449 501.593932)">not per-run or model-average ratios. CompBioBench has one missing Galaxy measurement, retained as missing. Source: frozen</text>
-   <text style="fill: #202428; font: 7px 'Arial'" transform="translate(20.409449 510.08187)">releases; source_data.xlsx records denominators.</text>
+   <text style="fill: #202428; font: 6.5px 'Arial'" transform="translate(275.527559 386.715951)">WorkflowBench: 1.47x</text>
+   <text style="fill: #202428; font: 6.5px 'Arial'" transform="translate(275.527559 394.638029)">Observed / assigned: 90/90 Galaxy</text>
+   <text style="fill: #202428; font: 6.5px 'Arial'" transform="translate(275.527559 402.519685)">90/90 direct code</text>
+  </g>
+  <g id="text_51">
+   <text style="fill: #202428; font: 7px 'Arial'" transform="translate(20.409449 458.639088)">a, Tokens per run for Galaxy-mediated and direct code execution on BixBench-Verified-50, CompBioBench and WorkflowBench, by</text>
+   <text style="fill: #202428; font: 7px 'Arial'" transform="translate(20.409449 467.246463)">model (input plus output tokens; cached input counted once). BixBench and WorkflowBench boxes show individual-run medians,</text>
+   <text style="fill: #202428; font: 7px 'Arial'" transform="translate(20.409449 475.853838)">quartiles and 5th-95th percentiles; CompBioBench symbols are published total tokens divided by observed runs, because run-level</text>
+   <text style="fill: #202428; font: 7px 'Arial'" transform="translate(20.409449 484.461213)">values are not released. WorkflowBench excludes GPT-5.5. Ratios of pooled observed total tokens (Galaxy / direct code) are given</text>
+   <text style="fill: #202428; font: 7px 'Arial'" transform="translate(20.409449 493.068588)">at right with observed / assigned runs; one CompBioBench Galaxy measurement is missing and left missing. b, Tokens per run for</text>
+   <text style="fill: #202428; font: 7px 'Arial'" transform="translate(20.409449 501.675963)">correct and incorrect Galaxy runs on BixBench-Verified-50, pooled across models; descriptive only, and confounded by model.</text>
+   <text style="fill: #202428; font: 7px 'Arial'" transform="translate(20.409449 510.283338)">Source data: source_data.xlsx.</text>
   </g>
   <g id="legend_1">
    <g id="line2d_258">
     <g>
-     <use xlink:href="#m30cb0e4ecb" x="386.062746" y="42.961529" style="fill: #12676a; stroke: #12676a"/>
-    </g>
-   </g>
-   <g id="text_51">
-    <text style="fill: #202428; font: 7px 'Arial'; text-anchor: start" x="398.662746" y="45.411529" transform="rotate(-0 398.662746 45.411529)">Galaxy</text>
-   </g>
-   <g id="line2d_259">
-    <g>
-     <use xlink:href="#m2a4b1e42b0" x="441.448059" y="42.961529" style="fill: #a44922; stroke: #a44922; stroke-linejoin: miter"/>
+     <use xlink:href="#m30cb0e4ecb" x="390.344777" y="42.961529" style="fill: #12676a; stroke: #12676a"/>
     </g>
    </g>
    <g id="text_52">
-    <text style="fill: #202428; font: 7px 'Arial'; text-anchor: start" x="454.048059" y="45.411529" transform="rotate(-0 454.048059 45.411529)">custom code</text>
+    <text style="fill: #202428; font: 7px 'Arial'; text-anchor: start" x="402.944777" y="45.411529" transform="rotate(-0 402.944777 45.411529)">Galaxy</text>
+   </g>
+   <g id="line2d_259">
+    <g>
+     <use xlink:href="#m2a4b1e42b0" x="445.73009" y="42.961529" style="fill: #a44922; stroke: #a44922; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="text_53">
+    <text style="fill: #202428; font: 7px 'Arial'; text-anchor: start" x="458.33009" y="45.411529" transform="rotate(-0 458.33009 45.411529)">Direct code</text>
    </g>
   </g>
  </g>

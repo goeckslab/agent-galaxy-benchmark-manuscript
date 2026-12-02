@@ -119,25 +119,12 @@ def test_imaging_and_repeats(data, outputs):
     close(comp[["single", "majority", "oracle"]], [[86.583333333333, 87.5, 92.5], [88.25, 89.75, 96]])
     assert comp.endpoint.str.contains("NOT official").all()
     points = read(MAIN / "fig2_interface/dataset/repeat_points.csv")
-    assert len(points) == 18 and points.evidence_status.notna().all()
+    assert len(points) == 12 and points.evidence_status.notna().all()
+    assert set(points.benchmark) == {"BixBench-Verified-50", "WorkflowBench"}
     actual = points.pivot(index=["benchmark", "condition"], columns="metric", values="accuracy_pct")
     close(actual[["single", "majority", "oracle"]], repeat.set_index(["benchmark", "condition"]).loc[actual.index, ["single", "majority", "oracle"]])
     assert points.groupby("metric").marker.first().to_dict() == {
         "single": "filled circle", "majority": "open triangle", "oracle": "open square"}
-
-
-def test_sensitivity(workflow):
-    exported = read(SF / "figS2_imaging_sensitivity/source_data.csv")
-    assert len(exported) == 44
-    for row in exported.itertuples():
-        selected = workflow if row.model == "Pooled" else workflow[workflow.model.eq(row.model)]
-        selected = selected[~selected.task.eq(row.omitted_task)]
-        task_scores = selected.groupby(["task", "condition"]).score.mean()
-        expected = task_scores.groupby("condition").mean() * 100
-        close([row.galaxy, row.custom_code, row.difference], [expected[G], expected[C], expected[G] - expected[C]])
-        assert row.tasks == selected.task.nunique()
-    sol_without = exported[exported.model.eq("GPT-5.6 Sol") & exported.omitted_task.eq("task-09")]
-    assert sol_without.difference.item() < 0
 
 
 def test_token_measurements(usage, workflow):
@@ -261,10 +248,10 @@ def test_reference_plot_contract():
     try:
         imaging, audit, accuracy, timeline = plate.fig.axes
         close(accuracy.get_xlim(), [50, 100])
-        assert len(accuracy.lines) == 18
-        assert [line.get_marker() for line in accuracy.lines] == ["o", "^", "s"]*6
+        assert len(accuracy.lines) == 12
+        assert [line.get_marker() for line in accuracy.lines] == ["o", "^", "s"]*4
         expected = tables["repeat"].set_index(["benchmark", "condition"])
-        for index, benchmark in enumerate(["BixBench-Verified-50", "CompBioBench", "WorkflowBench"]):
+        for index, benchmark in enumerate(builder.REPEAT_BENCHMARKS):
             for condition_index, condition in enumerate([G, C]):
                 row = expected.loc[(benchmark, condition)]
                 for metric_index, metric in enumerate(["single", "majority", "oracle"]):
@@ -297,21 +284,21 @@ def test_reference_plot_contract():
                           *[(marker, color, color) for color, marker in styles]]
         assert [(mark.get_marker(), mark.get_markeredgecolor(), mark.get_markerfacecolor())
                 for mark in legend_marks] == expected_marks
-        assert timeline.get_ylabel() == "Galaxy / custom-code\ntokens (log)"
+        assert timeline.get_ylabel() == "Galaxy / direct-code\ntokens (log)"
         labels = {text.get_text() for text in timeline.texts}
         assert {"~20x*", "~8x*", "5.48x", "2.81x", "3.45x", "6.29x", "3.30x", "2.42x", "1.53x",
-                "all four models", "custom code (1x)"} == labels
+                "all four models", "direct code (1x)"} == labels
         text = " ".join(text.get_text() for text in plate.fig.texts)
-        assert "Diagnostic; NOT official" in text and "Dark: knowledge | light: execution" in text
+        assert "Dark: knowledge | light: execution" in text and "upper bound" in text
         assert "hatched" not in text
         source = read(directory / "source_data.csv")
         assert source.evidence_status.notna().all() and source.source.notna().all()
-        assert source[source.panel.eq("c")].shape[0] == 18
+        assert source[source.panel.eq("c")].shape[0] == 12
         tokens = source[source.panel.eq("d")][tables["stages"].columns].reset_index(drop=True)
         pd.testing.assert_frame_equal(tokens, tables["stages"], check_dtype=False)
         legend = (MAIN / "fig2_interface/legend.md").read_text(encoding="utf8")
-        assert "DeepSeek 3.30x" in legend and "stale slide value 3.67x" in legend
-        assert "solid blue line" in legend and "Dotted GPT-5.5 links" in legend
+        assert "DeepSeek 3.30x" in legend and "solid blue line" in legend and "dotted links" in legend
+        assert "any-attempt correctness" in legend and "upper bound" in legend
     finally:
         builder.plt.close(plate.fig)
 
@@ -335,7 +322,7 @@ def test_workbooks():
         "worked_history_evidence.xlsx": {"header_check": "worked_header_history_evidence.csv", "gene_count_reported": "worked_gene_count_evidence.csv"},
     }
     books = sorted([*MAIN.rglob("*.xlsx"), *SUPP.glob("*.xlsx"), *SF.rglob("*.xlsx")])
-    assert len(books) == 8
+    assert len(books) == 7
     for path in books:
         book = load_workbook(path, read_only=True, data_only=False)
         for sheet in book:
@@ -380,17 +367,16 @@ def test_packaging_metadata():
         source.close()
     book.close()
     text = (SUPP / "README.md").read_text(encoding="utf8")
-    assert "Supplementary_Tables.xlsx" in text and "quarto.doc.is_format" in text
-    assert "lead" in text and "author approval" in text and "image placeholders" in text
+    assert "Supplementary_Tables.xlsx" in text and "author review" in text
 
 
 def test_artwork():
     paths = sorted([*MAIN.rglob("*.pdf"), *SF.rglob("*.pdf"), SUPP / "supplementary_information.pdf"])
-    assert len(paths) == 5
+    assert len(paths) == 4
     pages_checked = 0
     for path in paths:
         with pymupdf.open(path) as doc:
-            assert len(doc) == (4 if path.name == "supplementary_information.pdf" else 1)
+            assert len(doc) == (3 if path.name == "supplementary_information.pdf" else 1)
             for page_number, page in enumerate(doc):
                 pages_checked += 1
                 assert abs(page.rect.width * 25.4 / 72 - 180) < .001
@@ -408,16 +394,14 @@ def test_artwork():
                     for second in spans[index + 1:]:
                         overlap = bounds & pymupdf.Rect(second["bbox"])
                         assert overlap.width <= 1 or overlap.height <= 2, (path.name, page_number, span["text"], second["text"])
-                if path.name == "supplementary_information.pdf":
-                    page.get_pixmap(matrix=pymupdf.Matrix(2, 2)).save(SUPP / f"page_{page_number + 1}_pdf_preview.png")
-    for directory in [MAIN / "fig1_performance/output", MAIN / "fig2_interface/output", SF / "figS1_tokens", SF / "figS2_imaging_sensitivity"]:
+    for directory in [MAIN / "fig1_performance/output", MAIN / "fig2_interface/output", SF / "figS1_tokens"]:
         for path in directory.glob("*.svg"):
             root = ElementTree.parse(path).getroot()
             assert root.findall(".//{http://www.w3.org/2000/svg}text")
             assert not root.findall(".//{http://www.w3.org/2000/svg}image")
             with Image.open(path.with_suffix(".png")) as image:
                 assert image.info["dpi"][0] >= 449 and image.width >= 180 / 25.4 * 300
-    assert pages_checked == 8
+    assert pages_checked == 6
 
 
 def test_independent_ground_truth(data):
@@ -451,8 +435,8 @@ def test_registry():
     registry = read(ROOT / "figures/figures.csv")
     assert registry.figure_id.is_unique
     entries = registry[registry.figure_id.str.startswith("agent_workbench_")]
-    assert len(entries) == 4
-    assert entries.kind.value_counts().to_dict() == {"main": 2, "supplementary": 2}
+    assert len(entries) == 3
+    assert entries.kind.value_counts().to_dict() == {"main": 2, "supplementary": 1}
     for row in entries.itertuples():
         assert (ROOT / row.script).is_file() and (ROOT / row.source_data).is_file()
 
@@ -477,7 +461,6 @@ def main():
     tests = [
         (test_scores_and_intervals, (data, official, workflow)),
         (test_imaging_and_repeats, (data, outputs)),
-        (test_sensitivity, (workflow,)),
         (test_token_measurements, (usage, workflow)),
         (test_audit_evidence, ()), (test_accuracy_vintages, (data, usage)),
         (test_fingerprints, ()), (test_reference_plot_contract, ()), (test_workbooks, ()), (test_packaging_metadata, ()), (test_artwork, ()),
@@ -486,7 +469,7 @@ def main():
     for test, arguments in tests:
         test(*arguments)
         print(f"PASS: {test.__name__}")
-    print(f"PASS: {len(tests)} focused checks; 8 PDF pages including 2 repeated supplement plates")
+    print(f"PASS: {len(tests)} focused checks; 6 PDF pages including 1 repeated supplement plate")
     print("Limits: automated checks are not visual sign-off; reported causal audit labels are not independently adjudicated.")
 
 

@@ -1,29 +1,22 @@
-<!-- Citation numbers (^n^) are carried over from the Word draft, which had no reference list. Replace them with checked entries in references.bib. -->
+<!-- Citations written as [REF: name] are placeholders for references that have not yet been checked against their sources; see the PR description. Add them to references.bib only after checking. -->
 
-Artificial intelligence (AI) agents use large language models together with automated loops, external tools and resources, guardrails, and validation to automatically complete multi-step tasks.
-In biomedicine, AI agents have been used for literature synthesis, hypothesis generation, data analysis, model interpretation, and experimental planning^1–4^.
-Recent agent systems integrate several of these activities within semi-autonomous scientific workflows that review literature, develop hypotheses, and perform data analyses to answer stated hypotheses^5^.
-Computational biology is a demanding setting for such agents because analyses draw on heterogeneous datasets, specialized software, and substantial computing resources, and because methodological choices can materially alter biological conclusions ^6,7^.
-Recent benchmarks have therefore begun to evaluate whether agents can carry out complete bioinformatics analyses^8,9^.
+AI agents can plan and execute complex computational biology analyses [REF: Biomni; REF: CellVoyager; REF: BioMedAgent].
+These analyses combine analytical planning, computational execution and result interpretation, which can fail independently [REF: Liu et al., Genome Biology].
+Recent benchmarks have demonstrated these capabilities by scoring the correctness of agents' answers to biological questions [@bixbench2025; @compbio].
+A correct answer, however, does not show whether the analysis used appropriate methods or whether its result can be reproduced.
+As agents perform analyses more independently, researchers need access to the computational operations behind each result to judge its scientific validity.
 
-<!-- REVIEW COMMENT from the Word draft (Jeremy Goecks, 2026-09-07):
-Suggest rewriting with the following structure:
-- the gap: to date benchmarks in comp bio have asked agents to write their own code. Scientific workbenches such as Galaxy have proven useful in comp bio because they provide a graphical user interface that does not require writing code and makes it simple to perform entire large-scale analyses. Thus, the gap is that agent accuracy on comp bio tasks using scientific workbenches has not been studied.
--->
+Agents typically implement their analytical strategies by writing and executing code [REF: Biomni; REF: CellVoyager; @compbio].
+They must then set up software environments, manage dependencies, retrieve and manipulate data, and keep their own records of what they did.
+Structured interfaces to existing scientific software can make agent-mediated execution more reliable and reproducible [REF: Paper2Agent].
+Galaxy, an open-source workbench developed to make biological data analysis accessible, reproducible and scalable [@galaxy2026], already provides this infrastructure.
+It offers versioned, community-curated tools, manages software dependencies and runs jobs on remote computational resources.
+Each job's tool, version, parameters, inputs and outputs are recorded in a standardized history that researchers can inspect, share and rerun.
+Agents and researchers can therefore work on the same analysis records.
 
-<!-- REVIEW COMMENT from the Word draft (Paulo Lyra, 2026-09-07):
-I think I need to understand better:
-a) agents are using code to execute the task, a Galaxy-API specific code. b) Therefore, the GUI here represents the end-point for humans to understand the code written by the agent?
--->
-
-To date, however, these benchmarks have largely evaluated agents as programmers, asking them to write and execute their own code to solve each task^10^.
-Scientific workbenches provide a different and widely used model for computational biology.
-They allow researchers to construct complex analyses through graphical interfaces without requiring code and to execute large-scale workflows using established bioinformatics tools and managed computing infrastructure^11^.
-Galaxy^12^ is one such workbench: analyses are composed from versioned tools, and their parameters, inputs and outputs are recorded in histories that can be inspected, shared, converted into reusable workflows and re-executed^13^.
-Although this model has proven useful for human researchers, it remains to be seen whether AI agents can perform computational biology tasks using a scientific workbench with accuracy comparable to that of custom code.
-
-Here, we developed an integration that enables AI agents to perform computational biology analyses through Galaxy using its application programming interface (API), and used this system to isolate the effect of the execution environment on agent performance.
-Holding benchmark tasks and agent–model configurations fixed, we compared custom code, in which agents determined their own computational route to the answer, with Galaxy, in which analytical operations were performed within Galaxy using established or user-defined tools.
-We evaluated four language models in a common agent harness across 160 tasks from BixBench-Verified-50, CompBioBench and IWC-WorkflowBench, a benchmark derived from curated Intergalactic Workflow Commission workflows, and repeated each model–task–environment combination three times, yielding 3,840 runs.
-We assessed task accuracy, run-to-run consistency, tool use, execution failures, and computational cost.
-Across the evaluated settings, accuracy with Galaxy was comparable to, and in some configurations higher than, that obtained with custom code, while Galaxy produced structured analysis histories and provided access to managed computational infrastructure.
+We developed Galaxy-MCP, a Model Context Protocol (MCP) [@mcp] server with agent skills for tool discovery, parameter specification, dataset handling and job orchestration in Galaxy (@fig-performance a).
+Agents remain responsible for analytical decisions, including tool selection and parameters, while Galaxy executes and records each job.
+To preserve flexibility, agents could also write user-defined tools (UDTs), custom code that Galaxy executes and records like any other job [REF: UDT documentation].
+At least one UDT appeared in 39% of BixBench-Verified-50 and 70% of CompBioBench Galaxy runs.
+To test whether this structure costs analytical performance, we compared Galaxy-mediated execution with direct code execution on BixBench-Verified-50 [@bixbench2025; @verified50] and CompBioBench [@compbio] and on WorkflowBench, ten multi-step tasks derived from workflows curated by the Intergalactic Workflow Commission (IWC) [@iwc].
+Four models (GPT-5.5, GPT-5.6 Sol, GPT-5.6 Luna and DeepSeek V4 Pro; all but GPT-5.5 on WorkflowBench) ran in one agent harness with three independent runs per task and condition, giving 3,780 assigned runs (@fig-performance b; Methods).

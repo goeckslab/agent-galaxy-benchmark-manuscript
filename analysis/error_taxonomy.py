@@ -141,7 +141,7 @@ def mcp_text(item: dict) -> str:
 
 def outcomes(idx: pd.DataFrame) -> pd.Series:
     """Whether each run ended correct, by its benchmark's criterion."""
-    sc = pd.read_csv(ROOT / "figures/benchmark_results_summary/fig1_performance/dataset/item_scores.csv")
+    sc = pd.read_csv(ROOT / "figures/agent_workbench/sources/item_scores.csv")
     sc["benchmark"] = sc.benchmark.replace({"BixBench": "BixBench-Verified-50"})
     sc["correct"] = [(st == "pass") if b == "BixBench-Verified-50" else (st == "match") if b == "CompBioBench"
                      else float(s) >= 0.99 for b, st, s in zip(sc.benchmark, sc.status, sc.item_score)]

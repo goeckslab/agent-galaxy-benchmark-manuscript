@@ -20,8 +20,5 @@ traces/
 .env.*
 *.token
 
-# Sources the authors hold but may not redistribute; their checksums are in
-# figures/benchmark_results_summary/sources_manifest.csv
-figures/benchmark_results_summary/sources/Rerun_Impact_20261028.pdf
-# Written by analysis/fetch_verified50_key.py from the gated Verified-50 deposit
-figures/benchmark_results_summary/sources/verified50_*
+# Quarto render by-products
+manuscript/index_files/
