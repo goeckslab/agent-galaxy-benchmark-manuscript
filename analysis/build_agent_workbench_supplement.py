@@ -30,6 +30,7 @@ from benchmark_records import ROOT, KEY, records
 
 sys.path.insert(0, str(ROOT / "figures/agent_workbench"))
 import plot_style as style
+import build_agent_workbench_figures as figures
 
 OUT = ROOT / "supplement/agent_workbench"
 FIG = ROOT / "figures/agent_workbench_supplement"
@@ -321,20 +322,51 @@ def token_figure(tokens, summaries, pooled, source, comp, pdf):
     return legend
 
 
+def stages_figure(pdf):
+    """Supplementary Fig. 2: token development, moved from the main Figure 2."""
+    folder = "figS2_token_development"
+    directory = FIG / folder
+    directory.mkdir(parents=True, exist_ok=True)
+    data, _, usage, _ = records()
+    stages, reviewed = figures.prepare_stages(data, usage)
+    INPUTS.update(figures.INPUTS)
+    csv(stages, directory / "source_data.csv")
+    workbook(directory / "source_data.xlsx", {"development_stages": stages, "current_reviewed_accuracy": reviewed})
+    plate = style.Plate(120)
+    plate.text(4, 6, "Supplementary Fig. 2 | Interface engineering reduced the token overhead of Galaxy-mediated execution",
+               fontsize=7, weight="bold")
+    figures.draw_stages(plate, stages, 16)
+    wrapped_text(plate.fig, figures.STAGES_LEGEND + " Source data: source_data.xlsx.", 1 - 72 / 120, width=150, size=6)
+    save_figure(plate.fig, folder, pdf)
+    return figures.STAGES_LEGEND
+
+
 def note_page(pdf, title, sections, filename):
-    fig = plt.figure(figsize=(180 / 25.4, 245 / 25.4))
-    fig.text(.05, .96, title, fontsize=10, weight="bold", va="top")
-    position = .90
+    """Typeset sections, continuing on further pages when one is full; returns the page count."""
+    line_height = 11.2 / (245 / 25.4 * 72)
+    pages, fig = 0, None
     for heading, paragraph in sections:
-        fig.text(.05, position, heading, fontsize=8.5, weight="bold", va="top")
-        position -= .028
         lines = textwrap.fill(paragraph, width=106, break_long_words=False, break_on_hyphens=False)
-        fig.text(.05, position, lines, fontsize=8, va="top", linespacing=1.4)
-        position -= (len(lines.splitlines()) * 11.2 / (245 / 25.4 * 72)) + .028
-    assert position > .045, (filename, position)
+        needed = .028 + len(lines.splitlines()) * line_height + .028
+        if fig is None or position - needed < .045:
+            if fig is not None:
+                check_page_bounds(fig)
+                pdf.savefig(fig)
+                plt.close(fig)
+            fig = plt.figure(figsize=(180 / 25.4, 245 / 25.4))
+            label = title if pages == 0 else title.split(" | ")[0] + " (continued)"
+            heading_lines = textwrap.fill(label, width=82)
+            fig.text(.05, .96, heading_lines, fontsize=10, weight="bold", va="top", linespacing=1.3)
+            position = .93 - .022 * len(heading_lines.splitlines())
+            pages += 1
+        fig.text(.05, position, heading, fontsize=8.5, weight="bold", va="top")
+        fig.text(.05, position - .028, lines, fontsize=8, va="top", linespacing=1.4)
+        position -= needed
+        assert position > .045, (filename, position)
     check_page_bounds(fig)
     pdf.savefig(fig)
     plt.close(fig)
+    return pages
 
 
 def notes(pdf, causes, header, runs):
@@ -355,22 +387,38 @@ def notes(pdf, causes, header, runs):
     gene["reported_mechanism"] = causes.loc[causes.cause_id.eq("C34"), "paraphrase"].item()
     gene["evidence_status"] = "Reported narrative only; job parameters and causal attribution not independently verified"
     csv(gene, OUT / "worked_gene_count_evidence.csv")
+    bix = read_json(sd.SITE / "bixbench/data/results.json")
+    item = next(entry for entry in bix["items"] if entry["item_id"] == "bix-28-q3")
+    pair = pd.DataFrame([dict(task="bix-28-q3", question=item["question"], accepted_answer=item["accepted_answers"],
+        model="GPT-5.6 Sol", condition=G, replicate=run["replicate"], status=run["status"], answer=run["answer"],
+        history_url=run["history_url"]) for run in item["results"]["sol_jul31"]["galaxy_strict_skills"]])
+    assert pair.status.tolist() == ["fail", "pass", "pass"] and pair.answer.iloc[0] == "146.3023"
+    assert pair.history_url.str.startswith("https://usegalaxy.org/histories/view?id=").all()
+    traced = read_csv(ROOT / "data/error_taxonomy/bixbench_agent_failures_traced.csv")
+    record = traced[(traced.task == "bix-28-q3") & (traced.model == "GPT-5.6 Sol") & traced.condition.eq(G)].iloc[0]
+    assert record.replicate == 1 and record.siblings_correct == 2 and record.visible_in_history == "yes"
+    pair["audit_evidence"] = np.where(pair.status.eq("fail"), record.evidence, "")
+    pair["evidence_status"] = "Answers and history URLs from frozen results; mechanism from the single-reviewer audit, inspected with knowledge of the answer"
+    csv(pair, OUT / "worked_attempt_comparison.csv")
     sections = [
+        ("Comparing attempts: correct and incorrect histories for one task", "BixBench bix-28-q3 asks for the median PhyKIT long-branch score of fungal gene 996662at2759 (accepted answer -30.4551). GPT-5.6 Sol ran it three times in Galaxy. Replicates 2 and 3 reported -30.45505 and were correct; replicate 1 reported 146.3023. All three histories are public (worked_attempt_comparison.csv). In replicate 1 a verbose PhyKIT run gave four per-taxon scores with median -30.455, but the agent reported the wrapper's non-verbose single value without reconciling the two; the audit judged this visible in the history. Comparing the three histories locates the divergence at one reporting step rather than in the tool choice or inputs."),
         ("Independently checked: a header counted as a measurement", "For BixBench bix-52-q7, GPT-5.6 Sol Galaxy replicate 3 and GPT-5.6 Luna Galaxy replicate 2 reported 19,160 rather than 19,159. The existing independent checker reads public history datasets, not just the accepted-answer label. It counts measurements with 10 <= MethylationPercentage <= 90, excluding the header, in history item 5. In both failed histories, item 6 is the filtered table and item 7 is the line-count output. The retained header makes 19,160 physical lines but only 19,159 data rows. The correct comparator, Luna replicate 1, used Table Compute rather than the failing filter/count route."),
         ("Evidence boundary and reproducibility", "The source-fingerprinted check was retrieved on " + provenance["retrieved_utc"].split("T")[0] + ". This build reconciles those derived check outputs and the checker fingerprint; it does not refetch histories. Run python analysis/check_bixbench_header.py --refresh to repeat the live check. worked_header_history_evidence.csv gives exact history URLs and counts. The original public-response fingerprints are in data/outline_verification/header_history_sources.json. Independent verification of this mechanism does not validate every audit classification."),
         ("Reported, not independently verified: variable-gene default", "WorkflowBench task-05, Galaxy, GPT-5.6 Luna replicate 1 and DeepSeek V4 Pro replicate 1 are named in narrative statement C34. That statement reports an older variable-gene tool pre-filling the top 2,000 genes, overriding requested mean and dispersion cutoffs. The page-derived table reports failures of result 5 and downstream results. The history links and scorer outcomes are traceable, but the underlying job parameters and causal attribution have not been independently checked. Treat the override as a reported explanation, not an established mechanism. worked_gene_count_evidence.csv identifies the two histories. No invented job IDs or tool versions are supplied."),
+        ("Established tool versus bespoke implementation", "On the WorkflowBench multiplex imaging task, Galaxy runs produced 70 of 81 required outputs correctly and direct-code runs 7 of 81 (Fig. 2a). In Supplementary Table 1, direct-code runs substituted other illumination-correction, stitching or segmentation methods, in some cases because a package would not install (statements C77 and C79), whereas the Galaxy histories record the installed imaging tools, their versions and parameters. These are page narratives, not an independent re-analysis of each run."),
+        ("Retrospective inspection is not blinded validation", "All examples were inspected with knowledge of the accepted answer. They show that Galaxy histories contain evidence that can locate some errors; they do not show that a researcher without the ground truth would identify the correct attempt, how long that would take, or whether histories are easier to review than direct-code artifacts. Galaxy histories record computational operations, not the agent's full reasoning."),
         ("How to read the accompanying audit tables", "Supplementary Table 1 preserves all reported page statements and their ambiguity; an accompanying coverage sheet lists every frozen run and keeps causal adjudication unknown. Scorer symptoms are separate from causes. Supplementary Table 2 retains all 49 traced cases, with 45 classified and four unresolved in separate sheets. Knowledge/execution labels and history visibility reproduce one reviewer's audit, not a new blinded adjudication.")]
-    note_page(pdf, "Supplementary Note 1 | Identifying analytical errors through Galaxy histories", sections, "note_1")
+    note_page(pdf, "Supplementary Note 1 | Identifying analytical errors and comparing independent agent-generated analyses through Galaxy histories", sections, "note_1")
     stats = [
         ("Frozen cohort and score denominators", "WorkflowBench is the scored IWC long-chain export: ten tasks, three models, two conditions and three replicates (180 scored runs), not the older workflow-generation IWC cohort. Trial runs remain included and the frozen held-rerun list is empty. Its score is the proportion of required outputs passing each task's criteria, averaged with equal task weights, then equal model and replicate weights."),
         ("Token units and missingness", "Tokens are input plus output, with cached input counted once. BixBench and WorkflowBench provide individual-run measurements. CompBioBench provides aggregate totals and observed counts only: Galaxy 1,199 of 1,200 assigned runs; direct code 1,200 of 1,200. Ratios divide pooled observed total tokens, with missing usage left missing. Outcome token summaries are descriptive and model-confounded."),
         ("Table scope", "Supplementary Table 1 contains 92 overlapping narrative statements from the WorkflowBench task pages, not 92 independent runs or a complete causal census; unmentioned installation failures, substitutions or parameter mistakes are unknown, not absent. Supplementary Table 2 retains 49 traced BixBench cases, 45 classified and four unresolved; 34 classified cases have a correct attempt by the same model. Its Galaxy execution subset has 12 cases, seven judged identifiable from the history. Only the header example has the independent history-dataset check described above."),
         ("Reproduction and disclosure", "Build with python analysis/build_agent_workbench_supplement.py and check with python analysis/verify_agent_workbench_package.py --rebuild. inputs.csv records LF-normalized SHA-256 fingerprints of every input. Tool: Cortex Code; model: claude-opus-5-5. Labels were prepared with AI assistance and await author review.")]
     note_page(pdf, "Supplementary methods | Scope and provenance", stats, "methods")
-    text = "# Supplementary Note 1 | Identifying analytical errors through Galaxy histories\n\n" + "\n\n".join("## " + heading + "\n\n" + paragraph for heading, paragraph in sections)
+    text = "# Supplementary Note 1 | Identifying analytical errors and comparing independent agent-generated analyses through Galaxy histories\n\n" + "\n\n".join("## " + heading + "\n\n" + paragraph for heading, paragraph in sections)
     text += "\n\n# Statistical and provenance notes\n\n" + "\n\n".join("## " + heading + "\n\n" + paragraph for heading, paragraph in stats) + "\n"
     (OUT / "supplementary_notes.md").write_text(text, encoding="utf8")
-    workbook(OUT / "worked_history_evidence.xlsx", {"header_check": header, "gene_count_reported": gene,
+    workbook(OUT / "worked_history_evidence.xlsx", {"attempt_comparison": pair, "header_check": header, "gene_count_reported": gene,
         "public_source_fingerprints": pd.DataFrame(provenance["sources"])})
 
 
@@ -384,6 +432,7 @@ def consolidated_tables():
         ("supplementary_table_2.xlsx", "classified", "T2_classified", "Classified BixBench subset used for failure-category denominators", "Cases; sibling attempt counts; boolean correctness"),
         ("supplementary_table_2.xlsx", "unresolved", "T2_unresolved", "Unresolved cases excluded from classified denominators", "Cases; sibling attempt counts; boolean correctness"),
         ("supplementary_table_2.xlsx", "read_me", "T2_read_me", "Table 2 single-reviewer audit and answer-selection caveats", "Text definitions"),
+        ("worked_history_evidence.xlsx", "attempt_comparison", "history_attempt_comparison", "Correct and incorrect Galaxy attempts at one BixBench task by one model", "Answers as reported; history URLs; audit evidence text"),
         ("worked_history_evidence.xlsx", "header_check", "history_header_check", "Independent public-history header-count evidence", "Data rows and physical lines; identifiers and evidence text"),
         ("worked_history_evidence.xlsx", "gene_count_reported", "history_gene_count_reported", "Reported variable-gene mechanism, not independently established", "Runs; output counts; score_pct is percent; narrative evidence"),
         ("worked_history_evidence.xlsx", "public_source_fingerprints", "history_source_fingerprints", "Public-history response fingerprints from the existing independent check", "Bytes and SHA-256 strings; source URLs"),
@@ -406,10 +455,10 @@ Supplementary material for the manuscript in `manuscript/`.
 
 ## Deliverables
 
-- [Supplementary information PDF](supplementary_information.pdf): Supplementary Fig. 1 (token consumption), Supplementary Note 1 (identifying analytical errors through Galaxy histories) and a scope and provenance note.
+- [Supplementary information PDF](supplementary_information.pdf): Supplementary Fig. 1 (token consumption), Supplementary Fig. 2 (token development across interface-engineering stages), Supplementary Note 1 (identifying analytical errors and comparing independent attempts through Galaxy histories) and a scope and provenance note.
 - [Supplementary tables](Supplementary_Tables.xlsx): Supplementary Table 1 (computational failure modes on WorkflowBench), Supplementary Table 2 (classification and inspectability of BixBench failures) and the worked-history evidence behind Supplementary Note 1. An `index` sheet gives each sheet's purpose, units and source.
 - The same tables as CSV files and as the three source workbooks they are assembled from.
-- [Supplementary Fig. 1](../../figures/agent_workbench_supplement/figS1_tokens/figS1_tokens.pdf) as PDF, SVG and PNG, with its [source workbook](../../figures/agent_workbench_supplement/figS1_tokens/source_data.xlsx).
+- [Supplementary Fig. 1](../../figures/agent_workbench_supplement/figS1_tokens/figS1_tokens.pdf) and [Supplementary Fig. 2](../../figures/agent_workbench_supplement/figS2_token_development/figS2_token_development.pdf) as PDF, SVG and PNG, each with a source workbook.
 - [Legend](figure_legends.md), [notes as text](supplementary_notes.md), [input fingerprints](inputs.csv) and [build checks](verification.json).
 
 ## Rebuild
@@ -429,6 +478,7 @@ CompBioBench token values are published aggregates, not run-level measurements.
 Table 1 statements overlap and do not assign causes to individual runs; unassessed mechanisms are unknown, not absent.
 Table 2 reproduces a single-reviewer audit and keeps the four unresolved cases separately.
 The header example in Note 1 was checked independently against public history datasets; the gene-count default is a reported explanation that was not independently verified.
+All Note 1 examples were inspected retrospectively with knowledge of the answer; they are not blinded validation.
 
 Generated with Cortex Code, model claude-opus-5-5; labels and text await author review.
 ''', encoding="utf8")
@@ -441,11 +491,14 @@ def main():
     causes, header = audit_tables(data, runs, symptoms)
     with PdfPages(OUT / "supplementary_information.pdf", metadata={"Title": "Supplementary information", "Creator": TOOL, "CreationDate": None, "ModDate": None}) as pdf:
         legend1 = token_figure(tokens, summaries, pooled, source, comp, pdf)
+        legend2 = stages_figure(pdf)
         notes(pdf, causes, header, runs)
-        assert pdf.get_pagecount() == 3
+        pages = pdf.get_pagecount()
+        assert pages == 5, pages
     consolidated_tables()
     package_readme()
-    (OUT / "figure_legends.md").write_text("# Supplementary Fig. 1 | Token consumption by benchmark and condition\n\n" + legend1 + "\n", encoding="utf8")
+    (OUT / "figure_legends.md").write_text("# Supplementary Fig. 1 | Token consumption by benchmark and condition\n\n" + legend1
+        + "\n\n# Supplementary Fig. 2 | Interface engineering reduced the token overhead of Galaxy-mediated execution\n\n" + legend2 + "\n", encoding="utf8")
     INPUTS.update([Path(__file__).resolve(), ROOT / "analysis/benchmark_records.py", ROOT / "analysis/site_data.py",
         ROOT / "analysis/verify_outline_claims.py", ROOT / "figures/agent_workbench/plot_style.py"])
     csv(pd.DataFrame([dict(path=path.relative_to(ROOT).as_posix(),
@@ -453,7 +506,7 @@ def main():
         for path in sorted(INPUTS)]), OUT / "inputs.csv")
     checks = dict(status="passed", workflow_runs=len(runs), individual_token_measurements=len(tokens),
         workflow_page_statements=len(causes), bixbench_traced=49, bixbench_classified=45, bixbench_unresolved=4,
-        header_checked_histories=len(header), supplementary_pdf_pages=3,
+        header_checked_histories=len(header), supplementary_pdf_pages=pages,
         verification="Frozen hashes and counts; independent existing header-check outputs; table crosswalks; token coverage and totals; workbook round trips",
         limitations=["Narrative causes not independently adjudicated", "Header histories not refetched by this build",
             "CompBioBench run-level token distributions unavailable", "Visual page review must be performed separately"],

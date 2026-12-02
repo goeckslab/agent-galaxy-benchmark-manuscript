@@ -7,7 +7,7 @@
   "bixbench_classified": 45,
   "bixbench_unresolved": 4,
   "header_checked_histories": 3,
-  "supplementary_pdf_pages": 3,
+  "supplementary_pdf_pages": 5,
   "verification": "Frozen hashes and counts; independent existing header-check outputs; table crosswalks; token coverage and totals; workbook round trips",
   "limitations": [
     "Narrative causes not independently adjudicated",

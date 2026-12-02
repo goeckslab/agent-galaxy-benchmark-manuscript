@@ -1,4 +1,8 @@
-# Supplementary Note 1 | Identifying analytical errors through Galaxy histories
+# Supplementary Note 1 | Identifying analytical errors and comparing independent agent-generated analyses through Galaxy histories
+
+## Comparing attempts: correct and incorrect histories for one task
+
+BixBench bix-28-q3 asks for the median PhyKIT long-branch score of fungal gene 996662at2759 (accepted answer -30.4551). GPT-5.6 Sol ran it three times in Galaxy. Replicates 2 and 3 reported -30.45505 and were correct; replicate 1 reported 146.3023. All three histories are public (worked_attempt_comparison.csv). In replicate 1 a verbose PhyKIT run gave four per-taxon scores with median -30.455, but the agent reported the wrapper's non-verbose single value without reconciling the two; the audit judged this visible in the history. Comparing the three histories locates the divergence at one reporting step rather than in the tool choice or inputs.
 
 ## Independently checked: a header counted as a measurement
 
@@ -11,6 +15,14 @@ The source-fingerprinted check was retrieved on 2026-11-17. This build reconcile
 ## Reported, not independently verified: variable-gene default
 
 WorkflowBench task-05, Galaxy, GPT-5.6 Luna replicate 1 and DeepSeek V4 Pro replicate 1 are named in narrative statement C34. That statement reports an older variable-gene tool pre-filling the top 2,000 genes, overriding requested mean and dispersion cutoffs. The page-derived table reports failures of result 5 and downstream results. The history links and scorer outcomes are traceable, but the underlying job parameters and causal attribution have not been independently checked. Treat the override as a reported explanation, not an established mechanism. worked_gene_count_evidence.csv identifies the two histories. No invented job IDs or tool versions are supplied.
+
+## Established tool versus bespoke implementation
+
+On the WorkflowBench multiplex imaging task, Galaxy runs produced 70 of 81 required outputs correctly and direct-code runs 7 of 81 (Fig. 2a). In Supplementary Table 1, direct-code runs substituted other illumination-correction, stitching or segmentation methods, in some cases because a package would not install (statements C77 and C79), whereas the Galaxy histories record the installed imaging tools, their versions and parameters. These are page narratives, not an independent re-analysis of each run.
+
+## Retrospective inspection is not blinded validation
+
+All examples were inspected with knowledge of the accepted answer. They show that Galaxy histories contain evidence that can locate some errors; they do not show that a researcher without the ground truth would identify the correct attempt, how long that would take, or whether histories are easier to review than direct-code artifacts. Galaxy histories record computational operations, not the agent's full reasoning.
 
 ## How to read the accompanying audit tables
 

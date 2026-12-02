@@ -54,6 +54,11 @@ For repeated attempts, each BixBench taskâ€“model group or WorkflowBench outputâ
 The single-attempt score is the mean pass rate, majority correctness requires at least two passes and any-attempt correctness requires at least one.
 WorkflowBench groups are averaged within each task before the tasks are weighted equally.
 Majority and any-attempt correctness are computed from the reference grades, so they bound what selecting among attempts could achieve and are not selection methods.
+In particular, majority correctness is not majority voting: voting selects an answer by agreement among the generated answers without the ground truth.
+An exploratory exact-string vote for BixBench and CompBioBench is recorded in `data/outline_verification/replicate_diagnostics.csv` but is not reported as an endpoint.
+Because WorkflowBench is scored per required output, its any-attempt score is an output-level oracle that can combine correct outputs from different attempts.
+To separate this from choosing one complete analysis, we also computed a run-level best attempt: for each task and model, the highest score among the three runs, averaged with equal task weights.
+This gave 83.0% with Galaxy and 67.9% with direct code execution, compared with any-attempt scores of 86.5% and 70.9%.
 
 ## Failure analysis
 
@@ -62,6 +67,7 @@ One reviewer read each run's execution log and assigned a knowledge error (an in
 Four runs with no identifiable agent mistake were left unresolved.
 For each Galaxy execution error, the reviewer recorded whether the mistake was visible in the Galaxy history, and for every case the number of other attempts by the same model that were correct.
 For one case, a header row counted as data, we independently recounted the rows of the public history datasets with `analysis/check_bixbench_header.py`.
+All classifications and history-visibility judgements were made retrospectively with knowledge of the accepted answer; they are not a blinded assessment of whether a reviewer could identify the correct attempt.
 WorkflowBench failure modes in Supplementary Table 1 are cause statements classified from the error analyses published on the ten task pages, together with the scorer's reason for every failed output; they are not a census of causes per run.
 The classified tables were prepared with AI assistance and await author review.
 
@@ -71,7 +77,7 @@ Total tokens are input plus output tokens, counting cached input once.
 Ratios divide the pooled observed Galaxy total by the pooled direct-code total within a benchmark.
 CompBioBench token use is published only as totals per submission; one Galaxy run has no usage record and was not imputed.
 Interface-development stages were run sequentially on BixBench.
-Ratios for the baseline and the first prompt-and-skills round of GPT-5.5 are approximate author reports; the later stages are measured from archived run totals, and the final batch reuses the custom-code baseline.
+Ratios for the baseline and the first prompt-and-skills round of GPT-5.5 are approximate author reports; the later stages are measured from archived run totals, and the final batch reuses the direct-code baseline.
 Accuracy at each stage uses the scoring of its release, so stage accuracies are descriptive and not harmonized.
 
 ## Independent checks

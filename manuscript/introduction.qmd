@@ -1,22 +1,22 @@
 <!-- Citations written as [REF: name] are placeholders for references that have not yet been checked against their sources; see the PR description. Add them to references.bib only after checking. -->
 
-AI agents can plan and execute complex computational biology analyses [REF: Biomni; REF: CellVoyager; REF: BioMedAgent].
-These analyses combine analytical planning, computational execution and result interpretation, which can fail independently [REF: Liu et al., Genome Biology].
-Recent benchmarks have demonstrated these capabilities by scoring the correctness of agents' answers to biological questions [@bixbench2025; @compbio].
-A correct answer, however, does not show whether the analysis used appropriate methods or whether its result can be reproduced.
-As agents perform analyses more independently, researchers need access to the computational operations behind each result to judge its scientific validity.
+AI agents can plan and execute complex computational biology analyses [@biomni2026; @cellvoyager2026; @biomedagent2026].
+These analyses combine analytical planning, computational execution and result interpretation, which can fail independently [@liu2026singlecell].
+Recent benchmarks have evaluated these capabilities collectively by scoring agents' answers to biological questions [@bixbench2025; @compbiobench2026].
+A correct answer, however, does not establish whether the analysis used appropriate methods or whether its result can be reproduced [@heil2021].
+As agents perform analyses more independently, researchers need access to the computational operations behind each result to identify errors and assess its scientific validity, a task in which expert human judgement remains important [@brodeur2026].
 
-Agents typically implement their analytical strategies by writing and executing code [REF: Biomni; REF: CellVoyager; @compbio].
-They must then set up software environments, manage dependencies, retrieve and manipulate data, and keep their own records of what they did.
-Structured interfaces to existing scientific software can make agent-mediated execution more reliable and reproducible [REF: Paper2Agent].
-Galaxy, an open-source workbench developed to make biological data analysis accessible, reproducible and scalable [@galaxy2026], already provides this infrastructure.
+Agents typically implement their analytical strategies by writing and executing code [@biomni2026; @cellvoyager2026; @compbiobench2026].
+They must then set up software environments, manage dependencies, retrieve and manipulate data, and preserve records of their analyses.
+Structured interfaces to existing scientific software can support reliable and reproducible agent-mediated execution [@paper2agent2026].
+Galaxy, an open-source workbench developed to make biological data analysis accessible, reproducible and transparent [@goecks2010; @galaxy2026], already provides this infrastructure.
 It offers versioned, community-curated tools, manages software dependencies and runs jobs on remote computational resources.
 Each job's tool, version, parameters, inputs and outputs are recorded in a standardized history that researchers can inspect, share and rerun.
-Agents and researchers can therefore work on the same analysis records.
+These records allow agents and researchers to work on the same analyses, providing a basis for scientific review, validation and refinement.
 
 We developed Galaxy-MCP, a Model Context Protocol (MCP) [@mcp] server with agent skills for tool discovery, parameter specification, dataset handling and job orchestration in Galaxy (@fig-performance a).
 Agents remain responsible for analytical decisions, including tool selection and parameters, while Galaxy executes and records each job.
 To preserve flexibility, agents could also write user-defined tools (UDTs), custom code that Galaxy executes and records like any other job [REF: UDT documentation].
 At least one UDT appeared in 39% of BixBench-Verified-50 and 70% of CompBioBench Galaxy runs.
-To test whether this structure costs analytical performance, we compared Galaxy-mediated execution with direct code execution on BixBench-Verified-50 [@bixbench2025; @verified50] and CompBioBench [@compbio] and on WorkflowBench, ten multi-step tasks derived from workflows curated by the Intergalactic Workflow Commission (IWC) [@iwc].
+To determine whether these benefits come at a cost to analytical performance, we compared Galaxy-mediated execution with direct code execution on BixBench-Verified-50 [@bixbench2025; @verified50] and CompBioBench [@compbio; @compbiobench2026] and on WorkflowBench, ten multi-step tasks derived from workflows curated by the Intergalactic Workflow Commission (IWC) [@iwc].
 Four models (GPT-5.5, GPT-5.6 Sol, GPT-5.6 Luna and DeepSeek V4 Pro; all but GPT-5.5 on WorkflowBench) ran in one agent harness with three independent runs per task and condition, giving 3,780 assigned runs (@fig-performance b; Methods).

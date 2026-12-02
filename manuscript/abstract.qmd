@@ -1,6 +1,6 @@
-<!-- Nature Methods Brief Communication: abstract up to 70 words. This draft has about 85; trim before submission. -->
+<!-- Nature Methods Brief Communication: abstract up to 70 words. This draft has 72; trim two before submission. -->
 
 AI agents can autonomously analyze biological data, but researchers need to inspect, validate and reproduce their analyses.
-We developed a Model Context Protocol (MCP) server through which agents direct analyses while Galaxy provides established analytical tools, managed software dependencies, remote computation and structured provenance.
-Across three benchmarks, agents using Galaxy achieved analytical accuracy comparable to agents executing their own code.
-Galaxy histories exposed the sources of analytical errors and provide a basis for validating agent-generated results, supporting human–agent collaboration in computational biology.
+We developed a Model Context Protocol server connecting agent-directed planning with Galaxy's tools, remote infrastructure and provenance tracking.
+Across three benchmarks, agents achieved comparable accuracy with Galaxy and direct code execution.
+Correct alternatives frequently existed among failed attempts, and Galaxy histories exposed errors underlying incorrect results, providing a basis for human validation of agent-directed analyses.

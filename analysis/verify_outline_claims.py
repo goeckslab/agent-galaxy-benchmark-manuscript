@@ -168,7 +168,7 @@ def main():
         benchmark=primary.benchmark.replace({"BixBench": "BixBench-Verified-50"})),
         ms.assign(correct=ms.all_pass.eq(1))]).groupby(["benchmark", "condition", "correct"]).size()
     observed = summary.assign(correct=summary.outcome.eq("correct")).set_index(["benchmark", "condition", "correct"]).runs
-    assert expected.equals(observed.reindex(expected.index).astype(int))
+    assert np.array_equal(expected.to_numpy(), observed.reindex(expected.index).astype(int).to_numpy())
     totals = summary.groupby(["condition", "outcome"]).sum(numeric_only=True).reset_index()
     totals["share_with_error_pct"] = 100*totals.runs_with_error/totals.runs_with_log
     totals["share_without_resolution_check_pct"] = 100*totals.runs_with_error_without_resolution_check/totals.runs_with_log
@@ -217,11 +217,15 @@ def main():
     grouped["single"] = grouped["sum"]/3
     grouped["two"] = grouped["sum"].ge(2).astype(float)
     grouped["any"] = grouped["sum"].gt(0).astype(float)
+    # Run-level best attempt: choose one complete run per task/model, unlike the output-level oracle.
+    run_acc = outputs.groupby(["task", "model", "condition", "replicate"]).passed.mean()
+    best_run = run_acc.groupby(["task", "model", "condition"]).max().reset_index()
     for condition, block in grouped.groupby("condition"):
         means = block.groupby("task")[["single", "two", "any"]].mean().mean()*100
+        best = best_run[best_run.condition.eq(condition)].groupby("task").passed.mean().mean()*100
         repeat.append(dict(benchmark="IWC multi-step", condition=condition, groups=len(block),
             weighting="equal tasks; outputs/model groups averaged within task", single_pct=means["single"],
-            two_passed_pct=means["two"], any_passed_pct=means["any"],
+            two_passed_pct=means["two"], any_passed_pct=means["any"], best_run_pct=best,
             **{f"passed_{i}": int(block["sum"].eq(i).sum()) for i in range(4)}))
     save("replicate_diagnostics.csv", pd.DataFrame(repeat))
 

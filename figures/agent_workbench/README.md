@@ -3,11 +3,11 @@
 Figures 1 and 2 of the manuscript (`manuscript/results.qmd`).
 
 - [Figure 1](fig1_performance/output/fig1_performance.pdf): Galaxy-MCP, study design and accuracy on the three benchmarks ([legend](fig1_performance/legend.md)).
-- [Figure 2](fig2_interface/output/fig2_interface.pdf): imaging outputs, BixBench failure classification, repeated attempts and interface engineering ([legend](fig2_interface/legend.md)).
+- [Figure 2](fig2_interface/output/fig2_interface.pdf): imaging outputs, BixBench failure classification with history-identifiable errors, repeated attempts, and a conceptual panel of proposed history-based validation ([legend](fig2_interface/legend.md)). The token-development panel is Supplementary Fig. 2, built by `analysis/build_agent_workbench_supplement.py`.
 - Each figure has a 180-mm PDF, an editable-text SVG and a 450-dpi PNG in `output/`, and CSV source tables plus one Excel workbook in `dataset/`. Each workbook starts with a `read_me` sheet giving endpoints, units and uncertainty.
 - `sources/` holds the archived inputs that are not in `data/site/`, with their provenance in `sources/sources_manifest.csv`.
 - `inputs.csv` fingerprints every input; `verification.json` records the checks the build ran.
-- `design_reference/` holds the slide images that fixed the layout of Figure 2c and 2d.
+- `design_reference/` holds the slide images that fixed the layout of Figure 2c and Supplementary Fig. 2.
 
 ## Rebuild
 

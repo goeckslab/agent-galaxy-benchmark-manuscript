@@ -151,6 +151,12 @@ def prepare():
     same(classification[classification.category.eq("Execution")].set_index("condition").loc[CONDITIONS, "runs"],
          [12, 6], "execution classification")
     classification["panel"] = "b"
+    # History visibility is only defined for Galaxy runs; direct-code rows are "not applicable".
+    galaxy_execution = audit[audit.broad_category.eq("Execution environment") & audit.condition.eq(sd.GALAXY)]
+    visible = int(galaxy_execution.visible_in_history.eq("yes").sum())
+    same([visible, len(galaxy_execution)], [7, 12], "Galaxy execution errors identifiable from histories")
+    classification["visible_in_history"] = np.where(classification.category.eq("Execution")
+        & classification.condition.eq(sd.GALAXY), visible, np.nan)
     classification["evidence_status"] = "reproduced single-reviewer audit labels; not independently adjudicated"
     classification["source"] = "data/error_taxonomy/bixbench_agent_failures_traced.csv"
 
@@ -169,6 +175,9 @@ def prepare():
         counts["majority"] = counts["sum"].ge(2).astype(float)
         counts["oracle"] = counts["sum"].ge(1).astype(float)
         means = counts.groupby("task")[["single", "majority", "oracle"]].mean().mean() * 100
+        # Run-level best attempt: one complete run per task/model, unlike the output-level oracle.
+        run_acc = outputs[outputs.condition.eq(condition)].groupby(["task", "model", "replicate"]).passed.mean()
+        means["best_run"] = run_acc.groupby(["task", "model"]).max().groupby("task").mean().mean() * 100
         repeat_rows.append(dict(benchmark="WorkflowBench", condition=condition, **means.to_dict(),
             groups=len(counts), all_failed=int(counts["sum"].eq(0).sum()),
             weighting="equal tasks; outputs/model groups averaged within each task"))
@@ -187,6 +196,8 @@ def prepare():
                        "CompBioBench": "CompBioBench"}[row.benchmark]
         reference = verified_repeat[(verified_repeat.benchmark == legacy_name) & (verified_repeat.condition == row.condition)].iloc[0]
         same([row.single, row.majority, row.oracle], reference[["single_pct", "two_passed_pct", "any_passed_pct"]].astype(float), "replicate diagnostics")
+        if row.benchmark == "WorkflowBench":
+            same(row.best_run, float(reference.best_run_pct), "run-level best attempt")
     repeat["panel"] = "c"
     repeat["endpoint"] = repeat.benchmark.map({"BixBench-Verified-50": "reviewed answer acceptance",
         "CompBioBench": "reconstructed-key diagnostic; NOT official submission points",
@@ -194,13 +205,12 @@ def prepare():
     repeat["evidence_status"] = "recomputed from frozen labels; reconciled to replicate_diagnostics.csv"
     repeat["source"] = "data/outline_verification/replicate_diagnostics.csv; frozen benchmark records"
 
-    stages, reviewed = prepare_stages(data, usage)
     return dict(scores=scores, design=design, official_submissions=official,
         score_runs=pd.concat([bix[["task", "model", "condition", "replicate", "item_score"]].rename(columns={"item_score": "score"}).assign(benchmark="BixBench-Verified-50"),
             workflow[["task", "model", "condition", "replicate", "acc"]].rename(columns={"acc": "score"}).assign(benchmark="WorkflowBench")]),
         clusters=clusters.reset_index(), paired_differences=expected,
         imaging=imaging_summary, imaging_outputs=imaging, classification=classification, audit=audit,
-        repeat=repeat, stages=stages, reviewed_accuracy=reviewed)
+        repeat=repeat)
 
 
 def prepare_stages(data, usage):
@@ -276,7 +286,7 @@ def prepare_stages(data, usage):
             evidence_status="approximate author-reported; not run-reproduced", approximate=True))
     stages = pd.DataFrame(entries).sort_values(["model", "order"]).reset_index(drop=True)
     same(stages.loc[stages.approximate, "ratio"], [20, 8], "author-reported approximations")
-    stages["panel"] = "d"
+    stages["panel"] = "Supplementary Fig. 2"
     stages["plot_x"] = stages["order"]
     mcp = stages.stage.eq("MCP execution")
     stages.loc[mcp, "plot_x"] += stages.loc[mcp, "model"].map(
@@ -382,8 +392,8 @@ def figure1(tables):
 
 def figure2(tables):
     plate = Plate(215)
-    plate.heading(3, 5, "a", "Multiplex imaging: required outputs")
-    plate.heading(93, 5, "b", "BixBench: classified failures")
+    plate.heading(3, 5, "a", "Established tools: multiplex imaging outputs")
+    plate.heading(93, 5, "b", "Galaxy histories exposed execution errors")
     ax = plate.axes(28, 14, 55, 32)
     for ypos, row in enumerate(tables["imaging"].itertuples()):
         ax.barh(ypos, row.score, color=COLORS[row.condition], height=.42)
@@ -396,14 +406,19 @@ def figure2(tables):
     grid(ax, "x")
     plate.text(4, 58, "One task; 3 models x 3 attempts x 9 outputs", fontsize=6)
     ax = plate.axes(120, 14, 55, 32)
+    classes = tables["classification"]
     for ypos, condition in enumerate(CONDITIONS):
-        block = tables["classification"][tables["classification"].condition.eq(condition)].set_index("category")
+        block = classes[classes.condition.eq(condition)].set_index("category")
         start = 0
         for category, shade in [("Knowledge", "#012c6c"), ("Execution", "#b5d1ef")]:
             count = int(block.loc[category, "runs"])
             ax.barh(ypos, count, left=start, height=.42, color=shade, edgecolor=shade)
+            if category == "Execution" and condition == sd.GALAXY:
+                # Hatched share: execution errors judged identifiable from the Galaxy history.
+                shown = int(block.loc[category, "visible_in_history"])
+                ax.barh(ypos, shown, left=start, height=.42, color="none", edgecolor="#012c6c", hatch="////", linewidth=0)
             ax.text(start+count/2, ypos, str(count), color="white" if category == "Knowledge" else INK,
-                va="center", ha="center", fontsize=6)
+                va="center", ha="center", fontsize=6, bbox=None if category == "Knowledge" else dict(facecolor="#b5d1ef", edgecolor="none", pad=.6))
             start += count
     ax.set_yticks([0, 1], [LABELS[c] for c in CONDITIONS], fontsize=6)
     ax.set_xlim(0, 25)
@@ -411,10 +426,11 @@ def figure2(tables):
     ax.set_xlabel("Classified failures (count)", fontsize=6)
     ax.invert_yaxis()
     grid(ax, "x")
-    plate.text(94, 58, "Dark: knowledge | light: execution", fontsize=6)
+    shown = int(classes.loc[classes.category.eq("Execution") & classes.condition.eq(sd.GALAXY), "visible_in_history"].item())
+    plate.text(94, 58, f"Dark: knowledge | light: execution | hatched: {shown} of 12 identifiable from histories", fontsize=5.5)
     plate.text(94, 64, "45 of 49 traced; 4 unresolved (3 Galaxy, 1 direct code)", fontsize=5.5)
 
-    plate.heading(3, 73, "c", "Repeated attempts: single, majority and any-attempt correctness")
+    plate.heading(3, 73, "c", "Repeated attempts: correct alternatives often existed")
     for xpos, marker, face, label in [(55, "o", COLORS[sd.GALAXY], "Single"),
             (85, "^", "white", "Majority"), (119, "s", "white", "Any attempt correct")]:
         plate.mark(xpos, 81, marker, COLORS[sd.GALAXY], face)
@@ -422,6 +438,7 @@ def figure2(tables):
     ax = plate.axes(53, 87, 120, 46)
     positions = [3.2, 2.2, .4, -.6]
     row_labels = []
+    units = {"BixBench-Verified-50": "unit: task-model answer", "WorkflowBench": "unit: required output"}
     for index, benchmark in enumerate(REPEAT_BENCHMARKS):
         for condition_index, condition in enumerate(CONDITIONS):
             ypos = positions[2*index+condition_index]
@@ -438,29 +455,60 @@ def figure2(tables):
             row_labels.append(LABELS[condition])
         middle = sum(positions[2*index:2*index+2])/2
         page_y = 87 + 46*(4-middle)/5.4
-        plate.text(4, page_y, benchmark, fontsize=6, weight="bold")
+        plate.text(4, page_y - 2.2, benchmark, fontsize=6, weight="bold")
+        plate.text(4, page_y + 2.2, units[benchmark], fontsize=5.5)
     ax.set_yticks(positions, row_labels, fontsize=5.5)
     for tick, condition in zip(ax.get_yticklabels(), CONDITIONS*2):
         tick.set_color(COLORS[condition])
     ax.set_ylim(-1.4, 4)
     ax.set_xlim(50, 100)
     ax.set_xticks([50, 60, 70, 80, 90, 100], [50, 60, 70, 80, 90, 100], fontsize=6)
-    ax.set_xlabel("Accuracy (%)", fontsize=6)
+    ax.set_xlabel("Correct (%)", fontsize=6)
     grid(ax, "x")
-    plate.text(4, 145, "Any-attempt correctness uses the ground truth; it is an upper bound, not a selection method.", fontsize=5.5)
+    best = tables["repeat"][tables["repeat"].benchmark.eq("WorkflowBench")].set_index("condition").best_run
+    plate.text(4, 143, "Any-attempt correctness uses the ground truth: an upper bound, not a selection method.", fontsize=5.5)
+    plate.text(4, 148, f"WorkflowBench any-attempt is output-level; best single complete run: {best[sd.GALAXY]:.1f} Galaxy, "
+               f"{best[sd.CUSTOM]:.1f} direct code.", fontsize=5.5)
 
-    plate.heading(3, 154, "d", "Interface engineering reduced Galaxy / direct-code token use")
+    plate.heading(3, 157, "d", "Proposed application (not evaluated): history-based validation of independent attempts")
+    plate.box(3, 166, 22, 30)
+    plate.text(14, 181, "Biological\nquestion", ha="center", fontsize=6, weight="bold")
+    for index in range(3):
+        y = 166 + index*11
+        plate.box(32, y, 22, 8)
+        plate.text(43, y+4, f"Agent attempt {index+1}", ha="center", fontsize=5.5)
+        plate.box(61, y, 26, 8, color="#dbe7f3")
+        plate.text(74, y+4, f"Galaxy history {index+1}", ha="center", fontsize=5.5)
+        plate.arrow(25, 181, 32, y+4)
+        plate.arrow(54, y+4, 61, y+4)
+        plate.arrow(87, y+4, 94, 181)
+    plate.box(94, 164, 40, 34)
+    plate.text(114, 169, "Researcher compares", ha="center", fontsize=6, weight="bold")
+    plate.text(114, 183.5, "tools and versions\nparameters\ninput datasets\nintermediate outputs", ha="center", fontsize=5.5, linespacing=1.5)
+    plate.arrow(134, 181, 140, 181)
+    plate.box(140, 166, 17, 30)
+    plate.text(148.5, 181, "Select or\ncorrect\noperations", ha="center", fontsize=5.5, linespacing=1.5)
+    plate.arrow(157, 181, 161, 181)
+    plate.box(161, 166, 17, 30)
+    plate.text(169.5, 181, "Rerun,\nshare and\nreuse", ha="center", fontsize=5.5, linespacing=1.5)
+    plate.text(4, 206, "Conceptual illustration of existing Galaxy capabilities motivated by panels b and c; "
+               "human validation was not measured.", fontsize=5.5)
+    save_figure(plate, "fig2_interface")
+
+
+def draw_stages(plate, stages, top):
+    """Token-development panel, shared by Supplementary Fig. 2."""
     for xpos, model, label in zip([22, 63, 101, 137], MODELS, ["GPT-5.5", "Sol", "Luna", "DeepSeek"]):
         color, marker = MODEL_STYLES[model]
-        plate.mark(xpos, 162, marker, color, color)
-        plate.text(xpos+3, 162, label, fontsize=6)
-    ax = plate.axes(18, 169, 154, 30)
+        plate.mark(xpos, top, marker, color, color)
+        plate.text(xpos+3, top, label, fontsize=6)
+    ax = plate.axes(18, top+7, 154, 30)
     ax.axvspan(1.72, 2.28, color="#eef2f7", zorder=0)
     ax.axhline(1, color="#555559", linestyle="--", linewidth=.7)
     ax.text(2, 32, "all four models", ha="center", va="top", fontsize=5)
     ax.text(3, 1.08, "direct code (1x)", ha="center", va="bottom", fontsize=5)
     for model in MODELS:
-        block = tables["stages"][tables["stages"].model.eq(model)].sort_values("order")
+        block = stages[stages.model.eq(model)].sort_values("order")
         color, marker = MODEL_STYLES[model]
         positions = block.plot_x
         for index in range(len(block)-1):
@@ -485,11 +533,10 @@ def figure2(tables):
     ax.set_yticks([1, 2, 5, 10, 20], ["1x", "2x", "5x", "10x", "20x"], fontsize=5.5)
     ax.minorticks_off()
     ax.set_ylabel("Galaxy / direct-code\ntokens (log)", fontsize=6)
-    ax.set_xticks(range(5), ["Baseline", "Prompt and skills", "MCP execution", "Compact replies", "Longer waits"], fontsize=5.5)
+    ax.set_xticks(range(5), STAGES, fontsize=5.5)
     grid(ax)
-    plate.text(4, 210, "* Approximate author reports, not run-reproduced. Sequential development, not a controlled ablation.", fontsize=5.5)
-    save_figure(plate, "fig2_interface")
-
+    plate.text(4, top+48, "* Approximate author reports, not run-reproduced. Sequential development, not a controlled ablation.", fontsize=5.5)
+    return ax
 
 FIGURE1_LEGEND = """# Figure 1 | Galaxy enables structured execution of agent-directed analyses with comparable analytical accuracy
 
@@ -498,10 +545,13 @@ FIGURE1_LEGEND = """# Figure 1 | Galaxy enables structured execution of agent-di
 Dark-blue circles, Galaxy; light-blue squares, direct code. 5.5, GPT-5.5; Sol, GPT-5.6 Sol; Luna, GPT-5.6 Luna; DeepSeek, DeepSeek V4 Pro; All, pooled models. Error bars in c and e, 95% percentile bootstrap intervals of each condition score (200,000 resamples, seed 20261028), resampling 33 BixBench dataset clusters or 10 WorkflowBench tasks; they are not paired-difference intervals.
 """
 
-FIGURE2_LEGEND = """# Figure 2 | Execution records reveal failure sources, variability across attempts and opportunities to improve the interface
+FIGURE2_LEGEND = """# Figure 2 | Galaxy histories expose analytical failures and provide a basis for validating agent-generated analyses
 
-**a,** Required outputs produced correctly in the multiplex imaging WorkflowBench task with Galaxy's installed tools (70 of 81) and with direct code execution (7 of 81); 3 models x 3 runs x 9 outputs per condition. **b,** Classification of 45 BixBench failures traced through execution logs into knowledge errors, in which agents chose an inappropriate analytical approach, and execution errors, in which an approach was implemented incorrectly (Galaxy, n = 24; direct code, n = 21). Four traced failures with no identified agent mistake are excluded (Supplementary Table 2). One reviewer assigned the labels. **c,** Scores for single attempts (filled circle, mean), majority correctness (open triangle, at least two of three attempts correct) and any-attempt correctness (open square, at least one of three correct) on BixBench-Verified-50 and WorkflowBench, by condition. Any-attempt correctness uses the ground truth and is an upper bound, not a selection method. **d,** Interface engineering on BixBench: Galaxy-to-direct-code ratio of mean tokens per run across development stages, by model (blue circles, GPT-5.5; red squares, GPT-5.6 Sol; green triangles, GPT-5.6 Luna; yellow diamonds, DeepSeek V4 Pro). Stages: initial tests without an MCP server (baseline), refined prompts and skills, Galaxy-MCP execution (shaded; the primary experiments), compact replies, and longer intervals between job-status checks. Baseline (~20x) and the first prompt-and-skills round (~8x) are approximate author reports (dotted links); the other points are measured. The primary experiments' MCP ratios were GPT-5.5 2.81x, Sol 3.45x, Luna 6.29x and DeepSeek 3.30x. The measured GPT-5.5 prompt-and-skills rerun (5.48x) connects to MCP with a solid blue line; Sol continues through compact replies (2.42x) and longer waits (1.53x). Galaxy accuracy, under each stage's historical scoring, was 139 of 150 runs for GPT-5.5 after prompt and skills and 136-137 of 150 at the MCP and longer-wait stages; compact-reply accuracy is unavailable (source data). Development was sequential, not a controlled ablation.
+**a,** Required outputs produced correctly in the multiplex imaging WorkflowBench task with Galaxy's installed tools (70 of 81) and with direct code execution (7 of 81); 3 models x 3 attempts x 9 outputs per condition. **b,** Classification of 45 BixBench failures traced through execution logs into knowledge errors, in which agents selected an inappropriate analytical approach, and execution errors, in which an approach was implemented incorrectly (Galaxy, n = 24; direct code, n = 21). Seven of the 12 classified Galaxy execution errors could be identified directly from the corresponding analysis histories (hatched). Four traced failures with no identified agent mistake are excluded (Supplementary Table 2); one reviewer assigned the labels, with knowledge of the correct answer. **c,** Correctness of single attempts (filled circle, mean), majority correctness (open triangle, at least two of three attempts correct) and any-attempt correctness (open square, at least one of three attempts correct) on BixBench-Verified-50 and WorkflowBench, by execution condition. The evaluation unit is the task-model answer for BixBench-Verified-50 (200 per condition) and the required output for WorkflowBench (261 output-model combinations per condition, equal task weights). Majority and any-attempt correctness are computed with the ground truth and are not answer-voting procedures; any-attempt correctness is a ground-truth-based upper bound at the corresponding unit. On WorkflowBench, correct outputs can come from different attempts; choosing the best single complete run per task and model gives 83.0% (Galaxy) and 67.9% (direct code). **d,** Proposed history-based validation of independent analytical attempts. Galaxy histories preserve the tools, versions, parameters, input datasets and intermediate outputs underlying each attempt, allowing researchers to compare analytical operations, investigate errors, and select, correct, rerun and reuse analyses. This panel illustrates a potential application of Galaxy's existing capabilities rather than an experimentally evaluated human validation procedure. Token use across interface-engineering stages is shown in Supplementary Fig. 2.
 """
+
+STAGES_LEGEND = ("Interface engineering on BixBench-Verified-50: Galaxy-to-direct-code ratio of mean tokens per run across development stages, by model (blue circles, GPT-5.5; red squares, GPT-5.6 Sol; green triangles, GPT-5.6 Luna; yellow diamonds, DeepSeek V4 Pro). "
+    "Stages: initial tests without an MCP server (baseline), refined prompts and skills, Galaxy-MCP execution (shaded; the primary experiments), compact replies, and longer intervals between job-status checks. Baseline (~20x) and the first prompt-and-skills round (~8x) are approximate author reports (dotted links); the other points are measured. The primary experiments' MCP ratios were GPT-5.5 2.81x, Sol 3.45x, Luna 6.29x and DeepSeek 3.30x. The measured GPT-5.5 prompt-and-skills rerun (5.48x) connects to MCP with a solid blue line; Sol continues through compact replies (2.42x) and longer waits (1.53x). Galaxy accuracy, under each stage's historical scoring, was 139 of 150 runs for GPT-5.5 after prompt and skills and 136-137 of 150 at the MCP and longer-wait stages; compact-reply accuracy is unavailable (source data). Development was sequential, not a controlled ablation.")
 
 
 def write_tables(name, sheets, legend_text):
@@ -514,10 +564,10 @@ def write_tables(name, sheets, legend_text):
         units = "Scores and limits: percent; paired differences: percentage points; study design: task/model/condition/replicate/run counts"
         uncertainty = f"c,e: 95% condition-score percentile bootstrap intervals, {DRAWS} draws, seed {SEED}; BixBench dataset clusters and WorkflowBench tasks. d: no interval. Paired-difference intervals are separate, not score error bars."
     else:
-        identity = "Figure 2 | Failure sources, repeated attempts and interface engineering"
-        endpoints = "a: imaging required outputs passed; b: classified BixBench knowledge/execution failures; c: single/majority/any-attempt correctness for BixBench-Verified-50 and WorkflowBench (CompBioBench reconstructed-key diagnostics kept in repeat_diagnostics only, NOT official points); d: measured and approximate author-reported token-development points"
-        units = "Imaging: counts and percent; audit: case counts; repeat diagnostics: percent; development: mean-token Galaxy/custom-code ratios and stage-specific correct counts"
-        uncertainty = "Descriptive estimates; no confidence intervals. Audit denominator excludes unresolved cases. Majority/oracle correctness uses ground truth, not deployable selection. Historical stage accuracy is not harmonized; compact-reply accuracy is missing."
+        identity = "Figure 2 | Galaxy histories expose analytical failures and provide a basis for validating agent-generated analyses"
+        endpoints = "a: imaging required outputs passed; b: classified BixBench knowledge/execution failures and Galaxy execution errors identifiable from histories; c: single/majority/any-attempt correctness for BixBench-Verified-50 and WorkflowBench plus WorkflowBench run-level best attempt (CompBioBench reconstructed-key diagnostics kept in repeat_diagnostics only, NOT official points); d: conceptual diagram, no data"
+        units = "Imaging: counts and percent; audit: case counts; repeat diagnostics: percent"
+        uncertainty = "Descriptive estimates; no confidence intervals. Audit denominator excludes unresolved cases. Majority/oracle/best-run correctness uses ground truth, not deployable selection."
     metadata = pd.DataFrame([
         {"field": "figure", "value": identity},
         {"field": "endpoints", "value": endpoints},
@@ -603,10 +653,16 @@ def main():
         value_vars=["single", "majority", "oracle"], var_name="metric", value_name="accuracy_pct")
     repeat_points = repeat_points[repeat_points.benchmark.isin(REPEAT_BENCHMARKS)].reset_index(drop=True)
     repeat_points["marker"] = repeat_points.metric.map({"single": "filled circle", "majority": "open triangle", "oracle": "open square"})
-    fig2 = dict(source_data=pd.concat([tables["imaging"], tables["classification"], repeat_points, tables["stages"]], ignore_index=True),
+    best = tables["repeat"][tables["repeat"].benchmark.eq("WorkflowBench")].set_index("condition").best_run
+    # The legend quotes these values; keep it in step with the data.
+    same(best.loc[CONDITIONS].round(1), [83.0, 67.9], "run-level best attempt quoted in legend")
+    best_points = tables["repeat"][tables["repeat"].benchmark.eq("WorkflowBench")][
+        ["panel", "benchmark", "condition", "endpoint", "evidence_status", "source", "weighting", "groups", "best_run"]].rename(
+        columns={"best_run": "accuracy_pct"}).assign(metric="best_run", marker="text only",
+        weighting="best complete run per task/model; equal tasks")
+    fig2 = dict(source_data=pd.concat([tables["imaging"], tables["classification"], repeat_points, best_points], ignore_index=True),
         imaging=tables["imaging"], imaging_outputs=tables["imaging_outputs"], classifications=tables["classification"],
-        audit_all49=tables["audit"], repeat_diagnostics=tables["repeat"], development_stages=tables["stages"],
-        repeat_points=repeat_points, current_reviewed_accuracy=tables["reviewed_accuracy"])
+        audit_all49=tables["audit"], repeat_diagnostics=tables["repeat"], repeat_points=repeat_points)
     write_tables("fig1_performance", fig1, FIGURE1_LEGEND)
     write_tables("fig2_interface", fig2, FIGURE2_LEGEND)
     figure1(tables)
@@ -626,11 +682,11 @@ def main():
 Figures 1 and 2 of the manuscript (`manuscript/results.qmd`).
 
 - [Figure 1](fig1_performance/output/fig1_performance.pdf): Galaxy-MCP, study design and accuracy on the three benchmarks ([legend](fig1_performance/legend.md)).
-- [Figure 2](fig2_interface/output/fig2_interface.pdf): imaging outputs, BixBench failure classification, repeated attempts and interface engineering ([legend](fig2_interface/legend.md)).
+- [Figure 2](fig2_interface/output/fig2_interface.pdf): imaging outputs, BixBench failure classification with history-identifiable errors, repeated attempts, and a conceptual panel of proposed history-based validation ([legend](fig2_interface/legend.md)). The token-development panel is Supplementary Fig. 2, built by `analysis/build_agent_workbench_supplement.py`.
 - Each figure has a 180-mm PDF, an editable-text SVG and a 450-dpi PNG in `output/`, and CSV source tables plus one Excel workbook in `dataset/`. Each workbook starts with a `read_me` sheet giving endpoints, units and uncertainty.
 - `sources/` holds the archived inputs that are not in `data/site/`, with their provenance in `sources/sources_manifest.csv`.
 - `inputs.csv` fingerprints every input; `verification.json` records the checks the build ran.
-- `design_reference/` holds the slide images that fixed the layout of Figure 2c and 2d.
+- `design_reference/` holds the slide images that fixed the layout of Figure 2c and Supplementary Fig. 2.
 
 ## Rebuild
 

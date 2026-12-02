@@ -184,7 +184,7 @@ def test_audit_evidence():
 
 
 def test_accuracy_vintages(data, usage):
-    stages = read(MAIN / "fig2_interface/dataset/development_stages.csv")
+    stages = read(SF / "figS2_token_development/source_data.csv")
     assert len(stages) == 9
     measured = stages[~stages.approximate]
     close(measured.ratio, (measured.galaxy_tokens / measured.galaxy_runs) / (measured.custom_tokens / measured.custom_runs))
@@ -240,13 +240,13 @@ def test_reference_plot_contract():
     directory = MAIN / "fig2_interface/dataset"
     tables = {key: read(directory / filename) for key, filename in {
         "imaging": "imaging.csv", "classification": "classifications.csv",
-        "repeat": "repeat_diagnostics.csv", "stages": "development_stages.csv"}.items()}
+        "repeat": "repeat_diagnostics.csv"}.items()}
     captured = []
     with patch.object(builder, "save_figure", side_effect=lambda plate, name: captured.append(plate)):
         builder.figure2(tables)
     plate, = captured
     try:
-        imaging, audit, accuracy, timeline = plate.fig.axes
+        imaging, audit, accuracy = plate.fig.axes
         close(accuracy.get_xlim(), [50, 100])
         assert len(accuracy.lines) == 12
         assert [line.get_marker() for line in accuracy.lines] == ["o", "^", "s"]*4
@@ -259,6 +259,33 @@ def test_reference_plot_contract():
                     close(line.get_xdata(), [row[metric]])
                     assert line.get_color() == builder.COLORS[condition]
                     assert line.get_markerfacecolor() == (builder.COLORS[condition] if metric == "single" else "white")
+        hatched = [patch for patch in audit.patches if patch.get_hatch()]
+        assert len(hatched) == 1 and abs(hatched[0].get_width() - 7) < 1e-9
+        legend_marks = [artist for artist in plate.fig.artists if hasattr(artist, "get_marker")]
+        assert [(mark.get_marker(), mark.get_markeredgecolor(), mark.get_markerfacecolor()) for mark in legend_marks] == [
+            ("o", builder.COLORS[G], builder.COLORS[G]), ("^", builder.COLORS[G], "white"), ("s", builder.COLORS[G], "white")]
+        text = " ".join(text.get_text() for text in plate.fig.texts)
+        assert "7 of 12 identifiable from histories" in text and "upper bound" in text
+        assert "unit: required output" in text and "best single complete run: 83.0 Galaxy, 67.9 direct code" in text
+        assert "Proposed application (not evaluated)" in text and "human validation was not measured" in text
+        for index in range(1, 4):
+            assert f"Galaxy history {index}" in text and f"Agent attempt {index}" in text
+        source = read(directory / "source_data.csv")
+        assert source.evidence_status.notna().all() and source.source.notna().all()
+        assert source[source.panel.eq("c")].shape[0] == 14
+        best = source[source.metric.eq("best_run")].set_index("condition").accuracy_pct
+        close(best.loc[[G, C]], expected.loc[[("WorkflowBench", G), ("WorkflowBench", C)], "best_run"])
+        legend = (MAIN / "fig2_interface/legend.md").read_text(encoding="utf8")
+        assert legend.startswith("# Figure 2 | Galaxy histories expose analytical failures and provide a basis for validating agent-generated analyses")
+        assert "any-attempt correctness" in legend and "upper bound" in legend and "not answer-voting" in legend
+        assert "rather than an experimentally evaluated human validation procedure" in legend and "Supplementary Fig. 2" in legend
+    finally:
+        builder.plt.close(plate.fig)
+
+    stages = read(SF / "figS2_token_development/source_data.csv")
+    plate = builder.Plate(120)
+    try:
+        timeline = builder.draw_stages(plate, stages, 16)
         assert timeline.get_yscale() == "log"
         assert [tick.get_text() for tick in timeline.get_xticklabels()] == builder.STAGES
         assert len(timeline.patches) == 1
@@ -267,7 +294,7 @@ def test_reference_plot_contract():
         styles = [("#2a78d6", "o"), ("#e34948", "s"), ("#1baf7a", "^"), ("#eda100", "D")]
         for model, (color, marker) in zip(sd.MODELS, styles):
             line, = [line for line in timeline.lines if line.get_marker() == marker and line.get_color() == color]
-            rows = tables["stages"][tables["stages"].model.eq(model)].sort_values("order")
+            rows = stages[stages.model.eq(model)].sort_values("order")
             close(line.get_xdata(), rows.plot_x)
             close(line.get_ydata(), rows.ratio)
             connectors = [line for line in timeline.lines
@@ -278,27 +305,13 @@ def test_reference_plot_contract():
                 close(connector.get_xdata(), segment.plot_x)
                 close(connector.get_ydata(), segment.ratio)
                 assert connector.get_linestyle() == (":" if segment.approximate.any() else "-")
-        legend_marks = [artist for artist in plate.fig.artists if hasattr(artist, "get_marker")]
-        expected_marks = [("o", builder.COLORS[G], builder.COLORS[G]),
-                          ("^", builder.COLORS[G], "white"), ("s", builder.COLORS[G], "white"),
-                          *[(marker, color, color) for color, marker in styles]]
-        assert [(mark.get_marker(), mark.get_markeredgecolor(), mark.get_markerfacecolor())
-                for mark in legend_marks] == expected_marks
         assert timeline.get_ylabel() == "Galaxy / direct-code\ntokens (log)"
         labels = {text.get_text() for text in timeline.texts}
         assert {"~20x*", "~8x*", "5.48x", "2.81x", "3.45x", "6.29x", "3.30x", "2.42x", "1.53x",
                 "all four models", "direct code (1x)"} == labels
-        text = " ".join(text.get_text() for text in plate.fig.texts)
-        assert "Dark: knowledge | light: execution" in text and "upper bound" in text
-        assert "hatched" not in text
-        source = read(directory / "source_data.csv")
-        assert source.evidence_status.notna().all() and source.source.notna().all()
-        assert source[source.panel.eq("c")].shape[0] == 12
-        tokens = source[source.panel.eq("d")][tables["stages"].columns].reset_index(drop=True)
-        pd.testing.assert_frame_equal(tokens, tables["stages"], check_dtype=False)
-        legend = (MAIN / "fig2_interface/legend.md").read_text(encoding="utf8")
-        assert "DeepSeek 3.30x" in legend and "solid blue line" in legend and "dotted links" in legend
-        assert "any-attempt correctness" in legend and "upper bound" in legend
+        assert "DeepSeek 3.30x" in builder.STAGES_LEGEND and "solid blue line" in builder.STAGES_LEGEND and "dotted links" in builder.STAGES_LEGEND
+        legends = (SUPP / "figure_legends.md").read_text(encoding="utf8")
+        assert "# Supplementary Fig. 2 |" in legends and builder.STAGES_LEGEND in legends
     finally:
         builder.plt.close(plate.fig)
 
@@ -319,10 +332,10 @@ def test_workbooks():
     mapping = {
         "supplementary_table_1.xlsx": {"page_statements": "supplementary_table_1_workflow_evidence.csv", "run_coverage": "supplementary_table_1_run_coverage.csv", "output_symptoms": "supplementary_table_1_output_symptoms.csv"},
         "supplementary_table_2.xlsx": {"all_traced": "supplementary_table_2_bixbench_audit.csv", "unresolved": "supplementary_table_2_unresolved.csv"},
-        "worked_history_evidence.xlsx": {"header_check": "worked_header_history_evidence.csv", "gene_count_reported": "worked_gene_count_evidence.csv"},
+        "worked_history_evidence.xlsx": {"attempt_comparison": "worked_attempt_comparison.csv", "header_check": "worked_header_history_evidence.csv", "gene_count_reported": "worked_gene_count_evidence.csv"},
     }
     books = sorted([*MAIN.rglob("*.xlsx"), *SUPP.glob("*.xlsx"), *SF.rglob("*.xlsx")])
-    assert len(books) == 7
+    assert len(books) == 8
     for path in books:
         book = load_workbook(path, read_only=True, data_only=False)
         for sheet in book:
@@ -331,7 +344,7 @@ def test_workbooks():
                 compare_sheet(sheet, read(path.parent / f"{sheet.title}.csv"))
             elif path.name in mapping and sheet.title in mapping[path.name]:
                 compare_sheet(sheet, read(SUPP / mapping[path.name][sheet.title]))
-            elif sheet.title in {"measurements", "leave_one_task_out"}:
+            elif sheet.title in {"measurements", "leave_one_task_out", "development_stages"}:
                 compare_sheet(sheet, read(path.parent / "source_data.csv"))
             elif sheet.title == "classified":
                 audit = read(SUPP / "supplementary_table_2_bixbench_audit.csv")
@@ -372,11 +385,11 @@ def test_packaging_metadata():
 
 def test_artwork():
     paths = sorted([*MAIN.rglob("*.pdf"), *SF.rglob("*.pdf"), SUPP / "supplementary_information.pdf"])
-    assert len(paths) == 4
+    assert len(paths) == 5
     pages_checked = 0
     for path in paths:
         with pymupdf.open(path) as doc:
-            assert len(doc) == (3 if path.name == "supplementary_information.pdf" else 1)
+            assert len(doc) == (5 if path.name == "supplementary_information.pdf" else 1)
             for page_number, page in enumerate(doc):
                 pages_checked += 1
                 assert abs(page.rect.width * 25.4 / 72 - 180) < .001
@@ -394,14 +407,14 @@ def test_artwork():
                     for second in spans[index + 1:]:
                         overlap = bounds & pymupdf.Rect(second["bbox"])
                         assert overlap.width <= 1 or overlap.height <= 2, (path.name, page_number, span["text"], second["text"])
-    for directory in [MAIN / "fig1_performance/output", MAIN / "fig2_interface/output", SF / "figS1_tokens"]:
+    for directory in [MAIN / "fig1_performance/output", MAIN / "fig2_interface/output", SF / "figS1_tokens", SF / "figS2_token_development"]:
         for path in directory.glob("*.svg"):
             root = ElementTree.parse(path).getroot()
             assert root.findall(".//{http://www.w3.org/2000/svg}text")
             assert not root.findall(".//{http://www.w3.org/2000/svg}image")
             with Image.open(path.with_suffix(".png")) as image:
                 assert image.info["dpi"][0] >= 449 and image.width >= 180 / 25.4 * 300
-    assert pages_checked == 6
+    assert pages_checked == 9
 
 
 def test_independent_ground_truth(data):
@@ -435,8 +448,8 @@ def test_registry():
     registry = read(ROOT / "figures/figures.csv")
     assert registry.figure_id.is_unique
     entries = registry[registry.figure_id.str.startswith("agent_workbench_")]
-    assert len(entries) == 3
-    assert entries.kind.value_counts().to_dict() == {"main": 2, "supplementary": 1}
+    assert len(entries) == 4
+    assert entries.kind.value_counts().to_dict() == {"main": 2, "supplementary": 2}
     for row in entries.itertuples():
         assert (ROOT / row.script).is_file() and (ROOT / row.source_data).is_file()
 
@@ -469,7 +482,7 @@ def main():
     for test, arguments in tests:
         test(*arguments)
         print(f"PASS: {test.__name__}")
-    print(f"PASS: {len(tests)} focused checks; 6 PDF pages including 1 repeated supplement plate")
+    print(f"PASS: {len(tests)} focused checks; 9 PDF pages including 2 repeated supplement plates")
     print("Limits: automated checks are not visual sign-off; reported causal audit labels are not independently adjudicated.")
 
 

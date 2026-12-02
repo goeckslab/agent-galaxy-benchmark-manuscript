@@ -1,7 +1,11 @@
-Our results show that agents can carry out diverse computational biology analyses through Galaxy with accuracy comparable to direct code execution on the benchmarks tested, while leaving records that researchers can inspect.
-The work is divided so that each part can be reviewed: agents plan and orchestrate analyses, Galaxy executes and records the computational operations, and researchers can inspect, validate and reproduce the results.
-The evaluation covered four models, one agent harness and three benchmarks; one reviewer classified a subset of BixBench failures, and interface refinements were tested on one benchmark.
-Galaxy records computational operations, not the full reasoning behind each decision.
-We did not measure whether histories increase researchers' trust or improve their ability to validate agent analyses, which will require user studies.
-Nevertheless, infrastructure built to make computational research accessible, reproducible and transparent need not be rebuilt for agents.
-As agents take on more computational biology, their value will depend not only on the correctness of their results but also on whether researchers can understand, validate, reproduce and reuse the analyses behind them.
+Our results show that Galaxy makes the computational operations underlying agent-directed analyses accessible to scientific review while maintaining accuracy comparable to direct code execution on the benchmarks tested.
+The variability observed across independent attempts highlights the importance of combining autonomous analysis with scientific validation.
+Correct outputs frequently existed alongside failed ones, suggesting that improving reliability may depend not only on developing more capable agents but also on identifying valid analytical attempts.
+Galaxy provides the computational records needed to examine these attempts [@goecks2010].
+Agents plan and orchestrate analyses, Galaxy executes and records computational operations, and researchers can inspect methods, parameters and intermediate results, correct individual operations and reproduce reviewed analyses.
+This division of responsibilities provides a foundation for human–agent collaboration in computational biology, in which expert judgement remains central [@brodeur2026].
+The evaluation covered four models, one agent harness and three benchmarks; one reviewer classified a subset of BixBench failures, with knowledge of the correct answers, and interface refinements were tested on one benchmark.
+Galaxy records computational operations, not the full reasoning behind each decision, and its histories support rather than guarantee reproducibility [@heil2021].
+We did not measure whether histories increase researchers' trust or improve their ability to identify valid analyses, which will require user studies.
+Nevertheless, infrastructure built to make computational research accessible, reproducible and transparent need not be rebuilt for agents [@paper2agent2026].
+As agents take on more computational biology analyses, their value will depend not only on the correctness of their results but also on whether researchers can understand, validate, reproduce and reuse the analyses behind them.
