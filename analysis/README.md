@@ -4,10 +4,10 @@ Code that turns benchmark runs and traces into the numbers and tables used in th
 
 ## Manuscript figures and supplement
 
-These scripts rebuild Figures 1 and 2, Supplementary Figs. 1 and 2 and the supplementary tables offline from `data/site/` and the archived inputs in `figures/agent_workbench/sources/`.
+These scripts rebuild Figures 1 and 2, Supplementary Figs. 1-3 and the supplementary tables offline from `data/site/` and the archived inputs in `figures/agent_workbench/sources/`.
 
 - `build_agent_workbench_figures.py` computes and checks every plotted value, then draws Figures 1 and 2 into `figures/agent_workbench/`.
-- `build_agent_workbench_supplement.py` writes Supplementary Figs. 1 and 2, Supplementary Tables 1 and 2, Supplementary Note 1 and the supplementary information PDF into `supplement/agent_workbench/`.
+- `build_agent_workbench_supplement.py` writes Supplementary Figs. 1-3, Supplementary Tables 1 and 2, Supplementary Note 1 and the supplementary information PDF into `supplement/agent_workbench/`.
 - `verify_agent_workbench_package.py --rebuild` rebuilds both, confirms the rebuild is deterministic and independently rechecks scores, intervals, audit counts, workbooks, artwork and three ground-truth spot checks.
 - `verify_outline_claims.py` holds the bootstrap used for every interval and writes the reference values in `data/outline_verification/`.
 - `benchmark_records.py` reads `data/site/` through `site_data.py`, the shared loader, and adds the per-run fields the figures need.
@@ -28,3 +28,4 @@ These scripts rebuild Figures 1 and 2, Supplementary Figs. 1 and 2 and the suppl
 
 Rules: every number in the paper traces to a script here or a row in `data/results_manifest.csv`.
 Verify agent-reported answers against independent ground truth, not the agent's own conclusion.
+- `fetch_bix28_histories.py` refreshes the frozen public Galaxy history records used in Figure 2d and Supplementary Note 1 (network access to usegalaxy.org); the builds read only the frozen file.

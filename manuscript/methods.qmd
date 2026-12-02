@@ -67,6 +67,7 @@ One reviewer read each run's execution log and assigned a knowledge error (an in
 Four runs with no identifiable agent mistake were left unresolved.
 For each Galaxy execution error, the reviewer recorded whether the mistake was visible in the Galaxy history, and for every case the number of other attempts by the same model that were correct.
 For one case, a header row counted as data, we independently recounted the rows of the public history datasets with `analysis/check_bixbench_header.py`.
+For the worked example in Fig. 2d, we retrieved the PhyKIT jobs (tool, version, parameters and outputs) of the three public GPT-5.6 Sol histories for BixBench bix-28-q3 from the usegalaxy.org API with `analysis/fetch_bix28_histories.py`, and the figure is drawn from that frozen export.
 All classifications and history-visibility judgements were made retrospectively with knowledge of the accepted answer; they are not a blinded assessment of whether a reviewer could identify the correct attempt.
 WorkflowBench failure modes in Supplementary Table 1 are cause statements classified from the error analyses published on the ten task pages, together with the scorer's reason for every failed output; they are not a census of causes per run.
 The classified tables were prepared with AI assistance and await author review.

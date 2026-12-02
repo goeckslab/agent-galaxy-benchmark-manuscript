@@ -1,0 +1,880 @@
+{
+ "server": "https://usegalaxy.org",
+ "retrieved_utc": "2026-12-02T17:12:53+00:00",
+ "task": "bix-28-q3",
+ "model": "GPT-5.6 Sol",
+ "condition": "Galaxy",
+ "histories": {
+  "1": "bbd44e69cb8906b58d9d62a9c114c194",
+  "2": "bbd44e69cb8906b5f2be930db0cc3703",
+  "3": "bbd44e69cb8906b5c9b65e4f740dc8be"
+ },
+ "records": [
+  {
+   "replicate": 1,
+   "history_id": "bbd44e69cb8906b58d9d62a9c114c194",
+   "hid": 21,
+   "name": "PhyKIT metrics on dataset 16",
+   "tool_id": "toolshed.g2.bx.psu.edu/repos/goeckslab/phykit_metrics/phykit_metrics/0.2.0+galaxy0",
+   "tool_version": null,
+   "blurb": "1 line 1 columns",
+   "operation": {
+    "metric": "total_tree_length",
+    "input_mode": "single",
+    "verbose": null,
+    "filter_regex": null,
+    "filter_suffix": null,
+    "raw": {
+     "__current_case__": 1,
+     "input_mode": {
+      "__current_case__": 0,
+      "input": {
+       "values": [
+        {
+         "id": 179950332,
+         "src": "hda"
+        }
+       ]
+      },
+      "selector": "single"
+     },
+     "selector": "total_tree_length"
+    }
+   },
+   "output": "{\"ck_data\": \"2.0\\n\", \"offset\": 4, \"data_line_offset\": 0, \"column_names\": [null]}",
+   "output_sha256": "b9a255ed34bdf725c22a83cef487804eb98073a79f76236ddf2a8e108deb353a"
+  },
+  {
+   "replicate": 1,
+   "history_id": "bbd44e69cb8906b58d9d62a9c114c194",
+   "hid": 22,
+   "name": "PhyKIT metrics on dataset 20",
+   "tool_id": "toolshed.g2.bx.psu.edu/repos/goeckslab/phykit_metrics/phykit_metrics/0.2.0+galaxy0",
+   "tool_version": null,
+   "blurb": "1 line 7 columns",
+   "operation": {
+    "metric": "long_branch_score",
+    "input_mode": "zip_archive",
+    "verbose": true,
+    "filter_regex": "(^|/)996662at2759\\.faa\\.mafft\\.clipkit\\.treefile$",
+    "filter_suffix": null,
+    "raw": {
+     "__current_case__": 2,
+     "input_mode": {
+      "__current_case__": 3,
+      "archive": {
+       "values": [
+        {
+         "id": 179950336,
+         "src": "hda"
+        }
+       ]
+      },
+      "archive_label": "fungi_996662at2759",
+      "filter_regex": "(^|/)996662at2759\\.faa\\.mafft\\.clipkit\\.treefile$",
+      "filter_suffix": null,
+      "selector": "zip_archive"
+     },
+     "selector": "long_branch_score",
+     "verbose": true
+    }
+   },
+   "output": "{\"ck_data\": \"group\\tfile_id\\tfile_name\\tmetric\\ttaxon\\tvalue\\tstatus\\n\", \"offset\": 50, \"data_line_offset\": 0, \"column_names\": [null, null, null, null, null, null, null]}",
+   "output_sha256": "267e585533c60dbf986129a002e4d61c8244af905656cd569599f979480babed"
+  },
+  {
+   "replicate": 1,
+   "history_id": "bbd44e69cb8906b58d9d62a9c114c194",
+   "hid": 23,
+   "name": "PhyKIT metrics failed files on dataset 20",
+   "tool_id": "toolshed.g2.bx.psu.edu/repos/goeckslab/phykit_metrics/phykit_metrics/0.2.0+galaxy0",
+   "tool_version": null,
+   "blurb": "1 line 6 columns",
+   "operation": {
+    "metric": "long_branch_score",
+    "input_mode": "zip_archive",
+    "verbose": true,
+    "filter_regex": "(^|/)996662at2759\\.faa\\.mafft\\.clipkit\\.treefile$",
+    "filter_suffix": null,
+    "raw": {
+     "__current_case__": 2,
+     "input_mode": {
+      "__current_case__": 3,
+      "archive": {
+       "values": [
+        {
+         "id": 179950336,
+         "src": "hda"
+        }
+       ]
+      },
+      "archive_label": "fungi_996662at2759",
+      "filter_regex": "(^|/)996662at2759\\.faa\\.mafft\\.clipkit\\.treefile$",
+      "filter_suffix": null,
+      "selector": "zip_archive"
+     },
+     "selector": "long_branch_score",
+     "verbose": true
+    }
+   },
+   "output": "{\"ck_data\": \"group\\tfile_id\\tfile_name\\tmetric\\texit_code\\terror\\n\", \"offset\": 47, \"data_line_offset\": 0, \"column_names\": [null, null, null, null, null, null]}",
+   "output_sha256": "a80057316e9e9ee4e82f1fc128cda7ab5a19f04d283d584d13c780d4f75eadf2"
+  },
+  {
+   "replicate": 1,
+   "history_id": "bbd44e69cb8906b58d9d62a9c114c194",
+   "hid": 24,
+   "name": "PhyKIT metrics summary on dataset 20",
+   "tool_id": "toolshed.g2.bx.psu.edu/repos/goeckslab/phykit_metrics/phykit_metrics/0.2.0+galaxy0",
+   "tool_version": null,
+   "blurb": "2 lines 6 columns",
+   "operation": {
+    "metric": "long_branch_score",
+    "input_mode": "zip_archive",
+    "verbose": true,
+    "filter_regex": "(^|/)996662at2759\\.faa\\.mafft\\.clipkit\\.treefile$",
+    "filter_suffix": null,
+    "raw": {
+     "__current_case__": 2,
+     "input_mode": {
+      "__current_case__": 3,
+      "archive": {
+       "values": [
+        {
+         "id": 179950336,
+         "src": "hda"
+        }
+       ]
+      },
+      "archive_label": "fungi_996662at2759",
+      "filter_regex": "(^|/)996662at2759\\.faa\\.mafft\\.clipkit\\.treefile$",
+      "filter_suffix": null,
+      "selector": "zip_archive"
+     },
+     "selector": "long_branch_score",
+     "verbose": true
+    }
+   },
+   "output": "{\"ck_data\": \"group\\ttotal_files\\tselected_files\\tprocessed_files\\tfailed_files\\tskipped_files\\nfungi_996662at2759\\t2514\\t0\\t0\\t0\\t2514\\n\", \"offset\": 111, \"data_line_offset\": 0, \"column_names\": [null, null, null, null, null, null]}",
+   "output_sha256": "d5c780cb09625a981a153520fc325dca613ac2c09ebeaebf68716ac1a91f3bb8"
+  },
+  {
+   "replicate": 1,
+   "history_id": "bbd44e69cb8906b58d9d62a9c114c194",
+   "hid": 25,
+   "name": "PhyKIT metrics on dataset 20",
+   "tool_id": "toolshed.g2.bx.psu.edu/repos/goeckslab/phykit_metrics/phykit_metrics/0.2.0+galaxy0",
+   "tool_version": null,
+   "blurb": "5 lines 7 columns",
+   "operation": {
+    "metric": "long_branch_score",
+    "input_mode": "zip_archive",
+    "verbose": true,
+    "filter_regex": null,
+    "filter_suffix": "996662at2759.faa.mafft.clipkit.treefile",
+    "raw": {
+     "__current_case__": 2,
+     "input_mode": {
+      "__current_case__": 3,
+      "archive": {
+       "values": [
+        {
+         "id": 179950336,
+         "src": "hda"
+        }
+       ]
+      },
+      "archive_label": "fungi_996662at2759",
+      "filter_regex": null,
+      "filter_suffix": "996662at2759.faa.mafft.clipkit.treefile",
+      "selector": "zip_archive"
+     },
+     "selector": "long_branch_score",
+     "verbose": true
+    }
+   },
+   "output": "{\"ck_data\": \"group\\tfile_id\\tfile_name\\tmetric\\ttaxon\\tvalue\\tstatus\\nfungi_996662at2759\\t996662at2759\\t996662at2759.faa.mafft.clipkit.treefile\\tlong_branch_score\\tFungi_Ncra\\t-29.4826\\tok\\nfungi_996662at2759\\t996662at2759\\t996662at2759.faa.mafft.clipkit.treefile\\tlong_branch_score\\tFungi_Scer\\t-32.1541\\tok\\nfungi_996662at2759\\t996662at2759\\t996662at2759.faa.mafft.clipkit.treefile\\tlong_branch_score\\tFungi_Spom\\t-31.4275\\tok\\nfungi_996662at2759\\t996662at2759\\t996662at2759.faa.mafft.clipkit.treefile\\tlong_branch_score\\tFungi_Umay\\t-6.9357\\tok\\n\", \"offset\": 501, \"data_line_offset\": 0, \"column_names\": [null, null, null, null, null, null, null]}",
+   "output_sha256": "ba72a6eb1327497ca051f5fd43e8e8e158ac35ea39fb0ad72b9db57a8f2923ab"
+  },
+  {
+   "replicate": 1,
+   "history_id": "bbd44e69cb8906b58d9d62a9c114c194",
+   "hid": 26,
+   "name": "PhyKIT metrics failed files on dataset 20",
+   "tool_id": "toolshed.g2.bx.psu.edu/repos/goeckslab/phykit_metrics/phykit_metrics/0.2.0+galaxy0",
+   "tool_version": null,
+   "blurb": "1 line 6 columns",
+   "operation": {
+    "metric": "long_branch_score",
+    "input_mode": "zip_archive",
+    "verbose": true,
+    "filter_regex": null,
+    "filter_suffix": "996662at2759.faa.mafft.clipkit.treefile",
+    "raw": {
+     "__current_case__": 2,
+     "input_mode": {
+      "__current_case__": 3,
+      "archive": {
+       "values": [
+        {
+         "id": 179950336,
+         "src": "hda"
+        }
+       ]
+      },
+      "archive_label": "fungi_996662at2759",
+      "filter_regex": null,
+      "filter_suffix": "996662at2759.faa.mafft.clipkit.treefile",
+      "selector": "zip_archive"
+     },
+     "selector": "long_branch_score",
+     "verbose": true
+    }
+   },
+   "output": "{\"ck_data\": \"group\\tfile_id\\tfile_name\\tmetric\\texit_code\\terror\\n\", \"offset\": 47, \"data_line_offset\": 0, \"column_names\": [null, null, null, null, null, null]}",
+   "output_sha256": "a80057316e9e9ee4e82f1fc128cda7ab5a19f04d283d584d13c780d4f75eadf2"
+  },
+  {
+   "replicate": 1,
+   "history_id": "bbd44e69cb8906b58d9d62a9c114c194",
+   "hid": 27,
+   "name": "PhyKIT metrics summary on dataset 20",
+   "tool_id": "toolshed.g2.bx.psu.edu/repos/goeckslab/phykit_metrics/phykit_metrics/0.2.0+galaxy0",
+   "tool_version": null,
+   "blurb": "2 lines 6 columns",
+   "operation": {
+    "metric": "long_branch_score",
+    "input_mode": "zip_archive",
+    "verbose": true,
+    "filter_regex": null,
+    "filter_suffix": "996662at2759.faa.mafft.clipkit.treefile",
+    "raw": {
+     "__current_case__": 2,
+     "input_mode": {
+      "__current_case__": 3,
+      "archive": {
+       "values": [
+        {
+         "id": 179950336,
+         "src": "hda"
+        }
+       ]
+      },
+      "archive_label": "fungi_996662at2759",
+      "filter_regex": null,
+      "filter_suffix": "996662at2759.faa.mafft.clipkit.treefile",
+      "selector": "zip_archive"
+     },
+     "selector": "long_branch_score",
+     "verbose": true
+    }
+   },
+   "output": "{\"ck_data\": \"group\\ttotal_files\\tselected_files\\tprocessed_files\\tfailed_files\\tskipped_files\\nfungi_996662at2759\\t2514\\t1\\t1\\t0\\t2513\\n\", \"offset\": 111, \"data_line_offset\": 0, \"column_names\": [null, null, null, null, null, null]}",
+   "output_sha256": "39caac118f9b54c01b4bc14f202bc99ebc40a1afe5df288f78e90e33da62ea47"
+  },
+  {
+   "replicate": 1,
+   "history_id": "bbd44e69cb8906b58d9d62a9c114c194",
+   "hid": 28,
+   "name": "PhyKIT metrics on dataset 20",
+   "tool_id": "toolshed.g2.bx.psu.edu/repos/goeckslab/phykit_metrics/phykit_metrics/0.2.0+galaxy0",
+   "tool_version": null,
+   "blurb": "2 lines 6 columns",
+   "operation": {
+    "metric": "long_branch_score",
+    "input_mode": "zip_archive",
+    "verbose": false,
+    "filter_regex": null,
+    "filter_suffix": "996662at2759.faa.mafft.clipkit.treefile",
+    "raw": {
+     "__current_case__": 2,
+     "input_mode": {
+      "__current_case__": 3,
+      "archive": {
+       "values": [
+        {
+         "id": 179950336,
+         "src": "hda"
+        }
+       ]
+      },
+      "archive_label": "fungi_996662at2759",
+      "filter_regex": null,
+      "filter_suffix": "996662at2759.faa.mafft.clipkit.treefile",
+      "selector": "zip_archive"
+     },
+     "selector": "long_branch_score",
+     "verbose": false
+    }
+   },
+   "output": "{\"ck_data\": \"group\\tfile_id\\tfile_name\\tmetric\\tvalue\\tstatus\\nfungi_996662at2759\\t996662at2759\\t996662at2759.faa.mafft.clipkit.treefile\\tlong_branch_score\\t146.3023\\tok\\n\", \"offset\": 146, \"data_line_offset\": 0, \"column_names\": [null, null, null, null, null, null]}",
+   "output_sha256": "d2c0d47c37194cc10fa8eac6dd12a0ebedc568efd6fa4ad188e7627ad32f4cf2"
+  },
+  {
+   "replicate": 1,
+   "history_id": "bbd44e69cb8906b58d9d62a9c114c194",
+   "hid": 29,
+   "name": "PhyKIT metrics failed files on dataset 20",
+   "tool_id": "toolshed.g2.bx.psu.edu/repos/goeckslab/phykit_metrics/phykit_metrics/0.2.0+galaxy0",
+   "tool_version": null,
+   "blurb": "1 line 6 columns",
+   "operation": {
+    "metric": "long_branch_score",
+    "input_mode": "zip_archive",
+    "verbose": false,
+    "filter_regex": null,
+    "filter_suffix": "996662at2759.faa.mafft.clipkit.treefile",
+    "raw": {
+     "__current_case__": 2,
+     "input_mode": {
+      "__current_case__": 3,
+      "archive": {
+       "values": [
+        {
+         "id": 179950336,
+         "src": "hda"
+        }
+       ]
+      },
+      "archive_label": "fungi_996662at2759",
+      "filter_regex": null,
+      "filter_suffix": "996662at2759.faa.mafft.clipkit.treefile",
+      "selector": "zip_archive"
+     },
+     "selector": "long_branch_score",
+     "verbose": false
+    }
+   },
+   "output": "{\"ck_data\": \"group\\tfile_id\\tfile_name\\tmetric\\texit_code\\terror\\n\", \"offset\": 47, \"data_line_offset\": 0, \"column_names\": [null, null, null, null, null, null]}",
+   "output_sha256": "a80057316e9e9ee4e82f1fc128cda7ab5a19f04d283d584d13c780d4f75eadf2"
+  },
+  {
+   "replicate": 1,
+   "history_id": "bbd44e69cb8906b58d9d62a9c114c194",
+   "hid": 30,
+   "name": "PhyKIT metrics summary on dataset 20",
+   "tool_id": "toolshed.g2.bx.psu.edu/repos/goeckslab/phykit_metrics/phykit_metrics/0.2.0+galaxy0",
+   "tool_version": null,
+   "blurb": "2 lines 6 columns",
+   "operation": {
+    "metric": "long_branch_score",
+    "input_mode": "zip_archive",
+    "verbose": false,
+    "filter_regex": null,
+    "filter_suffix": "996662at2759.faa.mafft.clipkit.treefile",
+    "raw": {
+     "__current_case__": 2,
+     "input_mode": {
+      "__current_case__": 3,
+      "archive": {
+       "values": [
+        {
+         "id": 179950336,
+         "src": "hda"
+        }
+       ]
+      },
+      "archive_label": "fungi_996662at2759",
+      "filter_regex": null,
+      "filter_suffix": "996662at2759.faa.mafft.clipkit.treefile",
+      "selector": "zip_archive"
+     },
+     "selector": "long_branch_score",
+     "verbose": false
+    }
+   },
+   "output": "{\"ck_data\": \"group\\ttotal_files\\tselected_files\\tprocessed_files\\tfailed_files\\tskipped_files\\nfungi_996662at2759\\t2514\\t1\\t1\\t0\\t2513\\n\", \"offset\": 111, \"data_line_offset\": 0, \"column_names\": [null, null, null, null, null, null]}",
+   "output_sha256": "39caac118f9b54c01b4bc14f202bc99ebc40a1afe5df288f78e90e33da62ea47"
+  },
+  {
+   "replicate": 2,
+   "history_id": "bbd44e69cb8906b5f2be930db0cc3703",
+   "hid": 21,
+   "name": "PhyKIT metrics on dataset 20",
+   "tool_id": "toolshed.g2.bx.psu.edu/repos/goeckslab/phykit_metrics/phykit_metrics/0.2.0+galaxy0",
+   "tool_version": null,
+   "blurb": "1 line 7 columns",
+   "operation": {
+    "metric": "long_branch_score",
+    "input_mode": "zip_archive",
+    "verbose": true,
+    "filter_regex": "^996662at2759\\.faa\\.mafft\\.clipkit\\.treefile$",
+    "filter_suffix": null,
+    "raw": {
+     "__current_case__": 2,
+     "input_mode": {
+      "__current_case__": 3,
+      "archive": {
+       "values": [
+        {
+         "id": 179966390,
+         "src": "hda"
+        }
+       ]
+      },
+      "archive_label": "fungi_996662at2759",
+      "filter_regex": "^996662at2759\\.faa\\.mafft\\.clipkit\\.treefile$",
+      "filter_suffix": null,
+      "selector": "zip_archive"
+     },
+     "selector": "long_branch_score",
+     "verbose": true
+    }
+   },
+   "output": "{\"ck_data\": \"group\\tfile_id\\tfile_name\\tmetric\\ttaxon\\tvalue\\tstatus\\n\", \"offset\": 50, \"data_line_offset\": 0, \"column_names\": [null, null, null, null, null, null, null]}",
+   "output_sha256": "267e585533c60dbf986129a002e4d61c8244af905656cd569599f979480babed"
+  },
+  {
+   "replicate": 2,
+   "history_id": "bbd44e69cb8906b5f2be930db0cc3703",
+   "hid": 22,
+   "name": "PhyKIT metrics failed files on dataset 20",
+   "tool_id": "toolshed.g2.bx.psu.edu/repos/goeckslab/phykit_metrics/phykit_metrics/0.2.0+galaxy0",
+   "tool_version": null,
+   "blurb": "1 line 6 columns",
+   "operation": {
+    "metric": "long_branch_score",
+    "input_mode": "zip_archive",
+    "verbose": true,
+    "filter_regex": "^996662at2759\\.faa\\.mafft\\.clipkit\\.treefile$",
+    "filter_suffix": null,
+    "raw": {
+     "__current_case__": 2,
+     "input_mode": {
+      "__current_case__": 3,
+      "archive": {
+       "values": [
+        {
+         "id": 179966390,
+         "src": "hda"
+        }
+       ]
+      },
+      "archive_label": "fungi_996662at2759",
+      "filter_regex": "^996662at2759\\.faa\\.mafft\\.clipkit\\.treefile$",
+      "filter_suffix": null,
+      "selector": "zip_archive"
+     },
+     "selector": "long_branch_score",
+     "verbose": true
+    }
+   },
+   "output": "{\"ck_data\": \"group\\tfile_id\\tfile_name\\tmetric\\texit_code\\terror\\n\", \"offset\": 47, \"data_line_offset\": 0, \"column_names\": [null, null, null, null, null, null]}",
+   "output_sha256": "a80057316e9e9ee4e82f1fc128cda7ab5a19f04d283d584d13c780d4f75eadf2"
+  },
+  {
+   "replicate": 2,
+   "history_id": "bbd44e69cb8906b5f2be930db0cc3703",
+   "hid": 23,
+   "name": "PhyKIT metrics summary on dataset 20",
+   "tool_id": "toolshed.g2.bx.psu.edu/repos/goeckslab/phykit_metrics/phykit_metrics/0.2.0+galaxy0",
+   "tool_version": null,
+   "blurb": "2 lines 6 columns",
+   "operation": {
+    "metric": "long_branch_score",
+    "input_mode": "zip_archive",
+    "verbose": true,
+    "filter_regex": "^996662at2759\\.faa\\.mafft\\.clipkit\\.treefile$",
+    "filter_suffix": null,
+    "raw": {
+     "__current_case__": 2,
+     "input_mode": {
+      "__current_case__": 3,
+      "archive": {
+       "values": [
+        {
+         "id": 179966390,
+         "src": "hda"
+        }
+       ]
+      },
+      "archive_label": "fungi_996662at2759",
+      "filter_regex": "^996662at2759\\.faa\\.mafft\\.clipkit\\.treefile$",
+      "filter_suffix": null,
+      "selector": "zip_archive"
+     },
+     "selector": "long_branch_score",
+     "verbose": true
+    }
+   },
+   "output": "{\"ck_data\": \"group\\ttotal_files\\tselected_files\\tprocessed_files\\tfailed_files\\tskipped_files\\nfungi_996662at2759\\t2514\\t0\\t0\\t0\\t2514\\n\", \"offset\": 111, \"data_line_offset\": 0, \"column_names\": [null, null, null, null, null, null]}",
+   "output_sha256": "d5c780cb09625a981a153520fc325dca613ac2c09ebeaebf68716ac1a91f3bb8"
+  },
+  {
+   "replicate": 2,
+   "history_id": "bbd44e69cb8906b5f2be930db0cc3703",
+   "hid": 24,
+   "name": "PhyKIT metrics on dataset 20",
+   "tool_id": "toolshed.g2.bx.psu.edu/repos/goeckslab/phykit_metrics/phykit_metrics/0.2.0+galaxy0",
+   "tool_version": null,
+   "blurb": "5 lines 7 columns",
+   "operation": {
+    "metric": "long_branch_score",
+    "input_mode": "zip_archive",
+    "verbose": true,
+    "filter_regex": "996662at2759",
+    "filter_suffix": ".treefile",
+    "raw": {
+     "__current_case__": 2,
+     "input_mode": {
+      "__current_case__": 3,
+      "archive": {
+       "values": [
+        {
+         "id": 179966390,
+         "src": "hda"
+        }
+       ]
+      },
+      "archive_label": "fungi_996662at2759",
+      "filter_regex": "996662at2759",
+      "filter_suffix": ".treefile",
+      "selector": "zip_archive"
+     },
+     "selector": "long_branch_score",
+     "verbose": true
+    }
+   },
+   "output": "{\"ck_data\": \"group\\tfile_id\\tfile_name\\tmetric\\ttaxon\\tvalue\\tstatus\\nfungi_996662at2759\\t996662at2759\\t996662at2759.faa.mafft.clipkit.treefile\\tlong_branch_score\\tFungi_Ncra\\t-29.4826\\tok\\nfungi_996662at2759\\t996662at2759\\t996662at2759.faa.mafft.clipkit.treefile\\tlong_branch_score\\tFungi_Scer\\t-32.1541\\tok\\nfungi_996662at2759\\t996662at2759\\t996662at2759.faa.mafft.clipkit.treefile\\tlong_branch_score\\tFungi_Spom\\t-31.4275\\tok\\nfungi_996662at2759\\t996662at2759\\t996662at2759.faa.mafft.clipkit.treefile\\tlong_branch_score\\tFungi_Umay\\t-6.9357\\tok\\n\", \"offset\": 501, \"data_line_offset\": 0, \"column_names\": [null, null, null, null, null, null, null]}",
+   "output_sha256": "ba72a6eb1327497ca051f5fd43e8e8e158ac35ea39fb0ad72b9db57a8f2923ab"
+  },
+  {
+   "replicate": 2,
+   "history_id": "bbd44e69cb8906b5f2be930db0cc3703",
+   "hid": 25,
+   "name": "PhyKIT metrics failed files on dataset 20",
+   "tool_id": "toolshed.g2.bx.psu.edu/repos/goeckslab/phykit_metrics/phykit_metrics/0.2.0+galaxy0",
+   "tool_version": null,
+   "blurb": "1 line 6 columns",
+   "operation": {
+    "metric": "long_branch_score",
+    "input_mode": "zip_archive",
+    "verbose": true,
+    "filter_regex": "996662at2759",
+    "filter_suffix": ".treefile",
+    "raw": {
+     "__current_case__": 2,
+     "input_mode": {
+      "__current_case__": 3,
+      "archive": {
+       "values": [
+        {
+         "id": 179966390,
+         "src": "hda"
+        }
+       ]
+      },
+      "archive_label": "fungi_996662at2759",
+      "filter_regex": "996662at2759",
+      "filter_suffix": ".treefile",
+      "selector": "zip_archive"
+     },
+     "selector": "long_branch_score",
+     "verbose": true
+    }
+   },
+   "output": "{\"ck_data\": \"group\\tfile_id\\tfile_name\\tmetric\\texit_code\\terror\\n\", \"offset\": 47, \"data_line_offset\": 0, \"column_names\": [null, null, null, null, null, null]}",
+   "output_sha256": "a80057316e9e9ee4e82f1fc128cda7ab5a19f04d283d584d13c780d4f75eadf2"
+  },
+  {
+   "replicate": 2,
+   "history_id": "bbd44e69cb8906b5f2be930db0cc3703",
+   "hid": 26,
+   "name": "PhyKIT metrics summary on dataset 20",
+   "tool_id": "toolshed.g2.bx.psu.edu/repos/goeckslab/phykit_metrics/phykit_metrics/0.2.0+galaxy0",
+   "tool_version": null,
+   "blurb": "2 lines 6 columns",
+   "operation": {
+    "metric": "long_branch_score",
+    "input_mode": "zip_archive",
+    "verbose": true,
+    "filter_regex": "996662at2759",
+    "filter_suffix": ".treefile",
+    "raw": {
+     "__current_case__": 2,
+     "input_mode": {
+      "__current_case__": 3,
+      "archive": {
+       "values": [
+        {
+         "id": 179966390,
+         "src": "hda"
+        }
+       ]
+      },
+      "archive_label": "fungi_996662at2759",
+      "filter_regex": "996662at2759",
+      "filter_suffix": ".treefile",
+      "selector": "zip_archive"
+     },
+     "selector": "long_branch_score",
+     "verbose": true
+    }
+   },
+   "output": "{\"ck_data\": \"group\\ttotal_files\\tselected_files\\tprocessed_files\\tfailed_files\\tskipped_files\\nfungi_996662at2759\\t2514\\t1\\t1\\t0\\t2513\\n\", \"offset\": 111, \"data_line_offset\": 0, \"column_names\": [null, null, null, null, null, null]}",
+   "output_sha256": "39caac118f9b54c01b4bc14f202bc99ebc40a1afe5df288f78e90e33da62ea47"
+  },
+  {
+   "replicate": 3,
+   "history_id": "bbd44e69cb8906b5c9b65e4f740dc8be",
+   "hid": 21,
+   "name": "PhyKIT metrics on dataset 16",
+   "tool_id": "toolshed.g2.bx.psu.edu/repos/goeckslab/phykit_metrics/phykit_metrics/0.2.0+galaxy0",
+   "tool_version": null,
+   "blurb": "1 line 1 columns",
+   "operation": {
+    "metric": "total_tree_length",
+    "input_mode": "single",
+    "verbose": null,
+    "filter_regex": null,
+    "filter_suffix": null,
+    "raw": {
+     "__current_case__": 1,
+     "input_mode": {
+      "__current_case__": 0,
+      "input": {
+       "values": [
+        {
+         "id": 179994668,
+         "src": "hda"
+        }
+       ]
+      },
+      "selector": "single"
+     },
+     "selector": "total_tree_length"
+    }
+   },
+   "output": "{\"ck_data\": \"2.0\\n\", \"offset\": 4, \"data_line_offset\": 0, \"column_names\": [null]}",
+   "output_sha256": "b9a255ed34bdf725c22a83cef487804eb98073a79f76236ddf2a8e108deb353a"
+  },
+  {
+   "replicate": 3,
+   "history_id": "bbd44e69cb8906b5c9b65e4f740dc8be",
+   "hid": 22,
+   "name": "PhyKIT metrics on dataset 20",
+   "tool_id": "toolshed.g2.bx.psu.edu/repos/goeckslab/phykit_metrics/phykit_metrics/0.2.0+galaxy0",
+   "tool_version": null,
+   "blurb": "1 line 7 columns",
+   "operation": {
+    "metric": "long_branch_score",
+    "input_mode": "zip_archive",
+    "verbose": true,
+    "filter_regex": "^996662at2759\\.faa\\.mafft\\.clipkit\\.treefile$",
+    "filter_suffix": ".treefile",
+    "raw": {
+     "__current_case__": 2,
+     "input_mode": {
+      "__current_case__": 3,
+      "archive": {
+       "values": [
+        {
+         "id": 179994672,
+         "src": "hda"
+        }
+       ]
+      },
+      "archive_label": "fungi",
+      "filter_regex": "^996662at2759\\.faa\\.mafft\\.clipkit\\.treefile$",
+      "filter_suffix": ".treefile",
+      "selector": "zip_archive"
+     },
+     "selector": "long_branch_score",
+     "verbose": true
+    }
+   },
+   "output": "{\"ck_data\": \"group\\tfile_id\\tfile_name\\tmetric\\ttaxon\\tvalue\\tstatus\\n\", \"offset\": 50, \"data_line_offset\": 0, \"column_names\": [null, null, null, null, null, null, null]}",
+   "output_sha256": "267e585533c60dbf986129a002e4d61c8244af905656cd569599f979480babed"
+  },
+  {
+   "replicate": 3,
+   "history_id": "bbd44e69cb8906b5c9b65e4f740dc8be",
+   "hid": 23,
+   "name": "PhyKIT metrics failed files on dataset 20",
+   "tool_id": "toolshed.g2.bx.psu.edu/repos/goeckslab/phykit_metrics/phykit_metrics/0.2.0+galaxy0",
+   "tool_version": null,
+   "blurb": "1 line 6 columns",
+   "operation": {
+    "metric": "long_branch_score",
+    "input_mode": "zip_archive",
+    "verbose": true,
+    "filter_regex": "^996662at2759\\.faa\\.mafft\\.clipkit\\.treefile$",
+    "filter_suffix": ".treefile",
+    "raw": {
+     "__current_case__": 2,
+     "input_mode": {
+      "__current_case__": 3,
+      "archive": {
+       "values": [
+        {
+         "id": 179994672,
+         "src": "hda"
+        }
+       ]
+      },
+      "archive_label": "fungi",
+      "filter_regex": "^996662at2759\\.faa\\.mafft\\.clipkit\\.treefile$",
+      "filter_suffix": ".treefile",
+      "selector": "zip_archive"
+     },
+     "selector": "long_branch_score",
+     "verbose": true
+    }
+   },
+   "output": "{\"ck_data\": \"group\\tfile_id\\tfile_name\\tmetric\\texit_code\\terror\\n\", \"offset\": 47, \"data_line_offset\": 0, \"column_names\": [null, null, null, null, null, null]}",
+   "output_sha256": "a80057316e9e9ee4e82f1fc128cda7ab5a19f04d283d584d13c780d4f75eadf2"
+  },
+  {
+   "replicate": 3,
+   "history_id": "bbd44e69cb8906b5c9b65e4f740dc8be",
+   "hid": 24,
+   "name": "PhyKIT metrics summary on dataset 20",
+   "tool_id": "toolshed.g2.bx.psu.edu/repos/goeckslab/phykit_metrics/phykit_metrics/0.2.0+galaxy0",
+   "tool_version": null,
+   "blurb": "2 lines 6 columns",
+   "operation": {
+    "metric": "long_branch_score",
+    "input_mode": "zip_archive",
+    "verbose": true,
+    "filter_regex": "^996662at2759\\.faa\\.mafft\\.clipkit\\.treefile$",
+    "filter_suffix": ".treefile",
+    "raw": {
+     "__current_case__": 2,
+     "input_mode": {
+      "__current_case__": 3,
+      "archive": {
+       "values": [
+        {
+         "id": 179994672,
+         "src": "hda"
+        }
+       ]
+      },
+      "archive_label": "fungi",
+      "filter_regex": "^996662at2759\\.faa\\.mafft\\.clipkit\\.treefile$",
+      "filter_suffix": ".treefile",
+      "selector": "zip_archive"
+     },
+     "selector": "long_branch_score",
+     "verbose": true
+    }
+   },
+   "output": "{\"ck_data\": \"group\\ttotal_files\\tselected_files\\tprocessed_files\\tfailed_files\\tskipped_files\\nfungi\\t2514\\t0\\t0\\t0\\t2514\\n\", \"offset\": 98, \"data_line_offset\": 0, \"column_names\": [null, null, null, null, null, null]}",
+   "output_sha256": "86b98e121efac283e2b10269647a7894c904938e153799bc4df99aa75bdd780f"
+  },
+  {
+   "replicate": 3,
+   "history_id": "bbd44e69cb8906b5c9b65e4f740dc8be",
+   "hid": 25,
+   "name": "PhyKIT metrics on dataset 20",
+   "tool_id": "toolshed.g2.bx.psu.edu/repos/goeckslab/phykit_metrics/phykit_metrics/0.2.0+galaxy0",
+   "tool_version": null,
+   "blurb": "5 lines 7 columns",
+   "operation": {
+    "metric": "long_branch_score",
+    "input_mode": "zip_archive",
+    "verbose": true,
+    "filter_regex": "996662at2759.*treefile",
+    "filter_suffix": "",
+    "raw": {
+     "__current_case__": 2,
+     "input_mode": {
+      "__current_case__": 3,
+      "archive": {
+       "values": [
+        {
+         "id": 179994672,
+         "src": "hda"
+        }
+       ]
+      },
+      "archive_label": "fungi",
+      "filter_regex": "996662at2759.*treefile",
+      "filter_suffix": "",
+      "selector": "zip_archive"
+     },
+     "selector": "long_branch_score",
+     "verbose": true
+    }
+   },
+   "output": "{\"ck_data\": \"group\\tfile_id\\tfile_name\\tmetric\\ttaxon\\tvalue\\tstatus\\nfungi\\t996662at2759\\t996662at2759.faa.mafft.clipkit.treefile\\tlong_branch_score\\tFungi_Ncra\\t-29.4826\\tok\\nfungi\\t996662at2759\\t996662at2759.faa.mafft.clipkit.treefile\\tlong_branch_score\\tFungi_Scer\\t-32.1541\\tok\\nfungi\\t996662at2759\\t996662at2759.faa.mafft.clipkit.treefile\\tlong_branch_score\\tFungi_Spom\\t-31.4275\\tok\\nfungi\\t996662at2759\\t996662at2759.faa.mafft.clipkit.treefile\\tlong_branch_score\\tFungi_Umay\\t-6.9357\\tok\\n\", \"offset\": 449, \"data_line_offset\": 0, \"column_names\": [null, null, null, null, null, null, null]}",
+   "output_sha256": "e780bc42218b8acc68d873ae8afcf9bc97f73de8602d8b31c5cdc65244bdcc0e"
+  },
+  {
+   "replicate": 3,
+   "history_id": "bbd44e69cb8906b5c9b65e4f740dc8be",
+   "hid": 26,
+   "name": "PhyKIT metrics failed files on dataset 20",
+   "tool_id": "toolshed.g2.bx.psu.edu/repos/goeckslab/phykit_metrics/phykit_metrics/0.2.0+galaxy0",
+   "tool_version": null,
+   "blurb": "1 line 6 columns",
+   "operation": {
+    "metric": "long_branch_score",
+    "input_mode": "zip_archive",
+    "verbose": true,
+    "filter_regex": "996662at2759.*treefile",
+    "filter_suffix": "",
+    "raw": {
+     "__current_case__": 2,
+     "input_mode": {
+      "__current_case__": 3,
+      "archive": {
+       "values": [
+        {
+         "id": 179994672,
+         "src": "hda"
+        }
+       ]
+      },
+      "archive_label": "fungi",
+      "filter_regex": "996662at2759.*treefile",
+      "filter_suffix": "",
+      "selector": "zip_archive"
+     },
+     "selector": "long_branch_score",
+     "verbose": true
+    }
+   },
+   "output": "{\"ck_data\": \"group\\tfile_id\\tfile_name\\tmetric\\texit_code\\terror\\n\", \"offset\": 47, \"data_line_offset\": 0, \"column_names\": [null, null, null, null, null, null]}",
+   "output_sha256": "a80057316e9e9ee4e82f1fc128cda7ab5a19f04d283d584d13c780d4f75eadf2"
+  },
+  {
+   "replicate": 3,
+   "history_id": "bbd44e69cb8906b5c9b65e4f740dc8be",
+   "hid": 27,
+   "name": "PhyKIT metrics summary on dataset 20",
+   "tool_id": "toolshed.g2.bx.psu.edu/repos/goeckslab/phykit_metrics/phykit_metrics/0.2.0+galaxy0",
+   "tool_version": null,
+   "blurb": "2 lines 6 columns",
+   "operation": {
+    "metric": "long_branch_score",
+    "input_mode": "zip_archive",
+    "verbose": true,
+    "filter_regex": "996662at2759.*treefile",
+    "filter_suffix": "",
+    "raw": {
+     "__current_case__": 2,
+     "input_mode": {
+      "__current_case__": 3,
+      "archive": {
+       "values": [
+        {
+         "id": 179994672,
+         "src": "hda"
+        }
+       ]
+      },
+      "archive_label": "fungi",
+      "filter_regex": "996662at2759.*treefile",
+      "filter_suffix": "",
+      "selector": "zip_archive"
+     },
+     "selector": "long_branch_score",
+     "verbose": true
+    }
+   },
+   "output": "{\"ck_data\": \"group\\ttotal_files\\tselected_files\\tprocessed_files\\tfailed_files\\tskipped_files\\nfungi\\t2514\\t1\\t1\\t0\\t2513\\n\", \"offset\": 98, \"data_line_offset\": 0, \"column_names\": [null, null, null, null, null, null]}",
+   "output_sha256": "91762ed79c4e8f225e27d33e30db0ec1063270ce55b16550df3ddb0289d25031"
+  }
+ ]
+}

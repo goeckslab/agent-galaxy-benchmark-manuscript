@@ -2,7 +2,7 @@
 
 The supplementary information for the manuscript is in [agent_workbench/](agent_workbench/README.md):
 
-- [Supplementary information PDF](agent_workbench/supplementary_information.pdf): Supplementary Fig. 1 (token consumption), Supplementary Fig. 2 (token development across interface-engineering stages), Supplementary Note 1 (identifying analytical errors and comparing independent attempts through Galaxy histories) and a scope and provenance note.
+- [Supplementary information PDF](agent_workbench/supplementary_information.pdf): Supplementary Fig. 1 (token consumption), Supplementary Fig. 2 (token development across interface-engineering stages), Supplementary Fig. 3 (replicate-level accuracy), Supplementary Note 1 (identifying analytical errors and comparing independent attempts through Galaxy histories) and a scope and provenance note.
 - [Supplementary tables](agent_workbench/Supplementary_Tables.xlsx): Supplementary Table 1 (computational failure modes on WorkflowBench) and Supplementary Table 2 (classification and inspectability of BixBench failures), with an index sheet giving each sheet's purpose, units and source.
 - [Supplementary Fig. 1 source data](../figures/agent_workbench_supplement/figS1_tokens/) and [Supplementary Fig. 2 source data](../figures/agent_workbench_supplement/figS2_token_development/).
 

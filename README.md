@@ -13,7 +13,7 @@ Open author items are marked as `TODO` comments in the manuscript source.
 ```text
 manuscript/    paper source (Quarto): index.qmd includes one file per section, plus references.bib
 figures/       figures generated from code; agent_workbench/ holds the two main figures and
-               agent_workbench_supplement/ Supplementary Figs. 1 and 2, each with source data
+               agent_workbench_supplement/ Supplementary Figs. 1-3, each with source data
 analysis/      scripts that fetch the data and build every table, figure and check
 data/          small derived tables, the results manifest, and a frozen copy of the
                results website's data (data/site/)

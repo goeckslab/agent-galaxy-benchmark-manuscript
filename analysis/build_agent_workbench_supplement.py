@@ -39,6 +39,7 @@ G, C = sd.GALAXY, sd.CUSTOM
 COLORS = {G: style.G, C: style.C}
 MARKERS = {G: "o", C: "s"}
 INPUTS = set()
+STAGES_HEIGHT = 82
 
 
 def read_csv(path):
@@ -258,67 +259,88 @@ def token_figure(tokens, summaries, pooled, source, comp, pdf):
     csv(source, directory / "source_data.csv")
     workbook(directory / "source_data.xlsx", {"measurements": source, "model_summaries": summaries,
         "benchmark_totals": pooled, "compbio_submissions": comp, "galaxy_outcomes": outcomes})
-    fig = plt.figure(figsize=(180 / 25.4, 200 / 25.4))
-    fig.text(.04, .975, "Supplementary Fig. 1 | Token consumption by benchmark and condition", fontsize=9, weight="bold", va="top")
-    label_legend(fig)
-    fig.text(.04, .905, "a  Tokens per run by benchmark, model and condition", fontsize=7, weight="bold")
-    short = {"GPT-5.5": "5.5", "GPT-5.6 Sol": "5.6 Sol", "GPT-5.6 Luna": "5.6 Luna", "DeepSeek V4 Pro": "DeepSeek"}
+    plate = style.Plate(118)
+    for x, condition in [(122, G), (140, C)]:
+        plate.mark(x, 5, MARKERS[condition], COLORS[condition], COLORS[condition], size=4)
+        plate.text(x + 2.4, 5, LABELS[condition], fontsize=style.TICK)
+    plate.panel(3, 5, "a", "Tokens per run")
+    short = {"GPT-5.5": "GPT-5.5", "GPT-5.6 Sol": "GPT-5.6\nSol", "GPT-5.6 Luna": "GPT-5.6\nLuna", "DeepSeek V4 Pro": "DeepSeek\nV4 Pro"}
     for column, bench in enumerate(["BixBench", "CompBioBench", "WorkflowBench"]):
-        ax = fig.add_axes([.09 + column * .31, .56, .25, .30])
+        left = 20 + column * 54
+        ax = plate.axes(left, 15, 47, 34)
         models = [model for model in sd.MODELS if model in summaries[summaries.benchmark.eq(bench)].model.unique()]
         for model_index, model in enumerate(models):
-            for condition, offset in [(G, -.17), (C, .17)]:
+            for condition, offset in [(G, -.18), (C, .18)]:
                 position = model_index + offset
                 if bench == "CompBioBench":
                     value = summaries.query("benchmark == @bench and model == @model and condition == @condition").mean_tokens.item() / 1e6
-                    ax.plot(position, value, marker=MARKERS[condition], color=COLORS[condition], ms=4, linestyle="none")
+                    ax.plot(position, value, marker=MARKERS[condition], color=COLORS[condition], ms=4, linestyle="none", markeredgewidth=0)
                 else:
                     values = tokens.query("benchmark == @bench and model == @model and condition == @condition").tokens.to_numpy() / 1e6
                     assert np.quantile(values, .05) > .008 and np.quantile(values, .95) < 100
-                    ax.boxplot([values], positions=[position], widths=.24, whis=(5, 95), patch_artist=True,
-                        boxprops={"facecolor": "white", "edgecolor": COLORS[condition], "linewidth": .7},
-                        medianprops={"color": COLORS[condition], "linewidth": 1.1},
-                        whiskerprops={"color": COLORS[condition], "linewidth": .65},
-                        capprops={"color": COLORS[condition], "linewidth": .65}, showfliers=False)
-                    ax.plot(position, np.median(values), marker=MARKERS[condition], color=COLORS[condition], ms=2.4)
+                    ax.boxplot([values], positions=[position], widths=.28, whis=(5, 95), patch_artist=True,
+                        boxprops={"facecolor": "white", "edgecolor": COLORS[condition], "linewidth": style.LW_LINK},
+                        medianprops={"color": COLORS[condition], "linewidth": 1.0},
+                        whiskerprops={"color": COLORS[condition], "linewidth": style.LW_LINK},
+                        capprops={"color": COLORS[condition], "linewidth": style.LW_LINK}, showfliers=False)
         ax.set_yscale("log")
         ax.set_ylim(.008, 100)
-        ax.set_yticks([.01, .1, 1, 10, 100], labels=["0.01", "0.1", "1", "10", "100"])
-        ax.set_xticks(range(len(models)), [short[model] for model in models], rotation=35, ha="right", fontsize=6)
+        ax.set_yticks([.01, .1, 1, 10, 100], ["0.01", "0.1", "1", "10", "100"])
+        ax.minorticks_off()
+        ax.set_xticks(range(len(models)), [short[model] for model in models])
         ax.set_xlim(-.6, len(models) - .4)
-        ax.grid(axis="y", color=style.GRID, lw=.45)
-        ax.set_axisbelow(True)
-        ax.set_title(bench, fontsize=7, loc="left", pad=7, weight="bold")
-        ax.set_ylabel("Tokens per observed run (millions)", fontsize=6.5) if column == 0 else None
-        detail = "Aggregate means only" if bench == "CompBioBench" else "Median, quartiles; 5th-95th percentiles"
-        ax.text(.5, -.25, detail, transform=ax.transAxes, ha="center", fontsize=5.5)
-    ax = fig.add_axes([.10, .285, .35, .17])
+        plate.text(left, 12, bench, fontsize=style.TICK)
+        if column == 0:
+            ax.set_ylabel("Tokens per observed run (millions)")
+        detail = "Published aggregate means" if bench == "CompBioBench" else "Run-level distributions"
+        plate.text(left + 47, 12, detail, ha="right", fontsize=style.NOTE, color=style.MUTED)
+
+    plate.panel(3, 66, "b", "Token consumption by BixBench outcome (Galaxy)")
+    ax = plate.axes(20, 74, 60, 30)
     for position, correct in enumerate([True, False]):
         values = tokens.query("benchmark == 'BixBench' and condition == @G and correct == @correct").tokens.to_numpy() / 1e6
-        ax.boxplot([values], positions=[position], widths=.35, whis=(5, 95), patch_artist=True,
-            boxprops={"facecolor": "white", "edgecolor": style.G}, medianprops={"color": style.G},
-            whiskerprops={"color": style.G}, capprops={"color": style.G}, showfliers=False)
-        ax.text(position, .94, f"Median {np.median(values):.2f} M\nn = {len(values)}", ha="center", va="top", fontsize=6,
-            transform=ax.get_xaxis_transform())
-    ax.set_ylim(0, 85)
-    ax.set_xticks([0, 1], ["Correct", "Incorrect"])
-    ax.set_ylabel("Tokens per run (millions)", fontsize=6.5)
-    ax.set_title("b  Galaxy BixBench runs by outcome", loc="left", fontsize=7, weight="bold", pad=7)
-    ax.grid(axis="y", color=style.GRID, lw=.45)
-    fig.text(.54, .46, "Galaxy / direct-code total-token ratios and coverage", fontsize=7, weight="bold")
-    for position, bench in enumerate(["BixBench", "CompBioBench", "WorkflowBench"]):
-        block = pooled[pooled.benchmark.eq(bench)].set_index("condition")
-        fig.text(.54, .42 - position * .065, f"{bench}: {block.galaxy_custom_ratio.iloc[0]:.2f}x\n"
-                 f"Observed / assigned: {int(block.loc[G, 'observed'])}/{int(block.loc[G, 'assigned'])} Galaxy\n"
-                 f"{int(block.loc[C, 'observed'])}/{int(block.loc[C, 'assigned'])} direct code", fontsize=6.5, linespacing=1.4)
+        assert (values > 0).all()
+        ax.boxplot([values], positions=[position], widths=.4, whis=(5, 95), patch_artist=True, vert=False,
+            boxprops={"facecolor": "white", "edgecolor": style.G, "linewidth": style.LW_LINK},
+            medianprops={"color": style.G, "linewidth": 1.0}, whiskerprops={"color": style.G, "linewidth": style.LW_LINK},
+            capprops={"color": style.G, "linewidth": style.LW_LINK}, showfliers=False)
+        ax.text(1.02, position, f"median {np.median(values):.2f} M; n = {len(values)}", transform=ax.get_yaxis_transform(),
+                va="center", fontsize=style.NOTE)
+    ax.set_xscale("log")
+    ax.set_xlim(.1, 100)
+    ax.set_xticks([.1, 1, 10, 100], ["0.1", "1", "10", "100"])
+    ax.minorticks_off()
+    ax.set_yticks([0, 1], ["Correct", "Incorrect"])
+    ax.tick_params(axis="y", length=0)
+    ax.spines["left"].set_visible(False)
+    ax.set_ylim(1.6, -.6)
+    ax.set_xlabel("Tokens per run (millions)")
+
+    plate.panel(115, 66, "c", "Galaxy/direct-code token ratio")
+    ax = plate.axes(140, 74, 36, 30)
+    benches = ["BixBench", "CompBioBench", "WorkflowBench"]
+    for position, bench in enumerate(benches):
+        ratio = pooled[pooled.benchmark.eq(bench)].galaxy_custom_ratio.iloc[0]
+        ax.plot(ratio, position, marker="o", color=style.INK, markersize=4, linestyle="none")
+        ax.annotate(f"{ratio:.2f}x", (ratio, position), xytext=(5, 0), textcoords="offset points", va="center", fontsize=style.NOTE)
+    ax.axvline(1, color=style.NEUTRAL, linestyle="--", linewidth=style.LW_REFERENCE)
+    ax.set_xscale("log")
+    ax.set_xlim(.8, 8)
+    ax.set_xticks([1, 2, 4, 8], ["1x", "2x", "4x", "8x"])
+    ax.minorticks_off()
+    ax.set_yticks(range(3), benches)
+    ax.tick_params(axis="y", length=0)
+    ax.spines["left"].set_visible(False)
+    ax.set_ylim(2.6, -.6)
+    ax.set_xlabel("Pooled observed totals")
     legend = ("a, Tokens per run for Galaxy-mediated and direct code execution on BixBench-Verified-50, CompBioBench and WorkflowBench, by model "
         "(input plus output tokens; cached input counted once). BixBench and WorkflowBench boxes show individual-run medians, quartiles and "
-        "5th-95th percentiles; CompBioBench symbols are published total tokens divided by observed runs, because run-level values are not released. "
-        "WorkflowBench excludes GPT-5.5. Ratios of pooled observed total tokens (Galaxy / direct code) are given at right with observed / assigned "
-        "runs; one CompBioBench Galaxy measurement is missing and left missing. b, Tokens per run for correct and incorrect Galaxy runs on "
-        "BixBench-Verified-50, pooled across models; descriptive only, and confounded by model. Source data: source_data.xlsx.")
-    wrapped_text(fig, legend, .20)
-    save_figure(fig, folder, pdf)
+        "5th-95th percentile whiskers; CompBioBench symbols are published total tokens divided by observed runs, because run-level values are not released. "
+        "WorkflowBench excludes GPT-5.5. b, Tokens per run for correct (n = 537) and incorrect (n = 63) Galaxy runs on BixBench-Verified-50, pooled across "
+        "models; descriptive only and possibly confounded by model. c, Ratio of pooled observed total tokens (Galaxy / direct code) per benchmark; no "
+        "uncertainty interval is computed. Observed / assigned runs: BixBench 600/600 in both conditions; CompBioBench 1,199/1,200 Galaxy (one measurement "
+        "missing, not imputed) and 1,200/1,200 direct code; WorkflowBench 90/90 in both conditions. Source data: source_data.xlsx.")
+    save_figure(plate.fig, folder, pdf)
     return legend
 
 
@@ -332,13 +354,75 @@ def stages_figure(pdf):
     INPUTS.update(figures.INPUTS)
     csv(stages, directory / "source_data.csv")
     workbook(directory / "source_data.xlsx", {"development_stages": stages, "current_reviewed_accuracy": reviewed})
-    plate = style.Plate(120)
-    plate.text(4, 6, "Supplementary Fig. 2 | Interface engineering reduced the token overhead of Galaxy-mediated execution",
-               fontsize=7, weight="bold")
-    figures.draw_stages(plate, stages, 16)
-    wrapped_text(plate.fig, figures.STAGES_LEGEND + " Source data: source_data.xlsx.", 1 - 72 / 120, width=150, size=6)
+    plate = style.Plate(STAGES_HEIGHT)
+    plate.panel(3, 5, None, "Model-specific interface-development trajectories")
+    figures.draw_stages(plate, stages, 12)
     save_figure(plate.fig, folder, pdf)
     return figures.STAGES_LEGEND
+
+
+
+def replicate_figure(pdf):
+    """Supplementary Fig. 3: replicate-level variability behind Figure 1c-e (current cohorts only)."""
+    folder = "figS3_replicates"
+    directory = FIG / folder
+    directory.mkdir(parents=True, exist_ok=True)
+    dataset = ROOT / "figures/agent_workbench/fig1_performance/dataset"
+    runs = read_csv(dataset / "score_runs.csv")
+    official = read_csv(dataset / "official_submissions.csv")
+    means = read_csv(dataset / "source_data.csv")
+    # Replicate scores keep each benchmark's weighting: equal tasks within a replicate (BixBench, WorkflowBench);
+    # CompBioBench uses official submission points, one submission per model, condition and replicate.
+    replicate = runs.groupby(["benchmark", "model", "condition", "replicate", "task"]).score.mean().groupby(
+        ["benchmark", "model", "condition", "replicate"]).mean().mul(100).rename("score").reset_index()
+    replicate = pd.concat([replicate.assign(observation="replicate mean over tasks"),
+        official.rename(columns={"official_pct": "score"})[["model", "condition", "replicate", "score"]].assign(
+            benchmark="CompBioBench", observation="official submission score")], ignore_index=True)
+    model_means = means[means.model.ne("Pooled")]
+    for row in model_means.itertuples():
+        block = replicate[replicate.benchmark.eq(row.benchmark) & replicate.model.eq(row.model) & replicate.condition.eq(row.condition)]
+        assert len(block) == 3
+        if row.benchmark != "CompBioBench":
+            assert np.isclose(block.score.mean(), row.score), (row.benchmark, row.model, row.condition)
+    csv(replicate, directory / "source_data.csv")
+    workbook(directory / "source_data.xlsx", {"replicate_scores": replicate, "condition_means": means})
+    plate = style.Plate(70)
+    for x, condition in [(122, G), (140, C)]:
+        plate.mark(x, 5, MARKERS[condition], COLORS[condition], COLORS[condition], size=4)
+        plate.text(x + 2.4, 5, LABELS[condition], fontsize=style.TICK)
+    plate.text(122, 9, "Open: individual attempts; filled: mean", fontsize=style.NOTE, color=style.MUTED)
+    rows = {model: index for index, model in enumerate(sd.MODELS)}
+    for column, (letter, bench, label, limits) in enumerate([
+            ("a", "BixBench-Verified-50", "Correct answers (%)", (70, 100)),
+            ("b", "CompBioBench", "Official score (%)", (70, 100)),
+            ("c", "WorkflowBench", "Required outputs passed (%)", (0, 100))]):
+        left = 31 + column * 50
+        plate.panel(left - 4, 16, letter, bench)
+        ax = plate.axes(left, 20, 43, 36)
+        for model, ypos in rows.items():
+            block = replicate[replicate.benchmark.eq(bench) & replicate.model.eq(model)]
+            if block.empty:
+                ax.text(sum(limits) / 2, ypos, "Not evaluated", ha="center", va="center", fontsize=style.NOTE, color=style.MUTED)
+                continue
+            for offset, condition in [(-.17, G), (.17, C)]:
+                values = block[block.condition.eq(condition)].score
+                ax.plot(values, [ypos + offset] * len(values), linestyle="none", marker=MARKERS[condition], markersize=3,
+                        markerfacecolor="white", markeredgecolor=COLORS[condition], markeredgewidth=.6)
+                mean = model_means[model_means.benchmark.eq(bench) & model_means.model.eq(model) & model_means.condition.eq(condition)].score.item()
+                ax.plot(mean, ypos + offset, marker=MARKERS[condition], color=COLORS[condition], markersize=4, markeredgewidth=0)
+        ax.set_ylim(3.6, -.6)
+        ax.set_xlim(*limits)
+        ax.set_yticks(list(rows.values()), list(rows) if column == 0 else [""] * len(rows))
+        ax.tick_params(axis="y", length=0)
+        ax.spines["left"].set_visible(False)
+        ax.set_xlabel(label)
+    legend = ("Replicate-level scores behind Fig. 1c-e. Open symbols, the three independent attempts per model and condition: "
+        "the mean over tasks within a replicate for BixBench-Verified-50 and WorkflowBench (equal task weights), and the official "
+        "submission score for CompBioBench. Filled symbols, condition means as in Fig. 1. Replicates are independent trajectories and are "
+        "not paired between conditions. Axes a and b span 70-100%; c spans 0-100%. GPT-5.5 was not evaluated on WorkflowBench. "
+        "The earlier IWC workflow-generation cohort is a separate experiment and is not shown. Source data: source_data.xlsx.")
+    save_figure(plate.fig, folder, pdf)
+    return legend
 
 
 def note_page(pdf, title, sections, filename):
@@ -401,7 +485,7 @@ def notes(pdf, causes, header, runs):
     pair["evidence_status"] = "Answers and history URLs from frozen results; mechanism from the single-reviewer audit, inspected with knowledge of the answer"
     csv(pair, OUT / "worked_attempt_comparison.csv")
     sections = [
-        ("Comparing attempts: correct and incorrect histories for one task", "BixBench bix-28-q3 asks for the median PhyKIT long-branch score of fungal gene 996662at2759 (accepted answer -30.4551). GPT-5.6 Sol ran it three times in Galaxy. Replicates 2 and 3 reported -30.45505 and were correct; replicate 1 reported 146.3023. All three histories are public (worked_attempt_comparison.csv). In replicate 1 a verbose PhyKIT run gave four per-taxon scores with median -30.455, but the agent reported the wrapper's non-verbose single value without reconciling the two; the audit judged this visible in the history. Comparing the three histories locates the divergence at one reporting step rather than in the tool choice or inputs."),
+        ("Comparing attempts: correct and incorrect histories for one task", "BixBench bix-28-q3 asks for the median PhyKIT long-branch score of fungal gene 996662at2759 (accepted answer -30.4551). GPT-5.6 Sol ran it three times in Galaxy. Replicates 2 and 3 reported -30.45505 and were correct; replicate 1 reported 146.3023. All three histories are public (worked_attempt_comparison.csv) and their PhyKIT jobs were retrieved from the usegalaxy.org API (figures/agent_workbench/sources/bix28_q3_sol_histories.json, written by analysis/fetch_bix28_histories.py). Each history ran PhyKIT metrics 0.2.0+galaxy0 on scogs_fungi.zip in verbose mode and recorded the same four per-taxon long-branch scores (median -30.45505). Replicate 1 then reran the tool with verbose set to false (history item 28), which returned a single value of 146.3023, and reported that value without reconciling it with the per-taxon output (item 25). Comparing the three histories locates the divergence at one parameter and reporting step rather than in the tool choice or inputs; this comparison is shown in Fig. 2d."),
         ("Independently checked: a header counted as a measurement", "For BixBench bix-52-q7, GPT-5.6 Sol Galaxy replicate 3 and GPT-5.6 Luna Galaxy replicate 2 reported 19,160 rather than 19,159. The existing independent checker reads public history datasets, not just the accepted-answer label. It counts measurements with 10 <= MethylationPercentage <= 90, excluding the header, in history item 5. In both failed histories, item 6 is the filtered table and item 7 is the line-count output. The retained header makes 19,160 physical lines but only 19,159 data rows. The correct comparator, Luna replicate 1, used Table Compute rather than the failing filter/count route."),
         ("Evidence boundary and reproducibility", "The source-fingerprinted check was retrieved on " + provenance["retrieved_utc"].split("T")[0] + ". This build reconciles those derived check outputs and the checker fingerprint; it does not refetch histories. Run python analysis/check_bixbench_header.py --refresh to repeat the live check. worked_header_history_evidence.csv gives exact history URLs and counts. The original public-response fingerprints are in data/outline_verification/header_history_sources.json. Independent verification of this mechanism does not validate every audit classification."),
         ("Reported, not independently verified: variable-gene default", "WorkflowBench task-05, Galaxy, GPT-5.6 Luna replicate 1 and DeepSeek V4 Pro replicate 1 are named in narrative statement C34. That statement reports an older variable-gene tool pre-filling the top 2,000 genes, overriding requested mean and dispersion cutoffs. The page-derived table reports failures of result 5 and downstream results. The history links and scorer outcomes are traceable, but the underlying job parameters and causal attribution have not been independently checked. Treat the override as a reported explanation, not an established mechanism. worked_gene_count_evidence.csv identifies the two histories. No invented job IDs or tool versions are supplied."),
@@ -455,10 +539,10 @@ Supplementary material for the manuscript in `manuscript/`.
 
 ## Deliverables
 
-- [Supplementary information PDF](supplementary_information.pdf): Supplementary Fig. 1 (token consumption), Supplementary Fig. 2 (token development across interface-engineering stages), Supplementary Note 1 (identifying analytical errors and comparing independent attempts through Galaxy histories) and a scope and provenance note.
+- [Supplementary information PDF](supplementary_information.pdf): Supplementary Fig. 1 (token consumption), Supplementary Fig. 2 (token development across interface-engineering stages), Supplementary Fig. 3 (replicate-level accuracy), Supplementary Note 1 (identifying analytical errors and comparing independent attempts through Galaxy histories) and a scope and provenance note.
 - [Supplementary tables](Supplementary_Tables.xlsx): Supplementary Table 1 (computational failure modes on WorkflowBench), Supplementary Table 2 (classification and inspectability of BixBench failures) and the worked-history evidence behind Supplementary Note 1. An `index` sheet gives each sheet's purpose, units and source.
 - The same tables as CSV files and as the three source workbooks they are assembled from.
-- [Supplementary Fig. 1](../../figures/agent_workbench_supplement/figS1_tokens/figS1_tokens.pdf) and [Supplementary Fig. 2](../../figures/agent_workbench_supplement/figS2_token_development/figS2_token_development.pdf) as PDF, SVG and PNG, each with a source workbook.
+- [Supplementary Fig. 1](../../figures/agent_workbench_supplement/figS1_tokens/figS1_tokens.pdf) , [Supplementary Fig. 2](../../figures/agent_workbench_supplement/figS2_token_development/figS2_token_development.pdf) and [Supplementary Fig. 3](../../figures/agent_workbench_supplement/figS3_replicates/figS3_replicates.pdf) as PDF, SVG and PNG, each with a source workbook.
 - [Legend](figure_legends.md), [notes as text](supplementary_notes.md), [input fingerprints](inputs.csv) and [build checks](verification.json).
 
 ## Rebuild
@@ -492,13 +576,15 @@ def main():
     with PdfPages(OUT / "supplementary_information.pdf", metadata={"Title": "Supplementary information", "Creator": TOOL, "CreationDate": None, "ModDate": None}) as pdf:
         legend1 = token_figure(tokens, summaries, pooled, source, comp, pdf)
         legend2 = stages_figure(pdf)
+        legend3 = replicate_figure(pdf)
         notes(pdf, causes, header, runs)
         pages = pdf.get_pagecount()
-        assert pages == 5, pages
+        assert pages == 6, pages
     consolidated_tables()
     package_readme()
     (OUT / "figure_legends.md").write_text("# Supplementary Fig. 1 | Token consumption by benchmark and condition\n\n" + legend1
-        + "\n\n# Supplementary Fig. 2 | Interface engineering reduced the token overhead of Galaxy-mediated execution\n\n" + legend2 + "\n", encoding="utf8")
+        + "\n\n# Supplementary Fig. 2 | Interface engineering reduced the token overhead of Galaxy-mediated execution\n\n" + legend2
+        + "\n\n# Supplementary Fig. 3 | Replicate-level accuracy by model and execution condition\n\n" + legend3 + "\n", encoding="utf8")
     INPUTS.update([Path(__file__).resolve(), ROOT / "analysis/benchmark_records.py", ROOT / "analysis/site_data.py",
         ROOT / "analysis/verify_outline_claims.py", ROOT / "figures/agent_workbench/plot_style.py"])
     csv(pd.DataFrame([dict(path=path.relative_to(ROOT).as_posix(),
