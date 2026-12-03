@@ -1,0 +1,6 @@
+path,sha256,hash_policy
+data/site/bixbench/data/results.json,04be039d99e2b825af309b9cbf1d7965fb1da3dc525f45b160d005003668399f,LF-normalized bytes
+data/site/compbiobench/data/paper_results.json,d3fc3b30f16387fcc2b6e56634d97323a2cff2f8f58bb00a5205764742dc7bce,LF-normalized bytes
+data/site/iwc/long-chain/data/results.json,af8b74537066977956c955e8fc238ab756ab8b367b249782b1e763059badaf63,LF-normalized bytes
+figures/circos_plot/make_figure.py,b358119fdb0e9415ea23addc90c5f420506120f61c2bee9ad96cb39e48dc86f8,LF-normalized bytes
+analysis/site_data.py,39a81a63f17dfd7cc7b1a0221af3e4929f57bf106153bb23e2a921ccbb55f02c,LF-normalized bytes

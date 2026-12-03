@@ -1,0 +1,79 @@
+{
+  "run_counts": {
+    "BixBench": 1200,
+    "CompBioBench": 2400,
+    "IWC-WorkflowBench": 180
+  },
+  "plotted_dots": 5166,
+  "maximum_checkpoints": 12,
+  "yellow_dots": 16,
+  "current_cohorts_only": true,
+  "loader_reconciliation": true,
+  "column_summary_counts": {
+    "tie": 102,
+    "galaxy_more": 66,
+    "direct_more": 66,
+    "neither": 3
+  },
+  "workflow_summary_checkpoints": 87,
+  "unevaluated_white_dots": 522,
+  "artwork": [
+    {
+      "figure": "circos_galaxy",
+      "width_mm": 400,
+      "height_mm": 420,
+      "png_dpi": 450,
+      "embedded_fonts": true,
+      "editable_svg_text": true
+    },
+    {
+      "figure": "circos_direct_code",
+      "width_mm": 400,
+      "height_mm": 420,
+      "png_dpi": 450,
+      "embedded_fonts": true,
+      "editable_svg_text": true
+    },
+    {
+      "figure": "circos_comparison",
+      "width_mm": 800,
+      "height_mm": 420,
+      "png_dpi": 300,
+      "embedded_fonts": true,
+      "editable_svg_text": true
+    },
+    {
+      "figure": "circos_single",
+      "width_mm": 400,
+      "height_mm": 420,
+      "png_dpi": 450,
+      "embedded_fonts": true,
+      "editable_svg_text": true
+    },
+    {
+      "figure": "circos_single_publication",
+      "width_mm": 180,
+      "height_mm": 190,
+      "png_dpi": 450,
+      "embedded_fonts": true,
+      "editable_svg_text": true,
+      "minimum_font_pt": 5.0,
+      "maximum_font_pt": 7.000000476837158,
+      "text_collisions": [],
+      "text_spans_checked": 184,
+      "rotated_text_checked": true,
+      "central_legend_inside_ring": true,
+      "minimum_marker_spacing_pt": 1.5282854997063282,
+      "task_font_pt": 6
+    }
+  ],
+  "font": "Arial",
+  "tool": "Cortex Code",
+  "model": "openai-gpt-6-astra",
+  "limitations": [
+    "CompBioBench uses diagnostic matches, not official item grades",
+    "Yellow does not establish a crash or failure cause",
+    "Labels are shortened; task_key.csv contains full questions",
+    "Dense overview is not a 180-mm manuscript figure"
+  ]
+}
