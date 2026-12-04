@@ -1,16 +1,16 @@
 benchmark,condition,outcome,dots
-BixBench,Direct code,correct,530
-BixBench,Direct code,incorrect,70
+BixBench,Custom code,correct,530
+BixBench,Custom code,incorrect,70
 BixBench,Galaxy,correct,537
 BixBench,Galaxy,incorrect,60
 BixBench,Galaxy,unavailable_output,3
-CompBioBench,Direct code,correct,1059
-CompBioBench,Direct code,incorrect,141
+CompBioBench,Custom code,correct,1059
+CompBioBench,Custom code,incorrect,141
 CompBioBench,Galaxy,correct,1039
 CompBioBench,Galaxy,incorrect,161
-IWC-WorkflowBench,Direct code,correct,463
-IWC-WorkflowBench,Direct code,incorrect,319
-IWC-WorkflowBench,Direct code,unavailable_output,1
+IWC-WorkflowBench,Custom code,correct,463
+IWC-WorkflowBench,Custom code,incorrect,319
+IWC-WorkflowBench,Custom code,unavailable_output,1
 IWC-WorkflowBench,Galaxy,correct,530
 IWC-WorkflowBench,Galaxy,incorrect,241
 IWC-WorkflowBench,Galaxy,unavailable_output,12

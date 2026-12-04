@@ -70,7 +70,7 @@
       "minimum_marker_spacing_pt": 2.061495674051117,
       "task_font_pt": 6,
       "conditions": [
-        "Direct code"
+        "Custom code"
       ],
       "result_dots": 2583
     },
@@ -91,7 +91,7 @@
       "task_font_pt": 6,
       "conditions": [
         "Galaxy",
-        "Direct code"
+        "Custom code"
       ],
       "result_dots": 5166
     }

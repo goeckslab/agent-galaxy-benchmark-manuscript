@@ -31,8 +31,9 @@ ROOT = OUT.parents[1]
 sys.path.insert(0, str(ROOT / "analysis"))
 import site_data as sd
 
-MODELS = sd.MODELS
-CONDITIONS = ["Galaxy", "Direct code"]
+MODELS = ["GPT-5.6 Sol", "GPT-5.6 Luna", "DeepSeek V4 Pro", "GPT-5.5"]
+assert sorted(MODELS) == sorted(sd.MODELS)
+CONDITIONS = ["Galaxy", "Custom code"]
 BENCHMARKS = ["BixBench", "CompBioBench", "IWC-WorkflowBench"]
 WORKFLOW_LABELS = {
     "task-01": "genome-assembly", "task-02": "ATAC-seq", "task-03": "16S-amplicon",
@@ -52,7 +53,7 @@ SEPARATOR = "#AAAAAA"
 COLORS = {"correct": "#4DEA7B", "incorrect": "#FF6868", "unavailable_output": "#FFE34D", "unknown": "#BDBDBD"}
 SUMMARY_STYLES = {
     "galaxy_more": ("#00DFFF", "Galaxy: more green dots"),
-    "direct_more": ("#FF55DD", "Direct code: more green dots"),
+    "direct_more": ("#FF55DD", "Custom code: more green dots"),
     "tie": ("#555555", "Equal green dots (>0)"),
     "neither": ("#000000", "Neither has green dots"),
 }
@@ -84,7 +85,7 @@ def load(path):
 
 
 def condition_label(name):
-    return "Galaxy" if name == sd.GALAXY else "Direct code"
+    return "Galaxy" if name == sd.GALAXY else "Custom code"
 
 
 def missing_artifact_evidence(value):
@@ -216,7 +217,7 @@ def geometry(data, tasks):
 
 
 def combined_radius(model, condition, replicate):
-    """Outside inward per model: Galaxy 1-3, then Direct code 1-3."""
+    """Outside inward per model: Galaxy 1-3, then Custom code 1-3."""
     track = (0 if condition == "Galaxy" else 3) + replicate - 1
     return .965 - MODELS.index(model) * COMBINED_MODEL_PITCH - track * COMBINED_RUN_PITCH
 
@@ -231,7 +232,7 @@ def unevaluated_positions(data):
     positions = data[data.benchmark.eq(BENCHMARKS[2]) & data.model.eq("GPT-5.6 Sol")][
         ["benchmark", "task", "condition", "replicate", "checkpoint", "checkpoint_name", "angle_degrees"]].copy()
     positions["model"] = "GPT-5.5"
-    positions["radius"] = .965 - (positions.replicate - 1) * .028
+    positions["radius"] = .965 - MODELS.index("GPT-5.5") * .12 - (positions.replicate - 1) * .028
     positions["combined_radius"] = [combined_radius("GPT-5.5", condition, replicate)
                                     for condition, replicate in zip(positions.condition, positions.replicate)]
     positions["outcome"] = "not_evaluated"
@@ -265,14 +266,14 @@ def task_comparison(data, tasks):
     green = counts.green.unstack("condition")
     evaluated = counts.evaluated.unstack("condition")
     assert green.notna().all().all()
-    assert evaluated.Galaxy.eq(evaluated["Direct code"]).all()
+    assert evaluated.Galaxy.eq(evaluated["Custom code"]).all()
     positions = data[unit + ["angle_degrees"]].drop_duplicates()
     assert not positions.duplicated(unit).any()
     summary = positions.merge(
-        green.rename(columns={"Galaxy": "galaxy_green", "Direct code": "direct_green"}).reset_index(),
+        green.rename(columns={"Galaxy": "galaxy_green", "Custom code": "direct_green"}).reset_index(),
         on=unit, validate="one_to_one").merge(tasks[["benchmark", "task", "display_label"]],
                                              on=["benchmark", "task"], validate="many_to_one")
-    summary = summary.merge(evaluated.rename(columns={"Galaxy": "galaxy_evaluated", "Direct code": "direct_evaluated"}).reset_index(),
+    summary = summary.merge(evaluated.rename(columns={"Galaxy": "galaxy_evaluated", "Custom code": "direct_evaluated"}).reset_index(),
                             on=unit, validate="one_to_one")
     summary["category"] = [comparison_category(galaxy, direct)
                            for galaxy, direct in zip(summary.galaxy_green, summary.direct_green)]
@@ -305,12 +306,12 @@ def central_legend(ax, publication, condition=None):
     if condition is None:
         handles.append(Patch(facecolor=GALAXY_BACKGROUND, label="Galaxy tracks"))
     summary = summary_handles(3 if publication else 5) if condition is None else []
-    for handle, label in zip(summary, ["Galaxy: more green", "Direct code: more green", "Equal green (>0)", "Neither has green"]):
+    for handle, label in zip(summary, ["Galaxy: more green", "Custom code: more green", "Equal green (>0)", "Neither has green"]):
         handle.set_label(label)
     legend = ax.legend(handles=handles + summary, loc="center", bbox_to_anchor=(0, .015),
                        bbox_transform=ax.transData, frameon=False, ncol=1, fontsize=size,
                        handlelength=1, handletextpad=.6, labelspacing=.45, borderpad=0,
-                       title=("Galaxy 1-3, then Direct code 1-3\nInner row: Overall count" if condition is None else
+                       title=("Galaxy 1-3, then Custom code 1-3\nInner row: Overall count" if condition is None else
                               f"{condition}\nOutside to inside: runs 1-3"),
                        title_fontsize=size)
     legend.set_gid("central-legend")
@@ -384,7 +385,7 @@ def draw(ax, data, tasks, sectors, condition=None, publication=False, task_font=
         if combined:
             outer = combined_radius(model, "Galaxy", 1)
             ax.text(*xy(-24, outer - .045), model, fontsize=8, ha="center", va="center", weight="bold")
-            for track_condition in ["Galaxy", "Direct code"]:
+            for track_condition in ["Galaxy", "Custom code"]:
                 ax.text(*xy(-10, combined_radius(model, track_condition, 2)), track_condition,
                         fontsize=6.5, ha="center", va="center",
                         bbox=dict(facecolor=GALAXY_BACKGROUND if track_condition == "Galaxy" else BACKGROUND,
@@ -442,14 +443,14 @@ def verify_data(data, tasks, maximum):
     assert yellow.mapping_reason.str.startswith(("No final answer", "Required file is missing:")).all()
     assert not data.outcome.eq("unknown").any(), "Review newly introduced statuses before publishing"
     pivot = data.pivot(index=["benchmark", "task", "model", "replicate", "checkpoint"], columns="condition", values="angle_degrees")
-    assert pivot.notna().all().all() and np.allclose(pivot.Galaxy, pivot["Direct code"])
+    assert pivot.notna().all().all() and np.allclose(pivot.Galaxy, pivot["Custom code"])
     radial = data.pivot(index=["benchmark", "task", "model", "replicate", "checkpoint"],
                         columns="condition", values="combined_radius")
-    assert np.allclose(radial.Galaxy - radial["Direct code"], 3 * COMBINED_RUN_PITCH)
+    assert np.allclose(radial.Galaxy - radial["Custom code"], 3 * COMBINED_RUN_PITCH)
     for model_index, model in enumerate(MODELS):
-        assert combined_radius(model, "Galaxy", 3) > combined_radius(model, "Direct code", 1)
+        assert combined_radius(model, "Galaxy", 3) > combined_radius(model, "Custom code", 1)
         if model_index < len(MODELS) - 1:
-            assert combined_radius(model, "Direct code", 3) > combined_radius(MODELS[model_index + 1], "Galaxy", 1)
+            assert combined_radius(model, "Custom code", 3) > combined_radius(MODELS[model_index + 1], "Galaxy", 1)
     # Independent reconciliation against the existing read-only loaders.
     for benchmark, reference in [("BixBench", sd.bixbench_runs()), ("CompBioBench", sd.compbiobench_item_runs())]:
         reference = reference[reference.model.isin(MODELS)].copy()
@@ -620,7 +621,7 @@ def main():
                                                       ("unavailable_output", "Absent answer / required file (cause not inferred)")]]
     handles.append(Line2D([], [], marker="o", linestyle="none", markerfacecolor="white",
                           markeredgecolor="black", markeredgewidth=.6, markersize=5, label="Model not evaluated"))
-    for conditions, stem, dimensions, dpi in [(["Direct code", "Galaxy"], "circos_comparison", COMPARISON_MM, 300),
+    for conditions, stem, dimensions, dpi in [(["Custom code", "Galaxy"], "circos_comparison", COMPARISON_MM, 300),
             ([None], "circos_single", SINGLE_MM, 450)]:
         width, height = dimensions
         fig = plt.figure(figsize=(width / MM, height / MM))
@@ -635,7 +636,7 @@ def main():
         if conditions != [None]:
             fig.legend(handles=figure_handles, loc="lower center", bbox_to_anchor=(.5, .015), ncol=2, frameon=False, fontsize=9)
         artwork.append(export(fig, stem, width, height, dpi))
-    for condition, stem in [("Galaxy", "circos_galaxy"), ("Direct code", "circos_direct_code"),
+    for condition, stem in [("Galaxy", "circos_galaxy"), ("Custom code", "circos_direct_code"),
                             (None, "circos_single_publication")]:
         publication, typography = publication_figure(data, tasks, sectors, condition=condition)
         artwork.append(export(publication, stem, *PUBLICATION_MM, 450) | typography)

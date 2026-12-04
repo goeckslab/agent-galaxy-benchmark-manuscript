@@ -8,7 +8,7 @@ The builder reads frozen exports only; it does not change source data or existin
 - `circos_single_publication`: final-size 180 x 190 mm version (PDF, editable SVG, 450-dpi PNG), with staggered radial task labels and 5-7 pt typography. Use this version without further reduction for publication review.
 - `circos_single`: both conditions in one enlarged circle, PDF, SVG and 450-dpi PNG (400 x 420 mm). This is the latest layout.
 - `circos_galaxy` and `circos_direct_code`: matching publication-format circles, each in PDF, SVG and 450-dpi PNG (180 x 190 mm), using the same typography, staggered task labels and central legend layout as `circos_single_publication`.
-- `circos_comparison`: Direct code on the left and Galaxy on the right, PDF, SVG and 300-dpi PNG (800 x 420 mm).
+- `circos_comparison`: Custom code on the left and Galaxy on the right, PDF, SVG and 300-dpi PNG (800 x 420 mm).
 - `source_data.csv` / `source_data.xlsx`: every plotted dot, original grade, outcome mapping, coordinates, source path and evaluation unit.
 - `task_key.csv`: full original questions/titles, core-name display labels and task positions.
 - `compbiobench_id_key.csv`: local plot IDs `C001`-`C100` mapped to original CompBioBench IDs and questions (also included in the workbook).
@@ -41,7 +41,7 @@ Task labels run radially, perpendicular to the circle's tangent.
 Labels use original BixBench task IDs, local CompBioBench plot IDs `C001`-`C100`, and short WorkflowBench names such as `single-cell`.
 The CompBioBench export has no shorter official ID field. The local aliases follow its frozen task order, are not official benchmark IDs, and do not change the task IDs used for scoring or data joins.
 Benchmark labels sit outside the circle, beyond the radial task IDs.
-In `circos_single`, each model has six radial tracks, outside to inside: Galaxy runs 1-3, then Direct code runs 1-3.
+In `circos_single`, each model has six radial tracks, outside to inside: Galaxy runs 1-3, then Custom code runs 1-3.
 Dark-gray bands mark Galaxy tracks; light-gray arcs separate model blocks.
 The individual-circle and side-by-side alternatives retain three radial tracks per model: run 1 outside, run 3 inside.
 Source tables include `radius` for the individual circles and `combined_radius` for the single-circle layout.
@@ -64,7 +64,7 @@ BixBench and CompBioBench have one column per task; WorkflowBench has one column
 The denominators match between conditions for each column. Unevaluated white placeholders and unused slots are excluded.
 
 - Cyan (`#00DFFF`): Galaxy has more green dots.
-- Magenta (`#FF55DD`): Direct code has more green dots.
+- Magenta (`#FF55DD`): Custom code has more green dots.
 - Dark gray (`#555555`): equal nonzero green-dot totals.
 - Black (`#000000`): neither condition has any green dots (takes precedence over a tie).
 
