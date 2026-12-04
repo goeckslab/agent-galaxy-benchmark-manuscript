@@ -19,22 +19,6 @@
   "unevaluated_white_dots": 522,
   "artwork": [
     {
-      "figure": "circos_galaxy",
-      "width_mm": 400,
-      "height_mm": 420,
-      "png_dpi": 450,
-      "embedded_fonts": true,
-      "editable_svg_text": true
-    },
-    {
-      "figure": "circos_direct_code",
-      "width_mm": 400,
-      "height_mm": 420,
-      "png_dpi": 450,
-      "embedded_fonts": true,
-      "editable_svg_text": true
-    },
-    {
       "figure": "circos_comparison",
       "width_mm": 800,
       "height_mm": 420,
@@ -51,6 +35,46 @@
       "editable_svg_text": true
     },
     {
+      "figure": "circos_galaxy",
+      "width_mm": 180,
+      "height_mm": 190,
+      "png_dpi": 450,
+      "embedded_fonts": true,
+      "editable_svg_text": true,
+      "minimum_font_pt": 5.0,
+      "maximum_font_pt": 7.000000476837158,
+      "text_collisions": [],
+      "text_spans_checked": 178,
+      "rotated_text_checked": true,
+      "central_legend_inside_ring": true,
+      "minimum_marker_spacing_pt": 2.061495674051117,
+      "task_font_pt": 6,
+      "conditions": [
+        "Galaxy"
+      ],
+      "result_dots": 2583
+    },
+    {
+      "figure": "circos_direct_code",
+      "width_mm": 180,
+      "height_mm": 190,
+      "png_dpi": 450,
+      "embedded_fonts": true,
+      "editable_svg_text": true,
+      "minimum_font_pt": 5.0,
+      "maximum_font_pt": 7.000000476837158,
+      "text_collisions": [],
+      "text_spans_checked": 178,
+      "rotated_text_checked": true,
+      "central_legend_inside_ring": true,
+      "minimum_marker_spacing_pt": 2.061495674051117,
+      "task_font_pt": 6,
+      "conditions": [
+        "Direct code"
+      ],
+      "result_dots": 2583
+    },
+    {
       "figure": "circos_single_publication",
       "width_mm": 180,
       "height_mm": 190,
@@ -64,7 +88,12 @@
       "rotated_text_checked": true,
       "central_legend_inside_ring": true,
       "minimum_marker_spacing_pt": 1.5282854997063282,
-      "task_font_pt": 6
+      "task_font_pt": 6,
+      "conditions": [
+        "Galaxy",
+        "Direct code"
+      ],
+      "result_dots": 5166
     }
   ],
   "font": "Arial",

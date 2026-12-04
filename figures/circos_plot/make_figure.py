@@ -293,23 +293,25 @@ def summary_handles(size):
             for category, (color, label) in SUMMARY_STYLES.items()]
 
 
-def central_legend(ax, publication):
-    """Compact legend inside the combined circle; retain the grading caveat."""
+def central_legend(ax, publication, condition=None):
+    """Compact central legend with entries appropriate to the displayed conditions."""
     size = 5.5 if publication else 9
     handles = [Line2D([], [], marker="o", linestyle="none", markerfacecolor=COLORS[key],
                       markeredgecolor="none", markersize=3 if publication else 5, label=label)
                for key, label in [("correct", "Correct / match"), ("incorrect", "Incorrect / mismatch"),
                                   ("unavailable_output", "Absent answer / file")]]
-    handles.extend([Line2D([], [], marker="o", linestyle="none", markerfacecolor="white",
-                           markeredgecolor="black", markersize=3 if publication else 5, label="Model not evaluated"),
-                    Patch(facecolor=GALAXY_BACKGROUND, label="Galaxy tracks")])
-    summary = summary_handles(3 if publication else 5)
+    handles.append(Line2D([], [], marker="o", linestyle="none", markerfacecolor="white",
+                           markeredgecolor="black", markersize=3 if publication else 5, label="Model not evaluated"))
+    if condition is None:
+        handles.append(Patch(facecolor=GALAXY_BACKGROUND, label="Galaxy tracks"))
+    summary = summary_handles(3 if publication else 5) if condition is None else []
     for handle, label in zip(summary, ["Galaxy: more green", "Direct code: more green", "Equal green (>0)", "Neither has green"]):
         handle.set_label(label)
     legend = ax.legend(handles=handles + summary, loc="center", bbox_to_anchor=(0, .015),
                        bbox_transform=ax.transData, frameon=False, ncol=1, fontsize=size,
                        handlelength=1, handletextpad=.6, labelspacing=.45, borderpad=0,
-                       title="Galaxy 1-3, then Direct code 1-3\nInner row: count",
+                       title=("Galaxy 1-3, then Direct code 1-3\nInner row: Overall count" if condition is None else
+                              f"{condition}\nOutside to inside: runs 1-3"),
                        title_fontsize=size)
     legend.set_gid("central-legend")
     note = ax.text(0, -.30, "CompBioBench: diagnostic\nmatches, not official grades", ha="center", va="center",
@@ -373,12 +375,14 @@ def draw(ax, data, tasks, sectors, condition=None, publication=False, task_font=
                        c=color, edgecolors=BACKGROUND if outcome == "unavailable_output" else "none",
                        linewidths=.25, zorder=3)
     for model_index, model in enumerate(MODELS):
+        if publication:
+            center = (combined_radius(model, "Galaxy", 1) - .045 if combined else
+                      .965 - model_index * .12 - .028)
+            model_label = model.replace("GPT-5.6 ", "GPT-5.6\n").replace("DeepSeek V4 Pro", "DeepSeek\nV4 Pro")
+            ax.text(*xy(-17, center), model_label, fontsize=6, ha="center", va="center", weight="bold", linespacing=1.5)
+            continue
         if combined:
             outer = combined_radius(model, "Galaxy", 1)
-            if publication:
-                model_label = model.replace("GPT-5.6 ", "GPT-5.6\n").replace("DeepSeek V4 Pro", "DeepSeek\nV4 Pro")
-                ax.text(*xy(-17, outer - .045), model_label, fontsize=6, ha="center", va="center", weight="bold", linespacing=1.5)
-                continue
             ax.text(*xy(-24, outer - .045), model, fontsize=8, ha="center", va="center", weight="bold")
             for track_condition in ["Galaxy", "Direct code"]:
                 ax.text(*xy(-10, combined_radius(model, track_condition, 2)), track_condition,
@@ -401,9 +405,12 @@ def draw(ax, data, tasks, sectors, condition=None, publication=False, task_font=
                    c=comparison.color, s=1.8 if publication else 14,
                    edgecolors=["#CCCCCC" if category in {"tie", "neither"} else "none" for category in comparison.category],
                    linewidths=.1 if publication else .4, zorder=4)
-        ax.text(*xy(-17, SUMMARY_RADIUS), "count", ha="center", va="center",
+        ax.text(*xy(-17, SUMMARY_RADIUS), "Overall count", ha="center", va="center",
                 fontsize=5.5 if publication else 8, weight="bold")
         central_legend(ax, publication)
+        return selected
+    if publication:
+        central_legend(ax, publication, condition)
         return selected
     ax.text(0, .18, condition, ha="center", fontsize=18, weight="bold")
     ax.text(0, .07, "Three independent attempts per model", ha="center", fontsize=9)
@@ -498,18 +505,26 @@ def publication_text_check(fig):
                 text_spans_checked=len(polygons), rotated_text_checked=True)
 
 
-def publication_figure(data, tasks, sectors):
+def publication_figure(data, tasks, sectors, condition=None):
     """Choose the largest collision-free task font within the Nature 5-7 pt range."""
     width, height = PUBLICATION_MM
     for size in [7, 6.75, 6.5, 6.25, 6, 5.75, 5.5, 5.25, 5]:
         fig = plt.figure(figsize=(width / MM, height / MM))
         ax = fig.add_axes([.005, .01, .99, .98])
-        draw(ax, data, tasks, sectors, publication=True, task_font=size)
+        selected = draw(ax, data, tasks, sectors, condition=condition, publication=True, task_font=size)
+        expected_count = len(data) if condition is None else int(data.condition.eq(condition).sum())
+        assert len(selected) == expected_count
         proof = publication_text_check(fig)
         if not proof["text_collisions"]:
             fig.canvas.draw()
-            points = pd.concat([data, unevaluated_positions(data), task_comparison(data, tasks)], ignore_index=True)
-            coordinates = np.column_stack(xy(points.angle_degrees, points.combined_radius))
+            placeholders = unevaluated_positions(data)
+            if condition is None:
+                points = pd.concat([selected, placeholders, task_comparison(data, tasks)], ignore_index=True)
+                radius_column, hole_radius = "combined_radius", SUMMARY_RADIUS
+            else:
+                points = pd.concat([selected, placeholders[placeholders.condition.eq(condition)]], ignore_index=True)
+                radius_column, hole_radius = "radius", .54
+            coordinates = np.column_stack(xy(points.angle_degrees, points[radius_column]))
             physical_points = ax.transData.transform(coordinates) * 72 / fig.dpi
             # Check circular marker envelopes in physical points, including the widest outline.
             minimum_distance = float("inf")
@@ -523,10 +538,12 @@ def publication_figure(data, tasks, sectors):
             for artist in [ax.get_legend(), *[text for text in ax.texts if text.get_gid() == "central-caveat"]]:
                 corners = artist.get_window_extent(renderer).get_points()
                 corners = np.array([[x, y] for x in corners[:, 0] for y in corners[:, 1]])
-                assert (np.linalg.norm(ax.transData.inverted().transform(corners), axis=1) < SUMMARY_RADIUS - .015).all(), "Central legend overlaps summary ring"
+                assert (np.linalg.norm(ax.transData.inverted().transform(corners), axis=1) < hole_radius - .015).all(), "Central legend overlaps data ring"
             proof["central_legend_inside_ring"] = True
             proof["minimum_marker_spacing_pt"] = minimum_distance
             proof["task_font_pt"] = size
+            proof["conditions"] = CONDITIONS if condition is None else [condition]
+            proof["result_dots"] = len(selected)
             return fig, proof
         print(f"Publication task font {size}: {len(proof['text_collisions'])} text collisions; first: {proof['text_collisions'][:3]}")
         plt.close(fig)
@@ -603,8 +620,7 @@ def main():
                                                       ("unavailable_output", "Absent answer / required file (cause not inferred)")]]
     handles.append(Line2D([], [], marker="o", linestyle="none", markerfacecolor="white",
                           markeredgecolor="black", markeredgewidth=.6, markersize=5, label="Model not evaluated"))
-    for conditions, stem, dimensions, dpi in [(["Galaxy"], "circos_galaxy", SINGLE_MM, 450),
-            (["Direct code"], "circos_direct_code", SINGLE_MM, 450), (["Direct code", "Galaxy"], "circos_comparison", COMPARISON_MM, 300),
+    for conditions, stem, dimensions, dpi in [(["Direct code", "Galaxy"], "circos_comparison", COMPARISON_MM, 300),
             ([None], "circos_single", SINGLE_MM, 450)]:
         width, height = dimensions
         fig = plt.figure(figsize=(width / MM, height / MM))
@@ -619,8 +635,10 @@ def main():
         if conditions != [None]:
             fig.legend(handles=figure_handles, loc="lower center", bbox_to_anchor=(.5, .015), ncol=2, frameon=False, fontsize=9)
         artwork.append(export(fig, stem, width, height, dpi))
-    publication, typography = publication_figure(data, tasks, sectors)
-    artwork.append(export(publication, "circos_single_publication", *PUBLICATION_MM, 450) | typography)
+    for condition, stem in [("Galaxy", "circos_galaxy"), ("Direct code", "circos_direct_code"),
+                            (None, "circos_single_publication")]:
+        publication, typography = publication_figure(data, tasks, sectors, condition=condition)
+        artwork.append(export(publication, stem, *PUBLICATION_MM, 450) | typography)
     checks.update(artwork=artwork, font=FONT, tool="Cortex Code", model="openai-gpt-6-astra",
                   limitations=["CompBioBench uses diagnostic matches, not official item grades", "Yellow does not establish a crash or failure cause",
                                "Labels are shortened; task_key.csv contains full questions", "Dense overview is not a 180-mm manuscript figure"])

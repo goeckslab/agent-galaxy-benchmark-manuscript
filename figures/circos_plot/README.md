@@ -7,7 +7,7 @@ The builder reads frozen exports only; it does not change source data or existin
 
 - `circos_single_publication`: final-size 180 x 190 mm version (PDF, editable SVG, 450-dpi PNG), with staggered radial task labels and 5-7 pt typography. Use this version without further reduction for publication review.
 - `circos_single`: both conditions in one enlarged circle, PDF, SVG and 450-dpi PNG (400 x 420 mm). This is the latest layout.
-- `circos_galaxy` and `circos_direct_code`: matching circles, each in PDF, SVG and 450-dpi PNG (400 x 420 mm).
+- `circos_galaxy` and `circos_direct_code`: matching publication-format circles, each in PDF, SVG and 450-dpi PNG (180 x 190 mm), using the same typography, staggered task labels and central legend layout as `circos_single_publication`.
 - `circos_comparison`: Direct code on the left and Galaxy on the right, PDF, SVG and 300-dpi PNG (800 x 420 mm).
 - `source_data.csv` / `source_data.xlsx`: every plotted dot, original grade, outcome mapping, coordinates, source path and evaluation unit.
 - `task_key.csv`: full original questions/titles, core-name display labels and task positions.
@@ -18,7 +18,7 @@ The builder reads frozen exports only; it does not change source data or existin
 - `outcome_counts.csv`, `inputs.csv`, `verification.json`: outcome counts, source fingerprints and automated checks.
 - `task_comparison.csv` (also in the workbook): green-dot totals for each condition and the innermost column-summary category, with checkpoint identity for WorkflowBench.
 
-The original exports remain large, zoomable overview figures; only `circos_single_publication` is built at 180-mm width.
+`circos_single` and `circos_comparison` remain large, zoomable overviews; `circos_single_publication`, `circos_galaxy` and `circos_direct_code` are built at 180-mm width.
 Use PDF or SVG to read the task labels at full size.
 
 ## Publication typography
@@ -26,7 +26,8 @@ Use PDF or SVG to read the task labels at full size.
 The [Nature figure specifications](https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/) require editable Arial/Helvetica-style text at 5-7 pt at final size (8 pt for panel letters).
 The publication builder tries task-label sizes from 7 down to 5 pt in 0.25-pt increments and selects the largest collision-free candidate for this layout.
 Model labels use 6 pt, benchmark headings 7 pt, the central legend 5.5 pt, and the diagnostic-grading note 5 pt.
-The combined-circle legend fits inside the central hole, allowing a larger circle without changing the page dimensions. Its bounds are checked against the innermost summary row.
+Publication-format legends fit inside the central hole. Their bounds are checked against the innermost data or summary row.
+Individual-condition legends show only their own outcome categories; the cross-condition Overall count ring remains in the combined circles only.
 Dense task IDs alternate between two radial tiers with fine leader lines; redundant track numbers are replaced by a central outside-to-inside explanation.
 The publication-specific checks test rotated PDF text rectangles, page bounds, the 5-7 pt range, and physical dot spacing. Actual sizes are recorded in `verification.json`.
 This verifies typography and export properties, not journal acceptance. The Nature Methods-specific formatting page was blocked by a browser challenge during this revision; the 180-mm width follows the project's stricter target. The retained red/green encoding still requires accessibility review.

@@ -18187,7 +18187,7 @@ z
     <text style="fill: #ffffff; font: 5.5px 'Arial'; text-anchor: end" x="559.427116" y="381.867745" transform="rotate(-0 559.427116 381.867745)">3</text>
    </g>
    <g id="text_200">
-    <text style="fill: #ffffff; font: 700 8px 'Arial'; text-anchor: middle" x="510.71089" y="413.467749" transform="rotate(-0 510.71089 413.467749)">count</text>
+    <text style="fill: #ffffff; font: 700 8px 'Arial'; text-anchor: middle" x="510.71089" y="413.467749" transform="rotate(-0 510.71089 413.467749)">Overall count</text>
    </g>
    <g id="central-caveat">
     <text style="fill: #d0d0d0; font: 7px 'Arial'" transform="translate(524.907259 734.515437)">CompBioBench: diagnostic</text>
@@ -18922,7 +18922,7 @@ z
    <g id="central-legend">
     <g id="text_201">
      <text style="fill: #ffffff; font: 9px 'Arial'" transform="translate(502.151634 530.066414)">Galaxy 1-3, then Direct code 1-3</text>
-     <text style="fill: #ffffff; font: 9px 'Arial'" transform="translate(502.151634 539.69107)">Inner row: count</text>
+     <text style="fill: #ffffff; font: 9px 'Arial'" transform="translate(502.151634 539.69107)">Inner row: Overall count</text>
     </g>
     <g id="line2d_26">
      <defs>
