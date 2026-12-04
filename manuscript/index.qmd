@@ -1,5 +1,5 @@
 ---
-title: "Workbench-mediated execution for reproducible AI agent analyses in bioinformatics"
+title: "Enabling trustworthy agent-directed computational biology analyses with Galaxy"
 author:
   - name: Junhao Qiu
     affiliations:

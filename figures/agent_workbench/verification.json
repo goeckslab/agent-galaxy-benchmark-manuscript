@@ -1,0 +1,33 @@
+{
+  "figures": [
+    {
+      "figure": "fig1_performance",
+      "panels": 5,
+      "width_mm": 180,
+      "height_mm": 125,
+      "embedded_fonts": true,
+      "raster_images_in_pdf": 0,
+      "png_dpi": 450,
+      "source_workbook_checked": true
+    },
+    {
+      "figure": "fig2_interface",
+      "panels": 4,
+      "width_mm": 180,
+      "height_mm": 165,
+      "embedded_fonts": true,
+      "raster_images_in_pdf": 0,
+      "png_dpi": 450,
+      "source_workbook_checked": true
+    }
+  ],
+  "bootstrap": {
+    "draws": 200000,
+    "seed": 20261028,
+    "type": "condition-score percentile intervals"
+  },
+  "checked": "cohort, scoring, imaging, audit denominators, repeat weighting, archived stages, PDF bounds/fonts and workbook shapes",
+  "visual_review": "Automated checks do not establish visual quality; inspect output PNGs",
+  "tool": "Cortex Code",
+  "model": "claude-opus-5-5"
+}

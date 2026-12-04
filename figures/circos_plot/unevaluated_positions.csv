@@ -1,0 +1,523 @@
+benchmark,task,condition,replicate,checkpoint,checkpoint_name,angle_degrees,model,radius,combined_radius,outcome
+IWC-WorkflowBench,task-01,Galaxy,1,1,01_read_qc/,187.87037037,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-01,Galaxy,1,2,02_kmer_histogram.tsv,189.062962963,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-01,Galaxy,1,3,03_genome_profile/,190.255555556,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-01,Galaxy,1,4,04_assembly_graphs/,191.448148148,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-01,Galaxy,1,5,05_assemblies/,192.640740741,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-01,Galaxy,1,6,06_assembly_statistics/,193.833333333,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-01,Galaxy,1,7,07_kmer_validation/,195.025925926,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-01,Galaxy,1,8,08_ortholog_validation/,196.218518519,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-01,Galaxy,2,1,01_read_qc/,187.87037037,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-01,Galaxy,2,2,02_kmer_histogram.tsv,189.062962963,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-01,Galaxy,2,3,03_genome_profile/,190.255555556,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-01,Galaxy,2,4,04_assembly_graphs/,191.448148148,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-01,Galaxy,2,5,05_assemblies/,192.640740741,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-01,Galaxy,2,6,06_assembly_statistics/,193.833333333,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-01,Galaxy,2,7,07_kmer_validation/,195.025925926,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-01,Galaxy,2,8,08_ortholog_validation/,196.218518519,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-01,Galaxy,3,1,01_read_qc/,187.87037037,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-01,Galaxy,3,2,02_kmer_histogram.tsv,189.062962963,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-01,Galaxy,3,3,03_genome_profile/,190.255555556,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-01,Galaxy,3,4,04_assembly_graphs/,191.448148148,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-01,Galaxy,3,5,05_assemblies/,192.640740741,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-01,Galaxy,3,6,06_assembly_statistics/,193.833333333,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-01,Galaxy,3,7,07_kmer_validation/,195.025925926,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-01,Galaxy,3,8,08_ortholog_validation/,196.218518519,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-01,Custom code,1,1,01_read_qc/,187.87037037,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-01,Custom code,1,2,02_kmer_histogram.tsv,189.062962963,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-01,Custom code,1,3,03_genome_profile/,190.255555556,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-01,Custom code,1,4,04_assembly_graphs/,191.448148148,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-01,Custom code,1,5,05_assemblies/,192.640740741,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-01,Custom code,1,6,06_assembly_statistics/,193.833333333,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-01,Custom code,1,7,07_kmer_validation/,195.025925926,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-01,Custom code,1,8,08_ortholog_validation/,196.218518519,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-01,Custom code,2,1,01_read_qc/,187.87037037,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-01,Custom code,2,2,02_kmer_histogram.tsv,189.062962963,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-01,Custom code,2,3,03_genome_profile/,190.255555556,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-01,Custom code,2,4,04_assembly_graphs/,191.448148148,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-01,Custom code,2,5,05_assemblies/,192.640740741,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-01,Custom code,2,6,06_assembly_statistics/,193.833333333,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-01,Custom code,2,7,07_kmer_validation/,195.025925926,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-01,Custom code,2,8,08_ortholog_validation/,196.218518519,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-01,Custom code,3,1,01_read_qc/,187.87037037,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-01,Custom code,3,2,02_kmer_histogram.tsv,189.062962963,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-01,Custom code,3,3,03_genome_profile/,190.255555556,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-01,Custom code,3,4,04_assembly_graphs/,191.448148148,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-01,Custom code,3,5,05_assemblies/,192.640740741,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-01,Custom code,3,6,06_assembly_statistics/,193.833333333,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-01,Custom code,3,7,07_kmer_validation/,195.025925926,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-01,Custom code,3,8,08_ortholog_validation/,196.218518519,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-02,Galaxy,1,1,01_read_processing/{sample}/,202.181481481,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-02,Galaxy,1,2,02_alignment_stages/{sample}/,203.374074074,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-02,Galaxy,1,3,03_peaks/{sample}/,204.566666667,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-02,Galaxy,1,4,04_peak_windows/{sample}/,205.759259259,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-02,Galaxy,1,5,05_signal_scaling/{sample}/,206.951851852,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-02,Galaxy,1,6,06_raw_pileup/{sample}.bedgraph,208.144444444,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-02,Galaxy,1,7,07_signal_total/{sample}.bw,209.337037037,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-02,Galaxy,1,8,08_signal_in_union/{sample}.bw,210.52962963,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-02,Galaxy,2,1,01_read_processing/{sample}/,202.181481481,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-02,Galaxy,2,2,02_alignment_stages/{sample}/,203.374074074,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-02,Galaxy,2,3,03_peaks/{sample}/,204.566666667,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-02,Galaxy,2,4,04_peak_windows/{sample}/,205.759259259,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-02,Galaxy,2,5,05_signal_scaling/{sample}/,206.951851852,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-02,Galaxy,2,6,06_raw_pileup/{sample}.bedgraph,208.144444444,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-02,Galaxy,2,7,07_signal_total/{sample}.bw,209.337037037,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-02,Galaxy,2,8,08_signal_in_union/{sample}.bw,210.52962963,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-02,Galaxy,3,1,01_read_processing/{sample}/,202.181481481,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-02,Galaxy,3,2,02_alignment_stages/{sample}/,203.374074074,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-02,Galaxy,3,3,03_peaks/{sample}/,204.566666667,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-02,Galaxy,3,4,04_peak_windows/{sample}/,205.759259259,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-02,Galaxy,3,5,05_signal_scaling/{sample}/,206.951851852,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-02,Galaxy,3,6,06_raw_pileup/{sample}.bedgraph,208.144444444,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-02,Galaxy,3,7,07_signal_total/{sample}.bw,209.337037037,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-02,Galaxy,3,8,08_signal_in_union/{sample}.bw,210.52962963,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-02,Custom code,1,1,01_read_processing/{sample}/,202.181481481,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-02,Custom code,1,2,02_alignment_stages/{sample}/,203.374074074,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-02,Custom code,1,3,03_peaks/{sample}/,204.566666667,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-02,Custom code,1,4,04_peak_windows/{sample}/,205.759259259,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-02,Custom code,1,5,05_signal_scaling/{sample}/,206.951851852,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-02,Custom code,1,6,06_raw_pileup/{sample}.bedgraph,208.144444444,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-02,Custom code,1,7,07_signal_total/{sample}.bw,209.337037037,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-02,Custom code,1,8,08_signal_in_union/{sample}.bw,210.52962963,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-02,Custom code,2,1,01_read_processing/{sample}/,202.181481481,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-02,Custom code,2,2,02_alignment_stages/{sample}/,203.374074074,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-02,Custom code,2,3,03_peaks/{sample}/,204.566666667,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-02,Custom code,2,4,04_peak_windows/{sample}/,205.759259259,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-02,Custom code,2,5,05_signal_scaling/{sample}/,206.951851852,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-02,Custom code,2,6,06_raw_pileup/{sample}.bedgraph,208.144444444,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-02,Custom code,2,7,07_signal_total/{sample}.bw,209.337037037,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-02,Custom code,2,8,08_signal_in_union/{sample}.bw,210.52962963,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-02,Custom code,3,1,01_read_processing/{sample}/,202.181481481,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-02,Custom code,3,2,02_alignment_stages/{sample}/,203.374074074,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-02,Custom code,3,3,03_peaks/{sample}/,204.566666667,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-02,Custom code,3,4,04_peak_windows/{sample}/,205.759259259,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-02,Custom code,3,5,05_signal_scaling/{sample}/,206.951851852,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-02,Custom code,3,6,06_raw_pileup/{sample}.bedgraph,208.144444444,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-02,Custom code,3,7,07_signal_total/{sample}.bw,209.337037037,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-02,Custom code,3,8,08_signal_in_union/{sample}.bw,210.52962963,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-03,Galaxy,1,1,02_filtered_reads/{sample}/,216.492592593,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-03,Galaxy,1,2,03_error_models/{sample}/,217.685185185,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-03,Galaxy,1,3,04_denoising/{sample}/,218.877777778,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-03,Galaxy,1,4,05_pair_merges/{sample}/,220.07037037,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-03,Galaxy,1,5,06_asv_counts_unfiltered/,221.262962963,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-03,Galaxy,1,6,07_asv_counts_nonchimeric/,222.455555556,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-03,Galaxy,1,7,08_taxonomy/,223.648148148,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-03,Galaxy,1,8,09_read_tracking/,224.840740741,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-03,Galaxy,2,1,02_filtered_reads/{sample}/,216.492592593,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-03,Galaxy,2,2,03_error_models/{sample}/,217.685185185,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-03,Galaxy,2,3,04_denoising/{sample}/,218.877777778,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-03,Galaxy,2,4,05_pair_merges/{sample}/,220.07037037,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-03,Galaxy,2,5,06_asv_counts_unfiltered/,221.262962963,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-03,Galaxy,2,6,07_asv_counts_nonchimeric/,222.455555556,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-03,Galaxy,2,7,08_taxonomy/,223.648148148,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-03,Galaxy,2,8,09_read_tracking/,224.840740741,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-03,Galaxy,3,1,02_filtered_reads/{sample}/,216.492592593,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-03,Galaxy,3,2,03_error_models/{sample}/,217.685185185,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-03,Galaxy,3,3,04_denoising/{sample}/,218.877777778,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-03,Galaxy,3,4,05_pair_merges/{sample}/,220.07037037,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-03,Galaxy,3,5,06_asv_counts_unfiltered/,221.262962963,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-03,Galaxy,3,6,07_asv_counts_nonchimeric/,222.455555556,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-03,Galaxy,3,7,08_taxonomy/,223.648148148,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-03,Galaxy,3,8,09_read_tracking/,224.840740741,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-03,Custom code,1,1,02_filtered_reads/{sample}/,216.492592593,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-03,Custom code,1,2,03_error_models/{sample}/,217.685185185,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-03,Custom code,1,3,04_denoising/{sample}/,218.877777778,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-03,Custom code,1,4,05_pair_merges/{sample}/,220.07037037,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-03,Custom code,1,5,06_asv_counts_unfiltered/,221.262962963,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-03,Custom code,1,6,07_asv_counts_nonchimeric/,222.455555556,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-03,Custom code,1,7,08_taxonomy/,223.648148148,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-03,Custom code,1,8,09_read_tracking/,224.840740741,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-03,Custom code,2,1,02_filtered_reads/{sample}/,216.492592593,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-03,Custom code,2,2,03_error_models/{sample}/,217.685185185,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-03,Custom code,2,3,04_denoising/{sample}/,218.877777778,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-03,Custom code,2,4,05_pair_merges/{sample}/,220.07037037,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-03,Custom code,2,5,06_asv_counts_unfiltered/,221.262962963,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-03,Custom code,2,6,07_asv_counts_nonchimeric/,222.455555556,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-03,Custom code,2,7,08_taxonomy/,223.648148148,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-03,Custom code,2,8,09_read_tracking/,224.840740741,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-03,Custom code,3,1,02_filtered_reads/{sample}/,216.492592593,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-03,Custom code,3,2,03_error_models/{sample}/,217.685185185,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-03,Custom code,3,3,04_denoising/{sample}/,218.877777778,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-03,Custom code,3,4,05_pair_merges/{sample}/,220.07037037,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-03,Custom code,3,5,06_asv_counts_unfiltered/,221.262962963,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-03,Custom code,3,6,07_asv_counts_nonchimeric/,222.455555556,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-03,Custom code,3,7,08_taxonomy/,223.648148148,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-03,Custom code,3,8,09_read_tracking/,224.840740741,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,1,1,01_alignments/{sample}/,229.611111111,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,1,2,02_gene_counts/{sample}/,230.803703704,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,1,3,03_fixed_gene_domain/,231.996296296,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,1,4,04_differential_expression/{fit}/,233.188888889,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,1,5,05_normalization/{fit}/,234.381481481,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,1,6,06_go_full/{direction}/,235.574074074,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,1,7,07_go_robustness/{fit}/{direction}/,236.766666667,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,1,8,08_library_assemblies/{sample}.gtf,237.959259259,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,1,9,09_common_assembly.gtf,239.151851852,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,1,10,10_splice_junctions/{sample}/,240.344444444,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,2,1,01_alignments/{sample}/,229.611111111,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,2,2,02_gene_counts/{sample}/,230.803703704,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,2,3,03_fixed_gene_domain/,231.996296296,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,2,4,04_differential_expression/{fit}/,233.188888889,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,2,5,05_normalization/{fit}/,234.381481481,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,2,6,06_go_full/{direction}/,235.574074074,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,2,7,07_go_robustness/{fit}/{direction}/,236.766666667,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,2,8,08_library_assemblies/{sample}.gtf,237.959259259,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,2,9,09_common_assembly.gtf,239.151851852,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,2,10,10_splice_junctions/{sample}/,240.344444444,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,3,1,01_alignments/{sample}/,229.611111111,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,3,2,02_gene_counts/{sample}/,230.803703704,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,3,3,03_fixed_gene_domain/,231.996296296,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,3,4,04_differential_expression/{fit}/,233.188888889,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,3,5,05_normalization/{fit}/,234.381481481,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,3,6,06_go_full/{direction}/,235.574074074,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,3,7,07_go_robustness/{fit}/{direction}/,236.766666667,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,3,8,08_library_assemblies/{sample}.gtf,237.959259259,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,3,9,09_common_assembly.gtf,239.151851852,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-04,Galaxy,3,10,10_splice_junctions/{sample}/,240.344444444,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,1,1,01_alignments/{sample}/,229.611111111,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,1,2,02_gene_counts/{sample}/,230.803703704,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,1,3,03_fixed_gene_domain/,231.996296296,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,1,4,04_differential_expression/{fit}/,233.188888889,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,1,5,05_normalization/{fit}/,234.381481481,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,1,6,06_go_full/{direction}/,235.574074074,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,1,7,07_go_robustness/{fit}/{direction}/,236.766666667,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,1,8,08_library_assemblies/{sample}.gtf,237.959259259,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,1,9,09_common_assembly.gtf,239.151851852,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,1,10,10_splice_junctions/{sample}/,240.344444444,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,2,1,01_alignments/{sample}/,229.611111111,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,2,2,02_gene_counts/{sample}/,230.803703704,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,2,3,03_fixed_gene_domain/,231.996296296,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,2,4,04_differential_expression/{fit}/,233.188888889,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,2,5,05_normalization/{fit}/,234.381481481,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,2,6,06_go_full/{direction}/,235.574074074,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,2,7,07_go_robustness/{fit}/{direction}/,236.766666667,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,2,8,08_library_assemblies/{sample}.gtf,237.959259259,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,2,9,09_common_assembly.gtf,239.151851852,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,2,10,10_splice_junctions/{sample}/,240.344444444,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,3,1,01_alignments/{sample}/,229.611111111,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,3,2,02_gene_counts/{sample}/,230.803703704,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,3,3,03_fixed_gene_domain/,231.996296296,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,3,4,04_differential_expression/{fit}/,233.188888889,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,3,5,05_normalization/{fit}/,234.381481481,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,3,6,06_go_full/{direction}/,235.574074074,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,3,7,07_go_robustness/{fit}/{direction}/,236.766666667,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,3,8,08_library_assemblies/{sample}.gtf,237.959259259,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,3,9,09_common_assembly.gtf,239.151851852,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-04,Custom code,3,10,10_splice_junctions/{sample}/,240.344444444,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,1,1,01_gene_filtering/,242.72962963,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,1,2,02_cell_qc/,243.922222222,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,1,3,03_normalized_expression/,245.114814815,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,1,4,04_log_expression/,246.307407407,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,1,5,05_variable_genes/,247.5,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,1,6,06_regressed_expression/,248.692592593,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,1,7,07_scaled_expression/,249.885185185,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,1,8,08_pca/,251.077777778,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,1,9,09_neighbors/,252.27037037,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,1,10,10_clusters/,253.462962963,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,1,11,11_population_counts/,254.655555556,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,1,12,12_markers/,255.848148148,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,2,1,01_gene_filtering/,242.72962963,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,2,2,02_cell_qc/,243.922222222,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,2,3,03_normalized_expression/,245.114814815,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,2,4,04_log_expression/,246.307407407,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,2,5,05_variable_genes/,247.5,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,2,6,06_regressed_expression/,248.692592593,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,2,7,07_scaled_expression/,249.885185185,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,2,8,08_pca/,251.077777778,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,2,9,09_neighbors/,252.27037037,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,2,10,10_clusters/,253.462962963,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,2,11,11_population_counts/,254.655555556,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,2,12,12_markers/,255.848148148,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,3,1,01_gene_filtering/,242.72962963,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,3,2,02_cell_qc/,243.922222222,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,3,3,03_normalized_expression/,245.114814815,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,3,4,04_log_expression/,246.307407407,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,3,5,05_variable_genes/,247.5,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,3,6,06_regressed_expression/,248.692592593,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,3,7,07_scaled_expression/,249.885185185,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,3,8,08_pca/,251.077777778,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,3,9,09_neighbors/,252.27037037,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,3,10,10_clusters/,253.462962963,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,3,11,11_population_counts/,254.655555556,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-05,Galaxy,3,12,12_markers/,255.848148148,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,1,1,01_gene_filtering/,242.72962963,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,1,2,02_cell_qc/,243.922222222,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,1,3,03_normalized_expression/,245.114814815,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,1,4,04_log_expression/,246.307407407,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,1,5,05_variable_genes/,247.5,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,1,6,06_regressed_expression/,248.692592593,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,1,7,07_scaled_expression/,249.885185185,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,1,8,08_pca/,251.077777778,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,1,9,09_neighbors/,252.27037037,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,1,10,10_clusters/,253.462962963,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,1,11,11_population_counts/,254.655555556,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,1,12,12_markers/,255.848148148,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,2,1,01_gene_filtering/,242.72962963,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,2,2,02_cell_qc/,243.922222222,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,2,3,03_normalized_expression/,245.114814815,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,2,4,04_log_expression/,246.307407407,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,2,5,05_variable_genes/,247.5,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,2,6,06_regressed_expression/,248.692592593,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,2,7,07_scaled_expression/,249.885185185,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,2,8,08_pca/,251.077777778,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,2,9,09_neighbors/,252.27037037,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,2,10,10_clusters/,253.462962963,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,2,11,11_population_counts/,254.655555556,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,2,12,12_markers/,255.848148148,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,3,1,01_gene_filtering/,242.72962963,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,3,2,02_cell_qc/,243.922222222,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,3,3,03_normalized_expression/,245.114814815,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,3,4,04_log_expression/,246.307407407,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,3,5,05_variable_genes/,247.5,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,3,6,06_regressed_expression/,248.692592593,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,3,7,07_scaled_expression/,249.885185185,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,3,8,08_pca/,251.077777778,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,3,9,09_neighbors/,252.27037037,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,3,10,10_clusters/,253.462962963,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,3,11,11_population_counts/,254.655555556,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-05,Custom code,3,12,12_markers/,255.848148148,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-06,Galaxy,1,1,01_read_processing/{sample}/,259.425925926,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-06,Galaxy,1,2,02_alignment_stages/{sample}/,260.618518519,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-06,Galaxy,1,3,03_depth_balance/,261.811111111,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-06,Galaxy,1,4,"04_peaks/{S01,S02,pool}/",263.003703704,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-06,Galaxy,1,5,05_replicate_support/,264.196296296,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-06,Galaxy,1,6,06_candidate_relations/,265.388888889,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-06,Galaxy,1,7,07_consensus.bed,266.581481481,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-06,Galaxy,1,8,08_signal_tracks/,267.774074074,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-06,Galaxy,2,1,01_read_processing/{sample}/,259.425925926,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-06,Galaxy,2,2,02_alignment_stages/{sample}/,260.618518519,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-06,Galaxy,2,3,03_depth_balance/,261.811111111,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-06,Galaxy,2,4,"04_peaks/{S01,S02,pool}/",263.003703704,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-06,Galaxy,2,5,05_replicate_support/,264.196296296,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-06,Galaxy,2,6,06_candidate_relations/,265.388888889,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-06,Galaxy,2,7,07_consensus.bed,266.581481481,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-06,Galaxy,2,8,08_signal_tracks/,267.774074074,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-06,Galaxy,3,1,01_read_processing/{sample}/,259.425925926,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-06,Galaxy,3,2,02_alignment_stages/{sample}/,260.618518519,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-06,Galaxy,3,3,03_depth_balance/,261.811111111,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-06,Galaxy,3,4,"04_peaks/{S01,S02,pool}/",263.003703704,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-06,Galaxy,3,5,05_replicate_support/,264.196296296,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-06,Galaxy,3,6,06_candidate_relations/,265.388888889,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-06,Galaxy,3,7,07_consensus.bed,266.581481481,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-06,Galaxy,3,8,08_signal_tracks/,267.774074074,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-06,Custom code,1,1,01_read_processing/{sample}/,259.425925926,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-06,Custom code,1,2,02_alignment_stages/{sample}/,260.618518519,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-06,Custom code,1,3,03_depth_balance/,261.811111111,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-06,Custom code,1,4,"04_peaks/{S01,S02,pool}/",263.003703704,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-06,Custom code,1,5,05_replicate_support/,264.196296296,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-06,Custom code,1,6,06_candidate_relations/,265.388888889,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-06,Custom code,1,7,07_consensus.bed,266.581481481,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-06,Custom code,1,8,08_signal_tracks/,267.774074074,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-06,Custom code,2,1,01_read_processing/{sample}/,259.425925926,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-06,Custom code,2,2,02_alignment_stages/{sample}/,260.618518519,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-06,Custom code,2,3,03_depth_balance/,261.811111111,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-06,Custom code,2,4,"04_peaks/{S01,S02,pool}/",263.003703704,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-06,Custom code,2,5,05_replicate_support/,264.196296296,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-06,Custom code,2,6,06_candidate_relations/,265.388888889,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-06,Custom code,2,7,07_consensus.bed,266.581481481,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-06,Custom code,2,8,08_signal_tracks/,267.774074074,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-06,Custom code,3,1,01_read_processing/{sample}/,259.425925926,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-06,Custom code,3,2,02_alignment_stages/{sample}/,260.618518519,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-06,Custom code,3,3,03_depth_balance/,261.811111111,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-06,Custom code,3,4,"04_peaks/{S01,S02,pool}/",263.003703704,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-06,Custom code,3,5,05_replicate_support/,264.196296296,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-06,Custom code,3,6,06_candidate_relations/,265.388888889,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-06,Custom code,3,7,07_consensus.bed,266.581481481,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-06,Custom code,3,8,08_signal_tracks/,267.774074074,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-07,Galaxy,1,1,01_search_database.fasta,273.737037037,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-07,Galaxy,1,2,02_features/,274.92962963,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-07,Galaxy,1,3,03_identifications/,276.122222222,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-07,Galaxy,1,4,04_psm_qvalues/,277.314814815,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-07,Galaxy,1,5,05_psm_accepted/,278.507407407,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-07,Galaxy,1,6,06_feature_identification_links/,279.7,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-07,Galaxy,1,7,07_isotope_peptides/,280.892592593,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-07,Galaxy,1,8,08_isotope_groups/,282.085185185,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-07,Galaxy,2,1,01_search_database.fasta,273.737037037,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-07,Galaxy,2,2,02_features/,274.92962963,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-07,Galaxy,2,3,03_identifications/,276.122222222,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-07,Galaxy,2,4,04_psm_qvalues/,277.314814815,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-07,Galaxy,2,5,05_psm_accepted/,278.507407407,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-07,Galaxy,2,6,06_feature_identification_links/,279.7,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-07,Galaxy,2,7,07_isotope_peptides/,280.892592593,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-07,Galaxy,2,8,08_isotope_groups/,282.085185185,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-07,Galaxy,3,1,01_search_database.fasta,273.737037037,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-07,Galaxy,3,2,02_features/,274.92962963,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-07,Galaxy,3,3,03_identifications/,276.122222222,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-07,Galaxy,3,4,04_psm_qvalues/,277.314814815,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-07,Galaxy,3,5,05_psm_accepted/,278.507407407,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-07,Galaxy,3,6,06_feature_identification_links/,279.7,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-07,Galaxy,3,7,07_isotope_peptides/,280.892592593,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-07,Galaxy,3,8,08_isotope_groups/,282.085185185,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-07,Custom code,1,1,01_search_database.fasta,273.737037037,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-07,Custom code,1,2,02_features/,274.92962963,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-07,Custom code,1,3,03_identifications/,276.122222222,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-07,Custom code,1,4,04_psm_qvalues/,277.314814815,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-07,Custom code,1,5,05_psm_accepted/,278.507407407,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-07,Custom code,1,6,06_feature_identification_links/,279.7,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-07,Custom code,1,7,07_isotope_peptides/,280.892592593,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-07,Custom code,1,8,08_isotope_groups/,282.085185185,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-07,Custom code,2,1,01_search_database.fasta,273.737037037,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-07,Custom code,2,2,02_features/,274.92962963,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-07,Custom code,2,3,03_identifications/,276.122222222,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-07,Custom code,2,4,04_psm_qvalues/,277.314814815,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-07,Custom code,2,5,05_psm_accepted/,278.507407407,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-07,Custom code,2,6,06_feature_identification_links/,279.7,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-07,Custom code,2,7,07_isotope_peptides/,280.892592593,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-07,Custom code,2,8,08_isotope_groups/,282.085185185,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-07,Custom code,3,1,01_search_database.fasta,273.737037037,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-07,Custom code,3,2,02_features/,274.92962963,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-07,Custom code,3,3,03_identifications/,276.122222222,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-07,Custom code,3,4,04_psm_qvalues/,277.314814815,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-07,Custom code,3,5,05_psm_accepted/,278.507407407,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-07,Custom code,3,6,06_feature_identification_links/,279.7,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-07,Custom code,3,7,07_isotope_peptides/,280.892592593,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-07,Custom code,3,8,08_isotope_groups/,282.085185185,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-08,Galaxy,1,1,01_read_qc/+02_filtered_reads/,288.048148148,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-08,Galaxy,1,2,03_aligned/,289.240740741,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-08,Galaxy,1,3,04_proper_pairs/+06_alignment_reports/,290.433333333,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-08,Galaxy,1,4,05_deduplicated/,291.625925926,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-08,Galaxy,1,5,07_joint_raw.vcf,292.818518519,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-08,Galaxy,1,6,08_joint_normalized.vcf,294.011111111,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-08,Galaxy,1,7,10_annotated_nuclear.vcf+11_annotated_mitochondrial.vcf,295.203703704,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-08,Galaxy,1,8,14_pairwise_contrasts/,296.396296296,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-08,Galaxy,2,1,01_read_qc/+02_filtered_reads/,288.048148148,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-08,Galaxy,2,2,03_aligned/,289.240740741,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-08,Galaxy,2,3,04_proper_pairs/+06_alignment_reports/,290.433333333,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-08,Galaxy,2,4,05_deduplicated/,291.625925926,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-08,Galaxy,2,5,07_joint_raw.vcf,292.818518519,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-08,Galaxy,2,6,08_joint_normalized.vcf,294.011111111,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-08,Galaxy,2,7,10_annotated_nuclear.vcf+11_annotated_mitochondrial.vcf,295.203703704,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-08,Galaxy,2,8,14_pairwise_contrasts/,296.396296296,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-08,Galaxy,3,1,01_read_qc/+02_filtered_reads/,288.048148148,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-08,Galaxy,3,2,03_aligned/,289.240740741,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-08,Galaxy,3,3,04_proper_pairs/+06_alignment_reports/,290.433333333,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-08,Galaxy,3,4,05_deduplicated/,291.625925926,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-08,Galaxy,3,5,07_joint_raw.vcf,292.818518519,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-08,Galaxy,3,6,08_joint_normalized.vcf,294.011111111,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-08,Galaxy,3,7,10_annotated_nuclear.vcf+11_annotated_mitochondrial.vcf,295.203703704,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-08,Galaxy,3,8,14_pairwise_contrasts/,296.396296296,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-08,Custom code,1,1,01_read_qc/+02_filtered_reads/,288.048148148,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-08,Custom code,1,2,03_aligned/,289.240740741,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-08,Custom code,1,3,04_proper_pairs/+06_alignment_reports/,290.433333333,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-08,Custom code,1,4,05_deduplicated/,291.625925926,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-08,Custom code,1,5,07_joint_raw.vcf,292.818518519,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-08,Custom code,1,6,08_joint_normalized.vcf,294.011111111,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-08,Custom code,1,7,10_annotated_nuclear.vcf+11_annotated_mitochondrial.vcf,295.203703704,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-08,Custom code,1,8,14_pairwise_contrasts/,296.396296296,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-08,Custom code,2,1,01_read_qc/+02_filtered_reads/,288.048148148,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-08,Custom code,2,2,03_aligned/,289.240740741,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-08,Custom code,2,3,04_proper_pairs/+06_alignment_reports/,290.433333333,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-08,Custom code,2,4,05_deduplicated/,291.625925926,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-08,Custom code,2,5,07_joint_raw.vcf,292.818518519,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-08,Custom code,2,6,08_joint_normalized.vcf,294.011111111,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-08,Custom code,2,7,10_annotated_nuclear.vcf+11_annotated_mitochondrial.vcf,295.203703704,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-08,Custom code,2,8,14_pairwise_contrasts/,296.396296296,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-08,Custom code,3,1,01_read_qc/+02_filtered_reads/,288.048148148,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-08,Custom code,3,2,03_aligned/,289.240740741,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-08,Custom code,3,3,04_proper_pairs/+06_alignment_reports/,290.433333333,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-08,Custom code,3,4,05_deduplicated/,291.625925926,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-08,Custom code,3,5,07_joint_raw.vcf,292.818518519,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-08,Custom code,3,6,08_joint_normalized.vcf,294.011111111,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-08,Custom code,3,7,10_annotated_nuclear.vcf+11_annotated_mitochondrial.vcf,295.203703704,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-08,Custom code,3,8,14_pairwise_contrasts/,296.396296296,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-09,Galaxy,1,1,01_illumination/,301.762962963,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-09,Galaxy,1,2,02_registered_images/,302.955555556,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-09,Galaxy,1,3,03_core_images/{core}/,304.148148148,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-09,Galaxy,1,4,04_nuclear_masks/{core}.tiff,305.340740741,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-09,Galaxy,1,5,05_cell_measurements/{core}.csv,306.533333333,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-09,Galaxy,1,6,06_phenotypes/{core}/,307.725925926,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-09,Galaxy,1,7,07_spatial_graphs/{core}/,308.918518519,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-09,Galaxy,1,8,08_interactions/{core}/,310.111111111,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-09,Galaxy,1,9,09_neighborhood_enrichment/{core}/,311.303703704,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-09,Galaxy,2,1,01_illumination/,301.762962963,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-09,Galaxy,2,2,02_registered_images/,302.955555556,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-09,Galaxy,2,3,03_core_images/{core}/,304.148148148,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-09,Galaxy,2,4,04_nuclear_masks/{core}.tiff,305.340740741,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-09,Galaxy,2,5,05_cell_measurements/{core}.csv,306.533333333,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-09,Galaxy,2,6,06_phenotypes/{core}/,307.725925926,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-09,Galaxy,2,7,07_spatial_graphs/{core}/,308.918518519,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-09,Galaxy,2,8,08_interactions/{core}/,310.111111111,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-09,Galaxy,2,9,09_neighborhood_enrichment/{core}/,311.303703704,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-09,Galaxy,3,1,01_illumination/,301.762962963,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-09,Galaxy,3,2,02_registered_images/,302.955555556,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-09,Galaxy,3,3,03_core_images/{core}/,304.148148148,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-09,Galaxy,3,4,04_nuclear_masks/{core}.tiff,305.340740741,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-09,Galaxy,3,5,05_cell_measurements/{core}.csv,306.533333333,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-09,Galaxy,3,6,06_phenotypes/{core}/,307.725925926,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-09,Galaxy,3,7,07_spatial_graphs/{core}/,308.918518519,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-09,Galaxy,3,8,08_interactions/{core}/,310.111111111,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-09,Galaxy,3,9,09_neighborhood_enrichment/{core}/,311.303703704,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-09,Custom code,1,1,01_illumination/,301.762962963,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-09,Custom code,1,2,02_registered_images/,302.955555556,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-09,Custom code,1,3,03_core_images/{core}/,304.148148148,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-09,Custom code,1,4,04_nuclear_masks/{core}.tiff,305.340740741,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-09,Custom code,1,5,05_cell_measurements/{core}.csv,306.533333333,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-09,Custom code,1,6,06_phenotypes/{core}/,307.725925926,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-09,Custom code,1,7,07_spatial_graphs/{core}/,308.918518519,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-09,Custom code,1,8,08_interactions/{core}/,310.111111111,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-09,Custom code,1,9,09_neighborhood_enrichment/{core}/,311.303703704,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-09,Custom code,2,1,01_illumination/,301.762962963,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-09,Custom code,2,2,02_registered_images/,302.955555556,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-09,Custom code,2,3,03_core_images/{core}/,304.148148148,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-09,Custom code,2,4,04_nuclear_masks/{core}.tiff,305.340740741,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-09,Custom code,2,5,05_cell_measurements/{core}.csv,306.533333333,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-09,Custom code,2,6,06_phenotypes/{core}/,307.725925926,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-09,Custom code,2,7,07_spatial_graphs/{core}/,308.918518519,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-09,Custom code,2,8,08_interactions/{core}/,310.111111111,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-09,Custom code,2,9,09_neighborhood_enrichment/{core}/,311.303703704,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-09,Custom code,3,1,01_illumination/,301.762962963,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-09,Custom code,3,2,02_registered_images/,302.955555556,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-09,Custom code,3,3,03_core_images/{core}/,304.148148148,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-09,Custom code,3,4,04_nuclear_masks/{core}.tiff,305.340740741,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-09,Custom code,3,5,05_cell_measurements/{core}.csv,306.533333333,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-09,Custom code,3,6,06_phenotypes/{core}/,307.725925926,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-09,Custom code,3,7,07_spatial_graphs/{core}/,308.918518519,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-09,Custom code,3,8,08_interactions/{core}/,310.111111111,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-09,Custom code,3,9,09_neighborhood_enrichment/{core}/,311.303703704,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-10,Galaxy,1,1,01_raw_signals/,316.67037037,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-10,Galaxy,1,2,02_detected_peaks/,317.862962963,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-10,Galaxy,1,3,03_initial_groups/,319.055555556,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-10,Galaxy,1,4,04_retention_time_correction/,320.248148148,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-10,Galaxy,1,5,05_aligned_groups/,321.440740741,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-10,Galaxy,1,6,06_final_intensities/,322.633333333,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-10,Galaxy,1,7,07_missing_detection/,323.825925926,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-10,Galaxy,1,8,08_ion_annotations/,325.018518519,GPT-5.5,0.605,0.545,not_evaluated
+IWC-WorkflowBench,task-10,Galaxy,2,1,01_raw_signals/,316.67037037,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-10,Galaxy,2,2,02_detected_peaks/,317.862962963,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-10,Galaxy,2,3,03_initial_groups/,319.055555556,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-10,Galaxy,2,4,04_retention_time_correction/,320.248148148,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-10,Galaxy,2,5,05_aligned_groups/,321.440740741,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-10,Galaxy,2,6,06_final_intensities/,322.633333333,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-10,Galaxy,2,7,07_missing_detection/,323.825925926,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-10,Galaxy,2,8,08_ion_annotations/,325.018518519,GPT-5.5,0.577,0.527,not_evaluated
+IWC-WorkflowBench,task-10,Galaxy,3,1,01_raw_signals/,316.67037037,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-10,Galaxy,3,2,02_detected_peaks/,317.862962963,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-10,Galaxy,3,3,03_initial_groups/,319.055555556,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-10,Galaxy,3,4,04_retention_time_correction/,320.248148148,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-10,Galaxy,3,5,05_aligned_groups/,321.440740741,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-10,Galaxy,3,6,06_final_intensities/,322.633333333,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-10,Galaxy,3,7,07_missing_detection/,323.825925926,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-10,Galaxy,3,8,08_ion_annotations/,325.018518519,GPT-5.5,0.549,0.509,not_evaluated
+IWC-WorkflowBench,task-10,Custom code,1,1,01_raw_signals/,316.67037037,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-10,Custom code,1,2,02_detected_peaks/,317.862962963,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-10,Custom code,1,3,03_initial_groups/,319.055555556,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-10,Custom code,1,4,04_retention_time_correction/,320.248148148,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-10,Custom code,1,5,05_aligned_groups/,321.440740741,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-10,Custom code,1,6,06_final_intensities/,322.633333333,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-10,Custom code,1,7,07_missing_detection/,323.825925926,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-10,Custom code,1,8,08_ion_annotations/,325.018518519,GPT-5.5,0.605,0.491,not_evaluated
+IWC-WorkflowBench,task-10,Custom code,2,1,01_raw_signals/,316.67037037,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-10,Custom code,2,2,02_detected_peaks/,317.862962963,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-10,Custom code,2,3,03_initial_groups/,319.055555556,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-10,Custom code,2,4,04_retention_time_correction/,320.248148148,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-10,Custom code,2,5,05_aligned_groups/,321.440740741,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-10,Custom code,2,6,06_final_intensities/,322.633333333,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-10,Custom code,2,7,07_missing_detection/,323.825925926,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-10,Custom code,2,8,08_ion_annotations/,325.018518519,GPT-5.5,0.577,0.473,not_evaluated
+IWC-WorkflowBench,task-10,Custom code,3,1,01_raw_signals/,316.67037037,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-10,Custom code,3,2,02_detected_peaks/,317.862962963,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-10,Custom code,3,3,03_initial_groups/,319.055555556,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-10,Custom code,3,4,04_retention_time_correction/,320.248148148,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-10,Custom code,3,5,05_aligned_groups/,321.440740741,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-10,Custom code,3,6,06_final_intensities/,322.633333333,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-10,Custom code,3,7,07_missing_detection/,323.825925926,GPT-5.5,0.549,0.455,not_evaluated
+IWC-WorkflowBench,task-10,Custom code,3,8,08_ion_annotations/,325.018518519,GPT-5.5,0.549,0.455,not_evaluated

@@ -1,228 +1,103 @@
-## Benchmark datasets
+<!-- Drafted from the analysis code and frozen exports in data/site/. Statements marked TODO need author input; do not fill them from memory. -->
 
-### BixBench-Verified-50
+## Benchmarks
 
-BixBench evaluates agents on open-ended computational-biology analyses that require data inspection, analytical planning, tool use and interpretation of a final result \[BixBench ref\].
-We used BixBench-Verified-50, a curated subset containing 50 questions from 33 BixBench data capsules.
-The subset was developed to reduce benchmark-related errors while retaining open-ended analytical tasks.
-Questions were reviewed with domain experts for correctness of the ground truth, sufficiency of the supplied context and clarity of the expected answer.
-Seventeen of the 50 questions were revised relative to the original BixBench release.
-Revisions included clarifying question wording, specifying tools or methods when required by the reference analysis and correcting expected answers where necessary.
+BixBench-Verified-50 comprises 50 open-ended analysis questions drawn from 33 BixBench data capsules and reviewed for the correctness of their reference answers [@bixbench2025; @verified50].
+CompBioBench v1 comprises 100 computational biology questions with objectively gradable answers spanning genomics, transcriptomics, epigenomics, single-cell analysis, human genetics and machine learning [@compbio].
+For both benchmarks, agents received the question and its input data but not the reference answer or reference analysis, and the analytical route was not prescribed.
 
-Each benchmark item contains a question, an ideal answer, an associated data capsule and a predefined evaluation mode.
-The data capsules contain the input data required for the analysis and the reference analysis notebook.
-Agents received the benchmark question and task input data but were not provided with the reference notebook or ideal answer during evaluation.
+WorkflowBench comprises ten multi-step tasks derived from workflows curated by the Intergalactic Workflow Commission [@iwc].
+Each task states an analytical objective and lists 8–12 required outputs, and each output is compared with the corresponding output of the curated IWC reference history.
+WorkflowBench is the scored IWC multi-step export (`iwc/long-chain`) of the results release, not the earlier IWC workflow-generation cohort.
+<!-- TODO (authors): describe how the ten tasks and their required outputs were chosen from the IWC library, and the task-specific evaluators. -->
 
-We used the BixBench-Verified-50 task definitions and acceptance criteria as the basis for evaluation.
-Benchmark-specific changes identified during our experiments were recorded explicitly rather than applied retrospectively without documentation.
-These included changes associated with evolving external databases, software-version dependencies and reference values that could not be regenerated from the deposited input data.
-Task-level acceptance criteria and benchmark modifications are reported in Supplementary Table 1.
+## Models, harness and execution conditions
 
-### CompBioBench
+All runs used the Codex command-line agent [@codex] with the models gpt-5.5, gpt-5.6-sol, gpt-5.6-luna and deepseek-v4-pro.
+The BixBench export records Codex 0.146.0 for GPT-5.6 Sol, GPT-5.6 Luna and DeepSeek V4 Pro, and high reasoning effort for every model except GPT-5.6 Luna on BixBench, which is recorded as maximum.
+WorkflowBench excluded GPT-5.5.
+<!-- TODO (authors): state the Codex version of the GPT-5.5 runs, how DeepSeek V4 Pro was served through Codex, the reasoning setting of GPT-5.6 Luna on CompBioBench, and run time limits. -->
 
-CompBioBench v1 comprises 100 computational-biology tasks with objectively gradable answers.
-The benchmark spans genomics, transcriptomics, epigenomics, single-cell analysis, human genetics and machine learning \[CompBioBench ref\].
-Questions were designed to require multi-step reasoning, specialized tool use, bespoke code and, for some tasks, retrieval of external data or software.
-Synthetic or augmented datasets and metadata-recovery tasks were used to provide unambiguous ground truths without prescribing the analytical route.
-
-We evaluated all 100 CompBioBench v1 tasks.
-Each item consists of a free-text question, associated input files when required and a predefined reference answer.
-Agents received the original task question and corresponding input data but were not provided with the reference answer, benchmark solution, reference execution traces or selected examples from the original study.
-
-The analytical strategy was not prescribed in either execution condition.
-Agents could independently select the tools, intermediate analyses and external resources required to derive the answer.
-This preserves a central feature of CompBioBench: tasks specify the required result but generally do not specify the computational path used to obtain it.
-
-All results reported in this study were generated by the executions described below.
-No value was taken from a published leaderboard, and no value was estimated, extrapolated or otherwise predicted from partial data.
-
-## Input-data preparation and versioning
-
-For BixBench-Verified-50, the input datasets used in the reported experiments were frozen before evaluation and archived on Zenodo (record 21115010) to preserve the exact data version used in this study.
-This avoided dependence on subsequent changes to the upstream dataset or external resources.
-
-For CompBioBench, task input files were obtained from the benchmark release used for this study \[release, commit or archive identifier\].
-The same task inputs were used under both execution conditions
-
-For Galaxy experiments in both benchmark suites, task inputs were preloaded into Galaxy seed histories.
-Each run copied the corresponding seed history into a new analysis history before execution.
-This avoided repeated data transfer while ensuring that independent runs began with identical input datasets.
-Custom-code runs received the corresponding task inputs in their local execution workspace.
-Seed histories were prepared for both BixBench-Verified-50 and CompBioBench.
-
-## Models and agent harness
-
-We evaluated four model configurations: GPT-5.5, GPT-5.6 Sol, GPT-5.6 Luna and DeepSeek V4 Pro.
-Primary benchmark evaluations were executed through Codex version 26.826.
-DeepSeek V4 Pro was accessed through \[provider endpoint and harness configuration used to serve a non-OpenAI model through Codex\].
-GPT-5.5, GPT-5.6 Sol and DeepSeek V4 Pro were run at high reasoning effort.
-GPT-5.6 Luna was run at maximum reasoning effort because \[reason\].
-Reasoning effort was held constant across execution conditions for every model, so it does not contribute to the contrast between conditions.
-Exact model identifiers, provider configurations, reasoning-effort settings and access dates are reported in Supplementary Table 3.
-
-For each benchmark item, the agent received the question, access to the corresponding input data and instructions defining the execution condition.
-Reference answers, reference analyses and subsequent error-analysis annotations were excluded from the agent context.
-
-## Execution conditions
-
-Each model was evaluated under two execution conditions: custom code and Galaxy.
-Within each benchmark, the question and input datasets were held fixed between conditions; only the execution substrate differed.
-
-In the custom-code condition, the agent could determine its own computational strategy and solve the task through direct programmatic execution.
-The agent could write and execute code, use command-line programs, install or access required software and retrieve external resources when permitted by the task.
-This condition provided the custom-code baseline.
-
-In the Galaxy condition, the agent was instructed to perform analytical computation through Galaxy and to interact with the platform programmatically.
-Experiments used Galaxy version 26.1.2.dev0 (commit \[hash\]).
-The agent could use code to interact with the Galaxy API, including creating or copying histories, identifying tools, configuring parameters, submitting jobs, monitoring execution and inspecting outputs.
-The analytical route was not predefined.
-Agents independently selected the Galaxy tools, parameters and sequence of operations required to answer each question.
-
-Network and external-resource access was equivalent in the two conditions: \[state the access policy applied, and confirm that agents in the Galaxy condition could retrieve external data and reference resources on the same terms as in the custom-code condition\].
-This is relevant because several CompBioBench tasks require comparison against external databases.
-
-Galaxy tool versions available on the server were not modified to reproduce software environments associated with the original benchmark reference analyses.
-Tool identity, version, parameters, input datasets and generated outputs were retained in the Galaxy history.
-Software-version differences between Galaxy and the benchmark reference environment were therefore treated as properties of the managed execution environment rather than normalized away.
-
-The complete system prompts and execution policies for both conditions are provided with the evaluation code.
+Each model was evaluated under two execution conditions with the same questions and input data.
+In direct code execution, the agent solved the task by writing and running its own code and command-line programs, installing or retrieving software and resources as needed.
+In Galaxy-mediated execution, the agent performed analytical computation through Galaxy on usegalaxy.org using Galaxy-MCP, an MCP server [@mcp] with agent skills for tool discovery, parameter specification, dataset handling and job orchestration.
+Agents chose the Galaxy tools, parameters and sequence of operations themselves, and could write user-defined tools (UDTs) that Galaxy executes and records like any other job.
+Each run started from a fresh workspace or Galaxy history, and Galaxy runs are linked to their histories in the source data.
+<!-- TODO (authors): Galaxy release and Galaxy-MCP version and repository; network-access policy in each condition; where prompts and skills are available. -->
 
 ## Experimental design
 
-BixBench-Verified-50 and CompBioBench were analyzed as separate benchmark experiments.
+Each task was run three times per model and condition as independent agent trajectories.
+This gives 1,200 BixBench-Verified-50 runs (50 questions × 4 models × 2 conditions × 3 runs), 2,400 CompBioBench runs (100 × 4 × 2 × 3) and 180 WorkflowBench runs (10 × 3 × 2 × 3), or 3,780 assigned runs.
+Replicate numbers identify repeated runs and do not pair runs between conditions.
+Results come from the results release dated 28 October 2026, copied with checksums to `data/site/` [@results]; the WorkflowBench export includes scored trial runs and has no held reruns.
+<!-- TODO (authors): state why some BixBench and CompBioBench runs were replaced by reruns before this release, and whether replacement depended on the original outcome. -->
 
-For BixBench-Verified-50, each of the 50 questions was evaluated with four model configurations under two execution conditions and three independent replicates: 50 questions x 4 models x 2 conditions x 3 replicates = 1,200 runs.
-Each execution condition contained 600 runs, and each model contributed 150 runs per condition.
+## Scoring
 
-For CompBioBench, each of the 100 questions was evaluated using the same four model configurations, two execution conditions and three independent replicates: 100 questions x 4 models x 2 conditions x 3 replicates = 2,400 runs.
-Each execution condition contained 1,200 runs, and each model contributed 300 runs per condition.
-
-Across the two benchmark suites, the experimental design comprised 3,600 agent runs.
-
-Replicates represented independent agent trajectories.
-Replicate numbers were used only to identify repeated runs and did not define matched observations between execution conditions.
-For example, replicate 1 in the Galaxy condition was not initialized, seeded or otherwise experimentally matched to replicate 1 in the custom-code condition.
-Replicate indices were therefore not treated as paired observations.
-
-Each run began from a fresh agent trajectory and an independent local workspace or Galaxy history.
-Runs that terminated without producing a scoreable final answer, including runs exceeding the predefined execution limit of \[time limit\], were scored as incorrect.
-The number of such runs per benchmark, model and execution condition is reported in Supplementary Table 4.
-
-## Answer evaluation
-
-The primary outcome for both benchmarks was final-answer accuracy.
-Each run produced one final response that was evaluated against the corresponding benchmark acceptance criterion.
-Correctness was binary and no partial credit was assigned.
-Scoring was performed automatically against predefined criteria without reference to the execution condition of the run.
-
-### BixBench-Verified-50
-
-Evaluation followed the verifier associated with each BixBench-Verified-50 item.
-BixBench-Verified-50 comprises 17 string-verifier, 13 range-verifier and 20 LLM-verifier questions.
-String-verifier tasks required agreement with the predefined accepted output, and range-verifier tasks accepted numerical values within the specified range.
-LLM-verifier tasks were evaluated using the benchmark's semantic-answer verification procedure with \[verifier model, version and provider\] and the verification prompt provided with the evaluation code.
-The verifier was applied identically to runs from both execution conditions and \[was / was not\] one of the four evaluated model configurations.
-
-Where our audit identified a documented reason for more than one technically valid result, such as an external database update or architecture-dependent output, the scoring criterion was defined before comparison of execution conditions and applied identically to all models and runs.
-Complete task-level scoring criteria and benchmark-specific changes are reported in Supplementary Table 1.
-
-### CompBioBench
-
-CompBioBench evaluation followed the task-specific answer requirements defined by the benchmark.
-The benchmark uses binary evaluation against predefined answers and specifies the required output representation within each question.
-Numerical tasks include the rounding or tolerance required for evaluation where applicable.
-The same acceptance criterion was applied to Galaxy and custom-code runs.
-
-For each benchmark, accuracy was calculated as the number of correct runs divided by the number of evaluated runs.
-Aggregate BixBench-Verified-50 accuracy was calculated over 600 runs per execution condition, and model-specific accuracy over 150 runs per model and condition.
-Aggregate CompBioBench accuracy was calculated over 1,200 runs per execution condition, and model-specific accuracy over 300 runs per model and condition.
-
-## Analysis of execution trajectories
-
-Agent execution traces were retained for both execution conditions to examine how agents approached individual tasks.
-
-For BixBench-Verified-50, we performed a run-level audit of recurrent failures and questions showing differences between execution conditions.
-All 22 questions with at least one incorrect run were included in the task-level failure analysis.
-For each audited run, we examined the final answer, execution trace and generated analysis.
-Galaxy histories were additionally inspected for Galaxy runs when available.
-
-Root causes were assigned only when supported by execution evidence.
-Failure mechanisms were grouped into analytical reasoning, analysis scope or task interpretation, output interpretation or post-processing, software-version dependency, benchmark data or reference provenance, and resource or execution failure.
-Cases for which the available trace did not support a definitive explanation were classified as pending audit.
-A task-level category represents the dominant audited mechanism and does not imply that every failed trajectory for that task failed for the same reason.
-Failure counts and classifications are reported in Supplementary Table 2.
-
-For CompBioBench, item-level success counts were compared between execution conditions and representative tasks with condition-specific outcomes were examined in detail.
-We inspected the sequence of analytical operations, intermediate checks, external-resource use and final-answer derivation.
-For Galaxy runs, the corresponding Galaxy history was used to reconstruct tool execution and intermediate datasets where available.
-These analyses were descriptive and were used to characterize how changes in execution substrate altered the analytical trajectory rather than to redefine task correctness.
-Statements in the Results describing analytical trajectories are therefore qualitative summaries of audited runs and were not subjected to statistical testing.
-
-Condition-specific comparisons used success counts within each question and execution condition.
-Independent replicate indices were not paired between conditions.
-
-## Model-interaction analysis
-
-Model interaction was quantified for the CompBioBench experiments using provider-reported token counts associated with each run.
-Input and output tokens were recorded separately.
-Total tokens were defined as input plus output tokens.
-Reasoning tokens reported as part of model output were not added a second time.
-Cached input tokens were included at full weight within total input tokens; because trajectory length differs between execution conditions, totals excluding cached input tokens are reported alongside the primary totals in Supplementary Table 4.
-
-Provider usage records were available for 2,398 of 2,400 CompBioBench runs; one GPT-5.5 Galaxy run and one DeepSeek V4 Pro custom-code run lacked a usage record.
-Missing token values were not imputed.
-
-Token totals include every run with a usage record, irrespective of whether the run produced a correct or scoreable answer.
-Runs terminating at the execution limit therefore contribute their full token cost.
-The number and token share of such runs in each execution condition are reported in Supplementary Table 4 so that their contribution to the reported fold change can be assessed.
-
-Total model interaction was calculated by summing reported tokens within each model and execution condition.
-The fold change associated with Galaxy was calculated as the Galaxy total divided by the corresponding custom-code total.
-The same calculation was applied to the aggregate totals across all four models.
-
-## Storage measurement
-
-Token counts quantify interaction with the model and were analyzed separately from the computational resources used to execute scientific jobs.
-
-Storage consumed by intermediate CompBioBench datasets was measured in both execution conditions: from the Galaxy history for Galaxy runs and from the local execution workspace for custom-code runs.
-Measurements report \[peak / cumulative\] storage per run and \[include / exclude\] datasets deleted or purged during execution.
-Input datasets copied from the seed history \[were / were not\] included in the reported totals, so that the two conditions are compared on the same basis.
-The measurement procedure is described in \[procedure\], and per-task values are reported in Supplementary Table 5.
+BixBench-Verified-50 runs were scored with the reviewed pass status in the export, giving binary final-answer accuracy.
+CompBioBench was scored with the official score of each complete 100-answer submission, averaged over the three submissions per model and condition; official item-level grades are not released.
+A WorkflowBench output passed when its evaluator score reached the export's pass mark of 0.8.
+A run's WorkflowBench score is the fraction of its required outputs that passed.
+Condition scores average runs within each task and then weight the ten tasks equally, so tasks with more outputs do not dominate.
+Pooled scores average the tested models.
 
 ## Statistical analysis
 
-BixBench-Verified-50 and CompBioBench were analyzed independently.
-For each benchmark, the primary comparison was the difference in final-answer accuracy between Galaxy and custom code.
-Because each benchmark question contributed repeated observations across models and replicates, individual runs were not assumed to be statistically independent.
+Intervals on condition scores (Fig. 1c,e) are 95% percentile bootstrap intervals from 200,000 resamples with seed 20261028.
+They resample the 33 BixBench data capsules or the ten WorkflowBench tasks with replacement, keeping all models and runs within each unit.
+Intervals on the difference between conditions use the same resampling units, paired by task, and are computed by `analysis/verify_outline_claims.py`.
+No interval was computed for CompBioBench because official per-item grades are unavailable.
+These intervals describe precision on the tested tasks and models; they are not equivalence or non-inferiority tests.
 
-The association between execution condition and correctness was assessed using a generalized linear mixed-effects model with a binomial error distribution and logit link.
-Run correctness was the binary dependent variable, execution condition was the primary fixed effect and model configuration was included as a fixed effect.
-Benchmark question was included as a random intercept to account for repeated observations within questions.
-A condition-by-model interaction term was included to assess whether the execution-condition effect differed between model configurations; per-model accuracy differences quoted in the Results are otherwise descriptive.
+For repeated attempts, each BixBench task–model group or WorkflowBench output–model group has three runs per condition.
+The single-attempt score is the mean pass rate, majority correctness requires at least two passes and any-attempt correctness requires at least one.
+WorkflowBench groups are averaged within each task before the tasks are weighted equally.
+Majority and any-attempt correctness are computed from the reference grades, so they bound what selecting among attempts could achieve and are not selection methods.
+In particular, majority correctness is not majority voting: voting selects an answer by agreement among the generated answers without the ground truth.
+An exploratory exact-string vote for BixBench and CompBioBench is recorded in `data/outline_verification/replicate_diagnostics.csv` but is not reported as an endpoint.
+Because WorkflowBench is scored per required output, its any-attempt score is an output-level oracle that can combine correct outputs from different attempts.
+To separate this from choosing one complete analysis, we also computed a run-level best attempt: for each task and model, the highest score among the three runs, averaged with equal task weights.
+This gave 83.0% with Galaxy and 67.9% with direct code execution, compared with any-attempt scores of 86.5% and 70.9%.
 
-Custom code was used as the reference execution condition.
-The execution-condition effect is reported as an odds ratio with a two-sided 95% confidence interval and P value.
-Model configuration was treated as a fixed effect because the four models represented prespecified experimental configurations rather than a random sample from a population of models.
+## Failure analysis
 
-Uncertainty in the absolute accuracy difference was estimated independently using a question-clustered nonparametric bootstrap.
-Benchmark questions were sampled with replacement while retaining all model, execution-condition and replicate observations belonging to each selected question.
-Aggregate Galaxy and custom-code accuracy was recalculated for each bootstrap sample, and their difference was recorded.
-The 2.5th and 97.5th percentiles of \[N\] bootstrap replicates defined the 95% confidence interval.
+We traced the 49 incorrect BixBench runs that a previous audit had not attributed to benchmark problems.
+One reviewer read each run's execution log and assigned a knowledge error (an inappropriate analytical approach, concept, method, parameter or reading of the question) or an execution error (an approach implemented incorrectly, including data-handling slips, tool or implementation differences and missing answers).
+Four runs with no identifiable agent mistake were left unresolved.
+For each Galaxy execution error, the reviewer recorded whether the mistake was visible in the Galaxy history, and for every case the number of other attempts by the same model that were correct.
+For one case, a header row counted as data, we independently recounted the rows of the public history datasets with `analysis/check_bixbench_header.py`.
+For the worked example in Fig. 2d, we retrieved the PhyKIT jobs (tool, version, parameters and outputs) of the three public GPT-5.6 Sol histories for BixBench bix-28-q3 from the usegalaxy.org API with `analysis/fetch_bix28_histories.py`, and the figure is drawn from that frozen export.
+All classifications and history-visibility judgements were made retrospectively with knowledge of the accepted answer; they are not a blinded assessment of whether a reviewer could identify the correct attempt.
+WorkflowBench failure modes in Supplementary Table 1 are cause statements classified from the error analyses published on the ten task pages, together with the scorer's reason for every failed output; they are not a census of causes per run.
+The classified tables were prepared with AI assistance and await author review.
 
-The mixed-effects model and bootstrap address the primary accuracy comparison.
-Token totals and storage measurements are reported as descriptive summaries and were not subjected to hypothesis testing.
+## Token accounting
 
-All statistical tests were two-sided.
-Analyses were performed using \[software, version and packages\].
+Total tokens are input plus output tokens, counting cached input once.
+Ratios divide the pooled observed Galaxy total by the pooled direct-code total within a benchmark.
+CompBioBench token use is published only as totals per submission; one Galaxy run has no usage record and was not imputed.
+Interface-development stages were run sequentially on BixBench.
+Ratios for the baseline and the first prompt-and-skills round of GPT-5.5 are approximate author reports; the later stages are measured from archived run totals, and the final batch reuses the direct-code baseline.
+Accuracy at each stage uses the scoring of its release, so stage accuracies are descriptive and not harmonized.
+
+## Independent checks
+
+Numbers in the text are recomputed from the frozen exports by `analysis/build_agent_workbench_figures.py` and `analysis/build_agent_workbench_supplement.py` and checked by `analysis/verify_agent_workbench_package.py`.
+The checks include three independent spot checks against external ground truth: the GC content of a promoter window from the GENCODE V49 transcript model [@gencode] in the UCSC Genome Browser [@ucsc], the overlap of significant genes between an agent's and the curated workflow's DESeq2 [@deseq2] tables, and regrading of PhyKIT [@phykit] answers with the benchmark tolerance.
 
 ## Data availability
 
-<!-- TODO: name the repositories. Run traces: Hugging Face dataset goeckslab/galaxy-agent-benchmark-run-traces, plus a DOI-issuing snapshot (for example Zenodo) of the traces analyzed. -->
+Run-level scores, answers, Galaxy history links and token use are published on the benchmark results website; the analyzed release is copied with checksums to `data/site/` in the manuscript repository [@results].
+Execution traces are in the Hugging Face dataset goeckslab/galaxy-agent-benchmark-run-traces.
+`data/results_manifest.csv` links each primary run to its score, answer, Galaxy history and, where published, trace path.
+<!-- TODO (authors): access conditions of the gated trace dataset and a DOI-issuing snapshot. -->
 
 ## Code availability
 
-<!-- TODO: repository URL and Zenodo DOI of the tagged release. The released code must match the code that produced the results. License: MIT. -->
+Analysis, figure and verification code are available at https://github.com/goeckslab/agent-galaxy-benchmark-manuscript under the MIT license.
+<!-- TODO (authors): Galaxy-MCP repository and the Zenodo DOI of the release archived at submission. -->
 
 ## Use of AI tools
 
-<!-- TODO: disclose which AI tools were used for analysis, drafting, and editing, and how outputs were verified. AI tools are not listed as authors. -->
+<!-- TODO (authors): confirm this list against the repository history and describe how outputs were verified. Recorded in this repository: OpenAI Codex (GPT-6) and Cortex Code (openai-gpt-6-astra) for earlier analysis and figure code; Claude Code (Claude Opus 5.5) for recomputation; Cortex Code (claude-opus-5-5) for this revision of the text, figures and supplement. -->
