@@ -1,0 +1,14 @@
+**Extended Data Fig. 1 | Multiplex imaging task.**
+Required outputs passed, 70 of 81 with Galaxy and 7 of 81 with Custom code (formerly Fig. 3a).
+
+**Extended Data Fig. 2 | Classification of 45 BixBench failures.**
+Knowledge errors (inappropriate approach) and execution errors (approach implemented incorrectly) by condition (Galaxy, n = 24; Custom code, n = 21).
+Seven of the 12 Galaxy execution errors were judged identifiable directly from their histories.
+One reviewer assigned all labels retrospectively, with knowledge of the accepted answers (formerly Fig. 3b).
+
+**Extended Data Fig. 3 | Repeated attempts.**
+Distribution of combinations of BixBench question and model, and of WorkflowBench output and model, by correct attempts out of three.
+The panel also shows the single attempt score, majority correctness and correctness in any attempt, and for WorkflowBench the best single attempt.
+Correctness in any attempt and the best single attempt are upper bounds that use the reference answers, not selection or validation procedures (formerly Fig. 3c).
+
+<!-- TODO (authors): Extended Data Figs. 1-3 are currently panels a-c of figures/agent_workbench/fig2_interface; split them into separate figures built from code with their own source_data.csv. -->

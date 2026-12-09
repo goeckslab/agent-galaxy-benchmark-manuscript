@@ -1,0 +1,34 @@
+benchmark,model,condition,udt_evidence_status,marker,marker_fill,runs
+BixBench,DeepSeek V4 Pro,Custom code,not_applicable,o,filled,150
+BixBench,DeepSeek V4 Pro,Galaxy,no_udt_recorded,o,filled,127
+BixBench,DeepSeek V4 Pro,Galaxy,recorded_udt,o,hollow,23
+BixBench,GPT-5.5,Custom code,not_applicable,o,filled,150
+BixBench,GPT-5.5,Galaxy,no_udt_recorded,o,filled,50
+BixBench,GPT-5.5,Galaxy,recorded_udt,o,hollow,100
+BixBench,GPT-5.6 Luna,Custom code,not_applicable,o,filled,150
+BixBench,GPT-5.6 Luna,Galaxy,no_udt_recorded,o,filled,91
+BixBench,GPT-5.6 Luna,Galaxy,recorded_udt,o,hollow,59
+BixBench,GPT-5.6 Sol,Custom code,not_applicable,o,filled,150
+BixBench,GPT-5.6 Sol,Galaxy,no_udt_recorded,o,filled,98
+BixBench,GPT-5.6 Sol,Galaxy,recorded_udt,o,hollow,52
+CompBioBench,DeepSeek V4 Pro,Custom code,not_applicable,o,filled,300
+CompBioBench,DeepSeek V4 Pro,Galaxy,no_analysis_jobs,o,filled,1
+CompBioBench,DeepSeek V4 Pro,Galaxy,recorded_udt,o,hollow,153
+CompBioBench,DeepSeek V4 Pro,Galaxy,standard_only,o,filled,146
+CompBioBench,GPT-5.5,Custom code,not_applicable,o,filled,300
+CompBioBench,GPT-5.5,Galaxy,no_analysis_jobs,o,filled,1
+CompBioBench,GPT-5.5,Galaxy,recorded_udt,o,hollow,268
+CompBioBench,GPT-5.5,Galaxy,standard_only,o,filled,31
+CompBioBench,GPT-5.6 Luna,Custom code,not_applicable,o,filled,300
+CompBioBench,GPT-5.6 Luna,Galaxy,no_analysis_jobs,o,filled,2
+CompBioBench,GPT-5.6 Luna,Galaxy,recorded_udt,o,hollow,184
+CompBioBench,GPT-5.6 Luna,Galaxy,standard_only,o,filled,114
+CompBioBench,GPT-5.6 Sol,Custom code,not_applicable,o,filled,300
+CompBioBench,GPT-5.6 Sol,Galaxy,recorded_udt,o,hollow,239
+CompBioBench,GPT-5.6 Sol,Galaxy,standard_only,o,filled,61
+IWC-WorkflowBench,DeepSeek V4 Pro,Custom code,not_applicable,o,filled,30
+IWC-WorkflowBench,DeepSeek V4 Pro,Galaxy,unavailable,o,filled,30
+IWC-WorkflowBench,GPT-5.6 Luna,Custom code,not_applicable,o,filled,30
+IWC-WorkflowBench,GPT-5.6 Luna,Galaxy,unavailable,o,filled,30
+IWC-WorkflowBench,GPT-5.6 Sol,Custom code,not_applicable,o,filled,30
+IWC-WorkflowBench,GPT-5.6 Sol,Galaxy,unavailable,o,filled,30

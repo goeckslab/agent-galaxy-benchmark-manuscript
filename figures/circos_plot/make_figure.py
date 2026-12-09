@@ -22,6 +22,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
 from matplotlib.lines import Line2D
+from matplotlib.markers import MarkerStyle
 from matplotlib.patches import Patch, Wedge
 import numpy as np
 import pandas as pd
@@ -46,6 +47,8 @@ FILES = {
     "CompBioBench": sd.SITE / "compbiobench/data/paper_results.json",
     "IWC-WorkflowBench": sd.SITE / "iwc/long-chain/data/results.json",
 }
+UDT_TABLE = sd.SITE / "compbiobench/data/public_udt_usage.tsv"
+UDT_MODES = {"udt_only", "udt_and_standard"}
 BACKGROUND = "#000000"
 TEXT = "#FFFFFF"
 SECONDARY_TEXT = "#D0D0D0"
@@ -86,6 +89,26 @@ def load(path):
 
 def condition_label(name):
     return "Galaxy" if name == sd.GALAXY else "Custom code"
+
+
+def udt_evidence(run, condition, available=True):
+    """Encode exported run classifications, not skill invocation or successful jobs."""
+    mode = run.get("udt_mode")
+    assert mode in UDT_MODES | {None, "", "standard_only", "no_analysis_jobs"}, mode
+    if condition != "Galaxy":
+        status = "not_applicable"
+    elif not available:
+        status = "unavailable"
+    elif mode in UDT_MODES:
+        status = "recorded_udt"
+    elif mode:
+        status = mode
+    else:
+        status = "no_udt_recorded"
+    return dict(udt_mode=mode or "", udt_evidence_status=status,
+                marker="o", marker_fill="hollow" if status == "recorded_udt" else "filled",
+                udt_evidence_source="run.udt_mode" if available and condition == "Galaxy" else "",
+                history_url=run.get("history_url") or run.get("galaxy_history_url") or "")
 
 
 def missing_artifact_evidence(value):
@@ -152,7 +175,8 @@ def prepare():
                             checkpoint=1, checkpoint_name="Final answer", raw_status=run["status"],
                             passed=run["status"] == pass_status, outcome=outcome, mapping_reason=reason,
                             grading=grading, experiment=experiment, answer=run.get("answer"),
-                            source=FILES[benchmark].relative_to(ROOT).as_posix(), raw_reasons=""))
+                            source=FILES[benchmark].relative_to(ROOT).as_posix(), raw_reasons="",
+                            **udt_evidence(run, condition_label(mapping[condition]))))
     workflow = documents["IWC-WorkflowBench"]
     assert not workflow["held_reruns"], "Reconcile held reruns explicitly before plotting a changed cohort"
     maximum = max(len(run["score"]["results"]) for task in workflow["items"] for run in task["runs"])
@@ -179,7 +203,8 @@ def prepare():
                     passed=bool(result["passed"]), outcome=outcome, mapping_reason=reason,
                     grading="Required-output evaluator; dots are not an equal-task-weighted aggregate score",
                     experiment="iwc/long-chain", answer="", source=FILES[BENCHMARKS[2]].relative_to(ROOT).as_posix(),
-                    raw_reasons=json.dumps(result["reasons"], ensure_ascii=True), evaluator_score=result["score"]))
+                    raw_reasons=json.dumps(result["reasons"], ensure_ascii=True), evaluator_score=result["score"],
+                    **udt_evidence(run, condition_label(sd.LC_CONDITION[run["condition"]]), available=False)))
     return pd.DataFrame(rows), pd.DataFrame(tasks), pd.DataFrame(checkpoints), maximum
 
 
@@ -294,6 +319,12 @@ def summary_handles(size):
             for category, (color, label) in SUMMARY_STYLES.items()]
 
 
+def udt_handle(size):
+    return Line2D([], [], marker="o", linestyle="none", markerfacecolor=BACKGROUND,
+                  markeredgecolor=COLORS["correct"], markeredgewidth=.6,
+                  markersize=size, label="Galaxy: UDT recorded")
+
+
 def central_legend(ax, publication, condition=None):
     """Compact central legend with entries appropriate to the displayed conditions."""
     size = 5.5 if publication else 9
@@ -303,6 +334,8 @@ def central_legend(ax, publication, condition=None):
                                   ("unavailable_output", "Absent answer / file")]]
     handles.append(Line2D([], [], marker="o", linestyle="none", markerfacecolor="white",
                            markeredgecolor="black", markersize=3 if publication else 5, label="Model not evaluated"))
+    if condition != "Custom code":
+        handles.append(udt_handle(3 if publication else 5))
     if condition is None:
         handles.append(Patch(facecolor=GALAXY_BACKGROUND, label="Galaxy tracks"))
     summary = summary_handles(3 if publication else 5) if condition is None else []
@@ -315,7 +348,8 @@ def central_legend(ax, publication, condition=None):
                               f"{condition}\nOutside to inside: runs 1-3"),
                        title_fontsize=size)
     legend.set_gid("central-legend")
-    note = ax.text(0, -.30, "CompBioBench: diagnostic\nmatches, not official grades", ha="center", va="center",
+    note = ax.text(0, -.30, "CompBioBench: diagnostic\nmatches, not official grades" +
+                   ("\nUDT coverage incomplete" if condition != "Custom code" else ""), ha="center", va="center",
                    fontsize=5 if publication else 7, color=SECONDARY_TEXT, linespacing=1.4)
     note.set_gid("central-caveat")
     return legend
@@ -372,9 +406,13 @@ def draw(ax, data, tasks, sectors, condition=None, publication=False, task_font=
     for outcome, color in COLORS.items():
         for workflow in [False, True]:
             block = selected[selected.outcome.eq(outcome) & selected.benchmark.eq(BENCHMARKS[2]).eq(workflow)]
-            ax.scatter(*xy(block.angle_degrees, block[radius_column]), s=1.3 if publication else 7 if workflow else 10,
-                       c=color, edgecolors=BACKGROUND if outcome == "unavailable_output" else "none",
-                       linewidths=.25, zorder=3)
+            for fill, marked in block.groupby("marker_fill"):
+                hollow = fill == "hollow"
+                ax.scatter(*xy(marked.angle_degrees, marked[radius_column]), marker="o",
+                           s=1.3 if publication else 7 if workflow else 10,
+                           facecolors=BACKGROUND if hollow else color,
+                           edgecolors=color if hollow else BACKGROUND if outcome == "unavailable_output" else "none",
+                           linewidths=(.35 if publication else .6) if hollow else .25, zorder=3)
     for model_index, model in enumerate(MODELS):
         if publication:
             center = (combined_radius(model, "Galaxy", 1) - .045 if combined else
@@ -424,6 +462,7 @@ def draw(ax, data, tasks, sectors, condition=None, publication=False, task_font=
 
 
 def verify_data(data, tasks, maximum):
+    verify_udt(data)
     keys = ["benchmark", "task", "model", "condition", "replicate"]
     assert not data.duplicated(keys + ["checkpoint"]).any()
     run_counts = data[keys].drop_duplicates().groupby("benchmark").size().to_dict()
@@ -506,6 +545,44 @@ def publication_text_check(fig):
                 text_spans_checked=len(polygons), rotated_text_checked=True)
 
 
+def verify_udt(data):
+    for mode in UDT_MODES:
+        assert udt_evidence({"udt_mode": mode}, "Galaxy")["marker_fill"] == "hollow"
+        assert udt_evidence({"udt_mode": mode}, "Custom code")["marker_fill"] == "filled"
+    for mode in (None, "", "standard_only", "no_analysis_jobs"):
+        assert udt_evidence({"udt_mode": mode}, "Galaxy")["marker_fill"] == "filled"
+    assert udt_evidence({"udt_skill_invoked": True}, "Galaxy")["udt_evidence_status"] == "no_udt_recorded"
+    assert udt_evidence({}, "Galaxy", available=False)["udt_evidence_status"] == "unavailable"
+    expected = data.condition.eq("Galaxy") & data.udt_mode.isin(UDT_MODES)
+    assert data.marker.eq("o").all()
+    assert data.marker_fill.eq("hollow").equals(expected)
+    assert data[expected].groupby("benchmark").size().to_dict() == {"BixBench": 234, "CompBioBench": 844}
+    bix = load(FILES["BixBench"])
+    for experiment, config in bix["experiments"].items():
+        if config.get("superseded"):
+            continue
+        for condition, records in config["conditions"].items():
+            if sd.BIX_CONDITION[condition] != sd.GALAXY:
+                continue
+            block = data[data.benchmark.eq("BixBench") & data.experiment.eq(experiment) & data.condition.eq("Galaxy")]
+            for mode in UDT_MODES:
+                assert block.udt_mode.eq(mode).sum() == records["udt_usage"][mode]
+    table = pd.read_csv(UDT_TABLE, sep="\t", keep_default_na=False)
+    comp = data[data.benchmark.eq("CompBioBench") & data.condition.eq("Galaxy")]
+    joined = comp.merge(table, left_on=["task", "history_url"], right_on=["question_id", "history_url"],
+                        validate="one_to_one", suffixes=("", "_table"))
+    assert len(joined) == len(comp) == len(table) == 1200
+    assert joined.udt_mode.eq(joined.udt_mode_table).all()
+    assert data[data.benchmark.eq(BENCHMARKS[2]) & data.condition.eq("Galaxy")].udt_evidence_status.eq("unavailable").all()
+
+
+def marker_envelope(marker, area, linewidth):
+    """Conservative physical radius including marker outlines."""
+    style = MarkerStyle(marker)
+    vertices = style.get_path().transformed(style.get_transform()).vertices
+    return float(np.linalg.norm(vertices, axis=1).max()) * math.sqrt(area) + linewidth / 2
+
+
 def publication_figure(data, tasks, sectors, condition=None):
     """Choose the largest collision-free task font within the Nature 5-7 pt range."""
     width, height = PUBLICATION_MM
@@ -527,14 +604,21 @@ def publication_figure(data, tasks, sectors, condition=None):
                 radius_column, hole_radius = "radius", .54
             coordinates = np.column_stack(xy(points.angle_degrees, points[radius_column]))
             physical_points = ax.transData.transform(coordinates) * 72 / fig.dpi
-            # Check circular marker envelopes in physical points, including the widest outline.
+            markers = points.marker.fillna("o")
+            envelopes = np.array([marker_envelope(marker, 1.3, .35 if fill == "hollow" else .25)
+                                  for marker, fill in zip(markers, points.marker_fill.fillna("filled"))])
+            if condition is None:
+                envelopes[-len(task_comparison(data, tasks)):] = marker_envelope("o", 1.8, .1)
             minimum_distance = float("inf")
+            minimum_clearance = float("inf")
             for start in range(0, len(physical_points), 256):
                 distances = np.linalg.norm(physical_points[start:start + 256, None] - physical_points[None, :], axis=2)
                 for local in range(len(distances)):
                     distances[local, start + local] = np.inf
                 minimum_distance = min(minimum_distance, float(distances.min()))
-            assert minimum_distance > max(math.sqrt(1.3) + .25, math.sqrt(1.8) + .1), "Publication markers overlap"
+                clearance = distances - envelopes[start:start + len(distances), None] - envelopes[None, :]
+                minimum_clearance = min(minimum_clearance, float(clearance.min()))
+            assert minimum_clearance > 0, "Publication markers overlap"
             renderer = fig.canvas.get_renderer()
             for artist in [ax.get_legend(), *[text for text in ax.texts if text.get_gid() == "central-caveat"]]:
                 corners = artist.get_window_extent(renderer).get_points()
@@ -542,6 +626,8 @@ def publication_figure(data, tasks, sectors, condition=None):
                 assert (np.linalg.norm(ax.transData.inverted().transform(corners), axis=1) < hole_radius - .015).all(), "Central legend overlaps data ring"
             proof["central_legend_inside_ring"] = True
             proof["minimum_marker_spacing_pt"] = minimum_distance
+            proof["minimum_marker_clearance_pt"] = minimum_clearance
+            proof["udt_hollow_circles"] = int(selected.marker_fill.eq("hollow").sum())
             proof["task_font_pt"] = size
             proof["conditions"] = CONDITIONS if condition is None else [condition]
             proof["result_dots"] = len(selected)
@@ -593,12 +679,17 @@ def main():
     checks["column_summary_counts"] = comparison.category.value_counts().to_dict()
     checks["workflow_summary_checkpoints"] = int(comparison.benchmark.eq("IWC-WorkflowBench").sum())
     checks["unevaluated_white_dots"] = len(placeholders)
+    checks["udt_hollow_circles"] = data[data.marker_fill.eq("hollow")].groupby("benchmark").size().to_dict()
+    checks["udt_classification_reconciliation"] = True
     summary = data.groupby(["benchmark", "condition", "outcome"]).size().rename("dots").reset_index()
+    udt_runs = data.drop_duplicates(["benchmark", "task", "model", "condition", "replicate"])
+    udt_counts = udt_runs.groupby(["benchmark", "model", "condition", "udt_evidence_status", "marker", "marker_fill"]).size().rename("runs").reset_index()
     frames = {"source_data": data, "task_key": tasks,
               "compbiobench_id_key": tasks[tasks.benchmark.eq("CompBioBench")][["display_label", "task", "title"]],
               "checkpoint_key": checkpoints, "outcome_counts": summary,
               "yellow_evidence": data[data.outcome.eq("unavailable_output")],
-              "unevaluated_positions": placeholders, "task_comparison": comparison}
+              "unevaluated_positions": placeholders, "task_comparison": comparison,
+              "udt_counts": udt_counts}
     for name, frame in frames.items():
         frame.to_csv(OUT / f"{name}.csv", index=False, lineterminator="\n", float_format="%.12g")
     with pd.ExcelWriter(OUT / "source_data.xlsx", engine="openpyxl", engine_kwargs={}) as writer:
@@ -612,7 +703,7 @@ def main():
             for row in sheet:
                 for cell in row:
                     assert cell.data_type != "f", "Do not export input strings as Excel formulas"
-    inputs = [*FILES.values(), Path(__file__), ROOT / "analysis/site_data.py"]
+    inputs = [*FILES.values(), UDT_TABLE, Path(__file__), ROOT / "analysis/site_data.py"]
     pd.DataFrame([dict(path=path.relative_to(ROOT).as_posix(), sha256=hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
                        hash_policy="LF-normalized bytes") for path in inputs]).to_csv(OUT / "inputs.csv", index=False, lineterminator="\n")
     artwork = []
@@ -620,7 +711,8 @@ def main():
                       label=label) for key, label in [("correct", "Correct / diagnostic match"), ("incorrect", "Incorrect / diagnostic mismatch"),
                                                       ("unavailable_output", "Absent answer / required file (cause not inferred)")]]
     handles.append(Line2D([], [], marker="o", linestyle="none", markerfacecolor="white",
-                          markeredgecolor="black", markeredgewidth=.6, markersize=5, label="Model not evaluated"))
+                           markeredgecolor="black", markeredgewidth=.6, markersize=5, label="Model not evaluated"))
+    handles.append(udt_handle(5))
     for conditions, stem, dimensions, dpi in [(["Custom code", "Galaxy"], "circos_comparison", COMPARISON_MM, 300),
             ([None], "circos_single", SINGLE_MM, 450)]:
         width, height = dimensions
@@ -642,6 +734,8 @@ def main():
         artwork.append(export(publication, stem, *PUBLICATION_MM, 450) | typography)
     checks.update(artwork=artwork, font=FONT, tool="Cortex Code", model="openai-gpt-6-astra",
                   limitations=["CompBioBench uses diagnostic matches, not official item grades", "Yellow does not establish a crash or failure cause",
+                               "Hollow circles indicate exported UDT classifications, not successful UDT job execution",
+                               "Filled circles do not establish absence of UDT use; WorkflowBench UDT evidence unavailable",
                                "Labels are shortened; task_key.csv contains full questions", "Dense overview is not a 180-mm manuscript figure"])
     (OUT / "verification.json").write_text(json.dumps(checks, indent=2) + "\n", encoding="utf8")
     print(json.dumps(checks, indent=2))

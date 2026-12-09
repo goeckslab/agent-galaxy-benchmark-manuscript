@@ -17,6 +17,7 @@ The builder reads frozen exports only; it does not change source data or existin
 - `yellow_evidence.csv`: all yellow dots and the explicit evidence supporting their mapping.
 - `outcome_counts.csv`, `inputs.csv`, `verification.json`: outcome counts, source fingerprints and automated checks.
 - `task_comparison.csv` (also in the workbook): green-dot totals for each condition and the innermost column-summary category, with checkpoint identity for WorkflowBench.
+- `udt_counts.csv` (also in the workbook): run counts by model, condition, exported UDT evidence status and marker.
 
 `circos_single` and `circos_comparison` remain large, zoomable overviews; `circos_single_publication`, `circos_galaxy` and `circos_direct_code` are built at 180-mm width.
 Use PDF or SVG to read the task labels at full size.
@@ -75,6 +76,8 @@ It is not a majority vote or an oracle selection procedure. WorkflowBench summar
 
 ### Individual result dots
 
+- **Hollow circle:** the specific Galaxy task/model/replicate has exported `udt_mode` equal to `udt_only` or `udt_and_standard`. A black center contrasts with an outcome-colored outline (green, red or yellow). Other attempts on the same task are not changed.
+- **Filled outcome circle:** no positive UDT classification is available, or the attempt is Custom code. Filled circles do not prove that no UDT was used. Unevaluated placeholders and Overall count symbols retain their separate encodings.
 - **Green:** reviewed accepted BixBench answer; CompBioBench diagnostic match; passing WorkflowBench checkpoint.
 - **Red:** nonempty rejected BixBench answer; CompBioBench diagnostic mismatch; failed checkpoint without explicit absent-file evidence.
 - **Yellow:** no exported final answer, or the evaluator explicitly reports `Required file is missing:`. This represents an absent required result, NOT a diagnosed crash. A checkpoint may have partial output and still lack a required file.
@@ -83,6 +86,10 @@ It is not a majority vote or an oracle selection procedure. WorkflowBench summar
 
 Yellow dots remain failures in the benchmark grades. Generic missing fields, unreadable content and incidental execution-log errors are not relabelled yellow.
 Unknown statuses trigger a validation failure rather than being silently colored as failures.
+
+UDT classifications come from the same frozen run records as the outcomes. BixBench has 234 positively classified Galaxy attempts and 366 null classifications, retained as `no_udt_recorded`. CompBioBench has 844 positive classifications, 352 `standard_only` and four `no_analysis_jobs` records. Its classifications are cross-checked against `public_udt_usage.tsv`. Skill invocation alone is not evidence of UDT use.
+WorkflowBench has no UDT classification in the frozen run or checkpoint records; its Galaxy markers remain filled circles with evidence status `unavailable`. No checkpoint-level UDT attribution is inferred. The upstream classification's job-state semantics are not established here: hollow circles indicate recorded UDT use, not necessarily successful UDT execution.
+The source table preserves `udt_mode`, `udt_evidence_status`, `udt_evidence_source`, `history_url`, `marker` and `marker_fill` for auditing; the existing `source` column identifies the frozen export. Outcome scores, marker coordinates and comparison counts do not change.
 
 **CompBioBench colors are reconstructed-reference diagnostic matches, not official item-level grades.** Official submission scores cannot be recovered by summing these dots.
 WorkflowBench dots are individual required outputs. Their pooled proportion is not the manuscript's equal-task-weighted benchmark score.
@@ -93,6 +100,7 @@ The older IWC workflow-generation cohort, superseded BixBench experiments and th
 The build verifies 1,200 BixBench, 2,400 CompBioBench and 180 WorkflowBench runs; unique dot identities; three attempts per evaluated group; exact checkpoint counts; matching condition geometry; and every yellow mapping.
 Grades are independently reconciled with existing `analysis/site_data.py` loaders, without changing their scoring rules.
 Exports are checked for physical dimensions, embedded PDF fonts, editable SVG text, PNG resolution and page-bound text.
+UDT checks reconcile run classifications to the BixBench summaries and CompBioBench UDT table, test null/negative/unavailable classifications, and verify that only the 1,078 positively classified Galaxy attempts use hollow circles. Publication spacing checks include marker outlines.
 Red/green colors follow the requested scheme and are not sufficient for all forms of color-vision deficiency; consult the textual source data where necessary.
 
 Tool: Cortex Code; model: openai-gpt-6-astra.

@@ -17,6 +17,11 @@
   },
   "workflow_summary_checkpoints": 87,
   "unevaluated_white_dots": 522,
+  "udt_hollow_circles": {
+    "BixBench": 234,
+    "CompBioBench": 844
+  },
+  "udt_classification_reconciliation": true,
   "artwork": [
     {
       "figure": "circos_comparison",
@@ -44,10 +49,12 @@
       "minimum_font_pt": 5.0,
       "maximum_font_pt": 7.000000476837158,
       "text_collisions": [],
-      "text_spans_checked": 178,
+      "text_spans_checked": 180,
       "rotated_text_checked": true,
       "central_legend_inside_ring": true,
       "minimum_marker_spacing_pt": 2.061495674051117,
+      "minimum_marker_clearance_pt": 0.5319057073574074,
+      "udt_hollow_circles": 1078,
       "task_font_pt": 6,
       "conditions": [
         "Galaxy"
@@ -68,6 +75,8 @@
       "rotated_text_checked": true,
       "central_legend_inside_ring": true,
       "minimum_marker_spacing_pt": 2.061495674051117,
+      "minimum_marker_clearance_pt": 0.6319057073573964,
+      "udt_hollow_circles": 0,
       "task_font_pt": 6,
       "conditions": [
         "Custom code"
@@ -84,10 +93,12 @@
       "minimum_font_pt": 5.0,
       "maximum_font_pt": 7.000000476837158,
       "text_collisions": [],
-      "text_spans_checked": 184,
+      "text_spans_checked": 186,
       "rotated_text_checked": true,
       "central_legend_inside_ring": true,
       "minimum_marker_spacing_pt": 1.5282854997063282,
+      "minimum_marker_clearance_pt": 0.0402657478118178,
+      "udt_hollow_circles": 1078,
       "task_font_pt": 6,
       "conditions": [
         "Galaxy",
@@ -102,6 +113,8 @@
   "limitations": [
     "CompBioBench uses diagnostic matches, not official item grades",
     "Yellow does not establish a crash or failure cause",
+    "Hollow circles indicate exported UDT classifications, not successful UDT job execution",
+    "Filled circles do not establish absence of UDT use; WorkflowBench UDT evidence unavailable",
     "Labels are shortened; task_key.csv contains full questions",
     "Dense overview is not a 180-mm manuscript figure"
   ]
