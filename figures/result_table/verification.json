@@ -1,0 +1,9 @@
+{
+  "reconciled_with": "figures/agent_workbench/fig1_performance/dataset/source_data.csv; data/outline_verification/replicate_diagnostics.csv; compbiobench public_udt_usage.tsv",
+  "udt_positive_runs": {
+    "Bix-Bench": 234,
+    "CompBio": 844
+  },
+  "tool": "Cortex Code",
+  "model": "claude-opus-5-5"
+}
