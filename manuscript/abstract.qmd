@@ -1,5 +1,11 @@
 <!-- Nature Methods Brief Communication: abstract up to 70 words. -->
 
+Artificial intelligence agents are automating and accelerating computational biomedical data analyses.
+However, human scientists often struggle to know when to trust agent outputs as correct.
+We have extended the Galaxy software workbench, a highly popular software platform for doing biomedical data analyses, so that agents and scientists can use its infrastructure to perform high-quality biomedical data analyses.
+Across three benchmarks for biomedical data analyses, agents performed equally well or better using Galaxy as compared to writing their own custom code.
+Scientists can use Galaxy to view and validate agent analyses.
+
 Trustworthy agent-directed computational biology analyses require accurate results and evidence that researchers can inspect, validate and reproduce.
 We connected agents to the Galaxy workbench through a Model Context Protocol server.
 Across three benchmarks, agents using Galaxy showed no clear loss of accuracy relative to agents running their own code.

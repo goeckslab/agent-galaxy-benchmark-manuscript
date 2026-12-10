@@ -1,5 +1,5 @@
 ---
-title: "Enabling trustworthy agent-directed computational biology analyses with Galaxy"
+title: "Enabling trustworthy agent-driven computational biomedical analyses with the Galaxy workbench"
 author:
   - name: Junhao Qiu
     affiliations:
