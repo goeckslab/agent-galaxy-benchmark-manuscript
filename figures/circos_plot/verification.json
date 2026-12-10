@@ -9,6 +9,29 @@
   "yellow_dots": 16,
   "current_cohorts_only": true,
   "loader_reconciliation": true,
+  "udt_routes_from_histories": {
+    "hollow_runs": {
+      "BixBench": 242,
+      "CompBioBench": 844
+    },
+    "galaxy_runs_by_route": {
+      "BixBench": {
+        "no_analysis_jobs": 2,
+        "standard_only": 356,
+        "udt_job_in_history": 242
+      },
+      "CompBioBench": {
+        "no_analysis_jobs": 3,
+        "standard_only": 353,
+        "udt_job_in_history": 844
+      },
+      "IWC-WorkflowBench": {
+        "no_analysis_jobs": 0,
+        "standard_only": 90,
+        "udt_job_in_history": 0
+      }
+    }
+  },
   "column_summary_counts": {
     "tie": 102,
     "galaxy_more": 66,
@@ -18,10 +41,10 @@
   "workflow_summary_checkpoints": 87,
   "unevaluated_white_dots": 522,
   "udt_hollow_circles": {
-    "BixBench": 234,
+    "BixBench": 242,
     "CompBioBench": 844
   },
-  "udt_classification_reconciliation": true,
+  "udt_route_source": "Galaxy history jobs, data/galaxy_tool_routes/run_routes.csv",
   "artwork": [
     {
       "figure": "circos_comparison",
@@ -49,12 +72,12 @@
       "minimum_font_pt": 5.0,
       "maximum_font_pt": 7.000000476837158,
       "text_collisions": [],
-      "text_spans_checked": 180,
+      "text_spans_checked": 179,
       "rotated_text_checked": true,
       "central_legend_inside_ring": true,
       "minimum_marker_spacing_pt": 2.061495674051117,
       "minimum_marker_clearance_pt": 0.5319057073574074,
-      "udt_hollow_circles": 1078,
+      "udt_hollow_circles": 1086,
       "task_font_pt": 6,
       "conditions": [
         "Galaxy"
@@ -93,12 +116,12 @@
       "minimum_font_pt": 5.0,
       "maximum_font_pt": 7.000000476837158,
       "text_collisions": [],
-      "text_spans_checked": 186,
+      "text_spans_checked": 185,
       "rotated_text_checked": true,
       "central_legend_inside_ring": true,
       "minimum_marker_spacing_pt": 1.5282854997063282,
       "minimum_marker_clearance_pt": 0.0402657478118178,
-      "udt_hollow_circles": 1078,
+      "udt_hollow_circles": 1086,
       "task_font_pt": 6,
       "conditions": [
         "Galaxy",
@@ -110,11 +133,19 @@
   "font": "Arial",
   "tool": "Cortex Code",
   "model": "openai-gpt-6-astra",
+  "revisions": [
+    {
+      "change": "UDT markers from Galaxy history jobs for every Galaxy run, WorkflowBench included",
+      "tool": "Claude Code",
+      "model": "claude-opus-5-5",
+      "date": "2026-12-10"
+    }
+  ],
   "limitations": [
     "CompBioBench uses diagnostic matches, not official item grades",
     "Yellow does not establish a crash or failure cause",
-    "Hollow circles indicate exported UDT classifications, not successful UDT job execution",
-    "Filled circles do not establish absence of UDT use; WorkflowBench UDT evidence unavailable",
+    "Hollow circles mark Galaxy runs whose history holds at least one UDT job, in any job state; they do not show that the UDT job succeeded or produced the graded answer",
+    "WorkflowBench markers are run-level; no checkpoint is attributed to a particular tool",
     "Labels are shortened; task_key.csv contains full questions",
     "Dense overview is not a 180-mm manuscript figure"
   ]

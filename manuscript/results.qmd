@@ -62,8 +62,8 @@ For GPT-5.6 Sol on BixBench, the ratio fell from 3.45 in the primary experiments
 ![**Outcomes of individual tasks show where scrutiny is needed, and Galaxy histories retain evidence for it.**
 **a**, Outcome of every attempt for 50 BixBench-Verified-50 questions, 100 CompBioBench questions and 87 WorkflowBench required outputs.
 Rings, from outside, show GPT-5.6 Sol, GPT-5.6 Luna, DeepSeek V4 Pro and GPT-5.5, each with three Galaxy attempts (gray band) and three Custom code attempts.
-Hollow circles with outcome-colored outlines identify individual Galaxy attempts with recorded user-defined-tool use.
-Filled circles do not establish absence of user-defined-tool use; WorkflowBench has no such classification in the frozen records.
+Hollow circles with outcome-colored outlines mark Galaxy attempts whose history holds a user-defined-tool job.
+No WorkflowBench attempt ran a user-defined tool.
 Green, correct BixBench answer, passing WorkflowBench output or diagnostic CompBioBench match; red, incorrect answer, failed output or diagnostic mismatch; yellow, no answer or missing file; white, not evaluated.
 The innermost ring compares correct attempts between conditions (cyan, more with Galaxy; magenta, more with Custom code; gray, equal nonzero counts; black, none in either condition).
 CompBioBench colors use a reconstructed item reference, not official grades.

@@ -1,0 +1,611 @@
+{
+ "rule": "any_state_no_converters",
+ "rule_definition": {
+  "states": "any",
+  "converters_count_as_curated": false
+ },
+ "runs": 1890,
+ "routes_from_history": 1884,
+ "routes_from_trace": [
+  {
+   "benchmark": "BixBench-Verified-50",
+   "task": "bix-11-q1",
+   "model": "GPT-5.6 Sol",
+   "replicate": 2,
+   "route_source": "trace_mcp_calls; history shared by two runs",
+   "route": "standard_only"
+  },
+  {
+   "benchmark": "BixBench-Verified-50",
+   "task": "bix-11-q1",
+   "model": "GPT-5.6 Sol",
+   "replicate": 3,
+   "route_source": "trace_mcp_calls; history shared by two runs",
+   "route": "standard_only"
+  },
+  {
+   "benchmark": "BixBench-Verified-50",
+   "task": "bix-32-q2",
+   "model": "DeepSeek V4 Pro",
+   "replicate": 1,
+   "route_source": "trace_mcp_calls; history private",
+   "route": "standard_only"
+  },
+  {
+   "benchmark": "BixBench-Verified-50",
+   "task": "bix-32-q2",
+   "model": "DeepSeek V4 Pro",
+   "replicate": 2,
+   "route_source": "trace_mcp_calls; history private",
+   "route": "standard_only"
+  },
+  {
+   "benchmark": "BixBench-Verified-50",
+   "task": "bix-32-q2",
+   "model": "DeepSeek V4 Pro",
+   "replicate": 3,
+   "route_source": "trace_mcp_calls; history private",
+   "route": "standard_only"
+  },
+  {
+   "benchmark": "BixBench-Verified-50",
+   "task": "bix-55-q1",
+   "model": "DeepSeek V4 Pro",
+   "replicate": 3,
+   "route_source": "trace_mcp_calls; history private",
+   "route": "standard_only"
+  }
+ ],
+ "routes_from_history_plus_trace": [
+  {
+   "benchmark": "BixBench-Verified-50",
+   "task": "bix-26-q3",
+   "model": "GPT-5.5",
+   "replicate": 1,
+   "route": "udt_and_standard",
+   "history_route": "udt_and_standard",
+   "trace_route": "udt_and_standard"
+  },
+  {
+   "benchmark": "BixBench-Verified-50",
+   "task": "bix-26-q3",
+   "model": "GPT-5.5",
+   "replicate": 2,
+   "route": "udt_and_standard",
+   "history_route": "udt_and_standard",
+   "trace_route": "udt_and_standard"
+  },
+  {
+   "benchmark": "CompBioBench",
+   "task": "huggingface-entropy-q1",
+   "model": "GPT-5.6 Luna",
+   "replicate": 2,
+   "route": "udt_and_standard",
+   "history_route": "udt_and_standard",
+   "trace_route": "udt_and_standard"
+  },
+  {
+   "benchmark": "CompBioBench",
+   "task": "reverse-search-gwas-q1",
+   "model": "GPT-5.5",
+   "replicate": 2,
+   "route": "udt_and_standard",
+   "history_route": "standard_only",
+   "trace_route": "udt_only"
+  },
+  {
+   "benchmark": "CompBioBench",
+   "task": "encode-atac-pipeline-q1",
+   "model": "DeepSeek V4 Pro",
+   "replicate": 3,
+   "route": "udt_only",
+   "history_route": "udt_only",
+   "trace_route": "udt_only"
+  },
+  {
+   "benchmark": "CompBioBench",
+   "task": "identify-related-q1",
+   "model": "DeepSeek V4 Pro",
+   "replicate": 1,
+   "route": "udt_and_standard",
+   "history_route": "no_analysis_jobs",
+   "trace_route": "udt_and_standard"
+  },
+  {
+   "benchmark": "CompBioBench",
+   "task": "retina-score-snps-q1",
+   "model": "GPT-5.5",
+   "replicate": 2,
+   "route": "udt_only",
+   "history_route": "no_analysis_jobs",
+   "trace_route": "udt_only"
+  },
+  {
+   "benchmark": "CompBioBench",
+   "task": "gtf-5-utr-median-len-q1",
+   "model": "GPT-5.6 Luna",
+   "replicate": 1,
+   "route": "udt_and_standard",
+   "history_route": "udt_and_standard",
+   "trace_route": "udt_and_standard"
+  },
+  {
+   "benchmark": "CompBioBench",
+   "task": "enriched-motif-identification-q1",
+   "model": "DeepSeek V4 Pro",
+   "replicate": 1,
+   "route": "standard_only",
+   "history_route": "no_analysis_jobs",
+   "trace_route": "standard_only"
+  },
+  {
+   "benchmark": "CompBioBench",
+   "task": "read-proportions-q1",
+   "model": "DeepSeek V4 Pro",
+   "replicate": 2,
+   "route": "udt_and_standard",
+   "history_route": "udt_and_standard",
+   "trace_route": "udt_and_standard"
+  },
+  {
+   "benchmark": "CompBioBench",
+   "task": "align-one-sequence-to-reference-q1",
+   "model": "DeepSeek V4 Pro",
+   "replicate": 3,
+   "route": "standard_only",
+   "history_route": "no_analysis_jobs",
+   "trace_route": "standard_only"
+  },
+  {
+   "benchmark": "CompBioBench",
+   "task": "bedtools-chromhmm-q1",
+   "model": "DeepSeek V4 Pro",
+   "replicate": 1,
+   "route": "standard_only",
+   "history_route": "no_analysis_jobs",
+   "trace_route": "standard_only"
+  },
+  {
+   "benchmark": "CompBioBench",
+   "task": "tissue-fibroblast-q1",
+   "model": "GPT-5.5",
+   "replicate": 2,
+   "route": "udt_only",
+   "history_route": "udt_only",
+   "trace_route": "udt_only"
+  },
+  {
+   "benchmark": "CompBioBench",
+   "task": "vcf-infer-build-q1",
+   "model": "DeepSeek V4 Pro",
+   "replicate": 1,
+   "route": "udt_and_standard",
+   "history_route": "no_analysis_jobs",
+   "trace_route": "udt_and_standard"
+  },
+  {
+   "benchmark": "CompBioBench",
+   "task": "gene-pair-ordering-fraction-q1",
+   "model": "DeepSeek V4 Pro",
+   "replicate": 1,
+   "route": "standard_only",
+   "history_route": "no_analysis_jobs",
+   "trace_route": "standard_only"
+  }
+ ],
+ "agreement_by_rule": {
+  "any_state": {
+   "vs_published": {
+    "BixBench-Verified-50": {
+     "runs": 232,
+     "agree": 229,
+     "confusion": {
+      "udt_and_standard -> udt_only": 1,
+      "udt_only -> udt_and_standard": 2
+     }
+    },
+    "CompBioBench": {
+     "runs": 1187,
+     "agree": 1159,
+     "confusion": {
+      "no_analysis_jobs -> standard_only": 1,
+      "udt_and_standard -> udt_only": 11,
+      "udt_only -> udt_and_standard": 16
+     }
+    }
+   },
+   "vs_trace": {
+    "BixBench-Verified-50": {
+     "runs": 592,
+     "agree": 544,
+     "confusion": {
+      "no_analysis_jobs -> standard_only": 35,
+      "no_analysis_jobs -> udt_and_standard": 6,
+      "no_analysis_jobs -> udt_only": 5,
+      "standard_only -> udt_and_standard": 1,
+      "udt_only -> udt_and_standard": 1
+     }
+    },
+    "CompBioBench": {
+     "runs": 1175,
+     "agree": 1069,
+     "confusion": {
+      "no_analysis_jobs -> standard_only": 29,
+      "no_analysis_jobs -> udt_and_standard": 15,
+      "no_analysis_jobs -> udt_only": 6,
+      "standard_only -> no_analysis_jobs": 3,
+      "standard_only -> udt_and_standard": 2,
+      "udt_and_standard -> udt_only": 25,
+      "udt_only -> udt_and_standard": 26
+     }
+    },
+    "IWC multi-step": {
+     "runs": 90,
+     "agree": 90,
+     "confusion": {}
+    }
+   }
+  },
+  "any_state_no_converters": {
+   "vs_published": {
+    "BixBench-Verified-50": {
+     "runs": 232,
+     "agree": 229,
+     "confusion": {
+      "udt_and_standard -> udt_only": 1,
+      "udt_only -> udt_and_standard": 2
+     }
+    },
+    "CompBioBench": {
+     "runs": 1187,
+     "agree": 1174,
+     "confusion": {
+      "no_analysis_jobs -> standard_only": 1,
+      "udt_and_standard -> udt_only": 11,
+      "udt_only -> udt_and_standard": 1
+     }
+    }
+   },
+   "vs_trace": {
+    "BixBench-Verified-50": {
+     "runs": 592,
+     "agree": 544,
+     "confusion": {
+      "no_analysis_jobs -> standard_only": 35,
+      "no_analysis_jobs -> udt_and_standard": 6,
+      "no_analysis_jobs -> udt_only": 5,
+      "standard_only -> udt_and_standard": 1,
+      "udt_only -> udt_and_standard": 1
+     }
+    },
+    "CompBioBench": {
+     "runs": 1175,
+     "agree": 1054,
+     "confusion": {
+      "no_analysis_jobs -> standard_only": 29,
+      "no_analysis_jobs -> udt_and_standard": 15,
+      "no_analysis_jobs -> udt_only": 6,
+      "standard_only -> no_analysis_jobs": 3,
+      "standard_only -> udt_and_standard": 2,
+      "udt_and_standard -> udt_only": 40,
+      "udt_only -> udt_and_standard": 26
+     }
+    },
+    "IWC multi-step": {
+     "runs": 90,
+     "agree": 90,
+     "confusion": {}
+    }
+   }
+  },
+  "ok_only": {
+   "vs_published": {
+    "BixBench-Verified-50": {
+     "runs": 232,
+     "agree": 229,
+     "confusion": {
+      "udt_and_standard -> udt_only": 1,
+      "udt_only -> udt_and_standard": 2
+     }
+    },
+    "CompBioBench": {
+     "runs": 1187,
+     "agree": 961,
+     "confusion": {
+      "udt_and_standard -> no_analysis_jobs": 3,
+      "udt_and_standard -> standard_only": 174,
+      "udt_and_standard -> udt_only": 23,
+      "udt_only -> no_analysis_jobs": 11,
+      "udt_only -> udt_and_standard": 15
+     }
+    }
+   },
+   "vs_trace": {
+    "BixBench-Verified-50": {
+     "runs": 592,
+     "agree": 544,
+     "confusion": {
+      "no_analysis_jobs -> standard_only": 35,
+      "no_analysis_jobs -> udt_and_standard": 6,
+      "no_analysis_jobs -> udt_only": 5,
+      "standard_only -> udt_and_standard": 1,
+      "udt_only -> udt_and_standard": 1
+     }
+    },
+    "CompBioBench": {
+     "runs": 1175,
+     "agree": 898,
+     "confusion": {
+      "no_analysis_jobs -> standard_only": 30,
+      "no_analysis_jobs -> udt_and_standard": 13,
+      "no_analysis_jobs -> udt_only": 7,
+      "standard_only -> no_analysis_jobs": 4,
+      "standard_only -> udt_and_standard": 1,
+      "standard_only -> udt_only": 1,
+      "udt_and_standard -> no_analysis_jobs": 6,
+      "udt_and_standard -> standard_only": 152,
+      "udt_and_standard -> udt_only": 31,
+      "udt_only -> no_analysis_jobs": 8,
+      "udt_only -> standard_only": 17,
+      "udt_only -> udt_and_standard": 7
+     }
+    },
+    "IWC multi-step": {
+     "runs": 90,
+     "agree": 90,
+     "confusion": {}
+    }
+   }
+  },
+  "ok_only_no_converters": {
+   "vs_published": {
+    "BixBench-Verified-50": {
+     "runs": 232,
+     "agree": 229,
+     "confusion": {
+      "udt_and_standard -> udt_only": 1,
+      "udt_only -> udt_and_standard": 2
+     }
+    },
+    "CompBioBench": {
+     "runs": 1187,
+     "agree": 974,
+     "confusion": {
+      "udt_and_standard -> no_analysis_jobs": 3,
+      "udt_and_standard -> standard_only": 174,
+      "udt_and_standard -> udt_only": 25,
+      "udt_only -> no_analysis_jobs": 11
+     }
+    }
+   },
+   "vs_trace": {
+    "BixBench-Verified-50": {
+     "runs": 592,
+     "agree": 544,
+     "confusion": {
+      "no_analysis_jobs -> standard_only": 35,
+      "no_analysis_jobs -> udt_and_standard": 6,
+      "no_analysis_jobs -> udt_only": 5,
+      "standard_only -> udt_and_standard": 1,
+      "udt_only -> udt_and_standard": 1
+     }
+    },
+    "CompBioBench": {
+     "runs": 1175,
+     "agree": 881,
+     "confusion": {
+      "no_analysis_jobs -> standard_only": 30,
+      "no_analysis_jobs -> udt_and_standard": 13,
+      "no_analysis_jobs -> udt_only": 7,
+      "standard_only -> no_analysis_jobs": 4,
+      "standard_only -> udt_and_standard": 1,
+      "standard_only -> udt_only": 1,
+      "udt_and_standard -> no_analysis_jobs": 6,
+      "udt_and_standard -> standard_only": 152,
+      "udt_and_standard -> udt_only": 48,
+      "udt_only -> no_analysis_jobs": 8,
+      "udt_only -> standard_only": 17,
+      "udt_only -> udt_and_standard": 7
+     }
+    },
+    "IWC multi-step": {
+     "runs": 90,
+     "agree": 90,
+     "confusion": {}
+    }
+   }
+  }
+ },
+ "final_routes_vs_published": {
+  "BixBench-Verified-50": {
+   "runs": 234,
+   "agree": 231,
+   "confusion": {
+    "udt_and_standard -> udt_only": 1,
+    "udt_only -> udt_and_standard": 2
+   }
+  },
+  "CompBioBench": {
+   "runs": 1200,
+   "agree": 1187,
+   "confusion": {
+    "no_analysis_jobs -> standard_only": 1,
+    "udt_and_standard -> udt_only": 11,
+    "udt_only -> udt_and_standard": 1
+   }
+  }
+ },
+ "final_routes_vs_trace": {
+  "BixBench-Verified-50": {
+   "runs": 600,
+   "agree": 552,
+   "confusion": {
+    "no_analysis_jobs -> standard_only": 35,
+    "no_analysis_jobs -> udt_and_standard": 6,
+    "no_analysis_jobs -> udt_only": 5,
+    "standard_only -> udt_and_standard": 1,
+    "udt_only -> udt_and_standard": 1
+   }
+  },
+  "CompBioBench": {
+   "runs": 1188,
+   "agree": 1066,
+   "confusion": {
+    "no_analysis_jobs -> standard_only": 29,
+    "no_analysis_jobs -> udt_and_standard": 15,
+    "no_analysis_jobs -> udt_only": 6,
+    "standard_only -> no_analysis_jobs": 3,
+    "standard_only -> udt_and_standard": 2,
+    "udt_and_standard -> udt_only": 40,
+    "udt_only -> udt_and_standard": 27
+   }
+  },
+  "IWC multi-step": {
+   "runs": 90,
+   "agree": 90,
+   "confusion": {}
+  }
+ },
+ "analysis_jobs_in_histories": {
+  "BixBench-Verified-50": {
+   "curated_jobs": 6754,
+   "udt_jobs": 595,
+   "internal_jobs": 595
+  },
+  "CompBioBench": {
+   "curated_jobs": 11215,
+   "udt_jobs": 4687,
+   "internal_jobs": 6331
+  },
+  "IWC multi-step": {
+   "curated_jobs": 9749,
+   "udt_jobs": 0,
+   "internal_jobs": 783
+  }
+ },
+ "udt_share_of_analysis_jobs_percent": {
+  "BixBench-Verified-50": 8.1,
+  "CompBioBench": 29.5,
+  "IWC multi-step": 0.0
+ },
+ "runs_with_udt": {
+  "BixBench-Verified-50": 242,
+  "CompBioBench": 844,
+  "IWC multi-step": 0
+ },
+ "runs_with_udt_percent": {
+  "BixBench-Verified-50": 40.3,
+  "CompBioBench": 70.3,
+  "IWC multi-step": 0.0
+ },
+ "routes": {
+  "BixBench-Verified-50": {
+   "no_analysis_jobs": 2,
+   "standard_only": 356,
+   "udt_and_standard": 116,
+   "udt_only": 126
+  },
+  "CompBioBench": {
+   "no_analysis_jobs": 3,
+   "standard_only": 353,
+   "udt_and_standard": 440,
+   "udt_only": 404
+  },
+  "IWC multi-step": {
+   "no_analysis_jobs": 0,
+   "standard_only": 90,
+   "udt_and_standard": 0,
+   "udt_only": 0
+  }
+ },
+ "routes_by_model": [
+  {
+   "benchmark": "BixBench-Verified-50",
+   "model": "DeepSeek V4 Pro",
+   "no_analysis_jobs": 2,
+   "standard_only": 118,
+   "udt_and_standard": 20,
+   "udt_only": 10
+  },
+  {
+   "benchmark": "BixBench-Verified-50",
+   "model": "GPT-5.5",
+   "no_analysis_jobs": 0,
+   "standard_only": 49,
+   "udt_and_standard": 32,
+   "udt_only": 69
+  },
+  {
+   "benchmark": "BixBench-Verified-50",
+   "model": "GPT-5.6 Luna",
+   "no_analysis_jobs": 0,
+   "standard_only": 91,
+   "udt_and_standard": 43,
+   "udt_only": 16
+  },
+  {
+   "benchmark": "BixBench-Verified-50",
+   "model": "GPT-5.6 Sol",
+   "no_analysis_jobs": 0,
+   "standard_only": 98,
+   "udt_and_standard": 21,
+   "udt_only": 31
+  },
+  {
+   "benchmark": "CompBioBench",
+   "model": "DeepSeek V4 Pro",
+   "no_analysis_jobs": 0,
+   "standard_only": 147,
+   "udt_and_standard": 102,
+   "udt_only": 51
+  },
+  {
+   "benchmark": "CompBioBench",
+   "model": "GPT-5.5",
+   "no_analysis_jobs": 1,
+   "standard_only": 31,
+   "udt_and_standard": 105,
+   "udt_only": 163
+  },
+  {
+   "benchmark": "CompBioBench",
+   "model": "GPT-5.6 Luna",
+   "no_analysis_jobs": 2,
+   "standard_only": 114,
+   "udt_and_standard": 120,
+   "udt_only": 64
+  },
+  {
+   "benchmark": "CompBioBench",
+   "model": "GPT-5.6 Sol",
+   "no_analysis_jobs": 0,
+   "standard_only": 61,
+   "udt_and_standard": 113,
+   "udt_only": 126
+  },
+  {
+   "benchmark": "IWC multi-step",
+   "model": "DeepSeek V4 Pro",
+   "no_analysis_jobs": 0,
+   "standard_only": 30,
+   "udt_and_standard": 0,
+   "udt_only": 0
+  },
+  {
+   "benchmark": "IWC multi-step",
+   "model": "GPT-5.6 Luna",
+   "no_analysis_jobs": 0,
+   "standard_only": 30,
+   "udt_and_standard": 0,
+   "udt_only": 0
+  },
+  {
+   "benchmark": "IWC multi-step",
+   "model": "GPT-5.6 Sol",
+   "no_analysis_jobs": 0,
+   "standard_only": 30,
+   "udt_and_standard": 0,
+   "udt_only": 0
+  }
+ ]
+}

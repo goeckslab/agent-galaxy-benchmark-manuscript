@@ -34,9 +34,21 @@ NE = "n.e."
 FILES = {"BixBench": sd.SITE / "bixbench/data/results.json",
          "CompBioBench": sd.SITE / "compbiobench/data/paper_results.json",
          "WorkflowBench": sd.SITE / "iwc/long-chain/data/results.json",
-         "CompBioBench UDT table": sd.SITE / "compbiobench/data/public_udt_usage.tsv"}
-CATEGORIES = {"standard_only": "Only curated tools", "udt_and_standard": "Mix", "udt_only": "Only UDT"}
-CATEGORY_ORDER = ["Only curated tools", "Mix", "Only UDT", "Not recorded"]
+         "CompBioBench UDT table": sd.SITE / "compbiobench/data/public_udt_usage.tsv",
+         "Galaxy tool routes": ROOT / "data/galaxy_tool_routes/run_routes.csv"}
+CATEGORIES = {"standard_only": "Only curated tools", "udt_and_standard": "Mix", "udt_only": "Only UDT",
+              "no_analysis_jobs": "No analysis jobs"}
+CATEGORY_ORDER = list(CATEGORIES.values())
+ROUTE_BENCH = {"BixBench-Verified-50": "Bix-Bench", "CompBioBench": "CompBio", "IWC multi-step": "IWC-workflow"}
+
+
+def routes():
+    """Tool route of every Galaxy run, read from its Galaxy history (analysis/galaxy_tool_routes.py)."""
+    frame = pd.read_csv(FILES["Galaxy tool routes"], keep_default_na=False)
+    frame["benchmark"] = frame.benchmark.map(ROUTE_BENCH)
+    frame["galaxy_solution"] = frame.route.map(CATEGORIES)
+    assert frame.galaxy_solution.notna().all()
+    return frame[["benchmark", "task", "model", "replicate", "galaxy_solution", "route_source"]]
 
 
 def load(path):
@@ -71,10 +83,24 @@ def runs():
                                      condition=sd.CBB_CONDITION[condition], replicate=int(r["replicate_id"][1:]),
                                      correct=r["status"] == "match", udt_mode=r.get("udt_mode") or "",
                                      grade="diagnostic match (unofficial)"))
-    frame = pd.DataFrame(rows)
+    frame = pd.DataFrame(rows).rename(columns={"udt_mode": "exported_udt_mode"})
+    frame = frame.merge(routes().assign(condition=sd.GALAXY), on=["benchmark", "task", "model", "condition", "replicate"],
+                        how="left", validate="one_to_one")
     galaxy = frame.condition.eq(sd.GALAXY)
-    frame["galaxy_solution"] = np.where(galaxy, frame.udt_mode.map(CATEGORIES).fillna("Not recorded"), "")
+    assert frame[galaxy].galaxy_solution.notna().all() and frame[~galaxy].galaxy_solution.isna().all()
+    frame["galaxy_solution"] = frame.galaxy_solution.fillna("")
+    frame["score"] = frame.correct.astype(float)
     return frame
+
+
+def workflow_attempts(workflow):
+    """IWC-workflow Galaxy runs with their route; score is the run's share of required outputs passed."""
+    galaxy = workflow[workflow.condition.eq(sd.GALAXY)].rename(columns={"item": "task"}).drop(columns="benchmark")
+    iwc = routes()
+    frame = galaxy.merge(iwc[iwc.benchmark.eq("IWC-workflow")], on=["task", "model", "replicate"], how="left",
+                         validate="one_to_one")
+    assert len(frame) == 90 and frame.galaxy_solution.notna().all() and frame.benchmark.eq("IWC-workflow").all()
+    return frame.assign(score=frame.acc, condition=sd.GALAXY)
 
 
 def accuracy_table(condition, bix, official, workflow):
@@ -134,13 +160,15 @@ def solution_tables(attempts, bench):
     counts, accuracy, run_level = [], [], []
     for model in [*MODELS, "All models"]:
         block = galaxy if model == "All models" else galaxy[galaxy.model == model]
+        if not len(block):
+            continue
         counts.append([model, *[int(block.galaxy_solution.eq(c).sum()) for c in CATEGORY_ORDER], len(block)])
-        accuracy.append([model, *[100 * block[block.galaxy_solution.eq(c)].correct.mean()
+        accuracy.append([model, *[100 * block[block.galaxy_solution.eq(c)].score.mean()
                                   if block.galaxy_solution.eq(c).any() else np.nan for c in CATEGORY_ORDER]])
         used = block.galaxy_solution.isin(["Mix", "Only UDT"])
         curated = block.galaxy_solution.eq("Only curated tools")
-        run_level.append([model, int(used.sum()), 100 * block[used].correct.mean() if used.any() else np.nan,
-                          int(curated.sum()), 100 * block[curated].correct.mean() if curated.any() else np.nan])
+        run_level.append([model, int(used.sum()), 100 * block[used].score.mean() if used.any() else np.nan,
+                          int(curated.sum()), 100 * block[curated].score.mean() if curated.any() else np.nan])
     return (pd.DataFrame(counts, columns=["Model", *CATEGORY_ORDER, "Galaxy runs"]),
             pd.DataFrame(accuracy, columns=["Model", *CATEGORY_ORDER]),
             pd.DataFrame(run_level, columns=["Model", "Runs using a UDT", "Accuracy, runs using a UDT (%)",
@@ -191,9 +219,11 @@ SUMMARY = [
     ("Overall consistency", "Number of tasks a model answered correctly in all 3 runs, Custom code (top) and Galaxy (bottom). "
      "Bix-Bench of 50 questions; CompBio of 100 questions using unofficial diagnostic matches (official per-question grades "
      "are not released); IWC-workflow of 10 tasks, where a run counts only if every required output passed. All models: sum."),
-    ("Galaxy solution", "Galaxy runs by tool route recorded in the frozen run records (Only curated tools, Mix, Only UDT, "
-     "Not recorded), with accuracy within each route and a run-level comparison of runs that used a UDT with runs that used "
-     "only curated tools. CompBio accuracy uses unofficial diagnostic matches. IWC-workflow has no tool-route record."),
+    ("Galaxy solution", "Galaxy runs by tool route (Only curated tools, Mix, Only UDT, No analysis jobs), read from the jobs "
+     "in each run's Galaxy history on usegalaxy.org: a tool the usegalaxy.org toolbox resolves is curated, any other "
+     "non-internal tool is a user-defined tool (UDT). With accuracy within each route and a run-level comparison of runs "
+     "that used a UDT with runs that used only curated tools. CompBio accuracy uses unofficial diagnostic matches. "
+     "Method and checks: data/galaxy_tool_routes/README.md."),
 ]
 
 
@@ -239,21 +269,23 @@ def main():
                           "IWC-workflow 10. n.e. = not evaluated.")
     sheet = wb.create_sheet("Galaxy solution")
     row = 1
-    for bench, title in [("Bix-Bench", "BixBench-Verified-50"), ("CompBio", "CompBioBench")]:
-        counts, accuracy, run_level = solution_tables(attempts, bench)
+    solution = pd.concat([attempts, workflow_attempts(workflow)], ignore_index=True)
+    notes = {"Bix-Bench": "Accuracy = % of answers accepted.",
+             "CompBio": "Accuracy uses unofficial per-question diagnostic matches, not official scores.",
+             "IWC-workflow": "Accuracy = mean % of required outputs passed per run. GPT-5.5 was not evaluated."}
+    for bench, title in [("Bix-Bench", "BixBench-Verified-50"), ("CompBio", "CompBioBench"), ("IWC-workflow", "IWC-workflow")]:
+        counts, accuracy, run_level = solution_tables(solution, bench)
         tables[("Galaxy solution", bench, "counts")] = counts
         tables[("Galaxy solution", bench, "accuracy")] = accuracy
         tables[("Galaxy solution", bench, "run level")] = run_level
-        note = ("BixBench records no 'curated tools only' class; runs without a recorded UDT are 'Not recorded', which does not "
-                "establish that no UDT was used." if bench == "Bix-Bench" else
-                "'Not recorded' = no analysis jobs recorded. Accuracy uses unofficial diagnostic matches.")
+        traced = solution[solution.benchmark.eq(bench) & solution.route_source.fillna("").str.startswith("trace")]
+        note = ("Route read from each run's Galaxy history jobs." +
+                (f" {len(traced)} run(s) without a usable history take the route from the run trace." if len(traced) else ""))
         row = write_block(sheet, row, f"{title}: Galaxy runs by tool route (count)", counts, False, note)
-        row = write_block(sheet, row, f"{title}: accuracy by tool route (%)", accuracy, True, "n.e. = no runs in that route.")
+        row = write_block(sheet, row, f"{title}: accuracy by tool route (%)", accuracy, True,
+                          notes[bench] + " n.e. = no runs in that route.")
         row = write_block(sheet, row, f"{title}: run-level accuracy, UDT used vs only curated tools (%)", run_level, True,
                           "Each Galaxy run counted once; Mix and Only UDT runs count as 'using a UDT'.")
-    sheet.cell(row, 1, "IWC-workflow: Galaxy runs by tool route").font = TITLE
-    sheet.cell(row + 1, 1, "Not available: the frozen WorkflowBench records contain no UDT or tool-route classification "
-                           "for any run or required output.").font = NOTE
     for ws in wb.worksheets[1:]:
         ws.column_dimensions["A"].width = 20
         for column in range(2, 8):
@@ -288,15 +320,23 @@ def main():
     for label, condition in CONDITIONS:
         mistakes = tables[("Overall mistakes", label)].set_index("Model")
         assert mistakes.loc["All models", "Bix-Bench"] == (~bix[bix.condition == condition].correct).sum()
-    galaxy = attempts[attempts.condition == sd.GALAXY]
+    galaxy = solution[solution.condition == sd.GALAXY]
     positive = galaxy.galaxy_solution.isin(["Mix", "Only UDT"])
-    assert galaxy[positive].groupby("benchmark").size().to_dict() == {"Bix-Bench": 234, "CompBio": 844}
+    route_check = json.loads((ROOT / "data/galaxy_tool_routes/validation.json").read_text(encoding="utf8"))
+    expected = {ROUTE_BENCH[b]: n for b, n in route_check["runs_with_udt"].items()}
+    assert galaxy[positive].groupby("benchmark").size().reindex(list(expected), fill_value=0).to_dict() == expected
+    assert galaxy.groupby("benchmark").size().to_dict() == {"Bix-Bench": 600, "CompBio": 1200, "IWC-workflow": 90}
+    # The exported labels are unchanged; they are kept beside the history routes for comparison.
     udt = pd.read_csv(FILES["CompBioBench UDT table"], sep="\t", keep_default_na=False)
     assert len(udt) == 1200 and sorted(udt.udt_mode.value_counts().tolist()) == sorted(
-        galaxy[galaxy.benchmark == "CompBio"].udt_mode.value_counts().tolist())
+        galaxy[galaxy.benchmark == "CompBio"].exported_udt_mode.value_counts().tolist())
     checks = dict(reconciled_with="figures/agent_workbench/fig1_performance/dataset/source_data.csv; "
-                                  "data/outline_verification/replicate_diagnostics.csv; compbiobench public_udt_usage.tsv",
-                  udt_positive_runs={"Bix-Bench": 234, "CompBio": 844}, tool="Cortex Code", model="claude-opus-5-5")
+                                  "data/outline_verification/replicate_diagnostics.csv; compbiobench public_udt_usage.tsv; "
+                                  "data/galaxy_tool_routes/validation.json",
+                  udt_positive_runs=expected, galaxy_route_source="data/galaxy_tool_routes/run_routes.csv",
+                  tool="Cortex Code", model="claude-opus-5-5",
+                  revisions=[dict(change="Galaxy solution tab reads tool routes from Galaxy history jobs, adds IWC-workflow",
+                                  tool="Claude Code", model="claude-opus-5-5", date="2026-12-10")])
     (OUT / "verification.json").write_text(json.dumps(checks, indent=2) + "\n", encoding="utf8")
     for key, frame in tables.items():
         print(" | ".join(key))

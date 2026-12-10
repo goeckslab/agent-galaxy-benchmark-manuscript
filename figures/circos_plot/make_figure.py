@@ -48,7 +48,10 @@ FILES = {
     "IWC-WorkflowBench": sd.SITE / "iwc/long-chain/data/results.json",
 }
 UDT_TABLE = sd.SITE / "compbiobench/data/public_udt_usage.tsv"
+ROUTES = ROOT / "data/galaxy_tool_routes/run_routes.csv"
+ROUTE_BENCHMARK = {"BixBench-Verified-50": "BixBench", "CompBioBench": "CompBioBench", "IWC multi-step": "IWC-WorkflowBench"}
 UDT_MODES = {"udt_only", "udt_and_standard"}
+ROUTE_VALUES = UDT_MODES | {"standard_only", "no_analysis_jobs"}
 BACKGROUND = "#000000"
 TEXT = "#FFFFFF"
 SECONDARY_TEXT = "#D0D0D0"
@@ -91,23 +94,29 @@ def condition_label(name):
     return "Galaxy" if name == sd.GALAXY else "Custom code"
 
 
-def udt_evidence(run, condition, available=True):
-    """Encode exported run classifications, not skill invocation or successful jobs."""
-    mode = run.get("udt_mode")
-    assert mode in UDT_MODES | {None, "", "standard_only", "no_analysis_jobs"}, mode
+def load_routes():
+    """Tool route of each Galaxy run, read from its Galaxy history jobs (analysis/galaxy_tool_routes.py)."""
+    frame = pd.read_csv(ROUTES, keep_default_na=False)
+    return {(ROUTE_BENCHMARK[r.benchmark], r.task, r.model, int(r.replicate)): r.route for r in frame.itertuples()}
+
+
+def udt_evidence(run, condition, route=""):
+    """Encode the run's tool route from its Galaxy history jobs, not skill invocation or job success.
+
+    `route` is "" for Custom code and for a Galaxy run whose history could not be read.
+    The route exported with the run, where there is one, is kept for auditing only.
+    """
+    exported = run.get("udt_mode") or ""
+    assert exported in ROUTE_VALUES | {""}, exported
+    assert route in ROUTE_VALUES | {""}, route
     if condition != "Galaxy":
-        status = "not_applicable"
-    elif not available:
-        status = "unavailable"
-    elif mode in UDT_MODES:
-        status = "recorded_udt"
-    elif mode:
-        status = mode
+        mode, status = "", "not_applicable"
     else:
-        status = "no_udt_recorded"
-    return dict(udt_mode=mode or "", udt_evidence_status=status,
-                marker="o", marker_fill="hollow" if status == "recorded_udt" else "filled",
-                udt_evidence_source="run.udt_mode" if available and condition == "Galaxy" else "",
+        mode = route
+        status = "udt_job_in_history" if route in UDT_MODES else route or "history_unavailable"
+    return dict(udt_mode=mode, exported_udt_mode=exported, udt_evidence_status=status,
+                marker="o", marker_fill="hollow" if status == "udt_job_in_history" else "filled",
+                udt_evidence_source="galaxy_history_jobs" if condition == "Galaxy" else "",
                 history_url=run.get("history_url") or run.get("galaxy_history_url") or "")
 
 
@@ -145,6 +154,10 @@ def answer_outcome(status, answer, pass_status, fail_status):
 def prepare():
     rows, tasks, checkpoints = [], [], []
     documents = {benchmark: load(path) for benchmark, path in FILES.items()}
+    routes = load_routes()
+
+    def galaxy_route(benchmark, task, model, condition, replicate):
+        return routes[(benchmark, task, model, replicate)] if condition == "Galaxy" else ""
     for benchmark in BENCHMARKS[:2]:
         document = documents[benchmark]
         items = document["items"] if benchmark == "BixBench" else document["items"].values()
@@ -170,13 +183,14 @@ def prepare():
                     for run in runs:
                         replicate = int(run["replicate"]) if benchmark == "BixBench" else int(run["replicate_id"].removeprefix("r"))
                         outcome, reason = answer_outcome(run["status"], run.get("answer"), pass_status, fail_status)
+                        label = condition_label(mapping[condition])
                         rows.append(dict(benchmark=benchmark, task=task, model=model,
-                            condition=condition_label(mapping[condition]), replicate=replicate,
+                            condition=label, replicate=replicate,
                             checkpoint=1, checkpoint_name="Final answer", raw_status=run["status"],
                             passed=run["status"] == pass_status, outcome=outcome, mapping_reason=reason,
                             grading=grading, experiment=experiment, answer=run.get("answer"),
                             source=FILES[benchmark].relative_to(ROOT).as_posix(), raw_reasons="",
-                            **udt_evidence(run, condition_label(mapping[condition]))))
+                            **udt_evidence(run, label, galaxy_route(benchmark, task, model, label, replicate))))
     workflow = documents["IWC-WorkflowBench"]
     assert not workflow["held_reruns"], "Reconcile held reruns explicitly before plotting a changed cohort"
     maximum = max(len(run["score"]["results"]) for task in workflow["items"] for run in task["runs"])
@@ -189,6 +203,8 @@ def prepare():
         for run in task["runs"]:
             assert run["status"] == "scored"
             score = run["score"]
+            label = condition_label(sd.LC_CONDITION[run["condition"]])
+            route = galaxy_route(BENCHMARKS[2], task["id"], sd.LC_MODEL[run["model"]], label, run["replicate"])
             assert names == [item["name"] for item in score["results"]]
             assert score["denominator"] == len(names)
             assert score["passed"] == sum(item["passed"] for item in score["results"])
@@ -204,7 +220,7 @@ def prepare():
                     grading="Required-output evaluator; dots are not an equal-task-weighted aggregate score",
                     experiment="iwc/long-chain", answer="", source=FILES[BENCHMARKS[2]].relative_to(ROOT).as_posix(),
                     raw_reasons=json.dumps(result["reasons"], ensure_ascii=True), evaluator_score=result["score"],
-                    **udt_evidence(run, condition_label(sd.LC_CONDITION[run["condition"]]), available=False)))
+                    **udt_evidence(run, label, route)))
     return pd.DataFrame(rows), pd.DataFrame(tasks), pd.DataFrame(checkpoints), maximum
 
 
@@ -322,7 +338,7 @@ def summary_handles(size):
 def udt_handle(size):
     return Line2D([], [], marker="o", linestyle="none", markerfacecolor=BACKGROUND,
                   markeredgecolor=COLORS["correct"], markeredgewidth=.6,
-                  markersize=size, label="Galaxy: UDT recorded")
+                  markersize=size, label="Galaxy: ran a UDT")
 
 
 def central_legend(ax, publication, condition=None):
@@ -348,8 +364,9 @@ def central_legend(ax, publication, condition=None):
                               f"{condition}\nOutside to inside: runs 1-3"),
                        title_fontsize=size)
     legend.set_gid("central-legend")
-    note = ax.text(0, -.30, "CompBioBench: diagnostic\nmatches, not official grades" +
-                   ("\nUDT coverage incomplete" if condition != "Custom code" else ""), ha="center", va="center",
+    # Matplotlib's default 1.09-em title spacing overlaps full glyph boxes (1.12 em in Arial) by a fraction of a point.
+    legend.get_title().set_linespacing(1.3)
+    note = ax.text(0, -.30, "CompBioBench: diagnostic\nmatches, not official grades", ha="center", va="center",
                    fontsize=5 if publication else 7, color=SECONDARY_TEXT, linespacing=1.4)
     note.set_gid("central-caveat")
     return legend
@@ -462,7 +479,7 @@ def draw(ax, data, tasks, sectors, condition=None, publication=False, task_font=
 
 
 def verify_data(data, tasks, maximum):
-    verify_udt(data)
+    udt_checks = verify_udt(data)
     keys = ["benchmark", "task", "model", "condition", "replicate"]
     assert not data.duplicated(keys + ["checkpoint"]).any()
     run_counts = data[keys].drop_duplicates().groupby("benchmark").size().to_dict()
@@ -504,7 +521,8 @@ def verify_data(data, tasks, maximum):
     reference = reference.set_index(["task", "model", "condition", "replicate"]).acc.reindex(workflow.index)
     assert np.allclose(workflow, reference)
     return dict(run_counts=run_counts, plotted_dots=len(data), maximum_checkpoints=maximum,
-                yellow_dots=len(yellow), current_cohorts_only=True, loader_reconciliation=True)
+                yellow_dots=len(yellow), current_cohorts_only=True, loader_reconciliation=True,
+                udt_routes_from_histories=udt_checks)
 
 
 def publication_text_check(fig):
@@ -547,16 +565,25 @@ def publication_text_check(fig):
 
 def verify_udt(data):
     for mode in UDT_MODES:
-        assert udt_evidence({"udt_mode": mode}, "Galaxy")["marker_fill"] == "hollow"
+        assert udt_evidence({}, "Galaxy", mode)["marker_fill"] == "hollow"
         assert udt_evidence({"udt_mode": mode}, "Custom code")["marker_fill"] == "filled"
-    for mode in (None, "", "standard_only", "no_analysis_jobs"):
-        assert udt_evidence({"udt_mode": mode}, "Galaxy")["marker_fill"] == "filled"
-    assert udt_evidence({"udt_skill_invoked": True}, "Galaxy")["udt_evidence_status"] == "no_udt_recorded"
-    assert udt_evidence({}, "Galaxy", available=False)["udt_evidence_status"] == "unavailable"
+        assert udt_evidence({"udt_mode": mode}, "Galaxy", "standard_only")["marker_fill"] == "filled"
+    for mode in ("", "standard_only", "no_analysis_jobs"):
+        assert udt_evidence({}, "Galaxy", mode)["marker_fill"] == "filled"
+    assert udt_evidence({"udt_skill_invoked": True}, "Galaxy", "standard_only")["udt_evidence_status"] == "standard_only"
+    assert udt_evidence({}, "Galaxy", "")["udt_evidence_status"] == "history_unavailable"
     expected = data.condition.eq("Galaxy") & data.udt_mode.isin(UDT_MODES)
     assert data.marker.eq("o").all()
     assert data.marker_fill.eq("hollow").equals(expected)
-    assert data[expected].groupby("benchmark").size().to_dict() == {"BixBench": 234, "CompBioBench": 844}
+    # Every Galaxy run carries the route of its own history; Custom code runs carry none.
+    routes = pd.read_csv(ROUTES, keep_default_na=False)
+    routes["benchmark"] = routes.benchmark.map(ROUTE_BENCHMARK)
+    runs = data.drop_duplicates(["benchmark", "task", "model", "condition", "replicate"])
+    galaxy = runs[runs.condition.eq("Galaxy")].merge(routes, on=["benchmark", "task", "model", "replicate"],
+                                                     validate="one_to_one", suffixes=("", "_routes"))
+    assert len(galaxy) == len(routes) == 1890 and galaxy.udt_mode.eq(galaxy.route).all()
+    assert runs[runs.condition.eq("Custom code")].udt_mode.eq("").all()
+    # The exported labels are kept unchanged beside the history routes.
     bix = load(FILES["BixBench"])
     for experiment, config in bix["experiments"].items():
         if config.get("superseded"):
@@ -564,16 +591,17 @@ def verify_udt(data):
         for condition, records in config["conditions"].items():
             if sd.BIX_CONDITION[condition] != sd.GALAXY:
                 continue
-            block = data[data.benchmark.eq("BixBench") & data.experiment.eq(experiment) & data.condition.eq("Galaxy")]
+            block = runs[runs.benchmark.eq("BixBench") & runs.experiment.eq(experiment) & runs.condition.eq("Galaxy")]
             for mode in UDT_MODES:
-                assert block.udt_mode.eq(mode).sum() == records["udt_usage"][mode]
+                assert block.exported_udt_mode.eq(mode).sum() == records["udt_usage"][mode]
     table = pd.read_csv(UDT_TABLE, sep="\t", keep_default_na=False)
-    comp = data[data.benchmark.eq("CompBioBench") & data.condition.eq("Galaxy")]
+    comp = runs[runs.benchmark.eq("CompBioBench") & runs.condition.eq("Galaxy")]
     joined = comp.merge(table, left_on=["task", "history_url"], right_on=["question_id", "history_url"],
                         validate="one_to_one", suffixes=("", "_table"))
     assert len(joined) == len(comp) == len(table) == 1200
-    assert joined.udt_mode.eq(joined.udt_mode_table).all()
-    assert data[data.benchmark.eq(BENCHMARKS[2]) & data.condition.eq("Galaxy")].udt_evidence_status.eq("unavailable").all()
+    assert joined.exported_udt_mode.eq(joined.udt_mode_table).all()
+    return dict(hollow_runs=galaxy[galaxy.udt_mode.isin(UDT_MODES)].groupby("benchmark").size().to_dict(),
+                galaxy_runs_by_route=galaxy.groupby(["benchmark", "udt_evidence_status"]).size().unstack(fill_value=0).to_dict("index"))
 
 
 def marker_envelope(marker, area, linewidth):
@@ -680,7 +708,7 @@ def main():
     checks["workflow_summary_checkpoints"] = int(comparison.benchmark.eq("IWC-WorkflowBench").sum())
     checks["unevaluated_white_dots"] = len(placeholders)
     checks["udt_hollow_circles"] = data[data.marker_fill.eq("hollow")].groupby("benchmark").size().to_dict()
-    checks["udt_classification_reconciliation"] = True
+    checks["udt_route_source"] = "Galaxy history jobs, data/galaxy_tool_routes/run_routes.csv"
     summary = data.groupby(["benchmark", "condition", "outcome"]).size().rename("dots").reset_index()
     udt_runs = data.drop_duplicates(["benchmark", "task", "model", "condition", "replicate"])
     udt_counts = udt_runs.groupby(["benchmark", "model", "condition", "udt_evidence_status", "marker", "marker_fill"]).size().rename("runs").reset_index()
@@ -703,7 +731,7 @@ def main():
             for row in sheet:
                 for cell in row:
                     assert cell.data_type != "f", "Do not export input strings as Excel formulas"
-    inputs = [*FILES.values(), UDT_TABLE, Path(__file__), ROOT / "analysis/site_data.py"]
+    inputs = [*FILES.values(), UDT_TABLE, ROUTES, Path(__file__), ROOT / "analysis/site_data.py"]
     pd.DataFrame([dict(path=path.relative_to(ROOT).as_posix(), sha256=hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
                        hash_policy="LF-normalized bytes") for path in inputs]).to_csv(OUT / "inputs.csv", index=False, lineterminator="\n")
     artwork = []
@@ -733,9 +761,12 @@ def main():
         publication, typography = publication_figure(data, tasks, sectors, condition=condition)
         artwork.append(export(publication, stem, *PUBLICATION_MM, 450) | typography)
     checks.update(artwork=artwork, font=FONT, tool="Cortex Code", model="openai-gpt-6-astra",
+                  revisions=[dict(change="UDT markers from Galaxy history jobs for every Galaxy run, WorkflowBench included",
+                                  tool="Claude Code", model="claude-opus-5-5", date="2026-12-10")],
                   limitations=["CompBioBench uses diagnostic matches, not official item grades", "Yellow does not establish a crash or failure cause",
-                               "Hollow circles indicate exported UDT classifications, not successful UDT job execution",
-                               "Filled circles do not establish absence of UDT use; WorkflowBench UDT evidence unavailable",
+                               "Hollow circles mark Galaxy runs whose history holds at least one UDT job, in any job state; "
+                               "they do not show that the UDT job succeeded or produced the graded answer",
+                               "WorkflowBench markers are run-level; no checkpoint is attributed to a particular tool",
                                "Labels are shortened; task_key.csv contains full questions", "Dense overview is not a 180-mm manuscript figure"])
     (OUT / "verification.json").write_text(json.dumps(checks, indent=2) + "\n", encoding="utf8")
     print(json.dumps(checks, indent=2))

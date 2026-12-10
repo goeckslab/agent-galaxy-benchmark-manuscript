@@ -29,3 +29,6 @@ These scripts rebuild Figures 1 and 2, Supplementary Figs. 1-3 and the supplemen
 Rules: every number in the paper traces to a script here or a row in `data/results_manifest.csv`.
 Verify agent-reported answers against independent ground truth, not the agent's own conclusion.
 - `fetch_bix28_histories.py` refreshes the frozen public Galaxy history records used in Figure 2d and Supplementary Note 1 (network access to usegalaxy.org); the builds read only the frozen file.
+- `fetch_galaxy_tool_routes.py` lists the jobs in the Galaxy history of every paper Galaxy run on usegalaxy.org, looks each tool ID up in the usegalaxy.org toolbox, and reads the MCP run calls from the cached traces, freezing all three into `data/galaxy_tool_routes/` (network access; `--offline` rebuilds from the git-ignored cache in `traces/galaxy_jobs/`).
+  `galaxy_tool_routes.py` turns them into one tool route per run (only curated tools, mix, only UDT, no analysis jobs), checks the rule against the routes the website exports publish and against the traces, and writes `run_routes.csv` and `validation.json`; the results workbook and the circos plot read `run_routes.csv`.
+  See `data/galaxy_tool_routes/README.md`.

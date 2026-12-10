@@ -6,8 +6,9 @@ Galaxy-MCP is a Model Context Protocol server [@mcp] that connects an agent to a
 <!-- AUTHOR: confirm and document the capabilities exposed. The draft describes them as searching installed tools, reading tool parameters, moving datasets into histories, submitting jobs and checking job status. -->
 Agents choose the tools, parameters and order of operations, and Galaxy executes each job and records it in the history.
 When no installed tool fits, agents can write a user-defined tool, which is custom code that Galaxy executes and records like any other job [REF: UDT documentation].
-At least one user-defined tool appeared in 39% of BixBench-Verified-50 and 70% of CompBioBench Galaxy attempts.
-<!-- AUTHOR: trace these figures to a source script before submission, and add the share of all Galaxy jobs that were user-defined tools. -->
+At least one user-defined tool ran in 40% of BixBench-Verified-50 and 70% of CompBioBench Galaxy attempts, and in no WorkflowBench attempt.
+User-defined tools made up 8.1% of the analysis jobs in BixBench-Verified-50 histories and 29.5% in CompBioBench histories.
+<!-- Source: analysis/galaxy_tool_routes.py, data/galaxy_tool_routes/validation.json (runs_with_udt: 242 of 600, 844 of 1,200, 0 of 90; udt_share_of_analysis_jobs_percent). Jobs in any state; Galaxy's internal data-movement tools and implicit converters excluded. The earlier 39% (234 of 600) counted only the routes the website export records. AUTHOR: confirm the wording. -->
 <!-- AUTHOR: Galaxy and Galaxy-MCP versions, repository, versioned release and archive DOI. -->
 
 ## Benchmarks
@@ -51,11 +52,13 @@ An attempt's score is the fraction of its required outputs that passed, and cond
 ## Outcome plot
 
 @fig-outcomes a shows one outcome per question and attempt for BixBench and CompBioBench and one per required output and attempt for WorkflowBench, in 237 columns.
-Galaxy attempts with an exported `udt_mode` of `udt_only` or `udt_and_standard` are shown as hollow circles with black centers and outcome-colored outlines.
-This classification is specific to each task, model and replicate, and does not establish successful execution of a user-defined-tool job.
-All other outcome markers remain filled circles; missing classifications are not treated as evidence that no user-defined tool was used.
-WorkflowBench has no UDT classification in its frozen records, so its markers remain filled circles and no checkpoint-level attribution is inferred.
-Skill invocation alone is not used to classify UDT use.
+Galaxy attempts whose history holds at least one user-defined-tool job are shown as hollow circles with black centers and outcome-colored outlines.
+A tool counted as user-defined when the usegalaxy.org toolbox did not resolve its identifier.
+Jobs counted in any state, and Galaxy's internal data-movement tools and implicit format converters were not counted.
+A hollow circle therefore does not show that a user-defined-tool job succeeded or produced the answer.
+All other Galaxy markers are filled circles, and each WorkflowBench marker applies to the whole attempt rather than to one output.
+Six attempts without a usable history took this classification from their run trace.
+The classification matched the website's exported one for 231 of the 234 BixBench-Verified-50 attempts and 1,187 of the 1,200 CompBioBench attempts it covers.
 
 - Green denotes a correct BixBench answer, a diagnostic CompBioBench match or a passing WorkflowBench output.
 - Red denotes a rejected nonempty answer, a diagnostic mismatch or a failed output.
