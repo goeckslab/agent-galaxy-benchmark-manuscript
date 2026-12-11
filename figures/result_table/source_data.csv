@@ -1,114 +1,124 @@
 table,Model,column,value
-Overall accuracy | Custom code,GPT-5.6 Sol,Bix-Bench,89.3333
-Overall accuracy | Custom code,GPT-5.6 Luna,Bix-Bench,89.3333
-Overall accuracy | Custom code,DeepSeek V4 Pro,Bix-Bench,82.6667
-Overall accuracy | Custom code,GPT-5.5,Bix-Bench,92
-Overall accuracy | Custom code,All models,Bix-Bench,88.3333
-Overall accuracy | Custom code,GPT-5.6 Sol,CompBio,91
-Overall accuracy | Custom code,GPT-5.6 Luna,CompBio,84.6667
-Overall accuracy | Custom code,DeepSeek V4 Pro,CompBio,85
-Overall accuracy | Custom code,GPT-5.5,CompBio,86.3333
-Overall accuracy | Custom code,All models,CompBio,86.75
-Overall accuracy | Custom code,GPT-5.6 Sol,IWC-workflow,87.9537
-Overall accuracy | Custom code,GPT-5.6 Luna,IWC-workflow,33.8889
-Overall accuracy | Custom code,DeepSeek V4 Pro,IWC-workflow,54.3333
-Overall accuracy | Custom code,GPT-5.5,IWC-workflow,
-Overall accuracy | Custom code,All models,IWC-workflow,58.7253
-Overall accuracy | Custom code,GPT-5.6 Sol,All benchmarks,89.429
-Overall accuracy | Custom code,GPT-5.6 Luna,All benchmarks,69.2963
-Overall accuracy | Custom code,DeepSeek V4 Pro,All benchmarks,74
-Overall accuracy | Custom code,GPT-5.5,All benchmarks,89.1667
-Overall accuracy | Custom code,All models,All benchmarks,77.9362
-Overall accuracy | Galaxy,GPT-5.6 Sol,Bix-Bench,92.6667
-Overall accuracy | Galaxy,GPT-5.6 Luna,Bix-Bench,88.6667
-Overall accuracy | Galaxy,DeepSeek V4 Pro,Bix-Bench,83.3333
-Overall accuracy | Galaxy,GPT-5.5,Bix-Bench,93.3333
-Overall accuracy | Galaxy,All models,Bix-Bench,89.5
-Overall accuracy | Galaxy,GPT-5.6 Sol,CompBio,92.3333
-Overall accuracy | Galaxy,GPT-5.6 Luna,CompBio,84.6667
-Overall accuracy | Galaxy,DeepSeek V4 Pro,CompBio,85.3333
-Overall accuracy | Galaxy,GPT-5.5,CompBio,85.6667
-Overall accuracy | Galaxy,All models,CompBio,87
-Overall accuracy | Galaxy,GPT-5.6 Sol,IWC-workflow,89.8889
-Overall accuracy | Galaxy,GPT-5.6 Luna,IWC-workflow,49.4815
-Overall accuracy | Galaxy,DeepSeek V4 Pro,IWC-workflow,63.0833
-Overall accuracy | Galaxy,GPT-5.5,IWC-workflow,
-Overall accuracy | Galaxy,All models,IWC-workflow,67.4846
-Overall accuracy | Galaxy,GPT-5.6 Sol,All benchmarks,91.6296
-Overall accuracy | Galaxy,GPT-5.6 Luna,All benchmarks,74.2716
-Overall accuracy | Galaxy,DeepSeek V4 Pro,All benchmarks,77.25
-Overall accuracy | Galaxy,GPT-5.5,All benchmarks,89.5
-Overall accuracy | Galaxy,All models,All benchmarks,81.3282
-Overall mistakes | Custom code,GPT-5.6 Sol,Bix-Bench,16
-Overall mistakes | Custom code,GPT-5.6 Luna,Bix-Bench,16
-Overall mistakes | Custom code,DeepSeek V4 Pro,Bix-Bench,26
-Overall mistakes | Custom code,GPT-5.5,Bix-Bench,12
-Overall mistakes | Custom code,All models,Bix-Bench,70
-Overall mistakes | Custom code,GPT-5.6 Sol,CompBio,27
-Overall mistakes | Custom code,GPT-5.6 Luna,CompBio,46
-Overall mistakes | Custom code,DeepSeek V4 Pro,CompBio,45
-Overall mistakes | Custom code,GPT-5.5,CompBio,41
-Overall mistakes | Custom code,All models,CompBio,159
-Overall mistakes | Custom code,GPT-5.6 Sol,IWC-workflow,33
-Overall mistakes | Custom code,GPT-5.6 Luna,IWC-workflow,170
-Overall mistakes | Custom code,DeepSeek V4 Pro,IWC-workflow,117
-Overall mistakes | Custom code,GPT-5.5,IWC-workflow,
-Overall mistakes | Custom code,All models,IWC-workflow,320
-Overall mistakes | Custom code,GPT-5.6 Sol,All benchmarks,76
-Overall mistakes | Custom code,GPT-5.6 Luna,All benchmarks,232
-Overall mistakes | Custom code,DeepSeek V4 Pro,All benchmarks,188
-Overall mistakes | Custom code,GPT-5.5,All benchmarks,53
-Overall mistakes | Custom code,All models,All benchmarks,549
-Overall mistakes | Galaxy,GPT-5.6 Sol,Bix-Bench,11
-Overall mistakes | Galaxy,GPT-5.6 Luna,Bix-Bench,17
-Overall mistakes | Galaxy,DeepSeek V4 Pro,Bix-Bench,25
-Overall mistakes | Galaxy,GPT-5.5,Bix-Bench,10
-Overall mistakes | Galaxy,All models,Bix-Bench,63
-Overall mistakes | Galaxy,GPT-5.6 Sol,CompBio,23
-Overall mistakes | Galaxy,GPT-5.6 Luna,CompBio,46
-Overall mistakes | Galaxy,DeepSeek V4 Pro,CompBio,44
-Overall mistakes | Galaxy,GPT-5.5,CompBio,43
-Overall mistakes | Galaxy,All models,CompBio,156
-Overall mistakes | Galaxy,GPT-5.6 Sol,IWC-workflow,25
-Overall mistakes | Galaxy,GPT-5.6 Luna,IWC-workflow,132
-Overall mistakes | Galaxy,DeepSeek V4 Pro,IWC-workflow,96
-Overall mistakes | Galaxy,GPT-5.5,IWC-workflow,
-Overall mistakes | Galaxy,All models,IWC-workflow,253
-Overall mistakes | Galaxy,GPT-5.6 Sol,All benchmarks,59
-Overall mistakes | Galaxy,GPT-5.6 Luna,All benchmarks,195
-Overall mistakes | Galaxy,DeepSeek V4 Pro,All benchmarks,165
-Overall mistakes | Galaxy,GPT-5.5,All benchmarks,53
-Overall mistakes | Galaxy,All models,All benchmarks,472
-Overall consistency | Custom code,GPT-5.6 Sol,Bix-Bench,42
-Overall consistency | Custom code,GPT-5.6 Luna,Bix-Bench,40
-Overall consistency | Custom code,DeepSeek V4 Pro,Bix-Bench,38
-Overall consistency | Custom code,GPT-5.5,Bix-Bench,45
-Overall consistency | Custom code,All models,Bix-Bench,165
-Overall consistency | Custom code,GPT-5.6 Sol,CompBio,87
-Overall consistency | Custom code,GPT-5.6 Luna,CompBio,76
-Overall consistency | Custom code,DeepSeek V4 Pro,CompBio,73
-Overall consistency | Custom code,GPT-5.5,CompBio,80
-Overall consistency | Custom code,All models,CompBio,316
-Overall consistency | Custom code,GPT-5.6 Sol,IWC-workflow,3
-Overall consistency | Custom code,GPT-5.6 Luna,IWC-workflow,0
-Overall consistency | Custom code,DeepSeek V4 Pro,IWC-workflow,0
-Overall consistency | Custom code,GPT-5.5,IWC-workflow,
-Overall consistency | Custom code,All models,IWC-workflow,3
-Overall consistency | Galaxy,GPT-5.6 Sol,Bix-Bench,45
-Overall consistency | Galaxy,GPT-5.6 Luna,Bix-Bench,41
-Overall consistency | Galaxy,DeepSeek V4 Pro,Bix-Bench,39
-Overall consistency | Galaxy,GPT-5.5,Bix-Bench,46
-Overall consistency | Galaxy,All models,Bix-Bench,171
-Overall consistency | Galaxy,GPT-5.6 Sol,CompBio,86
-Overall consistency | Galaxy,GPT-5.6 Luna,CompBio,79
-Overall consistency | Galaxy,DeepSeek V4 Pro,CompBio,75
-Overall consistency | Galaxy,GPT-5.5,CompBio,79
-Overall consistency | Galaxy,All models,CompBio,319
-Overall consistency | Galaxy,GPT-5.6 Sol,IWC-workflow,3
-Overall consistency | Galaxy,GPT-5.6 Luna,IWC-workflow,0
-Overall consistency | Galaxy,DeepSeek V4 Pro,IWC-workflow,0
-Overall consistency | Galaxy,GPT-5.5,IWC-workflow,
-Overall consistency | Galaxy,All models,IWC-workflow,3
+Overview accuracy | Custom code,GPT-5.6 Sol,Bix-Bench,89.33333333333333
+Overview accuracy | Custom code,GPT-5.6 Luna,Bix-Bench,89.33333333333333
+Overview accuracy | Custom code,DeepSeek V4 Pro,Bix-Bench,82.66666666666667
+Overview accuracy | Custom code,GPT-5.5,Bix-Bench,92.0
+Overview accuracy | Custom code,All models,Bix-Bench,88.33333333333333
+Overview accuracy | Custom code,GPT-5.6 Sol,CompBio,91.0
+Overview accuracy | Custom code,GPT-5.6 Luna,CompBio,84.66666666666667
+Overview accuracy | Custom code,DeepSeek V4 Pro,CompBio,85.0
+Overview accuracy | Custom code,GPT-5.5,CompBio,86.33333333333333
+Overview accuracy | Custom code,All models,CompBio,86.75
+Overview accuracy | Custom code,GPT-5.6 Sol,IWC-workflow,87.95370370370371
+Overview accuracy | Custom code,GPT-5.6 Luna,IWC-workflow,33.88888888888889
+Overview accuracy | Custom code,DeepSeek V4 Pro,IWC-workflow,54.333333333333336
+Overview accuracy | Custom code,GPT-5.5,IWC-workflow,
+Overview accuracy | Custom code,All models,IWC-workflow,58.72530864197532
+Overview accuracy | Custom code,GPT-5.6 Sol,All benchmarks,89.429012345679
+Overview accuracy | Custom code,GPT-5.6 Luna,All benchmarks,69.29629629629629
+Overview accuracy | Custom code,DeepSeek V4 Pro,All benchmarks,74.00000000000001
+Overview accuracy | Custom code,GPT-5.5,All benchmarks,89.16666666666666
+Overview accuracy | Custom code,All models,All benchmarks,77.93621399176955
+Overview accuracy | Galaxy,GPT-5.6 Sol,Bix-Bench,92.66666666666666
+Overview accuracy | Galaxy,GPT-5.6 Luna,Bix-Bench,88.66666666666667
+Overview accuracy | Galaxy,DeepSeek V4 Pro,Bix-Bench,83.33333333333334
+Overview accuracy | Galaxy,GPT-5.5,Bix-Bench,93.33333333333333
+Overview accuracy | Galaxy,All models,Bix-Bench,89.49999999999999
+Overview accuracy | Galaxy,GPT-5.6 Sol,CompBio,92.33333333333333
+Overview accuracy | Galaxy,GPT-5.6 Luna,CompBio,84.66666666666667
+Overview accuracy | Galaxy,DeepSeek V4 Pro,CompBio,85.33333333333333
+Overview accuracy | Galaxy,GPT-5.5,CompBio,85.66666666666667
+Overview accuracy | Galaxy,All models,CompBio,87.0
+Overview accuracy | Galaxy,GPT-5.6 Sol,IWC-workflow,89.88888888888889
+Overview accuracy | Galaxy,GPT-5.6 Luna,IWC-workflow,49.481481481481474
+Overview accuracy | Galaxy,DeepSeek V4 Pro,IWC-workflow,63.083333333333336
+Overview accuracy | Galaxy,GPT-5.5,IWC-workflow,
+Overview accuracy | Galaxy,All models,IWC-workflow,67.48456790123457
+Overview accuracy | Galaxy,GPT-5.6 Sol,All benchmarks,91.62962962962963
+Overview accuracy | Galaxy,GPT-5.6 Luna,All benchmarks,74.27160493827161
+Overview accuracy | Galaxy,DeepSeek V4 Pro,All benchmarks,77.25000000000001
+Overview accuracy | Galaxy,GPT-5.5,All benchmarks,89.5
+Overview accuracy | Galaxy,All models,All benchmarks,81.32818930041152
+Overview mistakes | Custom code | percent,GPT-5.6 Sol,Bix-Bench,10.666666666666666
+Overview mistakes | Custom code | percent,GPT-5.6 Luna,Bix-Bench,10.666666666666666
+Overview mistakes | Custom code | percent,DeepSeek V4 Pro,Bix-Bench,17.333333333333332
+Overview mistakes | Custom code | percent,GPT-5.5,Bix-Bench,8.0
+Overview mistakes | Custom code | percent,All models,Bix-Bench,11.666666666666666
+Overview mistakes | Custom code | percent,GPT-5.6 Sol,CompBio,9.0
+Overview mistakes | Custom code | percent,GPT-5.6 Luna,CompBio,15.333333333333334
+Overview mistakes | Custom code | percent,DeepSeek V4 Pro,CompBio,15.0
+Overview mistakes | Custom code | percent,GPT-5.5,CompBio,13.666666666666666
+Overview mistakes | Custom code | percent,All models,CompBio,13.25
+Overview mistakes | Custom code | percent,GPT-5.6 Sol,IWC-workflow,12.64367816091954
+Overview mistakes | Custom code | percent,GPT-5.6 Luna,IWC-workflow,65.13409961685824
+Overview mistakes | Custom code | percent,DeepSeek V4 Pro,IWC-workflow,44.827586206896555
+Overview mistakes | Custom code | percent,GPT-5.5,IWC-workflow,
+Overview mistakes | Custom code | percent,All models,IWC-workflow,40.86845466155811
+Overview mistakes | Custom code | percent,GPT-5.6 Sol,All benchmarks,10.68917018284107
+Overview mistakes | Custom code | percent,GPT-5.6 Luna,All benchmarks,32.63009845288326
+Overview mistakes | Custom code | percent,DeepSeek V4 Pro,All benchmarks,26.441631504922643
+Overview mistakes | Custom code | percent,GPT-5.5,All benchmarks,11.777777777777779
+Overview mistakes | Custom code | percent,All models,All benchmarks,21.254355400696863
+Overview mistakes | Custom code,GPT-5.6 Sol,Bix-Bench,16.0
+Overview mistakes | Custom code,GPT-5.6 Luna,Bix-Bench,16.0
+Overview mistakes | Custom code,DeepSeek V4 Pro,Bix-Bench,26.0
+Overview mistakes | Custom code,GPT-5.5,Bix-Bench,12.0
+Overview mistakes | Custom code,All models,Bix-Bench,70.0
+Overview mistakes | Custom code,GPT-5.6 Sol,CompBio,27.0
+Overview mistakes | Custom code,GPT-5.6 Luna,CompBio,46.0
+Overview mistakes | Custom code,DeepSeek V4 Pro,CompBio,45.0
+Overview mistakes | Custom code,GPT-5.5,CompBio,41.0
+Overview mistakes | Custom code,All models,CompBio,159.0
+Overview mistakes | Custom code,GPT-5.6 Sol,IWC-workflow,33.0
+Overview mistakes | Custom code,GPT-5.6 Luna,IWC-workflow,170.0
+Overview mistakes | Custom code,DeepSeek V4 Pro,IWC-workflow,117.0
+Overview mistakes | Custom code,GPT-5.5,IWC-workflow,
+Overview mistakes | Custom code,All models,IWC-workflow,320.0
+Overview mistakes | Custom code,GPT-5.6 Sol,All benchmarks,76.0
+Overview mistakes | Custom code,GPT-5.6 Luna,All benchmarks,232.0
+Overview mistakes | Custom code,DeepSeek V4 Pro,All benchmarks,188.0
+Overview mistakes | Custom code,GPT-5.5,All benchmarks,53.0
+Overview mistakes | Custom code,All models,All benchmarks,549.0
+Overview mistakes | Galaxy | percent,GPT-5.6 Sol,Bix-Bench,7.333333333333333
+Overview mistakes | Galaxy | percent,GPT-5.6 Luna,Bix-Bench,11.333333333333334
+Overview mistakes | Galaxy | percent,DeepSeek V4 Pro,Bix-Bench,16.666666666666668
+Overview mistakes | Galaxy | percent,GPT-5.5,Bix-Bench,6.666666666666667
+Overview mistakes | Galaxy | percent,All models,Bix-Bench,10.5
+Overview mistakes | Galaxy | percent,GPT-5.6 Sol,CompBio,7.666666666666667
+Overview mistakes | Galaxy | percent,GPT-5.6 Luna,CompBio,15.333333333333334
+Overview mistakes | Galaxy | percent,DeepSeek V4 Pro,CompBio,14.666666666666666
+Overview mistakes | Galaxy | percent,GPT-5.5,CompBio,14.333333333333334
+Overview mistakes | Galaxy | percent,All models,CompBio,13.0
+Overview mistakes | Galaxy | percent,GPT-5.6 Sol,IWC-workflow,9.578544061302683
+Overview mistakes | Galaxy | percent,GPT-5.6 Luna,IWC-workflow,50.57471264367816
+Overview mistakes | Galaxy | percent,DeepSeek V4 Pro,IWC-workflow,36.7816091954023
+Overview mistakes | Galaxy | percent,GPT-5.5,IWC-workflow,
+Overview mistakes | Galaxy | percent,All models,IWC-workflow,32.311621966794384
+Overview mistakes | Galaxy | percent,GPT-5.6 Sol,All benchmarks,8.29817158931083
+Overview mistakes | Galaxy | percent,GPT-5.6 Luna,All benchmarks,27.426160337552744
+Overview mistakes | Galaxy | percent,DeepSeek V4 Pro,All benchmarks,23.206751054852322
+Overview mistakes | Galaxy | percent,GPT-5.5,All benchmarks,11.777777777777779
+Overview mistakes | Galaxy | percent,All models,All benchmarks,18.273325590398763
+Overview mistakes | Galaxy,GPT-5.6 Sol,Bix-Bench,11.0
+Overview mistakes | Galaxy,GPT-5.6 Luna,Bix-Bench,17.0
+Overview mistakes | Galaxy,DeepSeek V4 Pro,Bix-Bench,25.0
+Overview mistakes | Galaxy,GPT-5.5,Bix-Bench,10.0
+Overview mistakes | Galaxy,All models,Bix-Bench,63.0
+Overview mistakes | Galaxy,GPT-5.6 Sol,CompBio,23.0
+Overview mistakes | Galaxy,GPT-5.6 Luna,CompBio,46.0
+Overview mistakes | Galaxy,DeepSeek V4 Pro,CompBio,44.0
+Overview mistakes | Galaxy,GPT-5.5,CompBio,43.0
+Overview mistakes | Galaxy,All models,CompBio,156.0
+Overview mistakes | Galaxy,GPT-5.6 Sol,IWC-workflow,25.0
+Overview mistakes | Galaxy,GPT-5.6 Luna,IWC-workflow,132.0
+Overview mistakes | Galaxy,DeepSeek V4 Pro,IWC-workflow,96.0
+Overview mistakes | Galaxy,GPT-5.5,IWC-workflow,
+Overview mistakes | Galaxy,All models,IWC-workflow,253.0
+Overview mistakes | Galaxy,GPT-5.6 Sol,All benchmarks,59.0
+Overview mistakes | Galaxy,GPT-5.6 Luna,All benchmarks,195.0
+Overview mistakes | Galaxy,DeepSeek V4 Pro,All benchmarks,165.0
+Overview mistakes | Galaxy,GPT-5.5,All benchmarks,53.0
+Overview mistakes | Galaxy,All models,All benchmarks,472.0
 Galaxy solution | Bix-Bench | counts,GPT-5.6 Sol,Only curated tools,98
 Galaxy solution | Bix-Bench | counts,GPT-5.6 Luna,Only curated tools,91
 Galaxy solution | Bix-Bench | counts,DeepSeek V4 Pro,Only curated tools,118
@@ -134,46 +144,46 @@ Galaxy solution | Bix-Bench | counts,GPT-5.6 Luna,Galaxy runs,150
 Galaxy solution | Bix-Bench | counts,DeepSeek V4 Pro,Galaxy runs,150
 Galaxy solution | Bix-Bench | counts,GPT-5.5,Galaxy runs,150
 Galaxy solution | Bix-Bench | counts,All models,Galaxy runs,600
-Galaxy solution | Bix-Bench | accuracy,GPT-5.6 Sol,Only curated tools,91.8367
-Galaxy solution | Bix-Bench | accuracy,GPT-5.6 Luna,Only curated tools,87.9121
-Galaxy solution | Bix-Bench | accuracy,DeepSeek V4 Pro,Only curated tools,88.9831
-Galaxy solution | Bix-Bench | accuracy,GPT-5.5,Only curated tools,93.8776
-Galaxy solution | Bix-Bench | accuracy,All models,Only curated tools,90.1685
-Galaxy solution | Bix-Bench | accuracy,GPT-5.6 Sol,Mix,100
-Galaxy solution | Bix-Bench | accuracy,GPT-5.6 Luna,Mix,93.0233
-Galaxy solution | Bix-Bench | accuracy,DeepSeek V4 Pro,Mix,75
-Galaxy solution | Bix-Bench | accuracy,GPT-5.5,Mix,87.5
-Galaxy solution | Bix-Bench | accuracy,All models,Mix,89.6552
-Galaxy solution | Bix-Bench | accuracy,GPT-5.6 Sol,Only UDT,90.3226
-Galaxy solution | Bix-Bench | accuracy,GPT-5.6 Luna,Only UDT,81.25
-Galaxy solution | Bix-Bench | accuracy,DeepSeek V4 Pro,Only UDT,50
-Galaxy solution | Bix-Bench | accuracy,GPT-5.5,Only UDT,95.6522
-Galaxy solution | Bix-Bench | accuracy,All models,Only UDT,88.8889
-Galaxy solution | Bix-Bench | accuracy,GPT-5.6 Sol,No analysis jobs,
-Galaxy solution | Bix-Bench | accuracy,GPT-5.6 Luna,No analysis jobs,
-Galaxy solution | Bix-Bench | accuracy,DeepSeek V4 Pro,No analysis jobs,0
-Galaxy solution | Bix-Bench | accuracy,GPT-5.5,No analysis jobs,
-Galaxy solution | Bix-Bench | accuracy,All models,No analysis jobs,0
-Galaxy solution | Bix-Bench | run level,GPT-5.6 Sol,Runs using a UDT,52
-Galaxy solution | Bix-Bench | run level,GPT-5.6 Luna,Runs using a UDT,59
-Galaxy solution | Bix-Bench | run level,DeepSeek V4 Pro,Runs using a UDT,30
-Galaxy solution | Bix-Bench | run level,GPT-5.5,Runs using a UDT,101
-Galaxy solution | Bix-Bench | run level,All models,Runs using a UDT,242
-Galaxy solution | Bix-Bench | run level,GPT-5.6 Sol,"Accuracy, runs using a UDT (%)",94.2308
-Galaxy solution | Bix-Bench | run level,GPT-5.6 Luna,"Accuracy, runs using a UDT (%)",89.8305
-Galaxy solution | Bix-Bench | run level,DeepSeek V4 Pro,"Accuracy, runs using a UDT (%)",66.6667
-Galaxy solution | Bix-Bench | run level,GPT-5.5,"Accuracy, runs using a UDT (%)",93.0693
-Galaxy solution | Bix-Bench | run level,All models,"Accuracy, runs using a UDT (%)",89.2562
-Galaxy solution | Bix-Bench | run level,GPT-5.6 Sol,Runs with only curated tools,98
-Galaxy solution | Bix-Bench | run level,GPT-5.6 Luna,Runs with only curated tools,91
-Galaxy solution | Bix-Bench | run level,DeepSeek V4 Pro,Runs with only curated tools,118
-Galaxy solution | Bix-Bench | run level,GPT-5.5,Runs with only curated tools,49
-Galaxy solution | Bix-Bench | run level,All models,Runs with only curated tools,356
-Galaxy solution | Bix-Bench | run level,GPT-5.6 Sol,"Accuracy, runs with only curated tools (%)",91.8367
-Galaxy solution | Bix-Bench | run level,GPT-5.6 Luna,"Accuracy, runs with only curated tools (%)",87.9121
-Galaxy solution | Bix-Bench | run level,DeepSeek V4 Pro,"Accuracy, runs with only curated tools (%)",88.9831
-Galaxy solution | Bix-Bench | run level,GPT-5.5,"Accuracy, runs with only curated tools (%)",93.8776
-Galaxy solution | Bix-Bench | run level,All models,"Accuracy, runs with only curated tools (%)",90.1685
+Accuracy by tool route | Bix-Bench,GPT-5.6 Sol,Only curated tools,91.83673469387756
+Accuracy by tool route | Bix-Bench,GPT-5.6 Luna,Only curated tools,87.91208791208791
+Accuracy by tool route | Bix-Bench,DeepSeek V4 Pro,Only curated tools,88.98305084745762
+Accuracy by tool route | Bix-Bench,GPT-5.5,Only curated tools,93.87755102040816
+Accuracy by tool route | Bix-Bench,All models,Only curated tools,90.1685393258427
+Accuracy by tool route | Bix-Bench,GPT-5.6 Sol,Mix,100.0
+Accuracy by tool route | Bix-Bench,GPT-5.6 Luna,Mix,93.02325581395348
+Accuracy by tool route | Bix-Bench,DeepSeek V4 Pro,Mix,75.0
+Accuracy by tool route | Bix-Bench,GPT-5.5,Mix,87.5
+Accuracy by tool route | Bix-Bench,All models,Mix,89.65517241379311
+Accuracy by tool route | Bix-Bench,GPT-5.6 Sol,Only UDT,90.32258064516128
+Accuracy by tool route | Bix-Bench,GPT-5.6 Luna,Only UDT,81.25
+Accuracy by tool route | Bix-Bench,DeepSeek V4 Pro,Only UDT,50.0
+Accuracy by tool route | Bix-Bench,GPT-5.5,Only UDT,95.65217391304348
+Accuracy by tool route | Bix-Bench,All models,Only UDT,88.88888888888889
+Accuracy by tool route | Bix-Bench,GPT-5.6 Sol,No analysis jobs,
+Accuracy by tool route | Bix-Bench,GPT-5.6 Luna,No analysis jobs,
+Accuracy by tool route | Bix-Bench,DeepSeek V4 Pro,No analysis jobs,0.0
+Accuracy by tool route | Bix-Bench,GPT-5.5,No analysis jobs,
+Accuracy by tool route | Bix-Bench,All models,No analysis jobs,0.0
+Galaxy solution | Bix-Bench | run level,GPT-5.6 Sol,Runs using a UDT,52.0
+Galaxy solution | Bix-Bench | run level,GPT-5.6 Luna,Runs using a UDT,59.0
+Galaxy solution | Bix-Bench | run level,DeepSeek V4 Pro,Runs using a UDT,30.0
+Galaxy solution | Bix-Bench | run level,GPT-5.5,Runs using a UDT,101.0
+Galaxy solution | Bix-Bench | run level,All models,Runs using a UDT,242.0
+Galaxy solution | Bix-Bench | run level,GPT-5.6 Sol,"Accuracy, runs using a UDT (%)",94.23076923076923
+Galaxy solution | Bix-Bench | run level,GPT-5.6 Luna,"Accuracy, runs using a UDT (%)",89.83050847457628
+Galaxy solution | Bix-Bench | run level,DeepSeek V4 Pro,"Accuracy, runs using a UDT (%)",66.66666666666666
+Galaxy solution | Bix-Bench | run level,GPT-5.5,"Accuracy, runs using a UDT (%)",93.06930693069307
+Galaxy solution | Bix-Bench | run level,All models,"Accuracy, runs using a UDT (%)",89.25619834710744
+Galaxy solution | Bix-Bench | run level,GPT-5.6 Sol,Runs with only curated tools,98.0
+Galaxy solution | Bix-Bench | run level,GPT-5.6 Luna,Runs with only curated tools,91.0
+Galaxy solution | Bix-Bench | run level,DeepSeek V4 Pro,Runs with only curated tools,118.0
+Galaxy solution | Bix-Bench | run level,GPT-5.5,Runs with only curated tools,49.0
+Galaxy solution | Bix-Bench | run level,All models,Runs with only curated tools,356.0
+Galaxy solution | Bix-Bench | run level,GPT-5.6 Sol,"Accuracy, runs with only curated tools (%)",91.83673469387756
+Galaxy solution | Bix-Bench | run level,GPT-5.6 Luna,"Accuracy, runs with only curated tools (%)",87.91208791208791
+Galaxy solution | Bix-Bench | run level,DeepSeek V4 Pro,"Accuracy, runs with only curated tools (%)",88.98305084745762
+Galaxy solution | Bix-Bench | run level,GPT-5.5,"Accuracy, runs with only curated tools (%)",93.87755102040816
+Galaxy solution | Bix-Bench | run level,All models,"Accuracy, runs with only curated tools (%)",90.1685393258427
 Galaxy solution | CompBio | counts,GPT-5.6 Sol,Only curated tools,61
 Galaxy solution | CompBio | counts,GPT-5.6 Luna,Only curated tools,114
 Galaxy solution | CompBio | counts,DeepSeek V4 Pro,Only curated tools,147
@@ -199,46 +209,46 @@ Galaxy solution | CompBio | counts,GPT-5.6 Luna,Galaxy runs,300
 Galaxy solution | CompBio | counts,DeepSeek V4 Pro,Galaxy runs,300
 Galaxy solution | CompBio | counts,GPT-5.5,Galaxy runs,300
 Galaxy solution | CompBio | counts,All models,Galaxy runs,1200
-Galaxy solution | CompBio | accuracy,GPT-5.6 Sol,Only curated tools,93.4426
-Galaxy solution | CompBio | accuracy,GPT-5.6 Luna,Only curated tools,87.7193
-Galaxy solution | CompBio | accuracy,DeepSeek V4 Pro,Only curated tools,85.7143
-Galaxy solution | CompBio | accuracy,GPT-5.5,Only curated tools,87.0968
-Galaxy solution | CompBio | accuracy,All models,Only curated tools,87.8187
-Galaxy solution | CompBio | accuracy,GPT-5.6 Sol,Mix,93.8053
-Galaxy solution | CompBio | accuracy,GPT-5.6 Luna,Mix,80.8333
-Galaxy solution | CompBio | accuracy,DeepSeek V4 Pro,Mix,83.3333
-Galaxy solution | CompBio | accuracy,GPT-5.5,Mix,86.6667
-Galaxy solution | CompBio | accuracy,All models,Mix,86.1364
-Galaxy solution | CompBio | accuracy,GPT-5.6 Sol,Only UDT,89.6825
-Galaxy solution | CompBio | accuracy,GPT-5.6 Luna,Only UDT,81.25
-Galaxy solution | CompBio | accuracy,DeepSeek V4 Pro,Only UDT,84.3137
-Galaxy solution | CompBio | accuracy,GPT-5.5,Only UDT,85.2761
-Galaxy solution | CompBio | accuracy,All models,Only UDT,85.8911
-Galaxy solution | CompBio | accuracy,GPT-5.6 Sol,No analysis jobs,
-Galaxy solution | CompBio | accuracy,GPT-5.6 Luna,No analysis jobs,100
-Galaxy solution | CompBio | accuracy,DeepSeek V4 Pro,No analysis jobs,
-Galaxy solution | CompBio | accuracy,GPT-5.5,No analysis jobs,100
-Galaxy solution | CompBio | accuracy,All models,No analysis jobs,100
-Galaxy solution | CompBio | run level,GPT-5.6 Sol,Runs using a UDT,239
-Galaxy solution | CompBio | run level,GPT-5.6 Luna,Runs using a UDT,184
-Galaxy solution | CompBio | run level,DeepSeek V4 Pro,Runs using a UDT,153
-Galaxy solution | CompBio | run level,GPT-5.5,Runs using a UDT,268
-Galaxy solution | CompBio | run level,All models,Runs using a UDT,844
-Galaxy solution | CompBio | run level,GPT-5.6 Sol,"Accuracy, runs using a UDT (%)",91.6318
-Galaxy solution | CompBio | run level,GPT-5.6 Luna,"Accuracy, runs using a UDT (%)",80.9783
-Galaxy solution | CompBio | run level,DeepSeek V4 Pro,"Accuracy, runs using a UDT (%)",83.6601
-Galaxy solution | CompBio | run level,GPT-5.5,"Accuracy, runs using a UDT (%)",85.8209
-Galaxy solution | CompBio | run level,All models,"Accuracy, runs using a UDT (%)",86.019
-Galaxy solution | CompBio | run level,GPT-5.6 Sol,Runs with only curated tools,61
-Galaxy solution | CompBio | run level,GPT-5.6 Luna,Runs with only curated tools,114
-Galaxy solution | CompBio | run level,DeepSeek V4 Pro,Runs with only curated tools,147
-Galaxy solution | CompBio | run level,GPT-5.5,Runs with only curated tools,31
-Galaxy solution | CompBio | run level,All models,Runs with only curated tools,353
-Galaxy solution | CompBio | run level,GPT-5.6 Sol,"Accuracy, runs with only curated tools (%)",93.4426
-Galaxy solution | CompBio | run level,GPT-5.6 Luna,"Accuracy, runs with only curated tools (%)",87.7193
-Galaxy solution | CompBio | run level,DeepSeek V4 Pro,"Accuracy, runs with only curated tools (%)",85.7143
-Galaxy solution | CompBio | run level,GPT-5.5,"Accuracy, runs with only curated tools (%)",87.0968
-Galaxy solution | CompBio | run level,All models,"Accuracy, runs with only curated tools (%)",87.8187
+Accuracy by tool route | CompBio,GPT-5.6 Sol,Only curated tools,93.44262295081968
+Accuracy by tool route | CompBio,GPT-5.6 Luna,Only curated tools,87.71929824561403
+Accuracy by tool route | CompBio,DeepSeek V4 Pro,Only curated tools,85.71428571428571
+Accuracy by tool route | CompBio,GPT-5.5,Only curated tools,87.09677419354838
+Accuracy by tool route | CompBio,All models,Only curated tools,87.81869688385268
+Accuracy by tool route | CompBio,GPT-5.6 Sol,Mix,93.80530973451327
+Accuracy by tool route | CompBio,GPT-5.6 Luna,Mix,80.83333333333333
+Accuracy by tool route | CompBio,DeepSeek V4 Pro,Mix,83.33333333333334
+Accuracy by tool route | CompBio,GPT-5.5,Mix,86.66666666666667
+Accuracy by tool route | CompBio,All models,Mix,86.13636363636363
+Accuracy by tool route | CompBio,GPT-5.6 Sol,Only UDT,89.68253968253968
+Accuracy by tool route | CompBio,GPT-5.6 Luna,Only UDT,81.25
+Accuracy by tool route | CompBio,DeepSeek V4 Pro,Only UDT,84.31372549019608
+Accuracy by tool route | CompBio,GPT-5.5,Only UDT,85.2760736196319
+Accuracy by tool route | CompBio,All models,Only UDT,85.89108910891089
+Accuracy by tool route | CompBio,GPT-5.6 Sol,No analysis jobs,
+Accuracy by tool route | CompBio,GPT-5.6 Luna,No analysis jobs,100.0
+Accuracy by tool route | CompBio,DeepSeek V4 Pro,No analysis jobs,
+Accuracy by tool route | CompBio,GPT-5.5,No analysis jobs,100.0
+Accuracy by tool route | CompBio,All models,No analysis jobs,100.0
+Galaxy solution | CompBio | run level,GPT-5.6 Sol,Runs using a UDT,239.0
+Galaxy solution | CompBio | run level,GPT-5.6 Luna,Runs using a UDT,184.0
+Galaxy solution | CompBio | run level,DeepSeek V4 Pro,Runs using a UDT,153.0
+Galaxy solution | CompBio | run level,GPT-5.5,Runs using a UDT,268.0
+Galaxy solution | CompBio | run level,All models,Runs using a UDT,844.0
+Galaxy solution | CompBio | run level,GPT-5.6 Sol,"Accuracy, runs using a UDT (%)",91.63179916317992
+Galaxy solution | CompBio | run level,GPT-5.6 Luna,"Accuracy, runs using a UDT (%)",80.97826086956522
+Galaxy solution | CompBio | run level,DeepSeek V4 Pro,"Accuracy, runs using a UDT (%)",83.66013071895425
+Galaxy solution | CompBio | run level,GPT-5.5,"Accuracy, runs using a UDT (%)",85.82089552238806
+Galaxy solution | CompBio | run level,All models,"Accuracy, runs using a UDT (%)",86.01895734597157
+Galaxy solution | CompBio | run level,GPT-5.6 Sol,Runs with only curated tools,61.0
+Galaxy solution | CompBio | run level,GPT-5.6 Luna,Runs with only curated tools,114.0
+Galaxy solution | CompBio | run level,DeepSeek V4 Pro,Runs with only curated tools,147.0
+Galaxy solution | CompBio | run level,GPT-5.5,Runs with only curated tools,31.0
+Galaxy solution | CompBio | run level,All models,Runs with only curated tools,353.0
+Galaxy solution | CompBio | run level,GPT-5.6 Sol,"Accuracy, runs with only curated tools (%)",93.44262295081968
+Galaxy solution | CompBio | run level,GPT-5.6 Luna,"Accuracy, runs with only curated tools (%)",87.71929824561403
+Galaxy solution | CompBio | run level,DeepSeek V4 Pro,"Accuracy, runs with only curated tools (%)",85.71428571428571
+Galaxy solution | CompBio | run level,GPT-5.5,"Accuracy, runs with only curated tools (%)",87.09677419354838
+Galaxy solution | CompBio | run level,All models,"Accuracy, runs with only curated tools (%)",87.81869688385268
 Galaxy solution | IWC-workflow | counts,GPT-5.6 Sol,Only curated tools,30
 Galaxy solution | IWC-workflow | counts,GPT-5.6 Luna,Only curated tools,30
 Galaxy solution | IWC-workflow | counts,DeepSeek V4 Pro,Only curated tools,30
@@ -259,35 +269,791 @@ Galaxy solution | IWC-workflow | counts,GPT-5.6 Sol,Galaxy runs,30
 Galaxy solution | IWC-workflow | counts,GPT-5.6 Luna,Galaxy runs,30
 Galaxy solution | IWC-workflow | counts,DeepSeek V4 Pro,Galaxy runs,30
 Galaxy solution | IWC-workflow | counts,All models,Galaxy runs,90
-Galaxy solution | IWC-workflow | accuracy,GPT-5.6 Sol,Only curated tools,89.8889
-Galaxy solution | IWC-workflow | accuracy,GPT-5.6 Luna,Only curated tools,49.4815
-Galaxy solution | IWC-workflow | accuracy,DeepSeek V4 Pro,Only curated tools,63.0833
-Galaxy solution | IWC-workflow | accuracy,All models,Only curated tools,67.4846
-Galaxy solution | IWC-workflow | accuracy,GPT-5.6 Sol,Mix,
-Galaxy solution | IWC-workflow | accuracy,GPT-5.6 Luna,Mix,
-Galaxy solution | IWC-workflow | accuracy,DeepSeek V4 Pro,Mix,
-Galaxy solution | IWC-workflow | accuracy,All models,Mix,
-Galaxy solution | IWC-workflow | accuracy,GPT-5.6 Sol,Only UDT,
-Galaxy solution | IWC-workflow | accuracy,GPT-5.6 Luna,Only UDT,
-Galaxy solution | IWC-workflow | accuracy,DeepSeek V4 Pro,Only UDT,
-Galaxy solution | IWC-workflow | accuracy,All models,Only UDT,
-Galaxy solution | IWC-workflow | accuracy,GPT-5.6 Sol,No analysis jobs,
-Galaxy solution | IWC-workflow | accuracy,GPT-5.6 Luna,No analysis jobs,
-Galaxy solution | IWC-workflow | accuracy,DeepSeek V4 Pro,No analysis jobs,
-Galaxy solution | IWC-workflow | accuracy,All models,No analysis jobs,
-Galaxy solution | IWC-workflow | run level,GPT-5.6 Sol,Runs using a UDT,0
-Galaxy solution | IWC-workflow | run level,GPT-5.6 Luna,Runs using a UDT,0
-Galaxy solution | IWC-workflow | run level,DeepSeek V4 Pro,Runs using a UDT,0
-Galaxy solution | IWC-workflow | run level,All models,Runs using a UDT,0
+Accuracy by tool route | IWC-workflow,GPT-5.6 Sol,Only curated tools,89.8888888888889
+Accuracy by tool route | IWC-workflow,GPT-5.6 Luna,Only curated tools,49.48148148148148
+Accuracy by tool route | IWC-workflow,DeepSeek V4 Pro,Only curated tools,63.083333333333336
+Accuracy by tool route | IWC-workflow,All models,Only curated tools,67.48456790123457
+Accuracy by tool route | IWC-workflow,GPT-5.6 Sol,Mix,
+Accuracy by tool route | IWC-workflow,GPT-5.6 Luna,Mix,
+Accuracy by tool route | IWC-workflow,DeepSeek V4 Pro,Mix,
+Accuracy by tool route | IWC-workflow,All models,Mix,
+Accuracy by tool route | IWC-workflow,GPT-5.6 Sol,Only UDT,
+Accuracy by tool route | IWC-workflow,GPT-5.6 Luna,Only UDT,
+Accuracy by tool route | IWC-workflow,DeepSeek V4 Pro,Only UDT,
+Accuracy by tool route | IWC-workflow,All models,Only UDT,
+Accuracy by tool route | IWC-workflow,GPT-5.6 Sol,No analysis jobs,
+Accuracy by tool route | IWC-workflow,GPT-5.6 Luna,No analysis jobs,
+Accuracy by tool route | IWC-workflow,DeepSeek V4 Pro,No analysis jobs,
+Accuracy by tool route | IWC-workflow,All models,No analysis jobs,
+Galaxy solution | IWC-workflow | run level,GPT-5.6 Sol,Runs using a UDT,0.0
+Galaxy solution | IWC-workflow | run level,GPT-5.6 Luna,Runs using a UDT,0.0
+Galaxy solution | IWC-workflow | run level,DeepSeek V4 Pro,Runs using a UDT,0.0
+Galaxy solution | IWC-workflow | run level,All models,Runs using a UDT,0.0
 Galaxy solution | IWC-workflow | run level,GPT-5.6 Sol,"Accuracy, runs using a UDT (%)",
 Galaxy solution | IWC-workflow | run level,GPT-5.6 Luna,"Accuracy, runs using a UDT (%)",
 Galaxy solution | IWC-workflow | run level,DeepSeek V4 Pro,"Accuracy, runs using a UDT (%)",
 Galaxy solution | IWC-workflow | run level,All models,"Accuracy, runs using a UDT (%)",
-Galaxy solution | IWC-workflow | run level,GPT-5.6 Sol,Runs with only curated tools,30
-Galaxy solution | IWC-workflow | run level,GPT-5.6 Luna,Runs with only curated tools,30
-Galaxy solution | IWC-workflow | run level,DeepSeek V4 Pro,Runs with only curated tools,30
-Galaxy solution | IWC-workflow | run level,All models,Runs with only curated tools,90
-Galaxy solution | IWC-workflow | run level,GPT-5.6 Sol,"Accuracy, runs with only curated tools (%)",89.8889
-Galaxy solution | IWC-workflow | run level,GPT-5.6 Luna,"Accuracy, runs with only curated tools (%)",49.4815
-Galaxy solution | IWC-workflow | run level,DeepSeek V4 Pro,"Accuracy, runs with only curated tools (%)",63.0833
-Galaxy solution | IWC-workflow | run level,All models,"Accuracy, runs with only curated tools (%)",67.4846
+Galaxy solution | IWC-workflow | run level,GPT-5.6 Sol,Runs with only curated tools,30.0
+Galaxy solution | IWC-workflow | run level,GPT-5.6 Luna,Runs with only curated tools,30.0
+Galaxy solution | IWC-workflow | run level,DeepSeek V4 Pro,Runs with only curated tools,30.0
+Galaxy solution | IWC-workflow | run level,All models,Runs with only curated tools,90.0
+Galaxy solution | IWC-workflow | run level,GPT-5.6 Sol,"Accuracy, runs with only curated tools (%)",89.8888888888889
+Galaxy solution | IWC-workflow | run level,GPT-5.6 Luna,"Accuracy, runs with only curated tools (%)",49.48148148148148
+Galaxy solution | IWC-workflow | run level,DeepSeek V4 Pro,"Accuracy, runs with only curated tools (%)",63.083333333333336
+Galaxy solution | IWC-workflow | run level,All models,"Accuracy, runs with only curated tools (%)",67.48456790123457
+Accuracy per completed run | Custom code,GPT-5.6 Sol,Bix-Bench: mean,89.33333333333333
+Accuracy per completed run | Custom code,GPT-5.6 Luna,Bix-Bench: mean,89.33333333333333
+Accuracy per completed run | Custom code,DeepSeek V4 Pro,Bix-Bench: mean,82.66666666666667
+Accuracy per completed run | Custom code,GPT-5.5,Bix-Bench: mean,92.0
+Accuracy per completed run | Custom code,All models,Bix-Bench: mean,88.33333333333333
+Accuracy per completed run | Custom code,GPT-5.6 Sol,Bix-Bench: lower,86.0
+Accuracy per completed run | Custom code,GPT-5.6 Luna,Bix-Bench: lower,86.0
+Accuracy per completed run | Custom code,DeepSeek V4 Pro,Bix-Bench: lower,82.0
+Accuracy per completed run | Custom code,GPT-5.5,Bix-Bench: lower,92.0
+Accuracy per completed run | Custom code,All models,Bix-Bench: lower,87.33333333333333
+Accuracy per completed run | Custom code,GPT-5.6 Sol,Bix-Bench: upper,92.0
+Accuracy per completed run | Custom code,GPT-5.6 Luna,Bix-Bench: upper,92.0
+Accuracy per completed run | Custom code,DeepSeek V4 Pro,Bix-Bench: upper,84.0
+Accuracy per completed run | Custom code,GPT-5.5,Bix-Bench: upper,92.0
+Accuracy per completed run | Custom code,All models,Bix-Bench: upper,89.33333333333333
+Accuracy per completed run | Custom code,GPT-5.6 Sol,CompBio: mean,91.0
+Accuracy per completed run | Custom code,GPT-5.6 Luna,CompBio: mean,84.66666666666667
+Accuracy per completed run | Custom code,DeepSeek V4 Pro,CompBio: mean,85.0
+Accuracy per completed run | Custom code,GPT-5.5,CompBio: mean,86.33333333333333
+Accuracy per completed run | Custom code,All models,CompBio: mean,86.75
+Accuracy per completed run | Custom code,GPT-5.6 Sol,CompBio: lower,88.0
+Accuracy per completed run | Custom code,GPT-5.6 Luna,CompBio: lower,84.0
+Accuracy per completed run | Custom code,DeepSeek V4 Pro,CompBio: lower,81.0
+Accuracy per completed run | Custom code,GPT-5.5,CompBio: lower,84.0
+Accuracy per completed run | Custom code,All models,CompBio: lower,85.5
+Accuracy per completed run | Custom code,GPT-5.6 Sol,CompBio: upper,95.0
+Accuracy per completed run | Custom code,GPT-5.6 Luna,CompBio: upper,85.0
+Accuracy per completed run | Custom code,DeepSeek V4 Pro,CompBio: upper,88.0
+Accuracy per completed run | Custom code,GPT-5.5,CompBio: upper,88.0
+Accuracy per completed run | Custom code,All models,CompBio: upper,88.0
+Accuracy per completed run | Custom code,GPT-5.6 Sol,IWC-workflow: mean,87.9537037037037
+Accuracy per completed run | Custom code,GPT-5.6 Luna,IWC-workflow: mean,33.888888888888886
+Accuracy per completed run | Custom code,DeepSeek V4 Pro,IWC-workflow: mean,54.333333333333336
+Accuracy per completed run | Custom code,GPT-5.5,IWC-workflow: mean,
+Accuracy per completed run | Custom code,All models,IWC-workflow: mean,58.72530864197531
+Accuracy per completed run | Custom code,GPT-5.6 Sol,IWC-workflow: lower,85.91666666666667
+Accuracy per completed run | Custom code,GPT-5.6 Luna,IWC-workflow: lower,28.749999999999996
+Accuracy per completed run | Custom code,DeepSeek V4 Pro,IWC-workflow: lower,52.25
+Accuracy per completed run | Custom code,GPT-5.5,IWC-workflow: lower,
+Accuracy per completed run | Custom code,All models,IWC-workflow: lower,56.96296296296296
+Accuracy per completed run | Custom code,GPT-5.6 Sol,IWC-workflow: upper,89.11111111111113
+Accuracy per completed run | Custom code,GPT-5.6 Luna,IWC-workflow: upper,38.83333333333333
+Accuracy per completed run | Custom code,DeepSeek V4 Pro,IWC-workflow: upper,56.666666666666664
+Accuracy per completed run | Custom code,GPT-5.5,IWC-workflow: upper,
+Accuracy per completed run | Custom code,All models,IWC-workflow: upper,60.456790123456784
+Accuracy per completed run | Galaxy,GPT-5.6 Sol,Bix-Bench: mean,92.66666666666667
+Accuracy per completed run | Galaxy,GPT-5.6 Luna,Bix-Bench: mean,88.66666666666667
+Accuracy per completed run | Galaxy,DeepSeek V4 Pro,Bix-Bench: mean,83.33333333333333
+Accuracy per completed run | Galaxy,GPT-5.5,Bix-Bench: mean,93.33333333333333
+Accuracy per completed run | Galaxy,All models,Bix-Bench: mean,89.5
+Accuracy per completed run | Galaxy,GPT-5.6 Sol,Bix-Bench: lower,92.0
+Accuracy per completed run | Galaxy,GPT-5.6 Luna,Bix-Bench: lower,86.0
+Accuracy per completed run | Galaxy,DeepSeek V4 Pro,Bix-Bench: lower,82.0
+Accuracy per completed run | Galaxy,GPT-5.5,Bix-Bench: lower,92.0
+Accuracy per completed run | Galaxy,All models,Bix-Bench: lower,88.5
+Accuracy per completed run | Galaxy,GPT-5.6 Sol,Bix-Bench: upper,94.0
+Accuracy per completed run | Galaxy,GPT-5.6 Luna,Bix-Bench: upper,94.0
+Accuracy per completed run | Galaxy,DeepSeek V4 Pro,Bix-Bench: upper,84.0
+Accuracy per completed run | Galaxy,GPT-5.5,Bix-Bench: upper,94.0
+Accuracy per completed run | Galaxy,All models,Bix-Bench: upper,90.66666666666667
+Accuracy per completed run | Galaxy,GPT-5.6 Sol,CompBio: mean,92.33333333333333
+Accuracy per completed run | Galaxy,GPT-5.6 Luna,CompBio: mean,84.66666666666667
+Accuracy per completed run | Galaxy,DeepSeek V4 Pro,CompBio: mean,85.33333333333333
+Accuracy per completed run | Galaxy,GPT-5.5,CompBio: mean,85.66666666666667
+Accuracy per completed run | Galaxy,All models,CompBio: mean,87.0
+Accuracy per completed run | Galaxy,GPT-5.6 Sol,CompBio: lower,91.0
+Accuracy per completed run | Galaxy,GPT-5.6 Luna,CompBio: lower,83.0
+Accuracy per completed run | Galaxy,DeepSeek V4 Pro,CompBio: lower,85.0
+Accuracy per completed run | Galaxy,GPT-5.5,CompBio: lower,84.0
+Accuracy per completed run | Galaxy,All models,CompBio: lower,86.41666666666667
+Accuracy per completed run | Galaxy,GPT-5.6 Sol,CompBio: upper,93.0
+Accuracy per completed run | Galaxy,GPT-5.6 Luna,CompBio: upper,86.0
+Accuracy per completed run | Galaxy,DeepSeek V4 Pro,CompBio: upper,86.0
+Accuracy per completed run | Galaxy,GPT-5.5,CompBio: upper,87.0
+Accuracy per completed run | Galaxy,All models,CompBio: upper,87.58333333333333
+Accuracy per completed run | Galaxy,GPT-5.6 Sol,IWC-workflow: mean,89.8888888888889
+Accuracy per completed run | Galaxy,GPT-5.6 Luna,IWC-workflow: mean,49.48148148148149
+Accuracy per completed run | Galaxy,DeepSeek V4 Pro,IWC-workflow: mean,63.083333333333336
+Accuracy per completed run | Galaxy,GPT-5.5,IWC-workflow: mean,
+Accuracy per completed run | Galaxy,All models,IWC-workflow: mean,67.48456790123457
+Accuracy per completed run | Galaxy,GPT-5.6 Sol,IWC-workflow: lower,83.75
+Accuracy per completed run | Galaxy,GPT-5.6 Luna,IWC-workflow: lower,42.805555555555564
+Accuracy per completed run | Galaxy,DeepSeek V4 Pro,IWC-workflow: lower,55.416666666666664
+Accuracy per completed run | Galaxy,GPT-5.5,IWC-workflow: lower,
+Accuracy per completed run | Galaxy,All models,IWC-workflow: lower,64.01234567901236
+Accuracy per completed run | Galaxy,GPT-5.6 Sol,IWC-workflow: upper,94.16666666666667
+Accuracy per completed run | Galaxy,GPT-5.6 Luna,IWC-workflow: upper,56.30555555555555
+Accuracy per completed run | Galaxy,DeepSeek V4 Pro,IWC-workflow: upper,68.25
+Accuracy per completed run | Galaxy,GPT-5.5,IWC-workflow: upper,
+Accuracy per completed run | Galaxy,All models,IWC-workflow: upper,70.79320987654322
+Accuracy per completed run | Galaxy - Custom code,GPT-5.6 Sol,Bix-Bench: mean,3.333333333333343
+Accuracy per completed run | Galaxy - Custom code,GPT-5.6 Luna,Bix-Bench: mean,-0.6666666666666572
+Accuracy per completed run | Galaxy - Custom code,DeepSeek V4 Pro,Bix-Bench: mean,0.6666666666666572
+Accuracy per completed run | Galaxy - Custom code,GPT-5.5,Bix-Bench: mean,1.3333333333333286
+Accuracy per completed run | Galaxy - Custom code,All models,Bix-Bench: mean,1.1666666666666714
+Accuracy per completed run | Galaxy - Custom code,GPT-5.6 Sol,Bix-Bench: lower,0.6666666666666714
+Accuracy per completed run | Galaxy - Custom code,GPT-5.6 Luna,Bix-Bench: lower,-5.333333333333329
+Accuracy per completed run | Galaxy - Custom code,DeepSeek V4 Pro,Bix-Bench: lower,-0.6666666666666714
+Accuracy per completed run | Galaxy - Custom code,GPT-5.5,Bix-Bench: lower,0.0
+Accuracy per completed run | Galaxy - Custom code,All models,Bix-Bench: lower,-0.33333333333333215
+Accuracy per completed run | Galaxy - Custom code,GPT-5.6 Sol,Bix-Bench: upper,6.666666666666671
+Accuracy per completed run | Galaxy - Custom code,GPT-5.6 Luna,Bix-Bench: upper,4.666666666666671
+Accuracy per completed run | Galaxy - Custom code,DeepSeek V4 Pro,Bix-Bench: upper,2.0
+Accuracy per completed run | Galaxy - Custom code,GPT-5.5,Bix-Bench: upper,2.0
+Accuracy per completed run | Galaxy - Custom code,All models,Bix-Bench: upper,2.833333333333325
+Accuracy per completed run | Galaxy - Custom code,GPT-5.6 Sol,CompBio: mean,1.3333333333333286
+Accuracy per completed run | Galaxy - Custom code,GPT-5.6 Luna,CompBio: mean,0.0
+Accuracy per completed run | Galaxy - Custom code,DeepSeek V4 Pro,CompBio: mean,0.3333333333333286
+Accuracy per completed run | Galaxy - Custom code,GPT-5.5,CompBio: mean,-0.6666666666666572
+Accuracy per completed run | Galaxy - Custom code,All models,CompBio: mean,0.25
+Accuracy per completed run | Galaxy - Custom code,GPT-5.6 Sol,CompBio: lower,-2.6666666666666714
+Accuracy per completed run | Galaxy - Custom code,GPT-5.6 Luna,CompBio: lower,-1.6666666666666714
+Accuracy per completed run | Galaxy - Custom code,DeepSeek V4 Pro,CompBio: lower,-2.6666666666666714
+Accuracy per completed run | Galaxy - Custom code,GPT-5.5,CompBio: lower,-3.0
+Accuracy per completed run | Galaxy - Custom code,All models,CompBio: lower,-1.1666666666666607
+Accuracy per completed run | Galaxy - Custom code,GPT-5.6 Sol,CompBio: upper,4.333333333333329
+Accuracy per completed run | Galaxy - Custom code,GPT-5.6 Luna,CompBio: upper,1.3333333333333428
+Accuracy per completed run | Galaxy - Custom code,DeepSeek V4 Pro,CompBio: upper,4.333333333333329
+Accuracy per completed run | Galaxy - Custom code,GPT-5.5,CompBio: upper,1.6666666666666714
+Accuracy per completed run | Galaxy - Custom code,All models,CompBio: upper,1.6666666666666643
+Accuracy per completed run | Galaxy - Custom code,GPT-5.6 Sol,IWC-workflow: mean,1.9351851851852047
+Accuracy per completed run | Galaxy - Custom code,GPT-5.6 Luna,IWC-workflow: mean,15.592592592592602
+Accuracy per completed run | Galaxy - Custom code,DeepSeek V4 Pro,IWC-workflow: mean,8.75
+Accuracy per completed run | Galaxy - Custom code,GPT-5.5,IWC-workflow: mean,
+Accuracy per completed run | Galaxy - Custom code,All models,IWC-workflow: mean,8.75925925925926
+Accuracy per completed run | Galaxy - Custom code,GPT-5.6 Sol,IWC-workflow: lower,-4.1111111111111
+Accuracy per completed run | Galaxy - Custom code,GPT-5.6 Luna,IWC-workflow: lower,7.731481481481495
+Accuracy per completed run | Galaxy - Custom code,DeepSeek V4 Pro,IWC-workflow: lower,1.6944444444444429
+Accuracy per completed run | Galaxy - Custom code,GPT-5.5,IWC-workflow: lower,
+Accuracy per completed run | Galaxy - Custom code,All models,IWC-workflow: lower,4.87345679012347
+Accuracy per completed run | Galaxy - Custom code,GPT-5.6 Sol,IWC-workflow: upper,6.472222222222257
+Accuracy per completed run | Galaxy - Custom code,GPT-5.6 Luna,IWC-workflow: upper,23.4537037037037
+Accuracy per completed run | Galaxy - Custom code,DeepSeek V4 Pro,IWC-workflow: upper,14.500000000000007
+Accuracy per completed run | Galaxy - Custom code,GPT-5.5,IWC-workflow: upper,
+Accuracy per completed run | Galaxy - Custom code,All models,IWC-workflow: upper,12.506172839506181
+Accuracy per completed run | runs,GPT-5.6 Sol | Custom code,Bix-Bench: run 1,86.0
+Accuracy per completed run | runs,GPT-5.6 Sol | Galaxy,Bix-Bench: run 1,92.0
+Accuracy per completed run | runs,GPT-5.6 Luna | Custom code,Bix-Bench: run 1,90.0
+Accuracy per completed run | runs,GPT-5.6 Luna | Galaxy,Bix-Bench: run 1,94.0
+Accuracy per completed run | runs,DeepSeek V4 Pro | Custom code,Bix-Bench: run 1,82.0
+Accuracy per completed run | runs,DeepSeek V4 Pro | Galaxy,Bix-Bench: run 1,82.0
+Accuracy per completed run | runs,GPT-5.5 | Custom code,Bix-Bench: run 1,92.0
+Accuracy per completed run | runs,GPT-5.5 | Galaxy,Bix-Bench: run 1,92.0
+Accuracy per completed run | runs,GPT-5.6 Sol | Custom code,Bix-Bench: run 2,92.0
+Accuracy per completed run | runs,GPT-5.6 Sol | Galaxy,Bix-Bench: run 2,94.0
+Accuracy per completed run | runs,GPT-5.6 Luna | Custom code,Bix-Bench: run 2,92.0
+Accuracy per completed run | runs,GPT-5.6 Luna | Galaxy,Bix-Bench: run 2,86.0
+Accuracy per completed run | runs,DeepSeek V4 Pro | Custom code,Bix-Bench: run 2,82.0
+Accuracy per completed run | runs,DeepSeek V4 Pro | Galaxy,Bix-Bench: run 2,84.0
+Accuracy per completed run | runs,GPT-5.5 | Custom code,Bix-Bench: run 2,92.0
+Accuracy per completed run | runs,GPT-5.5 | Galaxy,Bix-Bench: run 2,94.0
+Accuracy per completed run | runs,GPT-5.6 Sol | Custom code,Bix-Bench: run 3,90.0
+Accuracy per completed run | runs,GPT-5.6 Sol | Galaxy,Bix-Bench: run 3,92.0
+Accuracy per completed run | runs,GPT-5.6 Luna | Custom code,Bix-Bench: run 3,86.0
+Accuracy per completed run | runs,GPT-5.6 Luna | Galaxy,Bix-Bench: run 3,86.0
+Accuracy per completed run | runs,DeepSeek V4 Pro | Custom code,Bix-Bench: run 3,84.0
+Accuracy per completed run | runs,DeepSeek V4 Pro | Galaxy,Bix-Bench: run 3,84.0
+Accuracy per completed run | runs,GPT-5.5 | Custom code,Bix-Bench: run 3,92.0
+Accuracy per completed run | runs,GPT-5.5 | Galaxy,Bix-Bench: run 3,94.0
+Accuracy per completed run | runs,GPT-5.6 Sol | Custom code,CompBio: run 1,88.0
+Accuracy per completed run | runs,GPT-5.6 Sol | Galaxy,CompBio: run 1,93.0
+Accuracy per completed run | runs,GPT-5.6 Luna | Custom code,CompBio: run 1,85.0
+Accuracy per completed run | runs,GPT-5.6 Luna | Galaxy,CompBio: run 1,86.0
+Accuracy per completed run | runs,DeepSeek V4 Pro | Custom code,CompBio: run 1,81.0
+Accuracy per completed run | runs,DeepSeek V4 Pro | Galaxy,CompBio: run 1,86.0
+Accuracy per completed run | runs,GPT-5.5 | Custom code,CompBio: run 1,87.0
+Accuracy per completed run | runs,GPT-5.5 | Galaxy,CompBio: run 1,84.0
+Accuracy per completed run | runs,GPT-5.6 Sol | Custom code,CompBio: run 2,90.0
+Accuracy per completed run | runs,GPT-5.6 Sol | Galaxy,CompBio: run 2,91.0
+Accuracy per completed run | runs,GPT-5.6 Luna | Custom code,CompBio: run 2,85.0
+Accuracy per completed run | runs,GPT-5.6 Luna | Galaxy,CompBio: run 2,83.0
+Accuracy per completed run | runs,DeepSeek V4 Pro | Custom code,CompBio: run 2,86.0
+Accuracy per completed run | runs,DeepSeek V4 Pro | Galaxy,CompBio: run 2,85.0
+Accuracy per completed run | runs,GPT-5.5 | Custom code,CompBio: run 2,88.0
+Accuracy per completed run | runs,GPT-5.5 | Galaxy,CompBio: run 2,87.0
+Accuracy per completed run | runs,GPT-5.6 Sol | Custom code,CompBio: run 3,95.0
+Accuracy per completed run | runs,GPT-5.6 Sol | Galaxy,CompBio: run 3,93.0
+Accuracy per completed run | runs,GPT-5.6 Luna | Custom code,CompBio: run 3,84.0
+Accuracy per completed run | runs,GPT-5.6 Luna | Galaxy,CompBio: run 3,85.0
+Accuracy per completed run | runs,DeepSeek V4 Pro | Custom code,CompBio: run 3,88.0
+Accuracy per completed run | runs,DeepSeek V4 Pro | Galaxy,CompBio: run 3,85.0
+Accuracy per completed run | runs,GPT-5.5 | Custom code,CompBio: run 3,84.0
+Accuracy per completed run | runs,GPT-5.5 | Galaxy,CompBio: run 3,86.0
+Accuracy per completed run | runs,GPT-5.6 Sol | Custom code,IWC-workflow: run 1,85.91666666666666
+Accuracy per completed run | runs,GPT-5.6 Sol | Galaxy,IWC-workflow: run 1,94.16666666666667
+Accuracy per completed run | runs,GPT-5.6 Luna | Custom code,IWC-workflow: run 1,34.083333333333336
+Accuracy per completed run | runs,GPT-5.6 Luna | Galaxy,IWC-workflow: run 1,49.333333333333336
+Accuracy per completed run | runs,DeepSeek V4 Pro | Custom code,IWC-workflow: run 1,52.25
+Accuracy per completed run | runs,DeepSeek V4 Pro | Galaxy,IWC-workflow: run 1,65.58333333333334
+Accuracy per completed run | runs,GPT-5.5 | Custom code,IWC-workflow: run 1,
+Accuracy per completed run | runs,GPT-5.5 | Galaxy,IWC-workflow: run 1,
+Accuracy per completed run | runs,GPT-5.6 Sol | Custom code,IWC-workflow: run 2,88.83333333333333
+Accuracy per completed run | runs,GPT-5.6 Sol | Galaxy,IWC-workflow: run 2,91.75000000000001
+Accuracy per completed run | runs,GPT-5.6 Luna | Custom code,IWC-workflow: run 2,28.749999999999996
+Accuracy per completed run | runs,GPT-5.6 Luna | Galaxy,IWC-workflow: run 2,42.80555555555556
+Accuracy per completed run | runs,DeepSeek V4 Pro | Custom code,IWC-workflow: run 2,56.666666666666664
+Accuracy per completed run | runs,DeepSeek V4 Pro | Galaxy,IWC-workflow: run 2,68.25
+Accuracy per completed run | runs,GPT-5.5 | Custom code,IWC-workflow: run 2,
+Accuracy per completed run | runs,GPT-5.5 | Galaxy,IWC-workflow: run 2,
+Accuracy per completed run | runs,GPT-5.6 Sol | Custom code,IWC-workflow: run 3,89.11111111111111
+Accuracy per completed run | runs,GPT-5.6 Sol | Galaxy,IWC-workflow: run 3,83.75
+Accuracy per completed run | runs,GPT-5.6 Luna | Custom code,IWC-workflow: run 3,38.83333333333333
+Accuracy per completed run | runs,GPT-5.6 Luna | Galaxy,IWC-workflow: run 3,56.30555555555555
+Accuracy per completed run | runs,DeepSeek V4 Pro | Custom code,IWC-workflow: run 3,54.08333333333333
+Accuracy per completed run | runs,DeepSeek V4 Pro | Galaxy,IWC-workflow: run 3,55.41666666666667
+Accuracy per completed run | runs,GPT-5.5 | Custom code,IWC-workflow: run 3,
+Accuracy per completed run | runs,GPT-5.5 | Galaxy,IWC-workflow: run 3,
+Accuracy per completed run | interval comparison,GPT-5.6 Sol,Bix-Bench: runs lower,0.6666666666666714
+Accuracy per completed run | interval comparison,GPT-5.6 Luna,Bix-Bench: runs lower,-5.333333333333329
+Accuracy per completed run | interval comparison,DeepSeek V4 Pro,Bix-Bench: runs lower,-0.6666666666666714
+Accuracy per completed run | interval comparison,GPT-5.5,Bix-Bench: runs lower,0.0
+Accuracy per completed run | interval comparison,All models,Bix-Bench: runs lower,-0.33333333333333215
+Accuracy per completed run | interval comparison,GPT-5.6 Sol,Bix-Bench: runs upper,6.666666666666671
+Accuracy per completed run | interval comparison,GPT-5.6 Luna,Bix-Bench: runs upper,4.666666666666671
+Accuracy per completed run | interval comparison,DeepSeek V4 Pro,Bix-Bench: runs upper,2.0
+Accuracy per completed run | interval comparison,GPT-5.5,Bix-Bench: runs upper,2.0
+Accuracy per completed run | interval comparison,All models,Bix-Bench: runs upper,2.833333333333325
+Accuracy per completed run | interval comparison,GPT-5.6 Sol,Bix-Bench: tasks lower,-1.3333333333333337
+Accuracy per completed run | interval comparison,GPT-5.6 Luna,Bix-Bench: tasks lower,-6.535947712418301
+Accuracy per completed run | interval comparison,DeepSeek V4 Pro,Bix-Bench: tasks lower,-2.898550724637682
+Accuracy per completed run | interval comparison,GPT-5.5,Bix-Bench: tasks lower,0.0
+Accuracy per completed run | interval comparison,All models,Bix-Bench: tasks lower,-1.4814814814814823
+Accuracy per completed run | interval comparison,GPT-5.6 Sol,Bix-Bench: tasks upper,9.523809523809524
+Accuracy per completed run | interval comparison,GPT-5.6 Luna,Bix-Bench: tasks upper,4.666666666666669
+Accuracy per completed run | interval comparison,DeepSeek V4 Pro,Bix-Bench: tasks upper,4.081632653061225
+Accuracy per completed run | interval comparison,GPT-5.5,Bix-Bench: tasks upper,3.4722222222222228
+Accuracy per completed run | interval comparison,All models,Bix-Bench: tasks upper,4.2483660130718945
+Accuracy per completed run | interval comparison,GPT-5.6 Sol,CompBio: runs lower,-2.6666666666666714
+Accuracy per completed run | interval comparison,GPT-5.6 Luna,CompBio: runs lower,-1.6666666666666714
+Accuracy per completed run | interval comparison,DeepSeek V4 Pro,CompBio: runs lower,-2.6666666666666714
+Accuracy per completed run | interval comparison,GPT-5.5,CompBio: runs lower,-3.0
+Accuracy per completed run | interval comparison,All models,CompBio: runs lower,-1.1666666666666607
+Accuracy per completed run | interval comparison,GPT-5.6 Sol,CompBio: runs upper,4.333333333333329
+Accuracy per completed run | interval comparison,GPT-5.6 Luna,CompBio: runs upper,1.3333333333333428
+Accuracy per completed run | interval comparison,DeepSeek V4 Pro,CompBio: runs upper,4.333333333333329
+Accuracy per completed run | interval comparison,GPT-5.5,CompBio: runs upper,1.6666666666666714
+Accuracy per completed run | interval comparison,All models,CompBio: runs upper,1.6666666666666643
+Accuracy per completed run | interval comparison,GPT-5.6 Sol,CompBio: tasks lower,
+Accuracy per completed run | interval comparison,GPT-5.6 Luna,CompBio: tasks lower,
+Accuracy per completed run | interval comparison,DeepSeek V4 Pro,CompBio: tasks lower,
+Accuracy per completed run | interval comparison,GPT-5.5,CompBio: tasks lower,
+Accuracy per completed run | interval comparison,All models,CompBio: tasks lower,
+Accuracy per completed run | interval comparison,GPT-5.6 Sol,CompBio: tasks upper,
+Accuracy per completed run | interval comparison,GPT-5.6 Luna,CompBio: tasks upper,
+Accuracy per completed run | interval comparison,DeepSeek V4 Pro,CompBio: tasks upper,
+Accuracy per completed run | interval comparison,GPT-5.5,CompBio: tasks upper,
+Accuracy per completed run | interval comparison,All models,CompBio: tasks upper,
+Accuracy per completed run | interval comparison,GPT-5.6 Sol,IWC-workflow: runs lower,-4.1111111111111
+Accuracy per completed run | interval comparison,GPT-5.6 Luna,IWC-workflow: runs lower,7.731481481481495
+Accuracy per completed run | interval comparison,DeepSeek V4 Pro,IWC-workflow: runs lower,1.6944444444444429
+Accuracy per completed run | interval comparison,GPT-5.5,IWC-workflow: runs lower,
+Accuracy per completed run | interval comparison,All models,IWC-workflow: runs lower,4.87345679012347
+Accuracy per completed run | interval comparison,GPT-5.6 Sol,IWC-workflow: runs upper,6.472222222222257
+Accuracy per completed run | interval comparison,GPT-5.6 Luna,IWC-workflow: runs upper,23.4537037037037
+Accuracy per completed run | interval comparison,DeepSeek V4 Pro,IWC-workflow: runs upper,14.500000000000007
+Accuracy per completed run | interval comparison,GPT-5.5,IWC-workflow: runs upper,
+Accuracy per completed run | interval comparison,All models,IWC-workflow: runs upper,12.506172839506181
+Accuracy per completed run | interval comparison,GPT-5.6 Sol,IWC-workflow: tasks lower,-12.777777777777779
+Accuracy per completed run | interval comparison,GPT-5.6 Luna,IWC-workflow: tasks lower,-8.805555555555554
+Accuracy per completed run | interval comparison,DeepSeek V4 Pro,IWC-workflow: tasks lower,-10.003472222222182
+Accuracy per completed run | interval comparison,GPT-5.5,IWC-workflow: tasks lower,
+Accuracy per completed run | interval comparison,All models,IWC-workflow: tasks lower,-6.092592592592597
+Accuracy per completed run | interval comparison,GPT-5.6 Sol,IWC-workflow: tasks upper,20.83333333333333
+Accuracy per completed run | interval comparison,GPT-5.6 Luna,IWC-workflow: tasks upper,37.86111111111111
+Accuracy per completed run | interval comparison,DeepSeek V4 Pro,IWC-workflow: tasks upper,31.388888888888893
+Accuracy per completed run | interval comparison,GPT-5.5,IWC-workflow: tasks upper,
+Accuracy per completed run | interval comparison,All models,IWC-workflow: tasks upper,27.138888888888886
+Correct runs out of 3 | Custom code,GPT-5.6 Sol,Bix-Bench: 0 of 3,4.0
+Correct runs out of 3 | Custom code,GPT-5.6 Luna,Bix-Bench: 0 of 3,3.0
+Correct runs out of 3 | Custom code,DeepSeek V4 Pro,Bix-Bench: 0 of 3,6.0
+Correct runs out of 3 | Custom code,GPT-5.5,Bix-Bench: 0 of 3,3.0
+Correct runs out of 3 | Custom code,All models,Bix-Bench: 0 of 3,16.0
+Correct runs out of 3 | Custom code,GPT-5.6 Sol,Bix-Bench: 1 of 3,0.0
+Correct runs out of 3 | Custom code,GPT-5.6 Luna,Bix-Bench: 1 of 3,0.0
+Correct runs out of 3 | Custom code,DeepSeek V4 Pro,Bix-Bench: 1 of 3,2.0
+Correct runs out of 3 | Custom code,GPT-5.5,Bix-Bench: 1 of 3,1.0
+Correct runs out of 3 | Custom code,All models,Bix-Bench: 1 of 3,3.0
+Correct runs out of 3 | Custom code,GPT-5.6 Sol,Bix-Bench: 2 of 3,4.0
+Correct runs out of 3 | Custom code,GPT-5.6 Luna,Bix-Bench: 2 of 3,7.0
+Correct runs out of 3 | Custom code,DeepSeek V4 Pro,Bix-Bench: 2 of 3,4.0
+Correct runs out of 3 | Custom code,GPT-5.5,Bix-Bench: 2 of 3,1.0
+Correct runs out of 3 | Custom code,All models,Bix-Bench: 2 of 3,16.0
+Correct runs out of 3 | Custom code,GPT-5.6 Sol,Bix-Bench: 3 of 3,42.0
+Correct runs out of 3 | Custom code,GPT-5.6 Luna,Bix-Bench: 3 of 3,40.0
+Correct runs out of 3 | Custom code,DeepSeek V4 Pro,Bix-Bench: 3 of 3,38.0
+Correct runs out of 3 | Custom code,GPT-5.5,Bix-Bench: 3 of 3,45.0
+Correct runs out of 3 | Custom code,All models,Bix-Bench: 3 of 3,165.0
+Correct runs out of 3 | Custom code,GPT-5.6 Sol,CompBio: 0 of 3,3.0
+Correct runs out of 3 | Custom code,GPT-5.6 Luna,CompBio: 0 of 3,4.0
+Correct runs out of 3 | Custom code,DeepSeek V4 Pro,CompBio: 0 of 3,5.0
+Correct runs out of 3 | Custom code,GPT-5.5,CompBio: 0 of 3,4.0
+Correct runs out of 3 | Custom code,All models,CompBio: 0 of 3,16.0
+Correct runs out of 3 | Custom code,GPT-5.6 Sol,CompBio: 1 of 3,1.0
+Correct runs out of 3 | Custom code,GPT-5.6 Luna,CompBio: 1 of 3,9.0
+Correct runs out of 3 | Custom code,DeepSeek V4 Pro,CompBio: 1 of 3,8.0
+Correct runs out of 3 | Custom code,GPT-5.5,CompBio: 1 of 3,7.0
+Correct runs out of 3 | Custom code,All models,CompBio: 1 of 3,25.0
+Correct runs out of 3 | Custom code,GPT-5.6 Sol,CompBio: 2 of 3,9.0
+Correct runs out of 3 | Custom code,GPT-5.6 Luna,CompBio: 2 of 3,11.0
+Correct runs out of 3 | Custom code,DeepSeek V4 Pro,CompBio: 2 of 3,14.0
+Correct runs out of 3 | Custom code,GPT-5.5,CompBio: 2 of 3,9.0
+Correct runs out of 3 | Custom code,All models,CompBio: 2 of 3,43.0
+Correct runs out of 3 | Custom code,GPT-5.6 Sol,CompBio: 3 of 3,87.0
+Correct runs out of 3 | Custom code,GPT-5.6 Luna,CompBio: 3 of 3,76.0
+Correct runs out of 3 | Custom code,DeepSeek V4 Pro,CompBio: 3 of 3,73.0
+Correct runs out of 3 | Custom code,GPT-5.5,CompBio: 3 of 3,80.0
+Correct runs out of 3 | Custom code,All models,CompBio: 3 of 3,316.0
+Correct runs out of 3 | Custom code,GPT-5.6 Sol,IWC-workflow: 0 of 3,7.0
+Correct runs out of 3 | Custom code,GPT-5.6 Luna,IWC-workflow: 0 of 3,44.0
+Correct runs out of 3 | Custom code,DeepSeek V4 Pro,IWC-workflow: 0 of 3,23.0
+Correct runs out of 3 | Custom code,GPT-5.5,IWC-workflow: 0 of 3,
+Correct runs out of 3 | Custom code,All models,IWC-workflow: 0 of 3,74.0
+Correct runs out of 3 | Custom code,GPT-5.6 Sol,IWC-workflow: 1 of 3,2.0
+Correct runs out of 3 | Custom code,GPT-5.6 Luna,IWC-workflow: 1 of 3,16.0
+Correct runs out of 3 | Custom code,DeepSeek V4 Pro,IWC-workflow: 1 of 3,17.0
+Correct runs out of 3 | Custom code,GPT-5.5,IWC-workflow: 1 of 3,
+Correct runs out of 3 | Custom code,All models,IWC-workflow: 1 of 3,35.0
+Correct runs out of 3 | Custom code,GPT-5.6 Sol,IWC-workflow: 2 of 3,8.0
+Correct runs out of 3 | Custom code,GPT-5.6 Luna,IWC-workflow: 2 of 3,6.0
+Correct runs out of 3 | Custom code,DeepSeek V4 Pro,IWC-workflow: 2 of 3,14.0
+Correct runs out of 3 | Custom code,GPT-5.5,IWC-workflow: 2 of 3,
+Correct runs out of 3 | Custom code,All models,IWC-workflow: 2 of 3,28.0
+Correct runs out of 3 | Custom code,GPT-5.6 Sol,IWC-workflow: 3 of 3,70.0
+Correct runs out of 3 | Custom code,GPT-5.6 Luna,IWC-workflow: 3 of 3,21.0
+Correct runs out of 3 | Custom code,DeepSeek V4 Pro,IWC-workflow: 3 of 3,33.0
+Correct runs out of 3 | Custom code,GPT-5.5,IWC-workflow: 3 of 3,
+Correct runs out of 3 | Custom code,All models,IWC-workflow: 3 of 3,124.0
+Correct runs out of 3 | Custom code | percent,GPT-5.6 Sol,Bix-Bench: 0 of 3,8.0
+Correct runs out of 3 | Custom code | percent,GPT-5.6 Luna,Bix-Bench: 0 of 3,6.0
+Correct runs out of 3 | Custom code | percent,DeepSeek V4 Pro,Bix-Bench: 0 of 3,12.0
+Correct runs out of 3 | Custom code | percent,GPT-5.5,Bix-Bench: 0 of 3,6.0
+Correct runs out of 3 | Custom code | percent,All models,Bix-Bench: 0 of 3,8.0
+Correct runs out of 3 | Custom code | percent,GPT-5.6 Sol,Bix-Bench: 1 of 3,0.0
+Correct runs out of 3 | Custom code | percent,GPT-5.6 Luna,Bix-Bench: 1 of 3,0.0
+Correct runs out of 3 | Custom code | percent,DeepSeek V4 Pro,Bix-Bench: 1 of 3,4.0
+Correct runs out of 3 | Custom code | percent,GPT-5.5,Bix-Bench: 1 of 3,2.0
+Correct runs out of 3 | Custom code | percent,All models,Bix-Bench: 1 of 3,1.5
+Correct runs out of 3 | Custom code | percent,GPT-5.6 Sol,Bix-Bench: 2 of 3,8.0
+Correct runs out of 3 | Custom code | percent,GPT-5.6 Luna,Bix-Bench: 2 of 3,14.0
+Correct runs out of 3 | Custom code | percent,DeepSeek V4 Pro,Bix-Bench: 2 of 3,8.0
+Correct runs out of 3 | Custom code | percent,GPT-5.5,Bix-Bench: 2 of 3,2.0
+Correct runs out of 3 | Custom code | percent,All models,Bix-Bench: 2 of 3,8.0
+Correct runs out of 3 | Custom code | percent,GPT-5.6 Sol,Bix-Bench: 3 of 3,84.0
+Correct runs out of 3 | Custom code | percent,GPT-5.6 Luna,Bix-Bench: 3 of 3,80.0
+Correct runs out of 3 | Custom code | percent,DeepSeek V4 Pro,Bix-Bench: 3 of 3,76.0
+Correct runs out of 3 | Custom code | percent,GPT-5.5,Bix-Bench: 3 of 3,90.0
+Correct runs out of 3 | Custom code | percent,All models,Bix-Bench: 3 of 3,82.5
+Correct runs out of 3 | Custom code | percent,GPT-5.6 Sol,CompBio: 0 of 3,3.0
+Correct runs out of 3 | Custom code | percent,GPT-5.6 Luna,CompBio: 0 of 3,4.0
+Correct runs out of 3 | Custom code | percent,DeepSeek V4 Pro,CompBio: 0 of 3,5.0
+Correct runs out of 3 | Custom code | percent,GPT-5.5,CompBio: 0 of 3,4.0
+Correct runs out of 3 | Custom code | percent,All models,CompBio: 0 of 3,4.0
+Correct runs out of 3 | Custom code | percent,GPT-5.6 Sol,CompBio: 1 of 3,1.0
+Correct runs out of 3 | Custom code | percent,GPT-5.6 Luna,CompBio: 1 of 3,9.0
+Correct runs out of 3 | Custom code | percent,DeepSeek V4 Pro,CompBio: 1 of 3,8.0
+Correct runs out of 3 | Custom code | percent,GPT-5.5,CompBio: 1 of 3,7.0
+Correct runs out of 3 | Custom code | percent,All models,CompBio: 1 of 3,6.25
+Correct runs out of 3 | Custom code | percent,GPT-5.6 Sol,CompBio: 2 of 3,9.0
+Correct runs out of 3 | Custom code | percent,GPT-5.6 Luna,CompBio: 2 of 3,11.0
+Correct runs out of 3 | Custom code | percent,DeepSeek V4 Pro,CompBio: 2 of 3,14.0
+Correct runs out of 3 | Custom code | percent,GPT-5.5,CompBio: 2 of 3,9.0
+Correct runs out of 3 | Custom code | percent,All models,CompBio: 2 of 3,10.75
+Correct runs out of 3 | Custom code | percent,GPT-5.6 Sol,CompBio: 3 of 3,87.0
+Correct runs out of 3 | Custom code | percent,GPT-5.6 Luna,CompBio: 3 of 3,76.0
+Correct runs out of 3 | Custom code | percent,DeepSeek V4 Pro,CompBio: 3 of 3,73.0
+Correct runs out of 3 | Custom code | percent,GPT-5.5,CompBio: 3 of 3,80.0
+Correct runs out of 3 | Custom code | percent,All models,CompBio: 3 of 3,79.0
+Correct runs out of 3 | Custom code | percent,GPT-5.6 Sol,IWC-workflow: 0 of 3,8.045977011494253
+Correct runs out of 3 | Custom code | percent,GPT-5.6 Luna,IWC-workflow: 0 of 3,50.57471264367816
+Correct runs out of 3 | Custom code | percent,DeepSeek V4 Pro,IWC-workflow: 0 of 3,26.436781609195403
+Correct runs out of 3 | Custom code | percent,GPT-5.5,IWC-workflow: 0 of 3,
+Correct runs out of 3 | Custom code | percent,All models,IWC-workflow: 0 of 3,28.35249042145594
+Correct runs out of 3 | Custom code | percent,GPT-5.6 Sol,IWC-workflow: 1 of 3,2.2988505747126435
+Correct runs out of 3 | Custom code | percent,GPT-5.6 Luna,IWC-workflow: 1 of 3,18.39080459770115
+Correct runs out of 3 | Custom code | percent,DeepSeek V4 Pro,IWC-workflow: 1 of 3,19.54022988505747
+Correct runs out of 3 | Custom code | percent,GPT-5.5,IWC-workflow: 1 of 3,
+Correct runs out of 3 | Custom code | percent,All models,IWC-workflow: 1 of 3,13.409961685823754
+Correct runs out of 3 | Custom code | percent,GPT-5.6 Sol,IWC-workflow: 2 of 3,9.195402298850574
+Correct runs out of 3 | Custom code | percent,GPT-5.6 Luna,IWC-workflow: 2 of 3,6.896551724137931
+Correct runs out of 3 | Custom code | percent,DeepSeek V4 Pro,IWC-workflow: 2 of 3,16.091954022988507
+Correct runs out of 3 | Custom code | percent,GPT-5.5,IWC-workflow: 2 of 3,
+Correct runs out of 3 | Custom code | percent,All models,IWC-workflow: 2 of 3,10.727969348659004
+Correct runs out of 3 | Custom code | percent,GPT-5.6 Sol,IWC-workflow: 3 of 3,80.45977011494253
+Correct runs out of 3 | Custom code | percent,GPT-5.6 Luna,IWC-workflow: 3 of 3,24.137931034482758
+Correct runs out of 3 | Custom code | percent,DeepSeek V4 Pro,IWC-workflow: 3 of 3,37.93103448275862
+Correct runs out of 3 | Custom code | percent,GPT-5.5,IWC-workflow: 3 of 3,
+Correct runs out of 3 | Custom code | percent,All models,IWC-workflow: 3 of 3,47.509578544061306
+Correct runs out of 3 | Galaxy,GPT-5.6 Sol,Bix-Bench: 0 of 3,3.0
+Correct runs out of 3 | Galaxy,GPT-5.6 Luna,Bix-Bench: 0 of 3,3.0
+Correct runs out of 3 | Galaxy,DeepSeek V4 Pro,Bix-Bench: 0 of 3,5.0
+Correct runs out of 3 | Galaxy,GPT-5.5,Bix-Bench: 0 of 3,3.0
+Correct runs out of 3 | Galaxy,All models,Bix-Bench: 0 of 3,14.0
+Correct runs out of 3 | Galaxy,GPT-5.6 Sol,Bix-Bench: 1 of 3,0.0
+Correct runs out of 3 | Galaxy,GPT-5.6 Luna,Bix-Bench: 1 of 3,2.0
+Correct runs out of 3 | Galaxy,DeepSeek V4 Pro,Bix-Bench: 1 of 3,4.0
+Correct runs out of 3 | Galaxy,GPT-5.5,Bix-Bench: 1 of 3,0.0
+Correct runs out of 3 | Galaxy,All models,Bix-Bench: 1 of 3,6.0
+Correct runs out of 3 | Galaxy,GPT-5.6 Sol,Bix-Bench: 2 of 3,2.0
+Correct runs out of 3 | Galaxy,GPT-5.6 Luna,Bix-Bench: 2 of 3,4.0
+Correct runs out of 3 | Galaxy,DeepSeek V4 Pro,Bix-Bench: 2 of 3,2.0
+Correct runs out of 3 | Galaxy,GPT-5.5,Bix-Bench: 2 of 3,1.0
+Correct runs out of 3 | Galaxy,All models,Bix-Bench: 2 of 3,9.0
+Correct runs out of 3 | Galaxy,GPT-5.6 Sol,Bix-Bench: 3 of 3,45.0
+Correct runs out of 3 | Galaxy,GPT-5.6 Luna,Bix-Bench: 3 of 3,41.0
+Correct runs out of 3 | Galaxy,DeepSeek V4 Pro,Bix-Bench: 3 of 3,39.0
+Correct runs out of 3 | Galaxy,GPT-5.5,Bix-Bench: 3 of 3,46.0
+Correct runs out of 3 | Galaxy,All models,Bix-Bench: 3 of 3,171.0
+Correct runs out of 3 | Galaxy,GPT-5.6 Sol,CompBio: 0 of 3,4.0
+Correct runs out of 3 | Galaxy,GPT-5.6 Luna,CompBio: 0 of 3,11.0
+Correct runs out of 3 | Galaxy,DeepSeek V4 Pro,CompBio: 0 of 3,7.0
+Correct runs out of 3 | Galaxy,GPT-5.5,CompBio: 0 of 3,8.0
+Correct runs out of 3 | Galaxy,All models,CompBio: 0 of 3,30.0
+Correct runs out of 3 | Galaxy,GPT-5.6 Sol,CompBio: 1 of 3,2.0
+Correct runs out of 3 | Galaxy,GPT-5.6 Luna,CompBio: 1 of 3,6.0
+Correct runs out of 3 | Galaxy,DeepSeek V4 Pro,CompBio: 1 of 3,7.0
+Correct runs out of 3 | Galaxy,GPT-5.5,CompBio: 1 of 3,5.0
+Correct runs out of 3 | Galaxy,All models,CompBio: 1 of 3,20.0
+Correct runs out of 3 | Galaxy,GPT-5.6 Sol,CompBio: 2 of 3,8.0
+Correct runs out of 3 | Galaxy,GPT-5.6 Luna,CompBio: 2 of 3,4.0
+Correct runs out of 3 | Galaxy,DeepSeek V4 Pro,CompBio: 2 of 3,11.0
+Correct runs out of 3 | Galaxy,GPT-5.5,CompBio: 2 of 3,8.0
+Correct runs out of 3 | Galaxy,All models,CompBio: 2 of 3,31.0
+Correct runs out of 3 | Galaxy,GPT-5.6 Sol,CompBio: 3 of 3,86.0
+Correct runs out of 3 | Galaxy,GPT-5.6 Luna,CompBio: 3 of 3,79.0
+Correct runs out of 3 | Galaxy,DeepSeek V4 Pro,CompBio: 3 of 3,75.0
+Correct runs out of 3 | Galaxy,GPT-5.5,CompBio: 3 of 3,79.0
+Correct runs out of 3 | Galaxy,All models,CompBio: 3 of 3,319.0
+Correct runs out of 3 | Galaxy,GPT-5.6 Sol,IWC-workflow: 0 of 3,3.0
+Correct runs out of 3 | Galaxy,GPT-5.6 Luna,IWC-workflow: 0 of 3,17.0
+Correct runs out of 3 | Galaxy,DeepSeek V4 Pro,IWC-workflow: 0 of 3,14.0
+Correct runs out of 3 | Galaxy,GPT-5.5,IWC-workflow: 0 of 3,
+Correct runs out of 3 | Galaxy,All models,IWC-workflow: 0 of 3,34.0
+Correct runs out of 3 | Galaxy,GPT-5.6 Sol,IWC-workflow: 1 of 3,3.0
+Correct runs out of 3 | Galaxy,GPT-5.6 Luna,IWC-workflow: 1 of 3,28.0
+Correct runs out of 3 | Galaxy,DeepSeek V4 Pro,IWC-workflow: 1 of 3,15.0
+Correct runs out of 3 | Galaxy,GPT-5.5,IWC-workflow: 1 of 3,
+Correct runs out of 3 | Galaxy,All models,IWC-workflow: 1 of 3,46.0
+Correct runs out of 3 | Galaxy,GPT-5.6 Sol,IWC-workflow: 2 of 3,10.0
+Correct runs out of 3 | Galaxy,GPT-5.6 Luna,IWC-workflow: 2 of 3,25.0
+Correct runs out of 3 | Galaxy,DeepSeek V4 Pro,IWC-workflow: 2 of 3,24.0
+Correct runs out of 3 | Galaxy,GPT-5.5,IWC-workflow: 2 of 3,
+Correct runs out of 3 | Galaxy,All models,IWC-workflow: 2 of 3,59.0
+Correct runs out of 3 | Galaxy,GPT-5.6 Sol,IWC-workflow: 3 of 3,71.0
+Correct runs out of 3 | Galaxy,GPT-5.6 Luna,IWC-workflow: 3 of 3,17.0
+Correct runs out of 3 | Galaxy,DeepSeek V4 Pro,IWC-workflow: 3 of 3,34.0
+Correct runs out of 3 | Galaxy,GPT-5.5,IWC-workflow: 3 of 3,
+Correct runs out of 3 | Galaxy,All models,IWC-workflow: 3 of 3,122.0
+Correct runs out of 3 | Galaxy | percent,GPT-5.6 Sol,Bix-Bench: 0 of 3,6.0
+Correct runs out of 3 | Galaxy | percent,GPT-5.6 Luna,Bix-Bench: 0 of 3,6.0
+Correct runs out of 3 | Galaxy | percent,DeepSeek V4 Pro,Bix-Bench: 0 of 3,10.0
+Correct runs out of 3 | Galaxy | percent,GPT-5.5,Bix-Bench: 0 of 3,6.0
+Correct runs out of 3 | Galaxy | percent,All models,Bix-Bench: 0 of 3,7.0
+Correct runs out of 3 | Galaxy | percent,GPT-5.6 Sol,Bix-Bench: 1 of 3,0.0
+Correct runs out of 3 | Galaxy | percent,GPT-5.6 Luna,Bix-Bench: 1 of 3,4.0
+Correct runs out of 3 | Galaxy | percent,DeepSeek V4 Pro,Bix-Bench: 1 of 3,8.0
+Correct runs out of 3 | Galaxy | percent,GPT-5.5,Bix-Bench: 1 of 3,0.0
+Correct runs out of 3 | Galaxy | percent,All models,Bix-Bench: 1 of 3,3.0
+Correct runs out of 3 | Galaxy | percent,GPT-5.6 Sol,Bix-Bench: 2 of 3,4.0
+Correct runs out of 3 | Galaxy | percent,GPT-5.6 Luna,Bix-Bench: 2 of 3,8.0
+Correct runs out of 3 | Galaxy | percent,DeepSeek V4 Pro,Bix-Bench: 2 of 3,4.0
+Correct runs out of 3 | Galaxy | percent,GPT-5.5,Bix-Bench: 2 of 3,2.0
+Correct runs out of 3 | Galaxy | percent,All models,Bix-Bench: 2 of 3,4.5
+Correct runs out of 3 | Galaxy | percent,GPT-5.6 Sol,Bix-Bench: 3 of 3,90.0
+Correct runs out of 3 | Galaxy | percent,GPT-5.6 Luna,Bix-Bench: 3 of 3,82.0
+Correct runs out of 3 | Galaxy | percent,DeepSeek V4 Pro,Bix-Bench: 3 of 3,78.0
+Correct runs out of 3 | Galaxy | percent,GPT-5.5,Bix-Bench: 3 of 3,92.0
+Correct runs out of 3 | Galaxy | percent,All models,Bix-Bench: 3 of 3,85.5
+Correct runs out of 3 | Galaxy | percent,GPT-5.6 Sol,CompBio: 0 of 3,4.0
+Correct runs out of 3 | Galaxy | percent,GPT-5.6 Luna,CompBio: 0 of 3,11.0
+Correct runs out of 3 | Galaxy | percent,DeepSeek V4 Pro,CompBio: 0 of 3,7.0
+Correct runs out of 3 | Galaxy | percent,GPT-5.5,CompBio: 0 of 3,8.0
+Correct runs out of 3 | Galaxy | percent,All models,CompBio: 0 of 3,7.5
+Correct runs out of 3 | Galaxy | percent,GPT-5.6 Sol,CompBio: 1 of 3,2.0
+Correct runs out of 3 | Galaxy | percent,GPT-5.6 Luna,CompBio: 1 of 3,6.0
+Correct runs out of 3 | Galaxy | percent,DeepSeek V4 Pro,CompBio: 1 of 3,7.0
+Correct runs out of 3 | Galaxy | percent,GPT-5.5,CompBio: 1 of 3,5.0
+Correct runs out of 3 | Galaxy | percent,All models,CompBio: 1 of 3,5.0
+Correct runs out of 3 | Galaxy | percent,GPT-5.6 Sol,CompBio: 2 of 3,8.0
+Correct runs out of 3 | Galaxy | percent,GPT-5.6 Luna,CompBio: 2 of 3,4.0
+Correct runs out of 3 | Galaxy | percent,DeepSeek V4 Pro,CompBio: 2 of 3,11.0
+Correct runs out of 3 | Galaxy | percent,GPT-5.5,CompBio: 2 of 3,8.0
+Correct runs out of 3 | Galaxy | percent,All models,CompBio: 2 of 3,7.75
+Correct runs out of 3 | Galaxy | percent,GPT-5.6 Sol,CompBio: 3 of 3,86.0
+Correct runs out of 3 | Galaxy | percent,GPT-5.6 Luna,CompBio: 3 of 3,79.0
+Correct runs out of 3 | Galaxy | percent,DeepSeek V4 Pro,CompBio: 3 of 3,75.0
+Correct runs out of 3 | Galaxy | percent,GPT-5.5,CompBio: 3 of 3,79.0
+Correct runs out of 3 | Galaxy | percent,All models,CompBio: 3 of 3,79.75
+Correct runs out of 3 | Galaxy | percent,GPT-5.6 Sol,IWC-workflow: 0 of 3,3.4482758620689653
+Correct runs out of 3 | Galaxy | percent,GPT-5.6 Luna,IWC-workflow: 0 of 3,19.54022988505747
+Correct runs out of 3 | Galaxy | percent,DeepSeek V4 Pro,IWC-workflow: 0 of 3,16.091954022988507
+Correct runs out of 3 | Galaxy | percent,GPT-5.5,IWC-workflow: 0 of 3,
+Correct runs out of 3 | Galaxy | percent,All models,IWC-workflow: 0 of 3,13.026819923371647
+Correct runs out of 3 | Galaxy | percent,GPT-5.6 Sol,IWC-workflow: 1 of 3,3.4482758620689653
+Correct runs out of 3 | Galaxy | percent,GPT-5.6 Luna,IWC-workflow: 1 of 3,32.18390804597701
+Correct runs out of 3 | Galaxy | percent,DeepSeek V4 Pro,IWC-workflow: 1 of 3,17.24137931034483
+Correct runs out of 3 | Galaxy | percent,GPT-5.5,IWC-workflow: 1 of 3,
+Correct runs out of 3 | Galaxy | percent,All models,IWC-workflow: 1 of 3,17.624521072796934
+Correct runs out of 3 | Galaxy | percent,GPT-5.6 Sol,IWC-workflow: 2 of 3,11.494252873563218
+Correct runs out of 3 | Galaxy | percent,GPT-5.6 Luna,IWC-workflow: 2 of 3,28.735632183908045
+Correct runs out of 3 | Galaxy | percent,DeepSeek V4 Pro,IWC-workflow: 2 of 3,27.586206896551722
+Correct runs out of 3 | Galaxy | percent,GPT-5.5,IWC-workflow: 2 of 3,
+Correct runs out of 3 | Galaxy | percent,All models,IWC-workflow: 2 of 3,22.60536398467433
+Correct runs out of 3 | Galaxy | percent,GPT-5.6 Sol,IWC-workflow: 3 of 3,81.60919540229885
+Correct runs out of 3 | Galaxy | percent,GPT-5.6 Luna,IWC-workflow: 3 of 3,19.54022988505747
+Correct runs out of 3 | Galaxy | percent,DeepSeek V4 Pro,IWC-workflow: 3 of 3,39.08045977011494
+Correct runs out of 3 | Galaxy | percent,GPT-5.5,IWC-workflow: 3 of 3,
+Correct runs out of 3 | Galaxy | percent,All models,IWC-workflow: 3 of 3,46.74329501915709
+Task consistency,GPT-5.6 Sol,Bix-Bench: Galaxy more,5.0
+Task consistency,GPT-5.6 Luna,Bix-Bench: Galaxy more,5.0
+Task consistency,DeepSeek V4 Pro,Bix-Bench: Galaxy more,4.0
+Task consistency,GPT-5.5,Bix-Bench: Galaxy more,2.0
+Task consistency,All models,Bix-Bench: Galaxy more,16.0
+Task consistency,GPT-5.6 Sol,Bix-Bench: Custom code more,2.0
+Task consistency,GPT-5.6 Luna,Bix-Bench: Custom code more,5.0
+Task consistency,DeepSeek V4 Pro,Bix-Bench: Custom code more,3.0
+Task consistency,GPT-5.5,Bix-Bench: Custom code more,1.0
+Task consistency,All models,Bix-Bench: Custom code more,11.0
+Task consistency,GPT-5.6 Sol,Bix-Bench: Tie,40.0
+Task consistency,GPT-5.6 Luna,Bix-Bench: Tie,37.0
+Task consistency,DeepSeek V4 Pro,Bix-Bench: Tie,39.0
+Task consistency,GPT-5.5,Bix-Bench: Tie,44.0
+Task consistency,All models,Bix-Bench: Tie,160.0
+Task consistency,GPT-5.6 Sol,Bix-Bench: Neither correct,3.0
+Task consistency,GPT-5.6 Luna,Bix-Bench: Neither correct,3.0
+Task consistency,DeepSeek V4 Pro,Bix-Bench: Neither correct,4.0
+Task consistency,GPT-5.5,Bix-Bench: Neither correct,3.0
+Task consistency,All models,Bix-Bench: Neither correct,13.0
+Task consistency,GPT-5.6 Sol,CompBio: Galaxy more,6.0
+Task consistency,GPT-5.6 Luna,CompBio: Galaxy more,9.0
+Task consistency,DeepSeek V4 Pro,CompBio: Galaxy more,16.0
+Task consistency,GPT-5.5,CompBio: Galaxy more,6.0
+Task consistency,All models,CompBio: Galaxy more,37.0
+Task consistency,GPT-5.6 Sol,CompBio: Custom code more,9.0
+Task consistency,GPT-5.6 Luna,CompBio: Custom code more,17.0
+Task consistency,DeepSeek V4 Pro,CompBio: Custom code more,15.0
+Task consistency,GPT-5.5,CompBio: Custom code more,12.0
+Task consistency,All models,CompBio: Custom code more,53.0
+Task consistency,GPT-5.6 Sol,CompBio: Tie,83.0
+Task consistency,GPT-5.6 Luna,CompBio: Tie,71.0
+Task consistency,DeepSeek V4 Pro,CompBio: Tie,65.0
+Task consistency,GPT-5.5,CompBio: Tie,78.0
+Task consistency,All models,CompBio: Tie,297.0
+Task consistency,GPT-5.6 Sol,CompBio: Neither correct,2.0
+Task consistency,GPT-5.6 Luna,CompBio: Neither correct,3.0
+Task consistency,DeepSeek V4 Pro,CompBio: Neither correct,4.0
+Task consistency,GPT-5.5,CompBio: Neither correct,4.0
+Task consistency,All models,CompBio: Neither correct,13.0
+Task consistency,GPT-5.6 Sol,IWC-workflow: Galaxy more,15.0
+Task consistency,GPT-5.6 Luna,IWC-workflow: Galaxy more,39.0
+Task consistency,DeepSeek V4 Pro,IWC-workflow: Galaxy more,33.0
+Task consistency,GPT-5.5,IWC-workflow: Galaxy more,
+Task consistency,All models,IWC-workflow: Galaxy more,87.0
+Task consistency,GPT-5.6 Sol,IWC-workflow: Custom code more,15.0
+Task consistency,GPT-5.6 Luna,IWC-workflow: Custom code more,23.0
+Task consistency,DeepSeek V4 Pro,IWC-workflow: Custom code more,26.0
+Task consistency,GPT-5.5,IWC-workflow: Custom code more,
+Task consistency,All models,IWC-workflow: Custom code more,64.0
+Task consistency,GPT-5.6 Sol,IWC-workflow: Tie,57.0
+Task consistency,GPT-5.6 Luna,IWC-workflow: Tie,14.0
+Task consistency,DeepSeek V4 Pro,IWC-workflow: Tie,21.0
+Task consistency,GPT-5.5,IWC-workflow: Tie,
+Task consistency,All models,IWC-workflow: Tie,92.0
+Task consistency,GPT-5.6 Sol,IWC-workflow: Neither correct,0.0
+Task consistency,GPT-5.6 Luna,IWC-workflow: Neither correct,11.0
+Task consistency,DeepSeek V4 Pro,IWC-workflow: Neither correct,7.0
+Task consistency,GPT-5.5,IWC-workflow: Neither correct,
+Task consistency,All models,IWC-workflow: Neither correct,18.0
+Task consistency | percent,GPT-5.6 Sol,Bix-Bench: Galaxy more,10.0
+Task consistency | percent,GPT-5.6 Luna,Bix-Bench: Galaxy more,10.0
+Task consistency | percent,DeepSeek V4 Pro,Bix-Bench: Galaxy more,8.0
+Task consistency | percent,GPT-5.5,Bix-Bench: Galaxy more,4.0
+Task consistency | percent,All models,Bix-Bench: Galaxy more,8.0
+Task consistency | percent,GPT-5.6 Sol,Bix-Bench: Custom code more,4.0
+Task consistency | percent,GPT-5.6 Luna,Bix-Bench: Custom code more,10.0
+Task consistency | percent,DeepSeek V4 Pro,Bix-Bench: Custom code more,6.0
+Task consistency | percent,GPT-5.5,Bix-Bench: Custom code more,2.0
+Task consistency | percent,All models,Bix-Bench: Custom code more,5.5
+Task consistency | percent,GPT-5.6 Sol,Bix-Bench: Tie,80.0
+Task consistency | percent,GPT-5.6 Luna,Bix-Bench: Tie,74.0
+Task consistency | percent,DeepSeek V4 Pro,Bix-Bench: Tie,78.0
+Task consistency | percent,GPT-5.5,Bix-Bench: Tie,88.0
+Task consistency | percent,All models,Bix-Bench: Tie,80.0
+Task consistency | percent,GPT-5.6 Sol,Bix-Bench: Neither correct,6.0
+Task consistency | percent,GPT-5.6 Luna,Bix-Bench: Neither correct,6.0
+Task consistency | percent,DeepSeek V4 Pro,Bix-Bench: Neither correct,8.0
+Task consistency | percent,GPT-5.5,Bix-Bench: Neither correct,6.0
+Task consistency | percent,All models,Bix-Bench: Neither correct,6.5
+Task consistency | percent,GPT-5.6 Sol,CompBio: Galaxy more,6.0
+Task consistency | percent,GPT-5.6 Luna,CompBio: Galaxy more,9.0
+Task consistency | percent,DeepSeek V4 Pro,CompBio: Galaxy more,16.0
+Task consistency | percent,GPT-5.5,CompBio: Galaxy more,6.0
+Task consistency | percent,All models,CompBio: Galaxy more,9.25
+Task consistency | percent,GPT-5.6 Sol,CompBio: Custom code more,9.0
+Task consistency | percent,GPT-5.6 Luna,CompBio: Custom code more,17.0
+Task consistency | percent,DeepSeek V4 Pro,CompBio: Custom code more,15.0
+Task consistency | percent,GPT-5.5,CompBio: Custom code more,12.0
+Task consistency | percent,All models,CompBio: Custom code more,13.25
+Task consistency | percent,GPT-5.6 Sol,CompBio: Tie,83.0
+Task consistency | percent,GPT-5.6 Luna,CompBio: Tie,71.0
+Task consistency | percent,DeepSeek V4 Pro,CompBio: Tie,65.0
+Task consistency | percent,GPT-5.5,CompBio: Tie,78.0
+Task consistency | percent,All models,CompBio: Tie,74.25
+Task consistency | percent,GPT-5.6 Sol,CompBio: Neither correct,2.0
+Task consistency | percent,GPT-5.6 Luna,CompBio: Neither correct,3.0
+Task consistency | percent,DeepSeek V4 Pro,CompBio: Neither correct,4.0
+Task consistency | percent,GPT-5.5,CompBio: Neither correct,4.0
+Task consistency | percent,All models,CompBio: Neither correct,3.25
+Task consistency | percent,GPT-5.6 Sol,IWC-workflow: Galaxy more,17.24137931034483
+Task consistency | percent,GPT-5.6 Luna,IWC-workflow: Galaxy more,44.827586206896555
+Task consistency | percent,DeepSeek V4 Pro,IWC-workflow: Galaxy more,37.93103448275862
+Task consistency | percent,GPT-5.5,IWC-workflow: Galaxy more,
+Task consistency | percent,All models,IWC-workflow: Galaxy more,33.33333333333333
+Task consistency | percent,GPT-5.6 Sol,IWC-workflow: Custom code more,17.24137931034483
+Task consistency | percent,GPT-5.6 Luna,IWC-workflow: Custom code more,26.436781609195403
+Task consistency | percent,DeepSeek V4 Pro,IWC-workflow: Custom code more,29.88505747126437
+Task consistency | percent,GPT-5.5,IWC-workflow: Custom code more,
+Task consistency | percent,All models,IWC-workflow: Custom code more,24.521072796934863
+Task consistency | percent,GPT-5.6 Sol,IWC-workflow: Tie,65.51724137931035
+Task consistency | percent,GPT-5.6 Luna,IWC-workflow: Tie,16.091954022988507
+Task consistency | percent,DeepSeek V4 Pro,IWC-workflow: Tie,24.137931034482758
+Task consistency | percent,GPT-5.5,IWC-workflow: Tie,
+Task consistency | percent,All models,IWC-workflow: Tie,35.24904214559387
+Task consistency | percent,GPT-5.6 Sol,IWC-workflow: Neither correct,0.0
+Task consistency | percent,GPT-5.6 Luna,IWC-workflow: Neither correct,12.643678160919542
+Task consistency | percent,DeepSeek V4 Pro,IWC-workflow: Neither correct,8.045977011494253
+Task consistency | percent,GPT-5.5,IWC-workflow: Neither correct,
+Task consistency | percent,All models,IWC-workflow: Neither correct,6.896551724137931
+CompBio grading | per submission,GPT-5.6 Sol | Custom code | run 1,Official score,88
+CompBio grading | per submission,GPT-5.6 Sol | Custom code | run 2,Official score,90
+CompBio grading | per submission,GPT-5.6 Sol | Custom code | run 3,Official score,95
+CompBio grading | per submission,GPT-5.6 Sol | Galaxy | run 1,Official score,93
+CompBio grading | per submission,GPT-5.6 Sol | Galaxy | run 2,Official score,91
+CompBio grading | per submission,GPT-5.6 Sol | Galaxy | run 3,Official score,93
+CompBio grading | per submission,GPT-5.6 Luna | Custom code | run 1,Official score,85
+CompBio grading | per submission,GPT-5.6 Luna | Custom code | run 2,Official score,85
+CompBio grading | per submission,GPT-5.6 Luna | Custom code | run 3,Official score,84
+CompBio grading | per submission,GPT-5.6 Luna | Galaxy | run 1,Official score,86
+CompBio grading | per submission,GPT-5.6 Luna | Galaxy | run 2,Official score,83
+CompBio grading | per submission,GPT-5.6 Luna | Galaxy | run 3,Official score,85
+CompBio grading | per submission,DeepSeek V4 Pro | Custom code | run 1,Official score,81
+CompBio grading | per submission,DeepSeek V4 Pro | Custom code | run 2,Official score,86
+CompBio grading | per submission,DeepSeek V4 Pro | Custom code | run 3,Official score,88
+CompBio grading | per submission,DeepSeek V4 Pro | Galaxy | run 1,Official score,86
+CompBio grading | per submission,DeepSeek V4 Pro | Galaxy | run 2,Official score,85
+CompBio grading | per submission,DeepSeek V4 Pro | Galaxy | run 3,Official score,85
+CompBio grading | per submission,GPT-5.5 | Custom code | run 1,Official score,87
+CompBio grading | per submission,GPT-5.5 | Custom code | run 2,Official score,88
+CompBio grading | per submission,GPT-5.5 | Custom code | run 3,Official score,84
+CompBio grading | per submission,GPT-5.5 | Galaxy | run 1,Official score,84
+CompBio grading | per submission,GPT-5.5 | Galaxy | run 2,Official score,87
+CompBio grading | per submission,GPT-5.5 | Galaxy | run 3,Official score,86
+CompBio grading | per submission,GPT-5.6 Sol | Custom code | run 1,Diagnostic matches,91
+CompBio grading | per submission,GPT-5.6 Sol | Custom code | run 2,Diagnostic matches,93
+CompBio grading | per submission,GPT-5.6 Sol | Custom code | run 3,Diagnostic matches,96
+CompBio grading | per submission,GPT-5.6 Sol | Galaxy | run 1,Diagnostic matches,92
+CompBio grading | per submission,GPT-5.6 Sol | Galaxy | run 2,Diagnostic matches,91
+CompBio grading | per submission,GPT-5.6 Sol | Galaxy | run 3,Diagnostic matches,93
+CompBio grading | per submission,GPT-5.6 Luna | Custom code | run 1,Diagnostic matches,88
+CompBio grading | per submission,GPT-5.6 Luna | Custom code | run 2,Diagnostic matches,86
+CompBio grading | per submission,GPT-5.6 Luna | Custom code | run 3,Diagnostic matches,85
+CompBio grading | per submission,GPT-5.6 Luna | Galaxy | run 1,Diagnostic matches,85
+CompBio grading | per submission,GPT-5.6 Luna | Galaxy | run 2,Diagnostic matches,83
+CompBio grading | per submission,GPT-5.6 Luna | Galaxy | run 3,Diagnostic matches,83
+CompBio grading | per submission,DeepSeek V4 Pro | Custom code | run 1,Diagnostic matches,81
+CompBio grading | per submission,DeepSeek V4 Pro | Custom code | run 2,Diagnostic matches,86
+CompBio grading | per submission,DeepSeek V4 Pro | Custom code | run 3,Diagnostic matches,88
+CompBio grading | per submission,DeepSeek V4 Pro | Galaxy | run 1,Diagnostic matches,85
+CompBio grading | per submission,DeepSeek V4 Pro | Galaxy | run 2,Diagnostic matches,87
+CompBio grading | per submission,DeepSeek V4 Pro | Galaxy | run 3,Diagnostic matches,82
+CompBio grading | per submission,GPT-5.5 | Custom code | run 1,Diagnostic matches,89
+CompBio grading | per submission,GPT-5.5 | Custom code | run 2,Diagnostic matches,89
+CompBio grading | per submission,GPT-5.5 | Custom code | run 3,Diagnostic matches,87
+CompBio grading | per submission,GPT-5.5 | Galaxy | run 1,Diagnostic matches,88
+CompBio grading | per submission,GPT-5.5 | Galaxy | run 2,Diagnostic matches,86
+CompBio grading | per submission,GPT-5.5 | Galaxy | run 3,Diagnostic matches,84
+CompBio grading | per submission,GPT-5.6 Sol | Custom code | run 1,Diagnostic - official,3
+CompBio grading | per submission,GPT-5.6 Sol | Custom code | run 2,Diagnostic - official,3
+CompBio grading | per submission,GPT-5.6 Sol | Custom code | run 3,Diagnostic - official,1
+CompBio grading | per submission,GPT-5.6 Sol | Galaxy | run 1,Diagnostic - official,-1
+CompBio grading | per submission,GPT-5.6 Sol | Galaxy | run 2,Diagnostic - official,0
+CompBio grading | per submission,GPT-5.6 Sol | Galaxy | run 3,Diagnostic - official,0
+CompBio grading | per submission,GPT-5.6 Luna | Custom code | run 1,Diagnostic - official,3
+CompBio grading | per submission,GPT-5.6 Luna | Custom code | run 2,Diagnostic - official,1
+CompBio grading | per submission,GPT-5.6 Luna | Custom code | run 3,Diagnostic - official,1
+CompBio grading | per submission,GPT-5.6 Luna | Galaxy | run 1,Diagnostic - official,-1
+CompBio grading | per submission,GPT-5.6 Luna | Galaxy | run 2,Diagnostic - official,0
+CompBio grading | per submission,GPT-5.6 Luna | Galaxy | run 3,Diagnostic - official,-2
+CompBio grading | per submission,DeepSeek V4 Pro | Custom code | run 1,Diagnostic - official,0
+CompBio grading | per submission,DeepSeek V4 Pro | Custom code | run 2,Diagnostic - official,0
+CompBio grading | per submission,DeepSeek V4 Pro | Custom code | run 3,Diagnostic - official,0
+CompBio grading | per submission,DeepSeek V4 Pro | Galaxy | run 1,Diagnostic - official,-1
+CompBio grading | per submission,DeepSeek V4 Pro | Galaxy | run 2,Diagnostic - official,2
+CompBio grading | per submission,DeepSeek V4 Pro | Galaxy | run 3,Diagnostic - official,-3
+CompBio grading | per submission,GPT-5.5 | Custom code | run 1,Diagnostic - official,2
+CompBio grading | per submission,GPT-5.5 | Custom code | run 2,Diagnostic - official,1
+CompBio grading | per submission,GPT-5.5 | Custom code | run 3,Diagnostic - official,3
+CompBio grading | per submission,GPT-5.5 | Galaxy | run 1,Diagnostic - official,4
+CompBio grading | per submission,GPT-5.5 | Galaxy | run 2,Diagnostic - official,-1
+CompBio grading | per submission,GPT-5.5 | Galaxy | run 3,Diagnostic - official,-2
+CompBio grading | per model,GPT-5.6 Sol,Custom code: official,91.0
+CompBio grading | per model,GPT-5.6 Luna,Custom code: official,84.66666666666667
+CompBio grading | per model,DeepSeek V4 Pro,Custom code: official,85.0
+CompBio grading | per model,GPT-5.5,Custom code: official,86.33333333333333
+CompBio grading | per model,All models,Custom code: official,86.75
+CompBio grading | per model,GPT-5.6 Sol,Custom code: diagnostic,93.33333333333333
+CompBio grading | per model,GPT-5.6 Luna,Custom code: diagnostic,86.33333333333333
+CompBio grading | per model,DeepSeek V4 Pro,Custom code: diagnostic,85.0
+CompBio grading | per model,GPT-5.5,Custom code: diagnostic,88.33333333333333
+CompBio grading | per model,All models,Custom code: diagnostic,88.25
+CompBio grading | per model,GPT-5.6 Sol,Galaxy: official,92.33333333333333
+CompBio grading | per model,GPT-5.6 Luna,Galaxy: official,84.66666666666667
+CompBio grading | per model,DeepSeek V4 Pro,Galaxy: official,85.33333333333333
+CompBio grading | per model,GPT-5.5,Galaxy: official,85.66666666666667
+CompBio grading | per model,All models,Galaxy: official,87.0
+CompBio grading | per model,GPT-5.6 Sol,Galaxy: diagnostic,92.0
+CompBio grading | per model,GPT-5.6 Luna,Galaxy: diagnostic,83.66666666666667
+CompBio grading | per model,DeepSeek V4 Pro,Galaxy: diagnostic,84.66666666666667
+CompBio grading | per model,GPT-5.5,Galaxy: diagnostic,86.0
+CompBio grading | per model,All models,Galaxy: diagnostic,86.58333333333333
+CompBio grading | per model,GPT-5.6 Sol,Galaxy - Custom code: official,1.3333333333333286
+CompBio grading | per model,GPT-5.6 Luna,Galaxy - Custom code: official,0.0
+CompBio grading | per model,DeepSeek V4 Pro,Galaxy - Custom code: official,0.3333333333333286
+CompBio grading | per model,GPT-5.5,Galaxy - Custom code: official,-0.6666666666666572
+CompBio grading | per model,All models,Galaxy - Custom code: official,0.25
+CompBio grading | per model,GPT-5.6 Sol,Galaxy - Custom code: diagnostic,-1.3333333333333286
+CompBio grading | per model,GPT-5.6 Luna,Galaxy - Custom code: diagnostic,-2.666666666666657
+CompBio grading | per model,DeepSeek V4 Pro,Galaxy - Custom code: diagnostic,-0.3333333333333286
+CompBio grading | per model,GPT-5.5,Galaxy - Custom code: diagnostic,-2.3333333333333286
+CompBio grading | per model,All models,Galaxy - Custom code: diagnostic,-1.6666666666666714
+CompBio grading | per model,GPT-5.6 Sol,Higher (official),Galaxy
+CompBio grading | per model,GPT-5.6 Luna,Higher (official),Tie
+CompBio grading | per model,DeepSeek V4 Pro,Higher (official),Galaxy
+CompBio grading | per model,GPT-5.5,Higher (official),Custom code
+CompBio grading | per model,All models,Higher (official),Galaxy
+CompBio grading | per model,GPT-5.6 Sol,Higher (diagnostic),Custom code
+CompBio grading | per model,GPT-5.6 Luna,Higher (diagnostic),Custom code
+CompBio grading | per model,DeepSeek V4 Pro,Higher (diagnostic),Custom code
+CompBio grading | per model,GPT-5.5,Higher (diagnostic),Custom code
+CompBio grading | per model,All models,Higher (diagnostic),Custom code
+CompBio grading | per model,GPT-5.6 Sol,Same direction,NO
+CompBio grading | per model,GPT-5.6 Luna,Same direction,NO
+CompBio grading | per model,DeepSeek V4 Pro,Same direction,NO
+CompBio grading | per model,GPT-5.5,Same direction,yes
+CompBio grading | per model,All models,Same direction,NO
+CompBio grading | questions,C015,Question,encode-atac-pipeline-q1
+CompBio grading | questions,C064,Question,enformer-basic-q1
+CompBio grading | questions,C065,Question,bedtools-ops-q1
+CompBio grading | questions,C015,Runs,24
+CompBio grading | questions,C064,Runs,24
+CompBio grading | questions,C065,Runs,24
+CompBio grading | questions,C015,Diagnostic matches,0
+CompBio grading | questions,C064,Diagnostic matches,23
+CompBio grading | questions,C065,Diagnostic matches,23
+CompBio grading | questions,C015,Mismatches within 1% of reference,0
+CompBio grading | questions,C064,Mismatches within 1% of reference,1
+CompBio grading | questions,C065,Mismatches within 1% of reference,1

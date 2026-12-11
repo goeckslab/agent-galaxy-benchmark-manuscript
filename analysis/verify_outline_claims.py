@@ -53,6 +53,27 @@ def interval(task_differences, cluster_ids=None, rng=None):
     return np.quantile(boot, [.025, .975])
 
 
+def submission_interval(official, rng=None):
+    """Galaxy - custom code interval over repeat official submissions, stratified by model.
+
+    CompBioBench releases one official score per 100-answer submission and no per-question grades, so questions
+    cannot be resampled. Instead each model-condition's three submissions are resampled with replacement and the
+    difference of equal-model-weight means is taken. The interval reflects run-to-run variation on the same 100
+    questions only, not question sampling, so it is not comparable to the task-resampling intervals above.
+    Submissions are not paired between conditions.
+    """
+    if rng is None:
+        rng = np.random.default_rng(SEED)
+    boot = np.zeros(DRAWS)
+    models = sorted(official.model.unique())
+    for condition, sign in [(G, 1), (C, -1)]:
+        for model in models:
+            scores = official[(official.model == model) & (official.condition == condition)].official_pct.to_numpy(float)
+            assert len(scores) == 3
+            boot += sign * scores[rng.integers(len(scores), size=(DRAWS, len(scores)))].mean(1) / len(models)
+    return np.quantile(boot, [.025, .975])
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     data, official, usage, _ = records()  # checks source hashes and exported summary totals
@@ -101,9 +122,12 @@ def main():
             lower_95=lo, upper_95=hi, runs_per_condition=len(block)//2,
             resampling_units=clusters.nunique(), interval_basis="paired dataset-cluster bootstrap"))
     means = official.groupby("condition").official_pct.mean()
+    lo, hi = submission_interval(official)
     metrics.append(dict(benchmark="CompBioBench", endpoint="official points", model="Pooled",
-        galaxy=means[G], custom_code=means[C], difference=means[G]-means[C], runs_per_condition=1200,
-        interval_basis="no official item-level paired interval; 12 submissions per condition"))
+        galaxy=means[G], custom_code=means[C], difference=means[G]-means[C], lower_95=lo, upper_95=hi,
+        runs_per_condition=1200, resampling_units=12,
+        interval_basis="repeat-submission bootstrap stratified by model (3 official submissions per model and condition); "
+                       "run-to-run variation on the same 100 questions, not question resampling"))
     task = data.query("benchmark == 'CompBioBench'").pivot_table(index="task", columns="condition", values="item_score") * 100
     lo, hi = interval(task[G] - task[C])
     metrics.append(dict(benchmark="CompBioBench", endpoint="reconstructed key; diagnostic", model="Pooled",

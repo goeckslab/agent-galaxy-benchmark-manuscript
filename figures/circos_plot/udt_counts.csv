@@ -1,34 +1,20 @@
-benchmark,model,condition,udt_evidence_status,marker,marker_fill,runs
-BixBench,DeepSeek V4 Pro,Custom code,not_applicable,o,filled,150
-BixBench,DeepSeek V4 Pro,Galaxy,no_analysis_jobs,o,filled,2
-BixBench,DeepSeek V4 Pro,Galaxy,standard_only,o,filled,118
-BixBench,DeepSeek V4 Pro,Galaxy,udt_job_in_history,o,hollow,30
-BixBench,GPT-5.5,Custom code,not_applicable,o,filled,150
-BixBench,GPT-5.5,Galaxy,standard_only,o,filled,49
-BixBench,GPT-5.5,Galaxy,udt_job_in_history,o,hollow,101
-BixBench,GPT-5.6 Luna,Custom code,not_applicable,o,filled,150
-BixBench,GPT-5.6 Luna,Galaxy,standard_only,o,filled,91
-BixBench,GPT-5.6 Luna,Galaxy,udt_job_in_history,o,hollow,59
-BixBench,GPT-5.6 Sol,Custom code,not_applicable,o,filled,150
-BixBench,GPT-5.6 Sol,Galaxy,standard_only,o,filled,98
-BixBench,GPT-5.6 Sol,Galaxy,udt_job_in_history,o,hollow,52
-CompBioBench,DeepSeek V4 Pro,Custom code,not_applicable,o,filled,300
-CompBioBench,DeepSeek V4 Pro,Galaxy,standard_only,o,filled,147
-CompBioBench,DeepSeek V4 Pro,Galaxy,udt_job_in_history,o,hollow,153
-CompBioBench,GPT-5.5,Custom code,not_applicable,o,filled,300
-CompBioBench,GPT-5.5,Galaxy,no_analysis_jobs,o,filled,1
-CompBioBench,GPT-5.5,Galaxy,standard_only,o,filled,31
-CompBioBench,GPT-5.5,Galaxy,udt_job_in_history,o,hollow,268
-CompBioBench,GPT-5.6 Luna,Custom code,not_applicable,o,filled,300
-CompBioBench,GPT-5.6 Luna,Galaxy,no_analysis_jobs,o,filled,2
-CompBioBench,GPT-5.6 Luna,Galaxy,standard_only,o,filled,114
-CompBioBench,GPT-5.6 Luna,Galaxy,udt_job_in_history,o,hollow,184
-CompBioBench,GPT-5.6 Sol,Custom code,not_applicable,o,filled,300
-CompBioBench,GPT-5.6 Sol,Galaxy,standard_only,o,filled,61
-CompBioBench,GPT-5.6 Sol,Galaxy,udt_job_in_history,o,hollow,239
-IWC-WorkflowBench,DeepSeek V4 Pro,Custom code,not_applicable,o,filled,30
-IWC-WorkflowBench,DeepSeek V4 Pro,Galaxy,standard_only,o,filled,30
-IWC-WorkflowBench,GPT-5.6 Luna,Custom code,not_applicable,o,filled,30
-IWC-WorkflowBench,GPT-5.6 Luna,Galaxy,standard_only,o,filled,30
-IWC-WorkflowBench,GPT-5.6 Sol,Custom code,not_applicable,o,filled,30
-IWC-WorkflowBench,GPT-5.6 Sol,Galaxy,standard_only,o,filled,30
+benchmark,model,condition,udt_evidence_status,runs
+BixBench,DeepSeek V4 Pro,Custom code,not_applicable,150
+BixBench,DeepSeek V4 Pro,Galaxy,no_analysis_jobs,2
+BixBench,DeepSeek V4 Pro,Galaxy,standard_only,118
+BixBench,DeepSeek V4 Pro,Galaxy,udt_job_in_history,30
+BixBench,GPT-5.5,Custom code,not_applicable,150
+BixBench,GPT-5.5,Galaxy,standard_only,49
+BixBench,GPT-5.5,Galaxy,udt_job_in_history,101
+BixBench,GPT-5.6 Luna,Custom code,not_applicable,150
+BixBench,GPT-5.6 Luna,Galaxy,standard_only,91
+BixBench,GPT-5.6 Luna,Galaxy,udt_job_in_history,59
+BixBench,GPT-5.6 Sol,Custom code,not_applicable,150
+BixBench,GPT-5.6 Sol,Galaxy,standard_only,98
+BixBench,GPT-5.6 Sol,Galaxy,udt_job_in_history,52
+IWC-WorkflowBench,DeepSeek V4 Pro,Custom code,not_applicable,30
+IWC-WorkflowBench,DeepSeek V4 Pro,Galaxy,standard_only,30
+IWC-WorkflowBench,GPT-5.6 Luna,Custom code,not_applicable,30
+IWC-WorkflowBench,GPT-5.6 Luna,Galaxy,standard_only,30
+IWC-WorkflowBench,GPT-5.6 Sol,Custom code,not_applicable,30
+IWC-WorkflowBench,GPT-5.6 Sol,Galaxy,standard_only,30

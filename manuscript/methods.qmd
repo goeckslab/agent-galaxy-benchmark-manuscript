@@ -51,32 +51,35 @@ An attempt's score is the fraction of its required outputs that passed, and cond
 
 ## Outcome plot
 
-@fig-outcomes a shows one outcome per question and attempt for BixBench and CompBioBench and one per required output and attempt for WorkflowBench, in 237 columns.
-Galaxy attempts whose history holds at least one user-defined-tool job are shown as hollow circles with black centers and outcome-colored outlines.
+@fig-outcomes a shows one outcome per question and attempt for BixBench and one per required output and attempt for WorkflowBench, in 137 columns.
+Use of user-defined tools was classified from the jobs in each Galaxy history; it is recorded in the source data but not drawn.
 A tool counted as user-defined when the usegalaxy.org toolbox did not resolve its identifier.
 Jobs counted in any state, and Galaxy's internal data-movement tools and implicit format converters were not counted.
-A hollow circle therefore does not show that a user-defined-tool job succeeded or produced the answer.
-All other Galaxy markers are filled circles, and each WorkflowBench marker applies to the whole attempt rather than to one output.
+The classification therefore does not show that a user-defined-tool job succeeded or produced the answer.
 Six attempts without a usable history took this classification from their run trace.
-The classification matched the website's exported one for 231 of the 234 BixBench-Verified-50 attempts and 1,187 of the 1,200 CompBioBench attempts it covers.
+The classification matched the website's exported one for 231 of the 234 BixBench-Verified-50 attempts it covers.
 
-- Green denotes a correct BixBench answer, a diagnostic CompBioBench match or a passing WorkflowBench output.
-- Red denotes a rejected nonempty answer, a diagnostic mismatch or a failed output.
-- Yellow denotes an absent answer or an evaluator report of a missing file, and does not diagnose the cause.
+- Green denotes a correct BixBench answer or a passing WorkflowBench output.
+- Red denotes a rejected nonempty answer, a failed output, an absent answer or an evaluator report of a missing file; the plot does not distinguish these causes.
 - White marks the unevaluated GPT-5.5 positions on WorkflowBench, which are excluded from all counts.
 
-Diagnostic CompBioBench matches compare answers with a reconstructed item reference.
-They are used only to display patterns for individual questions and do not replace official scores.
-The innermost ring compares the number of correct attempts between conditions in each column, pooling models and attempts, with matched denominators, and gray marks equal nonzero counts.
-These comparisons are descriptive.
-CompBioBench labels C001 to C100 are display aliases.
+CompBioBench is not shown in the plot.
+Its per-question outcomes are available only as diagnostic matches, which compare answers with a reconstructed item reference.
+A match is an exact, case-insensitive text comparison between the answer and that reference.
+CompBioBench releases only one official score per 100-answer submission, so per-question official grades cannot be reconstructed.
+The number of diagnostic matches differs from the official score in 18 of 24 submissions, by −3 to +4 points, and for three of the four models the two sources disagree on which condition scores higher.
+Diagnostic matches are therefore used only to describe patterns across questions and attempts; all CompBioBench accuracies and comparisons between conditions use the official scores.
 
 ## Statistical analysis
 
-Confidence intervals are 95% percentile bootstrap intervals from 200,000 resamples with seed 20261028.
+Confidence intervals are 95% percentile bootstrap intervals from 200,000 resamples with seed 20261028, computed by `analysis/verify_outline_claims.py`.
 They resample the 33 BixBench data capsules or the ten WorkflowBench tasks with replacement, keeping all questions, models and attempts within each unit.
 Intervals on the difference between conditions resample the same units for both conditions.
-No paired interval was computed for CompBioBench because official item grades are unavailable.
+CompBioBench releases one official score per submission and no per-question grades, so its questions cannot be resampled.
+Its interval on the difference between conditions instead resamples submissions: for each model and condition, the three official submission scores are resampled with replacement, and the difference between conditions is taken over models weighted equally.
+Submissions are not paired between conditions.
+This interval describes variation between repeat submissions on the same 100 questions, not variation over the choice of questions, so it is narrower than, and not comparable with, the BixBench and WorkflowBench intervals, which resample tasks.
+With three submissions per model and condition it is also approximate.
 Intervals describe uncertainty over the tested tasks and models and are not equivalence or noninferiority tests.
 Omitting each WorkflowBench task in turn is an exploratory sensitivity analysis that keeps equal weights for the remaining tasks, and without the multiplex imaging task the difference between conditions was 1.1 percentage points.
 

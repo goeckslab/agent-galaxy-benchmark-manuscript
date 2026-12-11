@@ -1,6 +1,6 @@
 On the two benchmarks of analysis questions, agents were about as accurate through Galaxy as with Custom code.
 On BixBench-Verified-50, they answered 89.5% of questions correctly with Galaxy and 88.3% with Custom code (difference, 1.2 percentage points; 95% bootstrap confidence interval (CI), −1.5 to 4.2; @fig-performance c; replicate scores in Supplementary Fig. 3).
-Mean official CompBioBench scores were 87.0 with Galaxy and 86.8 with Custom code, and no model's score differed between conditions by more than 1.33 points (@fig-performance d).
+Mean official CompBioBench scores were 87.0 with Galaxy and 86.8 with Custom code (difference, 0.25 points; 95% CI over repeat submissions, −1.2 to 1.7; Methods), and no model's score differed between conditions by more than 1.33 points (@fig-performance d).
 On the multistep WorkflowBench analyses, results depended on the task.
 Agents passed 67.5% of required outputs with Galaxy and 58.7% with Custom code (difference, 8.8 points; 95% CI, −6.1 to 27.1; @fig-performance e), and one multiplex imaging task accounted for most of that gap.
 With Galaxy's established tools for illumination correction, stitching and segmentation, agents passed 70 of 81 required outputs.
@@ -15,19 +15,20 @@ Galaxy-MCP provides tool discovery, dataset handling, and job submission and mon
 Galaxy executes installed or user-defined tools and records inputs, parameters and outputs in a history that researchers can inspect and continue.
 **b**, Study design with three benchmarks, two conditions, four models (GPT-5.5 not evaluated on WorkflowBench) and three attempts per task and condition (3,780 attempts).
 **c**, BixBench-Verified-50 final answer accuracy (150 attempts per model and condition).
-**d**, Mean official CompBioBench submission scores; no interval is shown because official item grades are unavailable.
+**d**, Mean official CompBioBench submission scores; no per-condition interval is shown because official item grades are unavailable (the interval for the difference between conditions, over repeat submissions, is given in the text).
 **e**, WorkflowBench required outputs passed, with tasks weighted equally.
 Blue circles, Galaxy; orange squares, Custom code; larger symbols, mean across models.
 Bars in **c** and **e**, 95% percentile bootstrap intervals from resampling BixBench data capsules or WorkflowBench tasks.](../figures/agent_workbench/fig1_performance/output/fig1_performance.png){#fig-performance width=100%}
 
 Aggregate scores concealed where confidence was warranted.
 A plot of every attempt by question or required output, model and condition (@fig-outcomes a) showed that success was widespread but not always repeatable.
-At least one attempt succeeded on 48 of 50 BixBench questions, on 99 of 100 CompBioBench questions (by a reconstructed, unofficial item reference; Methods) and on all 87 WorkflowBench required outputs.
+At least one attempt succeeded on 48 of 50 BixBench questions and on all 87 WorkflowBench required outputs.
 Mixed outcomes across a model's three attempts were occasional on BixBench (15 of 200 combinations of question and model with Galaxy and 19 of 200 with Custom code) and frequent on WorkflowBench (105 and 63 of 261 combinations of output and model).
 Rankings changed with the benchmark.
 GPT-5.6 Sol led CompBioBench and WorkflowBench, whereas GPT-5.5 led BixBench.
 Neither condition was uniformly better.
-Galaxy produced more correct attempts on 8 BixBench questions and 39 WorkflowBench outputs, and Custom code on 6 and 34, while diagnostic CompBioBench matches favored Custom code on 26 questions and Galaxy on 19.
+Galaxy produced more correct attempts on 8 BixBench questions and 39 WorkflowBench outputs, and Custom code on 6 and 34.
+Per-question CompBioBench counts rest on an unofficial reference that disagrees with the official scores in 18 of 24 submissions, so they were not used to compare conditions; by the official scores the two conditions were level (87.0 and 86.8; Methods).
 Even unanimous failure called for investigation rather than a verdict.
 On bix-61-q5, all 24 attempts reported a transition/transversion ratio of 2.56 against an accepted 2.68, a discrepancy that could lie in the analyses, the task specification or the reference.
 A model's overall ranking therefore did not establish its reliability on a given analysis, which requires evidence about the analysis itself.
@@ -57,17 +58,14 @@ In the primary BixBench experiments, the ratio was 3.30 for DeepSeek V4 Pro, 3.4
 Guided by agent traces, we refined the interface in stages, ending with compact Galaxy-MCP replies and longer waits between checks of job status.
 For GPT-5.6 Sol on BixBench, the ratio fell from 3.45 in the primary experiments to 1.53 after these refinements, with 136 and 137 of 150 answers accepted before and after (historical acceptance criteria; Supplementary Fig. 2; Methods).
 
-<!-- TODO (authors): Fig. 2 needs a combined figure: panel a, the circos plot (figures/circos_plot/circos_single_publication); panel b, the bix-28-q3 history comparison (currently panel d of figures/agent_workbench/fig2_interface). The image below is the circos plot only until the combined figure is built from code with its source_data.csv. -->
+<!-- TODO (authors): Fig. 2 needs a combined figure: panel a, the circos plot (figures/circos_plot/black_circos_single_publication or white_circos_single_publication); panel b, the bix-28-q3 history comparison (currently panel d of figures/agent_workbench/fig2_interface). The image below is the circos plot only until the combined figure is built from code with its source_data.csv. -->
 
 ![**Outcomes of individual tasks show where scrutiny is needed, and Galaxy histories retain evidence for it.**
-**a**, Outcome of every attempt for 50 BixBench-Verified-50 questions, 100 CompBioBench questions and 87 WorkflowBench required outputs.
-Rings, from outside, show GPT-5.6 Sol, GPT-5.6 Luna, DeepSeek V4 Pro and GPT-5.5, each with three Galaxy attempts (gray band) and three Custom code attempts.
-Hollow circles with outcome-colored outlines mark Galaxy attempts whose history holds a user-defined-tool job.
-No WorkflowBench attempt ran a user-defined tool.
-Green, correct BixBench answer, passing WorkflowBench output or diagnostic CompBioBench match; red, incorrect answer, failed output or diagnostic mismatch; yellow, no answer or missing file; white, not evaluated.
-The innermost ring compares correct attempts between conditions (cyan, more with Galaxy; magenta, more with Custom code; gray, equal nonzero counts; black, none in either condition).
-CompBioBench colors use a reconstructed item reference, not official grades.
+**a**, Outcome of every attempt for 50 BixBench-Verified-50 questions and 87 WorkflowBench required outputs.
+CompBioBench is not shown because it publishes no official per-question grades (Methods).
+Rings, from outside, show GPT-5.6 Sol, GPT-5.6 Luna, DeepSeek V4 Pro and GPT-5.5, each with three Galaxy attempts (blue band) and three Custom code attempts.
+Green, correct BixBench answer or passing WorkflowBench output; red, incorrect or absent answer, or failed or missing output; white, not evaluated.
 **b**, Three GPT-5.6 Sol Galaxy histories for bix-28-q3.
 Each holds verbose PhyKIT output whose median long branch score matches the accepted answer, and the failed attempt also holds a run without verbose output whose value it reported.
 Highlighted records mark the divergence.
-Correct and incorrect are retrospective reference grades, and the panel shows evidence available for validation, not a tested validation procedure.](../figures/circos_plot/circos_single_publication.png){#fig-outcomes width=100%}
+Correct and incorrect are retrospective reference grades, and the panel shows evidence available for validation, not a tested validation procedure.](../figures/circos_plot/black_circos_single_publication.png){#fig-outcomes width=100%}
