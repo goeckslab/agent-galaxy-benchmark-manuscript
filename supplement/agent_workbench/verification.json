@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "workflow_runs": 180,
+  "individual_token_measurements": 1380,
+  "workflow_page_statements": 92,
+  "bixbench_traced": 49,
+  "bixbench_classified": 45,
+  "bixbench_unresolved": 4,
+  "header_checked_histories": 3,
+  "supplementary_pdf_pages": 6,
+  "verification": "Frozen hashes and counts; independent existing header-check outputs; table crosswalks; token coverage and totals; workbook round trips",
+  "limitations": [
+    "Narrative causes not independently adjudicated",
+    "Header histories not refetched by this build",
+    "CompBioBench run-level token distributions unavailable",
+    "Visual page review must be performed separately"
+  ],
+  "tool": "Cortex Code",
+  "model": "claude-opus-5-5"
+}

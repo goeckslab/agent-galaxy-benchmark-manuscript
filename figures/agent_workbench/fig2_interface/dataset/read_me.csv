@@ -1,0 +1,9 @@
+field,value
+figure,Figure 2 | Galaxy histories expose analytical failures and provide a basis for validating agent-generated analyses
+endpoints,"a: imaging required outputs passed; b: classified BixBench knowledge/execution failures and Galaxy execution errors identifiable from histories; c: single/majority/any-attempt correctness for BixBench-Verified-50 and WorkflowBench plus WorkflowBench run-level best attempt (CompBioBench reconstructed-key diagnostics kept in repeat_diagnostics only, NOT official points); d: conceptual diagram, no data"
+units,Imaging: counts and percent; audit: case counts; repeat diagnostics: percent
+uncertainty,"Descriptive estimates; no confidence intervals. Audit denominator excludes unresolved cases. Majority/oracle/best-run correctness uses ground truth, not deployable selection."
+legend,../legend.md
+source_data,source_data.csv
+source_fingerprints,../../inputs.csv
+tool_model,Cortex Code; claude-opus-5-5

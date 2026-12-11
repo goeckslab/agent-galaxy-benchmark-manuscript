@@ -21,6 +21,13 @@ Small derived tables only. Raw traces stay on Hugging Face and are fetched by `a
 
 Each derived table needs a note on which script produced it.
 
+`results_manifest.csv` is written by `analysis/build_results_manifest.py` from the frozen copy in `data/site/`. It covers the 3,840 primary runs: four models, two conditions and three replicates of 50 BixBench-Verified-50, 100 CompBioBench and 10 IWC tasks. Fields the exports do not publish are blank, with the reason in `notes`: `trace_dataset_revision` for every run, run-specific trace paths for CompBioBench, and run dates and final answers for IWC. The benchmark and its endpoint lead each `notes` value. CompBioBench `correct` marks a match to the reconstructed item reference, a diagnostic; its official endpoint is the per-replicate submission score, also in `notes`. IWC `correct` is blank because its endpoint is the continuous agreement `acc`.
+
+## Galaxy tool routes (`data/galaxy_tool_routes/`)
+
+One tool route per paper Galaxy run (only curated tools, mix, only user-defined tools, no analysis jobs), read from the jobs in the run's Galaxy history on usegalaxy.org and checked against the website's exported routes and the run traces.
+Written by `analysis/fetch_galaxy_tool_routes.py` and `analysis/galaxy_tool_routes.py`; method, checks and limits are in its `README.md`.
+
 ## Website data copy (`data/site/`)
 
 `data/site/` is a verbatim copy of the machine-readable results the benchmark results website publishes (https://goeckslab.github.io/galaxy-agent-benchmark/data/index.json), written by `analysis/fetch_site_data.py`.
@@ -98,3 +105,34 @@ The committed version was fetched on 2026-10-12, when the deployed files matched
 | source | Website page or table, and fetch date |
 
 `token_ratios_main_runs.csv` is written by `analysis/token_usage.py` from `site_token_totals.csv`: one row per benchmark and model, plus `All models`, with Galaxy and custom-code total tokens and their `ratio`.
+
+## Accuracy (`accuracy_by_model.csv`)
+
+`accuracy_by_model.csv` is written by `analysis/accuracy.py` from `data/site/`, read through `analysis/site_data.py`, which applies the website's rules listed above.
+It has one row per benchmark, model and condition, plus an `All models` row per benchmark and condition.
+Only models run in both conditions are included, so GPT-6 Astra (CompBioBench custom code only) is left out; the IWC multi-step tasks have three models.
+
+| Column | Meaning |
+| --- | --- |
+| benchmark, model, condition | Benchmark, model configuration and execution condition (`Galaxy` or `custom code`) |
+| accuracy_pct | Accuracy in percent, defined per benchmark in `definition` |
+| n_runs | Runs behind the value (for CompBioBench, 100 items per official score) |
+| rep1, rep2, rep3, rep_sd, rep_min, rep_max | Accuracy of each replicate, and their standard deviation, minimum and maximum |
+| n_models, model_min, model_max | `All models` rows only: number of models and the lowest and highest model accuracy |
+| strict_pct | IWC: runs with `acc` ≥ 0.99; IWC multi-step: runs in which every required result passed |
+| definition | How accuracy is computed for the benchmark |
+
+`All models` is the unweighted mean of the model accuracies, which equals pooled-run accuracy because every model has the same number of runs; the script checks this.
+The script also checks BixBench accuracy and per-replicate pass counts against the website's experiment summaries, and stops if they differ.
+
+`accuracy_summary.csv` is also written by `analysis/accuracy.py` and aggregates across models, one row per benchmark:
+
+| Column | Meaning |
+| --- | --- |
+| benchmark, n_models, n_runs_per_condition | Benchmark, number of models, and runs pooled in each condition (for CompBioBench, items × replicates × models) |
+| galaxy_pct, custom_code_pct, diff_pp | `All models` accuracy in each condition, and Galaxy minus custom code in percentage points |
+| models_galaxy_higher, models_tied, models_custom_code_higher | Number of models whose Galaxy accuracy is higher than, equal to, or lower than their custom-code accuracy |
+| model_diff_min_pp, model_diff_max_pp | Smallest and largest per-model difference, Galaxy minus custom code |
+| galaxy_model_min, galaxy_model_max, custom_code_model_min, custom_code_model_max | Lowest and highest model accuracy in each condition |
+| galaxy_strict_pct, custom_code_strict_pct | `All models` `strict_pct` in each condition (IWC and IWC multi-step only) |
+| definition | How accuracy is computed for the benchmark |

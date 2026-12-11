@@ -1,11 +1,16 @@
 # Build output and caches
 manuscript/_output/
 .quarto/
+*.quarto_ipynb
 _freeze/
 __pycache__/
 .ipynb_checkpoints/
 .venv/
 venv/
+
+# Local Codex state
+.codex/
+.cortex
 
 # Traces and secrets never go in the repo
 traces/
@@ -14,3 +19,6 @@ traces/
 .env
 .env.*
 *.token
+
+# Quarto render by-products
+manuscript/index_files/

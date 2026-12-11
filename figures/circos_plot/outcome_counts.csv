@@ -1,0 +1,9 @@
+benchmark,condition,outcome,dots
+BixBench,Custom code,correct,530
+BixBench,Custom code,incorrect,70
+BixBench,Galaxy,correct,537
+BixBench,Galaxy,incorrect,63
+IWC-WorkflowBench,Custom code,correct,463
+IWC-WorkflowBench,Custom code,incorrect,320
+IWC-WorkflowBench,Galaxy,correct,530
+IWC-WorkflowBench,Galaxy,incorrect,253
