@@ -526,21 +526,22 @@ def figure2(tables):
     save_figure(plate, "fig2_interface")
 
 
-def repeat_panel(plate, repeat):
-    """Figure 2c: distribution of correct attempts per group beside the correctness metrics."""
-    plate.panel(3, 47, "c", "Independent attempts often contain correct alternatives")
-    top, height = 58, 32
+def repeat_panel(plate, repeat, dy=0, letter="c", heading="Independent attempts often contain correct alternatives",
+                 labels=LABELS):
+    """Figure 2c (old) and 2d (new): distribution of correct attempts per group beside the correctness metrics."""
+    plate.panel(3, 47 + dy, letter, heading)
+    top, height = 58 + dy, 32
     ylim = (4.0, -.6)
     positions = {("BixBench-Verified-50", sd.GALAXY): 0, ("BixBench-Verified-50", sd.CUSTOM): 1,
                  ("WorkflowBench", sd.GALAXY): 2.4, ("WorkflowBench", sd.CUSTOM): 3.4}
     page_y = lambda value: top + height * (value - ylim[1]) / (ylim[0] - ylim[1])
-    plate.text(44, 53, "Correct attempts of 3:", fontsize=style.TICK)
+    plate.text(44, 53 + dy, "Correct attempts of 3:", fontsize=style.TICK)
     for index, color in enumerate(style.ATTEMPTS):
         x = 67 + index * 7.5
-        plate.mark(x, 53, "s", NEUTRAL_EDGE if index == 0 else color, color, size=4.2)
-        plate.text(x + 2.2, 53, str(index), fontsize=style.TICK)
+        plate.mark(x, 53 + dy, "s", NEUTRAL_EDGE if index == 0 else color, color, size=4.2)
+        plate.text(x + 2.2, 53 + dy, str(index), fontsize=style.TICK)
     for index, (marker, label) in enumerate(METRIC_KEY):
-        x, y = 108 + (index % 2) * 34, 51 + (index // 2) * 3.6
+        x, y = 108 + (index % 2) * 34, 51 + dy + (index // 2) * 3.6
         plate.mark(x, y, marker, INK, INK if marker == "o" else "white", size=4)
         plate.text(x + 2.4, y, label, fontsize=style.TICK)
     distribution = plate.axes(44, top, 52, height)
@@ -559,7 +560,7 @@ def repeat_panel(plate, repeat):
                                   color="white" if index == 3 else INK)
             start += share
         distribution.text(101.5, ypos, f"n = {row.groups}", va="center", fontsize=style.NOTE, color=style.MUTED)
-        plate.text(40, page_y(ypos), LABELS[condition], ha="right", fontsize=style.TICK)
+        plate.text(40, page_y(ypos), labels[condition], ha="right", fontsize=style.TICK)
         plate.mark(41.8, page_y(ypos), MARKERS[condition], COLORS[condition], COLORS[condition], size=3.6)
         color = COLORS[condition]
         metrics.hlines(ypos, row.single, row.oracle, color=NEUTRAL_EDGE, linewidth=style.LW_LINK, zorder=1)
@@ -589,7 +590,7 @@ def repeat_panel(plate, repeat):
     metrics.set_xlim(50, 100)
     metrics.set_xticks([50, 60, 70, 80, 90, 100], [50, 60, 70, 80, 90, 100])
     metrics.set_xlabel("Correctness (%)")
-    plate.text(3, 100.5, "Oracle scores use reference grades and are not selection methods; "
+    plate.text(3, 100.5 + dy, "Oracle scores use reference grades and are not selection methods; "
                "WorkflowBench correctness weights tasks equally.", fontsize=style.NOTE, color=style.MUTED)
 
 
@@ -642,21 +643,21 @@ def validation_panel(plate, history):
                "histories record operations, not the agent's full reasoning.", fontsize=style.NOTE, color=style.MUTED)
 
 
-def draw_stages(plate, stages, top):
-    """Supplementary Fig. 2: model-specific trajectories; open markers and dotted links are approximate reports."""
-    x = 4
+def draw_stages(plate, stages, top, left=22, width=152, height=46, labels=STAGES, note=True, baseline="Direct code", key_x=4):
+    """Supplementary Fig. 2 and Figure 1b: model-specific trajectories; open markers and dotted links are approximate reports."""
+    x = key_x
     for model, (color, marker) in MODEL_STYLES.items():
         plate.mark(x + 1, top, marker, color, color)
         plate.text(x + 3.4, top, model, fontsize=style.TICK)
         x += 4.4 + 1.25 * len(model)
     plate.mark(x + 4, top, "o", INK, "white")
     plate.text(x + 6.4, top, "Approximate author report", fontsize=style.TICK)
-    ax = plate.axes(22, top + 9, 152, 46)
+    ax = plate.axes(left, top + 9, width, height)
     primary = STAGE_X[2]
     ax.annotate("", xy=(primary - .32, 31), xytext=(primary + .32, 31), arrowprops=dict(arrowstyle="-", linewidth=style.LW_LINK, color=style.MUTED))
     ax.text(primary, 33, "Primary experiments", ha="center", va="bottom", fontsize=style.NOTE, color=style.MUTED)
     ax.axhline(1, color=NEUTRAL_EDGE, linestyle="--", linewidth=style.LW_REFERENCE)
-    ax.text(5.25, 1.06, "Direct code (1x)", ha="right", va="bottom", fontsize=style.NOTE, color=style.MUTED)
+    ax.text(5.25, 1.06, f"{baseline} (1x)", ha="right", va="bottom", fontsize=style.NOTE, color=style.MUTED)
     for model in MODELS:
         block = stages[stages.model.eq(model)].sort_values("order")
         color, marker = MODEL_STYLES[model]
@@ -680,9 +681,10 @@ def draw_stages(plate, stages, top):
     ax.set_xlim(-.4, 5.4)
     ax.set_yticks([1, 2, 5, 10, 20], ["1x", "2x", "5x", "10x", "20x"])
     ax.minorticks_off()
-    ax.set_ylabel("Galaxy/direct-code token ratio")
-    ax.set_xticks(range(len(STAGES)), STAGES)
-    plate.text(4, top + 63, "Sequential development; not a controlled ablation.", fontsize=style.NOTE, color=style.MUTED)
+    ax.set_ylabel(f"Galaxy/{baseline.lower()} token ratio")
+    ax.set_xticks(range(len(STAGES)), labels)
+    if note:
+        plate.text(4, top + 63, "Sequential development; not a controlled ablation.", fontsize=style.NOTE, color=style.MUTED)
     return ax
 
 

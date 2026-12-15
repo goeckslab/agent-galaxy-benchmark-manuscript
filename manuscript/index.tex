@@ -1,0 +1,916 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Enabling trustworthy agent-driven computational biomedical analyses with the Galaxy workbench},
+  pdfauthor={Junhao Qiu; Paulo Lyra, Jr.; Alyssa Pybus; Isis Narvaez-Bandera; Jeremy Goecks},
+  pdfkeywords={\xmpquote{AI
+agents}, \xmpquote{Galaxy}, \xmpquote{biomedical
+analysis}, \xmpquote{computational
+workbench}, \xmpquote{benchmark}, \xmpquote{reproducibility}, \xmpquote{reliability}, \xmpquote{workflow
+execution}, \xmpquote{BixBench}, \xmpquote{CompBio Bench}, \xmpquote{IWC
+workflows}},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Enabling trustworthy agent-driven computational biomedical
+analyses with the Galaxy workbench}
+\author{Junhao Qiu \and Paulo Lyra, Jr. \and Alyssa Pybus \and Isis
+Narvaez-Bandera \and Jeremy Goecks}
+\date{2026-12-14}
+\begin{document}
+\maketitle
+
+
+\section{Abstract}\label{abstract}
+
+Artificial intelligence agents are automating and accelerating
+computational biomedical data analyses. However, human scientists often
+struggle to know when to trust agent outputs as correct. We have
+extended the Galaxy software workbench, a highly popular software
+platform for doing biomedical data analyses, so that agents and
+scientists can use its infrastructure to perform high-quality biomedical
+data analyses. Across three benchmarks for biomedical data analyses,
+agents performed equally well or better using Galaxy as compared to
+writing their own custom code. Scientists can use Galaxy to view and
+validate agent analyses.
+
+\section*{Main text}\label{main-text}
+\addcontentsline{toc}{section}{Main text}
+
+Large language model (LLM)-based agents can now plan, execute, and
+interpret multistep computational biomedical analyses ({Huang et al.}
+2026; Alber et al. 2026; {Bu et al.} 2026). As these agents operate with
+less human oversight, they make analytical decisions that researchers
+once made and verified. A correct final answer is therefore insufficient
+evidence of validity. Establishing validity requires access to the
+methods, parameters, and intermediate results, as well as the ability to
+reproduce the analysis (Heil et al. 2021). Yet existing benchmarks
+evaluate agents primarily on final-answer accuracy (Mitchener et al.
+2025; {Nair, Gunsalus, Orcutt-Jahns, Rossen, Lal, Donno, et al.} 2026).
+An agent can select an inappropriate method, misapply an appropriate
+one, or misinterpret its output (Liu et al. 2026). Such errors may not
+prevent execution from completing, allowing them to go undetected. The
+final answer alone cannot establish whether a correct result reflects a
+valid analysis or where a flawed one diverged.
+
+Scientific workbenches help ground trust in agent analyses within the
+analytical record rather than in the final answer. Galaxy is an
+open-source workbench for biomedical data analysis with more than
+650,000 registered users (Goecks et al. 2010; The Galaxy Community
+2026). In Galaxy, each analysis step runs a tool as a job, and shared
+tools are maintained in version-controlled repositories (Blankenberg et
+al. 2014). The tool version, parameters, inputs, and outputs of each job
+are stored in a history that scientists can inspect and rerun (Goecks et
+al. 2010; Baker et al. 2026). Recent work has connected agents to Galaxy
+and other tool platforms (Baker et al. 2026; Gao et al. 2026). However,
+whether agents perform as accurately in Galaxy as with custom code has
+not been systematically evaluated. If they do, Galaxy can enable
+trustworthy agent-driven analyses that scientists validate step by step.
+Scientific agents could then be evaluated by how they reach an answer,
+not only by the answer itself.
+
+Here we extend Galaxy so that agents can carry out complete analyses
+through it, and we test them on established benchmarks.
+
+We built on the Galaxy Model Context Protocol (MCP) server (Model
+Context Protocol 2026; Baker et al. 2026) and its agent skills to make
+complete analyses practical for agents (Figure~\ref{fig-platform} a).
+The agent chooses the tools, sets the parameters and reads the outputs.
+Galaxy runs each step as a job and records it in a history. A plugin
+brings the same history into the agent's chat window, so researchers can
+follow the analysis as it happens. The server gives agents a small set
+of functions (Figure~\ref{fig-platform} c). Agents can search the
+installed tools and get a template of the inputs each tool needs. They
+can submit a job, wait for it to finish and check the parameters Galaxy
+actually used. When no installed tool fits, agents can write a user
+defined tool, which Galaxy runs and records like any other job.
+
+Our first version was costly. Working through Galaxy used about 20 times
+as many tokens as writing code, by the developers' measurement on one
+model (Methods). Agent traces showed where the tokens went. Agents read
+large replies, retried rejected parameters and checked running jobs
+again and again. We fixed each of these points in turn
+(Figure~\ref{fig-platform} b and Methods). For GPT‑5.6 Sol on BixBench
+the ratio fell from 3.45 to 1.53, and accuracy held at 136 and 137 of
+150 answers. The agents acted as test users who showed us where the
+workbench was hard to use.
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{../figures/agent_workbench/fig1_platform/output/fig1_platform.png}
+
+}
+
+\caption{\label{fig-platform}\textbf{Galaxy extensions for agent
+analyses.} \textbf{a}, How the parts connect. The agent selects tools
+and parameters and interprets the outputs. The Galaxy MCP server and
+skills pass its requests to Galaxy. Galaxy runs each job and records
+inputs, parameters and outputs in a history. A plugin shows that history
+in the agent's chat window. \textbf{b}, Tokens used with Galaxy relative
+to custom code on BixBench‑Verified‑50 across development stages. Values
+for the first two stages are approximate reports from the developers.
+Open markers indicate approximate values and the shaded band marks the
+MCP stage. Later stages are measured over 50 or 150 runs. Stages are
+sequential, not a controlled ablation. \textbf{c}, Functions the Galaxy
+MCP server gives the agent, grouped by task.}
+
+\end{figure}%
+
+We then compared Galaxy with custom code on three benchmarks
+(Figure~\ref{fig-benchmark} a). In the Galaxy condition, all analysis
+ran as Galaxy jobs. In the custom code condition, agents wrote their own
+code in a local workspace. BixBench‑Verified‑50 (Mitchener et al. 2025;
+{phylobio}, n.d.) and CompBioBench (Nair, Gunsalus, Orcutt-Jahns,
+Rossen, Lal, De Donno, et al. 2026; {Nair, Gunsalus, Orcutt-Jahns,
+Rossen, Lal, Donno, et al.} 2026) pose analysis questions with gradable
+answers. WorkflowBench has ten multistep analyses taken from workflows
+curated by the Intergalactic Workflow Commission (Intergalactic Workflow
+Commission, n.d.). Four models made three attempts at each task in each
+condition, for 3,780 attempts in total.
+
+Agents were as accurate through Galaxy as with their own code
+(Figure~\ref{fig-benchmark} b). On BixBench they answered 89.5\% of
+questions correctly with Galaxy and 88.3\% with custom code (difference
+1.2 percentage points, 95\% confidence interval −1.5 to 4.2). Mean
+CompBioBench scores were 87.0 and 86.8 (difference 0.25 points, 95\%
+interval −1.2 to 1.7). No model differed between conditions by more than
+3.3 points on either benchmark. On WorkflowBench, agents passed 67.5\%
+of required outputs with Galaxy and 58.7\% with custom code (difference
+8.8 points, 95\% interval −6.1 to 27.1). One imaging task explained most
+of this gap. With Galaxy's established imaging tools, agents passed 70
+of 81 required outputs (Extended Data Fig. 1). With custom code they
+passed 7, sometimes after failing to install the software. Without this
+task, the difference was 1.1 points. The intervals are not tests of
+equivalence, but working inside a recorded history did not cost accuracy
+on these tasks.
+
+High accuracy did not mean every answer could be trusted. We traced 49
+incorrect BixBench attempts that were not due to benchmark problems and
+could classify 45 of them (Figure~\ref{fig-benchmark} c). Knowledge
+errors, where agents chose an unsuitable approach, numbered 12 with
+Galaxy and 15 with custom code. Execution errors, where agents applied a
+suitable approach incorrectly, numbered 12 and 6. In 7 of the 12 Galaxy
+execution errors, the mistake was visible in the history. On one
+question, two agents reported 19,160 methylation measurements instead of
+19,159. The history showed that a counting step had included the header
+line. On another question, all three histories of one model held the
+correct intermediate value, but one attempt reported a different number
+from a later run of the same tool (Steenwyk et al. 2021). A grade on the
+final answer cannot reveal such cases. The history can.
+
+Repeated attempts showed where checking pays off
+(Figure~\ref{fig-benchmark} d). For each question and model, we counted
+how many of the three attempts were correct (Extended Data Fig. 2). Of
+the 45 failures, 34 occurred where another attempt by the same model was
+correct. If the correct attempt could always be found, BixBench accuracy
+would rise to 93.0\% with Galaxy and 92.0\% with custom code. On
+WorkflowBench, the best single attempt per task and model scored 83.0\%
+and 67.9\%. These values are upper limits computed from the reference
+answers, not results of human review. They show what review could gain.
+Galaxy histories give reviewers the methods, parameters and intermediate
+results needed to compare attempts and find the valid one.
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{../figures/agent_workbench/fig2_benchmark/output/fig2_benchmark.png}
+
+}
+
+\caption{\label{fig-benchmark}\textbf{Agents are as accurate through
+Galaxy as with custom code, and histories show where answers need
+checking.} \textbf{a}, Study design with three benchmarks, two
+conditions, four models and three attempts per task and condition (3,780
+attempts). GPT‑5.5 was not tested on WorkflowBench. \textbf{b}, Accuracy
+by benchmark for each model and for all models together. Dark blue
+circles, Galaxy. Light blue squares, custom code. Axis ranges differ
+between benchmarks and retain all confidence intervals. Bars show 95\%
+bootstrap intervals over BixBench data capsules or WorkflowBench tasks.
+CompBioBench has no interval because it publishes no grades for single
+questions. \textbf{c}, Causes of 45 incorrect BixBench attempts, and the
+Galaxy execution errors visible in the history. One reviewer assigned
+all labels after the fact, knowing the accepted answers. \textbf{d},
+Number of correct attempts out of three for each question or output and
+model. Markers show mean single attempt correctness, at least two
+correct attempts, any correct attempt and the best whole run. The last
+three use reference grades, not a tested selection procedure.
+WorkflowBench correctness weights tasks equally, while the distributions
+count output and model groups without task weighting.}
+
+\end{figure}%
+
+Trustworthy agent analysis needs three partners. Agents bring analytical
+skill. A workbench such as Galaxy runs each step and keeps a record that
+people can read. Researchers bring the judgment to decide whether the
+result is sound. Our results show that the second partner costs agents
+little in accuracy. They also show why the third partner stays
+essential. High overall accuracy hid weak tasks and failed attempts
+beside correct ones.
+
+Earlier studies showed that agents connected to Galaxy leave a traceable
+record (Baker et al. 2026), and that shared tool platforms widen what
+agents can do (Gao et al. 2026). We add a controlled test on established
+benchmarks, repeated attempts that show how often agents fail, and
+evidence that the record holds clues to those failures.
+
+Our study has limits. We tested four models in one agent harness on
+three benchmarks. WorkflowBench uses reference results produced in
+Galaxy. One reviewer classified failures after the fact and knew the
+answers. We did not test whether researchers who read histories find and
+fix errors faster than those who read custom code. That test is the next
+step. The aim is not to remove researchers from analysis. It is to make
+agent analyses open to scientific judgment, so that their results can be
+checked, shared, repeated and reused.
+
+\section{Online Methods}\label{online-methods}
+
+\subsection{Galaxy MCP server, skills and
+plugin}\label{galaxy-mcp-server-skills-and-plugin}
+
+We extended the community Galaxy Model Context Protocol server (Model
+Context Protocol 2026; Baker et al. 2026) and its agent skills, which
+are written instructions for tool discovery, parameter setting, dataset
+handling and job control. The server gives the agent functions for five
+tasks.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Find tools, by searching the installed tools by name or purpose.
+\item
+  Prepare inputs, with a template of the fields and formats each tool
+  needs.
+\item
+  Run jobs, with one call that submits a job, waits for it and returns a
+  short result with the parameters Galaxy resolved.
+\item
+  Inspect results, by viewing histories, datasets and job details.
+\item
+  Add tools, by writing a user defined tool that is checked before it
+  runs.
+\end{enumerate}
+
+A plugin shows the Galaxy history inside the agent's chat window and
+links to the full record in Galaxy. Agents choose the tools, parameters
+and order of operations, and Galaxy runs each job and records it in the
+history. When no installed tool fits, agents can write a user defined
+tool, which is custom code that Galaxy runs and records like any other
+job {[}REF: UDT documentation{]}. At least one user defined tool ran in
+40\% of BixBench‑Verified‑50 and 70\% of CompBioBench Galaxy attempts,
+and in no WorkflowBench attempt. User defined tools made up 8.1\% of the
+analysis jobs in BixBench‑Verified‑50 histories and 29.5\% in
+CompBioBench histories.
+
+\subsection{Interface development}\label{interface-development}
+
+We developed the interface in five stages on BixBench, guided by agent
+traces.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  A first version without an MCP server.
+\item
+  Shorter skills, with full Galaxy replies saved to files and only
+  summaries shown to the agent.
+\item
+  The MCP server, with one call that submits a job and waits for it.
+\item
+  Compact replies, capped at 4 KiB per output and 8 KiB per reply, with
+  an unchanged notice instead of repeated content, input templates and
+  fewer false parameter warnings.
+\item
+  Longer pauses, five to thirty minutes, before the agent checks a
+  running job again.
+\end{enumerate}
+
+The first two stages used GPT‑5.5 with one run per task, and their
+ratios of about 20 and about 8 are approximate reports from the
+developers, not reproduced from run records. For GPT‑5.5, the ratio fell
+from 5.48 to 2.81 between the stage with shorter skills, rerun with
+three attempts per task, and the MCP stage. For GPT‑5.6 Sol, the ratio
+was 3.45 at the MCP stage, 2.42 with compact replies over one set of 50
+runs and 1.53 with longer pauses over 150 runs. Accepted answers were
+136 and 137 of 150 at the MCP and final stages, under the criteria of
+their historical releases. Under current review criteria, the
+corresponding GPT‑5.6 Sol stage has 139 accepted answers. The stages are
+sequential and are not a controlled ablation, and the later GPT‑5.6 Sol
+stages reuse the custom code baseline. The main benchmark runs used the
+MCP stage interface. Some later CompBioBench runs already used the
+instructions for longer pauses.
+
+\subsection{Benchmarks}\label{benchmarks}
+
+BixBench-Verified-50 contains 50 analysis questions with open answers,
+drawn from 33 BixBench data capsules and reviewed for the correctness of
+their reference answers (Mitchener et al. 2025; {phylobio}, n.d.).
+CompBioBench v1 contains 100 questions with objectively gradable answers
+spanning genomics, transcriptomics, epigenomics, analysis of single
+cells, human genetics and machine learning (Nair, Gunsalus,
+Orcutt-Jahns, Rossen, Lal, De Donno, et al. 2026; {Nair, Gunsalus,
+Orcutt-Jahns, Rossen, Lal, Donno, et al.} 2026). For both benchmarks,
+agents received the question and its input data but not the reference
+answer or analysis, and the analytical route was not prescribed.
+WorkflowBench contains ten multistep tasks derived from workflows
+curated by the Intergalactic Workflow Commission (Intergalactic Workflow
+Commission, n.d.). Each task states an analytical objective and 8 to 12
+required outputs (87 in total), and each output is compared with the
+corresponding output of the curated reference history. References are
+Galaxy workflows, so scores measure agreement with the specified methods
+and outputs, not the validity of alternative analyses. We used the
+scored \texttt{iwc/long-chain} cohort of the results release (Goecks Lab
+2026), not the earlier IWC workflow generation cohort.
+
+\subsection{Models, harness and execution
+conditions}\label{models-harness-and-execution-conditions}
+
+All experiments used the Codex command line agent (OpenAI, n.d.) with
+GPT-5.6 Sol, GPT-5.6 Luna, DeepSeek V4 Pro or GPT-5.5, and GPT-5.5 was
+not evaluated on WorkflowBench. BixBench run records list Codex version
+0.146.0 for GPT-5.6 Sol, GPT-5.6 Luna and DeepSeek V4 Pro. They also
+list high reasoning effort for all models except GPT-5.6 Luna on
+BixBench, which ran at maximum effort. In the custom code condition,
+agents installed software and wrote and ran analysis code and command
+line programs in a local workspace, retrieving resources as needed. In
+the Galaxy condition, analytical computation ran on usegalaxy.org
+through the Galaxy MCP server. Each attempt began in a fresh workspace
+or Galaxy history.
+
+\subsection{Experimental design and frozen
+cohort}\label{experimental-design-and-frozen-cohort}
+
+Each task was attempted three times per model and condition. This gave
+1,200 BixBench-Verified-50 attempts (50 questions × 4 models × 2
+conditions × 3) and 2,400 CompBioBench attempts at the question level
+(100 × 4 × 2 × 3), grouped into three complete submissions per model and
+condition. It also gave 180 WorkflowBench attempts (10 × 3 × 2 × 3), for
+3,780 in total. Replicate numbers identify repeated attempts and do not
+pair attempts between conditions. We analyzed the results release dated
+28 October 2026, archived with checksums (Goecks Lab 2026). The
+WorkflowBench cohort includes scored trial runs and has no held reruns.
+
+\subsection{Scoring}\label{scoring}
+
+A BixBench answer was correct when its reviewed pass status in the
+frozen export was pass. CompBioBench accuracy is the mean official score
+of the three complete submissions of 100 answers per model and
+condition, and official item grades are unavailable. A WorkflowBench
+required output passed when its evaluator score reached the pass mark of
+0.8. An attempt's score is the fraction of its required outputs that
+passed, and condition scores average attempts and models within each
+task before weighting the ten tasks equally.
+
+\subsection{Outcome plot}\label{outcome-plot}
+
+Extended Data Fig. 2 shows one outcome per question and attempt for
+BixBench and one per required output and attempt for WorkflowBench, in
+137 columns. Use of user defined tools was classified from the jobs in
+each Galaxy history, and it is recorded in the source data but not
+drawn. A tool counted as user defined when the usegalaxy.org toolbox did
+not resolve its identifier. Jobs counted in any state, and Galaxy's
+internal tools for moving data and its implicit format converters were
+not counted. The classification therefore does not show that a job with
+a user defined tool succeeded or produced the answer. Six attempts
+without a usable history took this classification from their run trace.
+The classification matched the website's exported one for 231 of the 234
+BixBench-Verified-50 attempts it covers.
+
+\begin{itemize}
+\tightlist
+\item
+  Green denotes a correct BixBench answer or a passing WorkflowBench
+  output.
+\item
+  Red denotes a rejected nonempty answer, a failed output, an absent
+  answer or an evaluator report of a missing file; the plot does not
+  distinguish these causes.
+\item
+  White marks the unevaluated GPT-5.5 positions on WorkflowBench, which
+  are excluded from all counts.
+\end{itemize}
+
+CompBioBench is not shown in the plot. Its per-question outcomes are
+available only as diagnostic matches, which compare answers with a
+reconstructed item reference. A match is an exact, case-insensitive text
+comparison between the answer and that reference. CompBioBench releases
+only one official score per 100-answer submission, so per-question
+official grades cannot be reconstructed. The number of diagnostic
+matches differs from the official score in 18 of 24 submissions, by −3
+to +4 points, and for three of the four models the two sources disagree
+on which condition scores higher. Diagnostic matches are therefore used
+only to describe patterns across questions and attempts; all
+CompBioBench accuracies and comparisons between conditions use the
+official scores.
+
+\subsection{Statistical analysis}\label{statistical-analysis}
+
+Confidence intervals are 95\% percentile bootstrap intervals from
+200,000 resamples with seed 20261028, computed by
+\texttt{analysis/verify\_outline\_claims.py}. They resample the 33
+BixBench data capsules or the ten WorkflowBench tasks with replacement,
+keeping all questions, models and attempts within each unit. Intervals
+on the difference between conditions resample the same units for both
+conditions. CompBioBench releases one official score per submission and
+no per-question grades, so its questions cannot be resampled. Its
+interval on the difference between conditions instead resamples
+submissions. For each model and condition, the three official submission
+scores are resampled with replacement, and the difference between
+conditions is taken over models weighted equally. Submissions are not
+paired between conditions. This interval describes variation between
+repeat submissions on the same 100 questions, not variation over the
+choice of questions, so it is narrower than, and not comparable with,
+the BixBench and WorkflowBench intervals, which resample tasks. With
+three submissions per model and condition it is also approximate.
+Intervals describe uncertainty over the tested tasks and models and are
+not equivalence or noninferiority tests. Omitting each WorkflowBench
+task in turn is an exploratory sensitivity analysis that keeps equal
+weights for the remaining tasks, and without the multiplex imaging task
+the difference between conditions was 1.1 percentage points.
+
+\subsection{Repeated attempts}\label{repeated-attempts}
+
+For each combination of BixBench question and model, and of
+WorkflowBench required output and model, we counted correct attempts out
+of three within each condition. We classified groups with none as
+consistently failing, those with one or two as mixed and those with
+three as consistently passing.
+
+\begin{itemize}
+\tightlist
+\item
+  The single attempt score is the mean pass rate.
+\item
+  Majority correctness means at least two correct attempts.
+\item
+  Correctness in any attempt means at least one correct attempt.
+\end{itemize}
+
+Majority correctness and correctness in any attempt both use reference
+grades. They therefore bound what selecting among attempts could achieve
+and are not selection procedures, and majority correctness is not answer
+voting. WorkflowBench summaries average within tasks before weighting
+tasks equally. Correctness in any attempt on WorkflowBench can combine
+correct outputs from different attempts. We therefore also report the
+best single attempt, which is the highest attempt score among the three
+per task and model, averaged with equal task weights.
+
+\subsection{Failure analysis and history
+inspection}\label{failure-analysis-and-history-inspection}
+
+We examined the 49 incorrect BixBench attempts that this review had not
+attributed to benchmark problems. One reviewer read each attempt's
+execution log and assigned one of two categories.
+
+\begin{itemize}
+\tightlist
+\item
+  A knowledge error is an unsuitable approach, concept, method,
+  parameter or reading of the question.
+\item
+  An execution error is a suitable approach applied incorrectly,
+  including slips in data handling, differences in tools or
+  implementation, and missing answers.
+\end{itemize}
+
+Four attempts remained unresolved. For each Galaxy execution error, the
+reviewer judged whether the mistake was identifiable directly from the
+Galaxy history. For every failure, the reviewer recorded how many other
+attempts by the same model were correct. All judgments were
+retrospective and made with knowledge of the accepted answer, so they do
+not measure blinded error detection.
+
+The bix-52-q7 header case was checked independently against the public
+Galaxy history datasets. The check distinguished physical lines from
+data rows and recomputed the number of measurements that met the
+specified filter. For bix-28-q3, the PhyKIT jobs, parameters and outputs
+of the three public GPT-5.6 Sol histories were retrieved from
+usegalaxy.org and compared with the submitted answers. Supplementary
+Note 1 describes both cases, together with the preset gene count
+parameter and the multiplex imaging task. WorkflowBench failure
+descriptions in Supplementary Table 1 come from narratives on the task
+pages and from evaluator explanations, and are not a census of causes
+per attempt.
+
+\subsection{Token accounting}\label{token-accounting}
+
+Token totals are input plus output tokens, with cached input counted
+once. Benchmark ratios divide pooled Galaxy tokens by pooled custom code
+tokens. One Galaxy CompBioBench attempt lacks usage data and was not
+imputed. In the main runs, Galaxy used 4.1, 2.5 and 1.5 times as many
+tokens as custom code on BixBench, CompBioBench and WorkflowBench
+(Supplementary Fig. 1). On BixBench the ratio was 3.30 for DeepSeek V4
+Pro, 3.45 for GPT‑5.6 Sol and 6.29 for GPT‑5.6 Luna. Approximate early
+values reported by the developers are marked in Supplementary Fig. 2.
+Token use is not converted to financial cost and excludes computation,
+storage and review effort.
+
+\subsection{Independent checks}\label{independent-checks}
+
+Analysis and verification scripts recompute benchmark scores, summaries
+of repeated attempts, token ratios and supplementary evidence from the
+frozen export. BixBench outcomes were reconciled with the results
+manifest, official CompBioBench scores were kept separate from
+diagnostic matches, and WorkflowBench decisions, denominators and
+attempt scores were reconciled with the raw export. Spot checks against
+external ground truth covered three things. They checked the GC content
+of a promoter window from GENCODE and UCSC records ({Mudge et al.} 2025;
+Perez et al. 2025), the overlap between significant genes in agent and
+reference DESeq2 (Love et al. 2014) outputs, and the regrading of PhyKIT
+answers under the benchmark tolerance. These checks do not independently
+validate every answer or classification.
+
+\subsection{Data availability}\label{data-availability}
+
+Scores, answers, Galaxy history links and token use for each attempt are
+available through the benchmark results website (Goecks Lab 2026), and
+the analyzed release is archived with checksums in the manuscript
+repository (\texttt{data/site/}). The results manifest
+(\texttt{data/results\_manifest.csv}) links each BixBench and
+CompBioBench attempt to its score and answer and, for Galaxy attempts,
+to its history. Its CompBioBench trace paths point to dataset folders
+rather than individual attempts. WorkflowBench outcomes come from the
+frozen \texttt{iwc/long-chain} export through the analysis scripts.
+Agent traces are in the Hugging Face dataset
+goeckslab/galaxy-agent-benchmark-run-traces. Source tables for Extended
+Data Fig. 2 include plotted outcomes, task identifiers, required output
+identities and comparisons between conditions.
+
+\subsection{Code availability}\label{code-availability}
+
+Analysis, figure and verification code are available at
+https://github.com/goeckslab/agent-galaxy-benchmark-manuscript under the
+MIT license.
+
+\subsection{Use of AI tools}\label{use-of-ai-tools}
+
+Cortex Code (openai-gpt-6-astra) assisted with exploratory analysis and
+drafting, and Claude (Anthropic) assisted with editing and reference
+checking of an earlier version. Cortex Code (claude-opus-5-5)
+restructured and edited the main text, figure legends and Methods of
+this version. Numerical claims were checked against the frozen results
+and existing analysis code.
+
+\section*{Acknowledgements}\label{acknowledgements}
+\addcontentsline{toc}{section}{Acknowledgements}
+
+\section*{Author contributions}\label{author-contributions}
+\addcontentsline{toc}{section}{Author contributions}
+
+\section*{Competing interests}\label{competing-interests}
+\addcontentsline{toc}{section}{Competing interests}
+
+J.G. has a significant financial interest in GalaxyWorks, a company that
+may have a commercial interest in the results of this research and
+technology.
+
+\section*{References}\label{references}
+\addcontentsline{toc}{section}{References}
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{1}{1}
+\bibitem[\citeproctext]{ref-cellvoyager2026}
+Alber, Samuel, Bowen Chen, Eric Sun, Alina Isakova, Aaron J. Wilk, and
+James Zou. 2026. {``{CellVoyager}: {AI} {CompBio} Agent Generates New
+Insights by Autonomously Analyzing Biological Data.''} \emph{Nature
+Methods} 23 (4): 749--59.
+\url{https://doi.org/10.1038/s41592-026-03029-6}.
+
+\bibitem[\citeproctext]{ref-baker2026}
+Baker, Dannon, Scott Cain, Marius van den Beek, et al. 2026.
+{``Verifiable Agentic Science on Public Infrastructure.''} bioRxiv.
+\url{https://doi.org/10.64898/2026.10.26.761864}.
+
+\bibitem[\citeproctext]{ref-blankenberg2014}
+Blankenberg, Daniel, Gregory Von Kuster, Emil Bouvier, et al. 2014.
+{``Dissemination of Scientific Software with {Galaxy} {ToolShed}.''}
+\emph{Genome Biology} 15 (2): 403. \url{https://doi.org/10.1186/gb4161}.
+
+\bibitem[\citeproctext]{ref-biomedagent2026}
+{Bu, Dechao, Jingbo Sun, Kun Li, et al.} 2026. {``Empowering {AI} Data
+Scientists Using a Multi-Agent {LLM} Framework with Self-Evolving
+Capabilities for Autonomous, Tool-Aware Biomedical Data Analyses.''}
+\emph{Nature Biomedical Engineering}, ahead of print.
+\url{https://doi.org/10.1038/s41551-026-01634-6}.
+
+\bibitem[\citeproctext]{ref-tooluniverse2026}
+Gao, Shanghua, Richard Zhu, Pengwei Sui, et al. 2026. {``{ToolUniverse}:
+An Open Platform for Democratizing {AI} Scientists.''} \emph{Nature
+Methods}, ahead of print.
+\url{https://doi.org/10.1038/s41592-026-03412-3}.
+
+\bibitem[\citeproctext]{ref-goecks2010}
+Goecks, Jeremy, Anton Nekrutenko, James Taylor, and The Galaxy Team.
+2010. {``{Galaxy}: A Comprehensive Approach for Supporting Accessible,
+Reproducible, and Transparent Computational Research in the Life
+Sciences.''} \emph{Genome Biology} 11 (8): R86.
+\url{https://doi.org/10.1186/gb-2010-11-8-r86}.
+
+\bibitem[\citeproctext]{ref-results}
+Goecks Lab. 2026. {``{Galaxy} Agent Benchmark: Machine-Readable
+Results.''}
+\url{https://goeckslab.github.io/galaxy-agent-benchmark/data/index.json}.
+
+\bibitem[\citeproctext]{ref-heil2021}
+Heil, Benjamin J., Michael M. Hoffman, Florian Markowetz, Su-In Lee,
+Casey S. Greene, and Stephanie C. Hicks. 2021. {``Reproducibility
+Standards for Machine Learning in the Life Sciences.''} \emph{Nature
+Methods} 18 (10): 1132--35.
+\url{https://doi.org/10.1038/s41592-021-01256-7}.
+
+\bibitem[\citeproctext]{ref-biomni2026}
+{Huang, Kexin, Serena Zhang, Hanchen Wang, et al.} 2026. {``Autonomous
+Biomedical Research with an Artificial Intelligence Agent.''}
+\emph{Science} 393 (6813): eadz4351.
+\url{https://doi.org/10.1126/science.adz4351}.
+
+\bibitem[\citeproctext]{ref-iwc}
+Intergalactic Workflow Commission. n.d. {``Galaxy {IWC} Workflow
+Library.''} Accessed November 12, 2026.
+\url{https://iwc.galaxyproject.org/}.
+
+\bibitem[\citeproctext]{ref-liu2026singlecell}
+Liu, Yang, Lu Zhou, Xiawei Du, et al. 2026. {``Benchmarking {LLM}-Based
+Agents for Single-Cell Omics Analysis.''} \emph{Genome Biology} 27 (1):
+123. \url{https://doi.org/10.1186/s13059-026-03998-z}.
+
+\bibitem[\citeproctext]{ref-deseq2}
+Love, Michael I., Wolfgang Huber, and Simon Anders. 2014. {``Moderated
+Estimation of Fold Change and Dispersion for {RNA}-Seq Data with
+{DESeq2}.''} \emph{Genome Biology} 15 (12): 550.
+\url{https://doi.org/10.1186/s13059-014-0550-8}.
+
+\bibitem[\citeproctext]{ref-bixbench2025}
+Mitchener, Ludovico, Jon M. Laurent, Alex Andonian, et al. 2025.
+{``{BixBench}: A Comprehensive Benchmark for {LLM}-Based Agents in
+Computational Biology.''} \url{https://arxiv.org/abs/2503.00096}.
+
+\bibitem[\citeproctext]{ref-mcp}
+Model Context Protocol. 2026. {``{Model Context Protocol} Specification,
+Version 2026-07-28.''}
+\url{https://modelcontextprotocol.io/specification/2026-07-28/}.
+
+\bibitem[\citeproctext]{ref-gencode}
+{Mudge, Jonathan M., Sílvia Carbonell-Sala, Mark Diekhans, et al.} 2025.
+{``{GENCODE} 2025: Reference Gene Annotation for Human and Mouse.''}
+\emph{Nucleic Acids Research} 53 (D1): D966--75.
+\url{https://doi.org/10.1093/nar/gkae1078}.
+
+\bibitem[\citeproctext]{ref-compbiobench2026}
+{Nair, Surag, Laura Gunsalus, Brian Orcutt-Jahns, Jordan Rossen,
+Avantika Lal, Carlo De Donno, et al.} 2026. {``Agentic Systems Are Adept
+at Solving Well-Scoped, Verifiable Problems in Computational Biology.''}
+openRxiv. \url{https://doi.org/10.64898/2026.04.06.716850}.
+
+\bibitem[\citeproctext]{ref-compbio}
+Nair, Surag, Laura Gunsalus, Brian Orcutt-Jahns, Jordan Rossen, Avantika
+Lal, Carlo De Donno, et al. 2026. \emph{{CompBioBench} V1: A Benchmark
+of 100 Diverse, Verifiable Questions for Agents for Computational
+Biology}. Zenodo. \url{https://doi.org/10.5281/zenodo.19443186}.
+
+\bibitem[\citeproctext]{ref-codex}
+OpenAI. n.d. {``Codex: Lightweight Coding Agent That Runs in Your
+Terminal.''} Accessed November 12, 2026.
+\url{https://github.com/openai/codex}.
+
+\bibitem[\citeproctext]{ref-ucsc}
+Perez, Gerardo, Galt P. Barber, Anna Benet-Pages, et al. 2025. {``The
+{UCSC Genome Browser} Database: 2025 Update.''} \emph{Nucleic Acids
+Research} 53 (D1): D1243--49. \url{https://doi.org/10.1093/nar/gkae974}.
+
+\bibitem[\citeproctext]{ref-verified50}
+{phylobio}. n.d. {``{BixBench-Verified-50} Dataset Card.''} Accessed
+November 5, 2026.
+\url{https://huggingface.co/datasets/phylobio/BixBench-Verified-50}.
+
+\bibitem[\citeproctext]{ref-phykit}
+Steenwyk, Jacob L., Thomas J. Buida III, Abigail L. Labella, Yuanning
+Li, Xing-Xing Shen, and Antonis Rokas. 2021. {``{PhyKIT}: A Broadly
+Applicable {UNIX} Shell Toolkit for Processing and Analyzing
+Phylogenomic Data.''} \emph{Bioinformatics} 37 (16): 2325--31.
+\url{https://doi.org/10.1093/bioinformatics/btab096}.
+
+\bibitem[\citeproctext]{ref-galaxy2026}
+The Galaxy Community. 2026. {``Galaxy for Accessible, Reproducible, and
+Collaborative Data Analyses: 2026 Update.''} \emph{Nucleic Acids
+Research} 54 (W1): W105--16. \url{https://doi.org/10.1093/nar/gkag469}.
+
+\end{CSLReferences}
+
+\section*{Extended Data figure
+legends}\label{extended-data-figure-legends}
+\addcontentsline{toc}{section}{Extended Data figure legends}
+
+\textbf{Extended Data Fig. 1 \textbar{} Multiplex imaging task.}
+Required outputs passed in the WorkflowBench imaging task, 70 of 81 with
+Galaxy and 7 of 81 with custom code. Three models made three attempts
+each, with nine required outputs per attempt.
+
+\textbf{Extended Data Fig. 2 \textbar{} Outcome of every attempt.}
+Outcome of each attempt for 50 BixBench‑Verified‑50 questions and 87
+WorkflowBench required outputs. Rings show, from outside, GPT‑5.6 Sol,
+GPT‑5.6 Luna, DeepSeek V4 Pro and GPT‑5.5, each with three Galaxy
+attempts (blue band) and three custom code attempts. Green, correct
+answer or passing output. Red, incorrect or absent answer, or failed or
+missing output. White, not tested. CompBioBench is not shown because it
+publishes no grades for single questions.
+
+
+
+
+\end{document}

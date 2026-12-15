@@ -1,0 +1,7 @@
+field,value
+figure,"Figure 2 | Agents are as accurate through Galaxy as with custom code, and histories show where answers need checking."
+endpoints,"a: attempts by benchmark; b: accuracy (BixBench reviewed acceptance, CompBioBench official points, WorkflowBench required outputs passed); c: classified BixBench failures; d: correct attempts out of three"
+legend,../legend.md
+source_data,source_data.csv
+builder,analysis/build_brief_figures.py
+tool_model,Cortex Code; openai-gpt-6-astra

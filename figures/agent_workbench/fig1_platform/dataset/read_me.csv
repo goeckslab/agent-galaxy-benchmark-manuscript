@@ -1,0 +1,7 @@
+field,value
+figure,Figure 1 | Galaxy extensions for agent analyses.
+endpoints,"a: conceptual diagram, no data; b: Galaxy/custom code token ratio by stage and model; c: function list, no data"
+legend,../legend.md
+source_data,source_data.csv
+builder,analysis/build_brief_figures.py
+tool_model,Cortex Code; openai-gpt-6-astra

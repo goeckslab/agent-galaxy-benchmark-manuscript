@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="510.23622pt" height="62.362205pt" viewBox="0 0 510.23622 62.362205" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-12</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Cortex Code; openai-gpt-6-astra</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 62.362205 
+L 510.23622 62.362205 
+L 510.23622 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="patch_2">
+   <path d="M 10.771654 56.692913 
+L 113.952756 56.692913 
+Q 116.220472 56.692913 116.220472 56.415748 
+L 116.220472 22.954331 
+Q 116.220472 22.677165 113.952756 22.677165 
+L 10.771654 22.677165 
+Q 8.503937 22.677165 8.503937 22.954331 
+L 8.503937 56.415748 
+Q 8.503937 56.692913 10.771654 56.692913 
+z
+" style="fill: #eff3f8"/>
+  </g>
+  <g id="patch_3">
+   <path d="M 124.15748 56.692913 
+L 227.338583 56.692913 
+Q 229.606299 56.692913 229.606299 56.415748 
+L 229.606299 22.954331 
+Q 229.606299 22.677165 227.338583 22.677165 
+L 124.15748 22.677165 
+Q 121.889764 22.677165 121.889764 22.954331 
+L 121.889764 56.415748 
+Q 121.889764 56.692913 124.15748 56.692913 
+z
+" style="fill: #eff3f8"/>
+  </g>
+  <g id="patch_4">
+   <path d="M 237.543307 56.692913 
+L 340.724409 56.692913 
+Q 342.992126 56.692913 342.992126 56.415748 
+L 342.992126 22.954331 
+Q 342.992126 22.677165 340.724409 22.677165 
+L 237.543307 22.677165 
+Q 235.275591 22.677165 235.275591 22.954331 
+L 235.275591 56.415748 
+Q 235.275591 56.692913 237.543307 56.692913 
+z
+" style="fill: #eff3f8"/>
+  </g>
+  <g id="patch_5">
+   <path d="M 345.826772 39.685039 
+Q 354.330709 39.685039 362.052022 39.685039 
+" style="fill: none; stroke: #555555; stroke-width: 0.7; stroke-linecap: round"/>
+   <path d="M 359.852022 38.585039 
+L 362.052022 39.685039 
+L 359.852022 40.785039 
+z
+" style="fill: #555555; stroke: #555555; stroke-width: 0.7; stroke-linecap: round"/>
+  </g>
+  <g id="text_1">
+   <text style="fill: #222222; font: 700 8px 'Arial', sans-serif; text-anchor: start" x="8.503937" y="14.173228" transform="rotate(-0 8.503937 14.173228)">a</text>
+  </g>
+  <g id="text_2">
+   <text style="fill: #222222; font: 7px 'Arial', sans-serif; text-anchor: start" x="20.409449" y="14.173228" transform="rotate(-0 20.409449 14.173228)">Study design</text>
+  </g>
+  <g id="text_3">
+   <text style="fill: #152d78; font: 700 6px 'Arial', sans-serif; text-anchor: start" x="14.173228" y="32.736415" transform="rotate(-0 14.173228 32.736415)">BixBench-Verified-50</text>
+  </g>
+  <g id="text_4">
+   <text style="fill: #222222; font: 5.5px 'Arial', sans-serif; text-anchor: start" x="14.173228" y="43.941521" transform="rotate(-0 14.173228 43.941521)">50 tasks · 4 models · 1,200 runs</text>
+  </g>
+  <g id="text_5">
+   <text style="fill: #555555; font: 5.5px 'Arial', sans-serif; text-anchor: start" x="14.173228" y="52.445458" transform="rotate(-0 14.173228 52.445458)">All four models</text>
+  </g>
+  <g id="text_6">
+   <text style="fill: #152d78; font: 700 6px 'Arial', sans-serif; text-anchor: start" x="127.559055" y="32.772977" transform="rotate(-0 127.559055 32.772977)">CompBioBench</text>
+  </g>
+  <g id="text_7">
+   <text style="fill: #222222; font: 5.5px 'Arial', sans-serif; text-anchor: start" x="127.559055" y="43.941521" transform="rotate(-0 127.559055 43.941521)">100 tasks · 4 models · 2,400 runs</text>
+  </g>
+  <g id="text_8">
+   <text style="fill: #555555; font: 5.5px 'Arial', sans-serif; text-anchor: start" x="127.559055" y="52.445458" transform="rotate(-0 127.559055 52.445458)">All four models</text>
+  </g>
+  <g id="text_9">
+   <text style="fill: #152d78; font: 700 6px 'Arial', sans-serif; text-anchor: start" x="240.944882" y="32.736415" transform="rotate(-0 240.944882 32.736415)">WorkflowBench</text>
+  </g>
+  <g id="text_10">
+   <text style="fill: #222222; font: 5.5px 'Arial', sans-serif; text-anchor: start" x="240.944882" y="43.941521" transform="rotate(-0 240.944882 43.941521)">10 tasks · 3 models · 180 runs</text>
+  </g>
+  <g id="text_11">
+   <text style="fill: #555555; font: 5.5px 'Arial', sans-serif; text-anchor: start" x="240.944882" y="52.445458" transform="rotate(-0 240.944882 52.445458)">GPT-5.5 not tested</text>
+  </g>
+  <g id="text_12">
+   <text style="fill: #222222; font: 700 6px 'Arial', sans-serif; text-anchor: start" x="371.338583" y="29.898957" transform="rotate(-0 371.338583 29.898957)">Galaxy and custom code</text>
+  </g>
+  <g id="text_13">
+   <text style="fill: #222222; font: 5.5px 'Arial', sans-serif; text-anchor: start" x="371.338583" y="41.082813" transform="rotate(-0 371.338583 41.082813)">3 attempts · one agent harness</text>
+  </g>
+  <g id="text_14">
+   <text style="fill: #152d78; font: 700 6px 'Arial', sans-serif; text-anchor: start" x="371.338583" y="52.587841" transform="rotate(-0 371.338583 52.587841)">3,780 total attempts</text>
+  </g>
+ </g>
+</svg>

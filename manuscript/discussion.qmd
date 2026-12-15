@@ -1,9 +1,19 @@
-Agents provide analytical capability, Galaxy provides inspectable computational execution, and researchers supply the judgment needed to assess the result.
-Neither model capability nor execution infrastructure is sufficient alone.
-High aggregate accuracy coexisted with weaknesses on particular tasks and with failures beside successful attempts, and a visible record still has to be read correctly.
-Our evidence has limits.
-We evaluated four models in one harness on three benchmarks, and WorkflowBench uses references curated in Galaxy.
-Failures were classified retrospectively by one reviewer who knew the answers.
-We did not measure whether researchers using histories detect or repair errors more accurately or quickly than those reviewing Custom code.
-Testing that without access to reference answers is the next step toward making the benefit of this partnership measurable.
-The goal is not to remove researchers from analysis but to make autonomous computation accountable to scientific judgment, so that its results can be understood, validated, shared, reproduced and reused.
+Trustworthy agent analysis needs three partners.
+Agents bring analytical skill.
+A workbench such as Galaxy runs each step and keeps a record that people can read.
+Researchers bring the judgment to decide whether the result is sound.
+Our results show that the second partner costs agents little in accuracy.
+They also show why the third partner stays essential.
+High overall accuracy hid weak tasks and failed attempts beside correct ones.
+
+Earlier studies showed that agents connected to Galaxy leave a traceable record [@baker2026], and that shared tool platforms widen what agents can do [@tooluniverse2026].
+We add a controlled test on established benchmarks, repeated attempts that show how often agents fail, and evidence that the record holds clues to those failures.
+
+Our study has limits.
+We tested four models in one agent harness on three benchmarks.
+WorkflowBench uses reference results produced in Galaxy.
+One reviewer classified failures after the fact and knew the answers.
+We did not test whether researchers who read histories find and fix errors faster than those who read custom code.
+That test is the next step.
+The aim is not to remove researchers from analysis.
+It is to make agent analyses open to scientific judgment, so that their results can be checked, shared, repeated and reused.

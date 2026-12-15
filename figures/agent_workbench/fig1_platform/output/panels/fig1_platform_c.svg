@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="181.417323pt" height="212.598425pt" viewBox="0 0 181.417323 212.598425" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-12</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Cortex Code; openai-gpt-6-astra</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 212.598425 
+L 181.417323 212.598425 
+L 181.417323 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="line2d_1">
+   <path d="M 22.677165 51.874016 
+L 175.748031 51.874016 
+" style="fill: none; stroke: #dfe4eb; stroke-width: 0.35; stroke-linecap: round"/>
+  </g>
+  <g id="line2d_2">
+   <path d="M 22.677165 84.755906 
+L 175.748031 84.755906 
+" style="fill: none; stroke: #dfe4eb; stroke-width: 0.35; stroke-linecap: round"/>
+  </g>
+  <g id="line2d_3">
+   <path d="M 22.677165 117.637795 
+L 175.748031 117.637795 
+" style="fill: none; stroke: #dfe4eb; stroke-width: 0.35; stroke-linecap: round"/>
+  </g>
+  <g id="line2d_4">
+   <path d="M 22.677165 150.519685 
+L 175.748031 150.519685 
+" style="fill: none; stroke: #dfe4eb; stroke-width: 0.35; stroke-linecap: round"/>
+  </g>
+  <g id="line2d_5">
+   <path d="M 22.677165 183.401575 
+L 175.748031 183.401575 
+" style="fill: none; stroke: #dfe4eb; stroke-width: 0.35; stroke-linecap: round"/>
+  </g>
+  <g id="text_1">
+   <text style="fill: #222222; font: 700 8px 'Arial', sans-serif; text-anchor: start" x="5.669291" y="11.338583" transform="rotate(-0 5.669291 11.338583)">c</text>
+  </g>
+  <g id="text_2">
+   <text style="fill: #222222; font: 7px 'Arial', sans-serif; text-anchor: start" x="17.574803" y="11.338583" transform="rotate(-0 17.574803 11.338583)">MCP functions</text>
+  </g>
+  <g id="text_3">
+   <text style="fill: #6498ce; font: 700 7px 'Arial', sans-serif; text-anchor: start" x="5.669291" y="28.743665" transform="rotate(-0 5.669291 28.743665)">01</text>
+  </g>
+  <g id="text_4">
+   <text style="fill: #152d78; font: 700 6.5px 'Arial', sans-serif; text-anchor: start" x="22.677165" y="28.614056" transform="rotate(-0 22.677165 28.614056)">Find tools</text>
+  </g>
+  <g id="text_5">
+   <text style="fill: #152d78; font: 5.5px 'Arial', sans-serif; text-anchor: start" x="22.677165" y="38.240003" transform="rotate(-0 22.677165 38.240003)">search_tools_by_name</text>
+  </g>
+  <g id="text_6">
+   <text style="fill: #555555; font: 5.5px 'Arial', sans-serif; text-anchor: start" x="22.677165" y="47.343096" transform="rotate(-0 22.677165 47.343096)">Search installed tools</text>
+  </g>
+  <g id="text_7">
+   <text style="fill: #6498ce; font: 700 7px 'Arial', sans-serif; text-anchor: start" x="5.669291" y="61.625555" transform="rotate(-0 5.669291 61.625555)">02</text>
+  </g>
+  <g id="text_8">
+   <text style="fill: #152d78; font: 700 6.5px 'Arial', sans-serif; text-anchor: start" x="22.677165" y="61.495945" transform="rotate(-0 22.677165 61.495945)">Prepare inputs</text>
+  </g>
+  <g id="text_9">
+   <text style="fill: #152d78; font: 5.5px 'Arial', sans-serif; text-anchor: start" x="22.677165" y="71.121893" transform="rotate(-0 22.677165 71.121893)">get_tool_input_template</text>
+  </g>
+  <g id="text_10">
+   <text style="fill: #555555; font: 5.5px 'Arial', sans-serif; text-anchor: start" x="22.677165" y="80.224986" transform="rotate(-0 22.677165 80.224986)">Fields and formats a tool needs</text>
+  </g>
+  <g id="text_11">
+   <text style="fill: #6498ce; font: 700 7px 'Arial', sans-serif; text-anchor: start" x="5.669291" y="94.507445" transform="rotate(-0 5.669291 94.507445)">03</text>
+  </g>
+  <g id="text_12">
+   <text style="fill: #152d78; font: 700 6.5px 'Arial', sans-serif; text-anchor: start" x="22.677165" y="94.335179" transform="rotate(-0 22.677165 94.335179)">Run jobs</text>
+  </g>
+  <g id="text_13">
+   <text style="fill: #152d78; font: 5.5px 'Arial', sans-serif; text-anchor: start" x="22.677165" y="104.036009" transform="rotate(-0 22.677165 104.036009)">run_tool</text>
+  </g>
+  <g id="text_14">
+   <text style="fill: #555555; font: 5.5px 'Arial', sans-serif; text-anchor: start" x="22.677165" y="113.140391" transform="rotate(-0 22.677165 113.140391)">Submit, wait, return resolved parameters</text>
+  </g>
+  <g id="text_15">
+   <text style="fill: #6498ce; font: 700 7px 'Arial', sans-serif; text-anchor: start" x="5.669291" y="127.389334" transform="rotate(-0 5.669291 127.389334)">04</text>
+  </g>
+  <g id="text_16">
+   <text style="fill: #152d78; font: 700 6.5px 'Arial', sans-serif; text-anchor: start" x="22.677165" y="127.259725" transform="rotate(-0 22.677165 127.259725)">Inspect results</text>
+  </g>
+  <g id="text_17">
+   <text style="fill: #152d78; font: 5.5px 'Arial', sans-serif; text-anchor: start" x="22.677165" y="136.885672" transform="rotate(-0 22.677165 136.885672)">show_history, job details</text>
+  </g>
+  <g id="text_18">
+   <text style="fill: #555555; font: 5.5px 'Arial', sans-serif; text-anchor: start" x="22.677165" y="145.956539" transform="rotate(-0 22.677165 145.956539)">Histories, datasets and jobs</text>
+  </g>
+  <g id="text_19">
+   <text style="fill: #6498ce; font: 700 7px 'Arial', sans-serif; text-anchor: start" x="5.669291" y="160.271224" transform="rotate(-0 5.669291 160.271224)">05</text>
+  </g>
+  <g id="text_20">
+   <text style="fill: #152d78; font: 700 6.5px 'Arial', sans-serif; text-anchor: start" x="22.677165" y="160.141615" transform="rotate(-0 22.677165 160.141615)">Add tools</text>
+  </g>
+  <g id="text_21">
+   <text style="fill: #152d78; font: 5.5px 'Arial', sans-serif; text-anchor: start" x="22.677165" y="169.799789" transform="rotate(-0 22.677165 169.799789)">user defined tools</text>
+  </g>
+  <g id="text_22">
+   <text style="fill: #555555; font: 5.5px 'Arial', sans-serif; text-anchor: start" x="22.677165" y="178.871944" transform="rotate(-0 22.677165 178.871944)">Checked before they run</text>
+  </g>
+  <g id="text_23">
+   <text style="fill: #555555; font: 5.5px 'Arial', sans-serif; text-anchor: start" x="5.669291" y="199.847033" transform="rotate(-0 5.669291 199.847033)">Function list awaits release confirmation</text>
+  </g>
+ </g>
+</svg>

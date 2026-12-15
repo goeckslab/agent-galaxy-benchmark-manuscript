@@ -1,0 +1,6 @@
+task,function,purpose,panel,evidence_status
+Find tools,search_tools_by_name,Search installed tools,c,draft from slide and manuscript/outline.md; authors to confirm
+Prepare inputs,get_tool_input_template,Fields and formats a tool needs,c,draft from slide and manuscript/outline.md; authors to confirm
+Run jobs,run_tool,"Submit, wait, return resolved parameters",c,draft from slide and manuscript/outline.md; authors to confirm
+Inspect results,"show_history, job details","Histories, datasets and jobs",c,draft from slide and manuscript/outline.md; authors to confirm
+Add tools,user defined tools,Checked before they run,c,draft from slide and manuscript/outline.md; authors to confirm
