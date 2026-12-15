@@ -207,7 +207,7 @@ workflows}},
 analyses with the Galaxy workbench}
 \author{Junhao Qiu \and Paulo Lyra, Jr. \and Alyssa Pybus \and Isis
 Narvaez-Bandera \and Jeremy Goecks}
-\date{2026-12-14}
+\date{2026-12-15}
 \begin{document}
 \maketitle
 
@@ -232,17 +232,17 @@ Large language model (LLM)-based agents can now plan, execute, and
 interpret multistep computational biomedical analyses ({Huang et al.}
 2026; Alber et al. 2026; {Bu et al.} 2026). As these agents operate with
 less human oversight, they make analytical decisions that researchers
-once made and verified. A correct final answer is therefore insufficient
-evidence of validity. Establishing validity requires access to the
-methods, parameters, and intermediate results, as well as the ability to
-reproduce the analysis (Heil et al. 2021). Yet existing benchmarks
-evaluate agents primarily on final-answer accuracy (Mitchener et al.
-2025; {Nair, Gunsalus, Orcutt-Jahns, Rossen, Lal, Donno, et al.} 2026).
-An agent can select an inappropriate method, misapply an appropriate
-one, or misinterpret its output (Liu et al. 2026). Such errors may not
-prevent execution from completing, allowing them to go undetected. The
-final answer alone cannot establish whether a correct result reflects a
-valid analysis or where a flawed one diverged.
+once made and verified. A correct final answer alone therefore does not
+make an analysis trustworthy. An analysis becomes trustworthy only when
+its methods, parameters, and intermediate results are accessible and it
+can be reproduced (Heil et al. 2021). Yet existing benchmarks evaluate
+agents primarily on final-answer accuracy (Mitchener et al. 2025; {Nair,
+Gunsalus, Orcutt-Jahns, Rossen, Lal, Donno, et al.} 2026). An agent can
+select an inappropriate method, misapply an appropriate one, or
+misinterpret its output (Liu et al. 2026). Such errors may not prevent
+execution from completing, allowing them to go undetected. The final
+answer alone cannot establish whether a correct result reflects a valid
+analysis or where a flawed one diverged.
 
 Scientific workbenches help ground trust in agent analyses within the
 analytical record rather than in the final answer. Galaxy is an

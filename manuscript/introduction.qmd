@@ -1,7 +1,7 @@
 Large language model (LLM)-based agents can now plan, execute, and interpret multistep computational biomedical analyses [@biomni2026; @cellvoyager2026; @biomedagent2026].
 As these agents operate with less human oversight, they make analytical decisions that researchers once made and verified.
-A correct final answer is therefore insufficient evidence of validity.
-Establishing validity requires access to the methods, parameters, and intermediate results, as well as the ability to reproduce the analysis [@heil2021].
+A correct final answer alone therefore does not make an analysis trustworthy.
+An analysis becomes trustworthy only when its methods, parameters, and intermediate results are accessible and it can be reproduced [@heil2021].
 Yet existing benchmarks evaluate agents primarily on final-answer accuracy [@bixbench2025; @compbiobench2026].
 An agent can select an inappropriate method, misapply an appropriate one, or misinterpret its output [@liu2026singlecell].
 Such errors may not prevent execution from completing, allowing them to go undetected.
