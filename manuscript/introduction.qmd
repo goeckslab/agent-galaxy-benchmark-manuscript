@@ -1,19 +1,19 @@
-AI agents can now plan, execute and interpret computational biology analyses [@biomni2026; @cellvoyager2026; @biomedagent2026].
-As they work more autonomously, the central question becomes when researchers should rely on what they produce.
-A correct final answer is necessary but not sufficient, because it does not show that the methods were appropriate, that intermediate results were read correctly or that the analysis can be reproduced [@heil2021].
-Benchmarks score agents mainly on final answers [@bixbench2025; @compbiobench2026].
-Yet an agent can choose an inappropriate method, implement a suitable one incorrectly or misread its output [@liu2026singlecell], and aggregate scores conceal how such failures differ between tasks and attempts.
-Trustworthy agent-directed analysis therefore needs both capable agents and a record that lets researchers examine how each analysis was done, judge whether it was sound and reproduce it.
-Scientific judgment remains central to that assessment [@brodeur2026].
+Large language model (LLM)-based agents can now plan, execute, and interpret multistep computational biomedical analyses [@biomni2026; @cellvoyager2026; @biomedagent2026].
+As these agents operate with less human oversight, they make analytical decisions that researchers once made and verified.
+A correct final answer is therefore insufficient evidence of validity.
+Establishing validity requires access to the methods, parameters, and intermediate results, as well as the ability to reproduce the analysis [@heil2021].
+Yet existing benchmarks evaluate agents primarily on final-answer accuracy [@bixbench2025; @compbiobench2026].
+An agent can select an inappropriate method, misapply an appropriate one, or misinterpret its output [@liu2026singlecell].
+Such errors may not prevent execution from completing, allowing them to go undetected.
+The final answer alone cannot establish whether a correct result reflects a valid analysis or where a flawed one diverged.
 
-Agents usually work by writing and running their own code [@biomni2026; @cellvoyager2026; @compbiobench2026], which leaves each analysis to assemble its own record of software, parameters and intermediate data.
-Galaxy keeps such a record by design [@goecks2010; @galaxy2026].
-It runs versioned tools curated by its community and stores each job's tool, version, parameters, inputs and outputs in a history that researchers can inspect, share and rerun.
-We developed Galaxy-MCP, a Model Context Protocol [@mcp] server with agent skills for tool discovery, parameter specification, dataset handling and job orchestration.
-Agents make the analytical decisions, and Galaxy executes and records each step (@fig-performance a).
-We asked whether agents could work effectively through Galaxy, where their analyses remained unreliable and whether Galaxy histories retained the evidence needed to validate them.
-Four models ran under two conditions.
-In the Galaxy condition, analytical computation ran as Galaxy jobs.
-In the Custom code condition, agents installed software and wrote and ran analysis code in a local workspace.
-The benchmarks were BixBench-Verified-50 [@bixbench2025; @verified50], CompBioBench [@compbio; @compbiobench2026] and WorkflowBench, ten multistep analyses derived from workflows curated by the Intergalactic Workflow Commission [@iwc].
-Each model made three attempts per task and condition, for 3,780 attempts in total (@fig-performance b; Methods).
+Scientific workbenches help ground trust in agent analyses within the analytical record rather than in the final answer.
+Galaxy is an open-source workbench for biomedical data analysis with more than 650,000 registered users [@goecks2010; @galaxy2026].
+In Galaxy, each analysis step runs a tool as a job, and shared tools are maintained in version-controlled repositories [@blankenberg2014].
+The tool version, parameters, inputs, and outputs of each job are stored in a history that scientists can inspect and rerun [@goecks2010; @baker2026].
+Recent work has connected agents to Galaxy and other tool platforms [@baker2026; @tooluniverse2026].
+However, whether agents perform as accurately in Galaxy as with custom code has not been systematically evaluated.
+If they do, Galaxy can enable trustworthy agent-driven analyses that scientists validate step by step.
+Scientific agents could then be evaluated by how they reach an answer, not only by the answer itself.
+
+Here we extend Galaxy so that agents can carry out complete analyses through it, and we test them on established benchmarks.
