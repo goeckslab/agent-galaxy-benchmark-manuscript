@@ -1,192 +1,229 @@
 <!-- Statements marked AUTHOR need author input; do not fill them from memory. -->
 
-## Galaxy MCP server, skills and plugin
+## Galaxy interface for AI agents
 
-We extended the community Galaxy Model Context Protocol server [@mcp; @baker2026] and its agent skills, which are written instructions for tool discovery, parameter setting, dataset handling and job control.
-<!-- AUTHOR: confirm which parts of the server, skills and plugin are our contribution and which come from the community server described by Baker et al., and give the repository, release and archive DOI. -->
-The server gives the agent functions for five tasks.
+We built on the community Galaxy Model Context Protocol (MCP) server and its agent skills [@mcp; @baker2026; @galaxymcp].
+The skills instruct agents on how to find tools, set parameters, manage datasets and monitor jobs.
+<!-- AUTHOR: give the repository, release and archive DOI of the server and skills. -->
 
-1. Find tools, by searching the installed tools by name or purpose.
-2. Prepare inputs, with a template of the fields and formats each tool needs.
-3. Run jobs, with one call that submits a job, waits for it and returns a short result with the parameters Galaxy resolved.
-4. Inspect results, by viewing histories, datasets and job details.
-5. Add tools, by writing a user defined tool that is checked before it runs.
+The server provides nine tools.
+`search_galaxy_tools` searches the live tool list, and `inspect_galaxy_tool` returns a compact schema of the selected tool.
+By default, `run_galaxy_tool_and_wait` first asks Galaxy to build the tool with the requested inputs.
+It refuses to submit if Galaxy reports an error or resolves any requested parameter to a different value.
+It then submits the job, waits until all jobs finish and compares the parameter values Galaxy used with the request.
+`run_galaxy_udt_and_wait` checks a user-defined tool definition [@galaxyudt], creates the tool and runs it through the same submit, wait and compare path.
+`wait_for_galaxy_jobs` waits on jobs that are already running without resubmitting them.
+`inspect_galaxy_history`, `peek_galaxy_dataset` and `inspect_archive_inventory` return bounded views of histories, datasets and archives, and `stage_workspace_file` uploads a file and waits until Galaxy can use it.
+The server saves full Galaxy responses to files and returns shorter replies to the agent.
 
-<!-- AUTHOR: confirm this function list against the released server. It is drafted from the slide "Galaxy Plugins for Agent Interfaces" (search_tools_by_name, get_tool_input_template, run_tool, job details, show_history) and from the interface changes recorded in manuscript/outline.md. -->
-A plugin shows the Galaxy history inside the agent's chat window and links to the full record in Galaxy.
-<!-- AUTHOR: name the plugin, the agent clients it supports and its repository. -->
-Agents choose the tools, parameters and order of operations, and Galaxy runs each job and records it in the history.
-When no installed tool fits, agents can write a user defined tool, which is custom code that Galaxy runs and records like any other job [REF: UDT documentation].
-At least one user defined tool ran in 40% of BixBench‑Verified‑50 and 70% of CompBioBench Galaxy attempts, and in no WorkflowBench attempt.
-User defined tools made up 8.1% of the analysis jobs in BixBench‑Verified‑50 histories and 29.5% in CompBioBench histories.
-<!-- Source: analysis/galaxy_tool_routes.py, data/galaxy_tool_routes/validation.json (runs_with_udt: 242 of 600, 844 of 1,200, 0 of 90; udt_share_of_analysis_jobs_percent). Jobs in any state; Galaxy's internal data-movement tools and implicit converters excluded. The earlier 39% (234 of 600) counted only the routes the website export records. AUTHOR: confirm the wording. -->
+To compare our server with the community galaxy-mcp server (Fig. 1b), we read the source code of both on 15 December 2026.
+For the community server, we read the main branch, 485 commits after release 1.12.0 [@galaxymcp].
+Its `run_tool` and `run_user_tool` return once a job is submitted, and their documentation directs the agent to poll the job state.
+Before submission, it checks supplied datasets and collections against the tool schema.
+It has 51 tools, which also cover workflows, data upload and Galaxy Pages.
+Our server therefore covers a subset of the community server's operations and changes how tools are run.
+<!-- Sources: Galaxy_benchmark commit 9da2d8c68 (2026-10-07), token_improvment/hf_batch/protocol/galaxy_execute_mcp.py (server.tool registrations at lines 3249-3256; run_tool_and_wait validate_before_submit, _validation_parameter_summary, wait_for_jobs, _parameter_provenance_summary; run_udt_and_wait) and galaxy_wait_mcp.py (wait_for_galaxy_jobs). galaxyproject/galaxy-mcp main, python/src/galaxy_mcp/server.py (51 @mcp.tool functions; run_tool and run_user_tool docstrings; _preflight_tool_inputs) and tool_inputs.py. AUTHOR: this is the latest server version in Galaxy_benchmark. Confirm which version ran the main benchmark (Methods below say compact replies, input templates and revised parameter checks came after it). -->
+
+Galaxy runs each job and records the tool version, parameters, inputs and outputs in the history.
 <!-- AUTHOR: Galaxy and server versions used in the benchmark. -->
 
-## Interface development
+## Galaxy plugin for AI assistants
 
-We developed the interface in five stages on BixBench, guided by agent traces.
+The Galaxy plugin connects AI assistants to Galaxy through a hosted MCP service at mcp.galaxyproject.org, so users install nothing locally [@galaxyplugin].
+Plugin packages are available for Claude, Codex, ChatGPT and Grok, and other MCP clients can add the hosted server directly.
+The service supports usegalaxy.org, usegalaxy.eu, usegalaxy.org.au, usegalaxy.fr, usegalaxy.ca, the CFDE Workspace and a test server.
+Users sign in on the service's authorization page and enter their Galaxy API key there, never in the chat.
+The service stores keys and sign-in tokens encrypted, does not return the raw key to the AI client and issues access tokens that expire after 10 minutes and can be revoked.
+By contrast, the community Galaxy MCP server is typically installed on the user's computer and reads the API key from the client's configuration file or asks for it in the chat [@galaxymcp].
+The plugin's analysis skill instructs the assistant to use the live tool schemas of the connected server and to check the state and format of inputs before running.
+It also instructs the assistant to submit each run once and then monitor it, and to verify results against the actual outputs rather than the success of execution.
+The assistant records the purpose of each step, which Galaxy saves with its outputs.
+Interactive cards show histories, run status and datasets in the chat.
+Demonstration videos in the repository show an assistant reproducing a published RNA-seq result with STAR, featureCounts and DESeq2 on usegalaxy.org and following a Galaxy Training Network tutorial from a phone.
+The plugin is MIT-licensed and maintained by the Goecks Lab.
+The benchmark runs did not use the plugin.
+Each run started the MCP server inside its own container and read the Galaxy API key from a read-only file.
+<!-- Sources, checked 2026-12-15: galaxyproject/galaxy-hosted-plugin README, plugins/galaxy-plugin/README.md, plugin.json (version 1.0.0, MIT), skills/galaxy-analysis/SKILL.md and references/runs.md; mcp.galaxyproject.org home and privacy pages (encryption, raw key not returned, 10-minute access tokens, revocation); galaxyproject/galaxy-mcp README (uvx or pip install, GALAXY_API_KEY in claude_desktop_config.json, key requested in chat; optional self-hosted OAuth mode). Benchmark setup from run record docker_invocation.json of bix-11-q1 (galaxy_execute_mcp_enabled, galaxy_wait_mcp_enabled, galaxy_api_key_mode read_only_secret_file). AUTHOR: confirm the local server setup for all benchmarks. Not stated because not verifiable from public sources: that the hosted service is built on the galaxy-mcp libraries (its code is not in the repository) and its count of about 40 tools. -->
 
-1. A first version without an MCP server.
-2. Shorter skills, with full Galaxy replies saved to files and only summaries shown to the agent.
-3. The MCP server, with one call that submits a job and waits for it.
-4. Compact replies, capped at 4 KiB per output and 8 KiB per reply, with an unchanged notice instead of repeated content, input templates and fewer false parameter warnings.
-5. Longer pauses, five to thirty minutes, before the agent checks a running job again.
+## Interface development and token use
 
-The first two stages used GPT‑5.5 with one run per task, and their ratios of about 20 and about 8 are approximate reports from the developers, not reproduced from run records.
-For GPT‑5.5, the ratio fell from 5.48 to 2.81 between the stage with shorter skills, rerun with three attempts per task, and the MCP stage.
-For GPT‑5.6 Sol, the ratio was 3.45 at the MCP stage, 2.42 with compact replies over one set of 50 runs and 1.53 with longer pauses over 150 runs.
-Accepted answers were 136 and 137 of 150 at the MCP and final stages, under the criteria of their historical releases.
-Under current review criteria, the corresponding GPT‑5.6 Sol stage has 139 accepted answers.
-<!-- AUTHOR: confirm which stages each ratio spans. -->
-The stages are sequential and are not a controlled ablation, and the later GPT‑5.6 Sol stages reuse the custom code baseline.
-The main benchmark runs used the MCP stage interface.
-Some later CompBioBench runs already used the instructions for longer pauses.
+We used BixBench execution logs to identify repeated exchanges between the agent and Galaxy.
+In the initial implementation, the agent interacted with Galaxy without an MCP server.
+We first shortened the instructions and directed agents to save full responses to files and read summaries.
+We then combined job submission, waiting and retrieval of job details in a single MCP call.
+This version served as the basis for the main benchmark experiments.
+Fig. 1b shows the server after the later changes described below.
+
+In subsequent BixBench experiments, we limited inline output to 4 KiB per output and 8 KiB per reply, flagged unchanged content, supplied input templates and revised parameter checks.
+We then instructed agents to wait 5–30 min before checking a running job again.
+Some later CompBioBench runs also used the longer waiting intervals.
 <!-- AUTHOR: quantify the CompBioBench runs that used the longer-wait instructions. -->
+
+For each development stage, we divided the mean token count per Galaxy attempt by the corresponding mean for custom code.
+The developers estimated ratios of approximately 20 and 8 for the initial implementation and the first revision, respectively, using GPT-5.5 with one attempt per task.
+Run totals were unavailable for these estimates.
+With three attempts per task, the ratio for GPT-5.5 was 5.48 with the revised instructions and 2.81 with the MCP server.
+For GPT-5.6 Sol, the ratios were 3.45 with the MCP server (150 Galaxy attempts), 2.42 with shorter replies (50 attempts) and 1.53 with longer waits (150 attempts).
+The last two comparisons reused the same custom-code runs.
+The sequential design precludes attributing the change to any single modification.
+<!-- AUTHOR: confirm which stages each ratio spans. -->
+
+The historical releases recorded 136 and 137 accepted answers out of 150 for GPT-5.6 Sol at the MCP and final stages, respectively.
+The reviewed BixBench scores used in the main analysis include 139 accepted answers for the same 150 MCP attempts.
+We kept the historical scores separate from the main comparison.
+
+For the main experiments, we summed input and output tokens, counting cached input once, and divided total Galaxy tokens by total custom-code tokens within each benchmark.
+We omitted the one Galaxy attempt on CompBioBench with missing usage data from the token total.
+The ratios were 4.1 for BixBench, 2.5 for CompBioBench and 1.5 for WorkflowBench (Supplementary Fig. 1).
+On BixBench, the ratios for DeepSeek V4 Pro, GPT-5.6 Sol and GPT-5.6 Luna were 3.30, 3.45 and 6.29, respectively (Supplementary Fig. 2).
+We did not convert token counts to financial costs or include computing, storage or review costs.
 
 ## Benchmarks
 
-BixBench-Verified-50 contains 50 analysis questions with open answers, drawn from 33 BixBench data capsules and reviewed for the correctness of their reference answers [@bixbench2025; @verified50].
-CompBioBench v1 contains 100 questions with objectively gradable answers spanning genomics, transcriptomics, epigenomics, analysis of single cells, human genetics and machine learning [@compbio; @compbiobench2026].
-For both benchmarks, agents received the question and its input data but not the reference answer or analysis, and the analytical route was not prescribed.
-WorkflowBench contains ten multistep tasks derived from workflows curated by the Intergalactic Workflow Commission [@iwc].
-Each task states an analytical objective and 8 to 12 required outputs (87 in total), and each output is compared with the corresponding output of the curated reference history.
-References are Galaxy workflows, so scores measure agreement with the specified methods and outputs, not the validity of alternative analyses.
-We used the scored `iwc/long-chain` cohort of the results release [@results], not the earlier IWC workflow generation cohort.
+BixBench-Verified-50 comprises 50 open-ended questions drawn from 33 BixBench data capsules and selected after review of the reference answers [@bixbench2025; @verified50].
+CompBioBench v1 comprises 100 questions spanning genomics, transcriptomics, epigenomics, single-cell analysis, human genetics and machine learning [@compbio; @compbiobench2026].
+For both benchmarks, agents received the question and input data and chose their own methods.
+We withheld the reference answer and analysis.
+
+WorkflowBench comprises ten multistep tasks derived from workflows curated by the Intergalactic Workflow Commission [@iwc].
+Each task specifies an analytical objective and 8–12 required outputs (87 in total).
+Evaluators compare each output with its counterpart in a reference Galaxy history.
+The scores therefore measure agreement with those reference outputs and cannot establish the validity of alternative analyses.
+We used the scored `iwc/long-chain` cohort [@results] and excluded the earlier workflow-generation experiment.
 <!-- AUTHOR: criteria for selecting the ten tasks and their required outputs, and descriptions of the evaluator for each task. -->
 
-## Models, harness and execution conditions
+## Models and execution conditions
 
-All experiments used the Codex command line agent [@codex] with GPT-5.6 Sol, GPT-5.6 Luna, DeepSeek V4 Pro or GPT-5.5, and GPT-5.5 was not evaluated on WorkflowBench.
-BixBench run records list Codex version 0.146.0 for GPT-5.6 Sol, GPT-5.6 Luna and DeepSeek V4 Pro.
-They also list high reasoning effort for all models except GPT-5.6 Luna on BixBench, which ran at maximum effort.
-In the custom code condition, agents installed software and wrote and ran analysis code and command line programs in a local workspace, retrieving resources as needed.
-In the Galaxy condition, analytical computation ran on usegalaxy.org through the Galaxy MCP server.
-Each attempt began in a fresh workspace or Galaxy history.
+We used the Codex command-line agent [@codex] with GPT-5.6 Sol, GPT-5.6 Luna, DeepSeek V4 Pro and GPT-5.5.
+We tested all four models on BixBench and CompBioBench and all except GPT-5.5 on WorkflowBench.
+The BixBench records specify Codex version 0.146.0 for GPT-5.6 Sol, GPT-5.6 Luna and DeepSeek V4 Pro.
+On BixBench, reasoning effort was set to maximum for GPT-5.6 Luna and high for the other models.
 <!-- AUTHOR: GPT-5.5 harness version, DeepSeek serving configuration, reasoning setting for GPT-5.6 Luna on CompBioBench, time limits, network access policies and location of prompts and skills. -->
 
-## Experimental design and frozen cohort
+In the Galaxy condition, agents submitted all analytical jobs to usegalaxy.org through the MCP server, including jobs that ran user-defined tools.
+In the custom-code condition, agents installed software and wrote and ran code and command-line programs in a local workspace.
+The protocol specified a fresh Galaxy history or workspace for each attempt.
 
-Each task was attempted three times per model and condition.
-This gave 1,200 BixBench-Verified-50 attempts (50 questions × 4 models × 2 conditions × 3) and 2,400 CompBioBench attempts at the question level (100 × 4 × 2 × 3), grouped into three complete submissions per model and condition.
-It also gave 180 WorkflowBench attempts (10 × 3 × 2 × 3), for 3,780 in total.
-Replicate numbers identify repeated attempts and do not pair attempts between conditions.
-We analyzed the results release dated 28 October 2026, archived with checksums [@results].
-The WorkflowBench cohort includes scored trial runs and has no held reruns.
+## Study design and data release
+
+We analyzed the results released on 28 October 2026 and archived with checksums [@results].
+Each model attempted each eligible task three times per condition.
+The resulting 3,780 attempts comprised 1,200 BixBench answers, 2,400 CompBioBench answers and 180 WorkflowBench analyses.
+For CompBioBench, each model submitted three complete sets of 100 answers per condition.
+Replicate numbers indexed attempts within a condition and did not pair attempts across conditions.
+We included all scored WorkflowBench trials.
+The release contained no withheld reruns for this benchmark.
 <!-- AUTHOR: reasons for replacement runs in BixBench and CompBioBench, and whether replacement depended on the original outcome. -->
 
-## Scoring
+## Identification of user-defined tools
 
-A BixBench answer was correct when its reviewed pass status in the frozen export was pass.
-CompBioBench accuracy is the mean official score of the three complete submissions of 100 answers per model and condition, and official item grades are unavailable.
-A WorkflowBench required output passed when its evaluator score reached the pass mark of 0.8.
-An attempt's score is the fraction of its required outputs that passed, and condition scores average attempts and models within each task before weighting the ten tasks equally.
+We classified Galaxy jobs by querying each tool identifier against the usegalaxy.org toolbox.
+We counted a tool as user-defined if the toolbox could not resolve its identifier.
+We excluded internal data-transfer tools and implicit format converters but counted analytical jobs in any state, including failed jobs.
+This measure captures attempted use, irrespective of whether the job succeeded or contributed to the submitted answer.
 
-## Outcome plot
+We used execution logs to supplement incomplete histories and to classify six attempts with private or shared histories that could not be assessed separately.
+Our classification agreed with the exported labels for 231 of the 234 BixBench attempts with a published user-defined tool label.
+We identified at least one user-defined tool in 242 of 600 BixBench attempts and 844 of 1,200 CompBioBench attempts in Galaxy, and in none of the 90 WorkflowBench attempts.
+These tools accounted for 8.1% and 29.5% of analytical jobs in the available BixBench and CompBioBench histories, respectively.
+<!-- Source: analysis/galaxy_tool_routes.py, data/galaxy_tool_routes/validation.json (runs_with_udt: 242 of 600, 844 of 1,200, 0 of 90; udt_share_of_analysis_jobs_percent). Jobs in any state; Galaxy's internal data-movement tools and implicit converters excluded. The earlier 39% (234 of 600) counted only the routes the website export records. AUTHOR: confirm the wording. -->
 
-Extended Data Fig. 2 shows one outcome per question and attempt for BixBench and one per required output and attempt for WorkflowBench, in 137 columns.
-Use of user defined tools was classified from the jobs in each Galaxy history, and it is recorded in the source data but not drawn.
-A tool counted as user defined when the usegalaxy.org toolbox did not resolve its identifier.
-Jobs counted in any state, and Galaxy's internal tools for moving data and its implicit format converters were not counted.
-The classification therefore does not show that a job with a user defined tool succeeded or produced the answer.
-Six attempts without a usable history took this classification from their run trace.
-The classification matched the website's exported one for 231 of the 234 BixBench-Verified-50 attempts it covers.
+## Scoring and statistical analysis
 
-- Green denotes a correct BixBench answer or a passing WorkflowBench output.
-- Red denotes a rejected nonempty answer, a failed output, an absent answer or an evaluator report of a missing file; the plot does not distinguish these causes.
-- White marks the unevaluated GPT-5.5 positions on WorkflowBench, which are excluded from all counts.
+For BixBench, we calculated the fraction of attempts marked as correct in the reviewed results.
+For CompBioBench, we averaged the official scores of the three submissions for each model and condition and weighted the models equally.
+For WorkflowBench, an output passed if its evaluator score was at least 0.8.
+We calculated the fraction of required outputs that passed in each attempt, averaged across attempts and models within each task and weighted the ten tasks equally.
 
-CompBioBench is not shown in the plot.
-Its per-question outcomes are available only as diagnostic matches, which compare answers with a reconstructed item reference.
-A match is an exact, case-insensitive text comparison between the answer and that reference.
-CompBioBench releases only one official score per 100-answer submission, so per-question official grades cannot be reconstructed.
-The number of diagnostic matches differs from the official score in 18 of 24 submissions, by −3 to +4 points, and for three of the four models the two sources disagree on which condition scores higher.
-Diagnostic matches are therefore used only to describe patterns across questions and attempts; all CompBioBench accuracies and comparisons between conditions use the official scores.
+We calculated differences as Galaxy minus custom code.
+We estimated 95% percentile confidence intervals from 200,000 bootstrap resamples (random seed 20261028) using `analysis/verify_outline_claims.py`.
+We resampled 33 BixBench data capsules or ten WorkflowBench tasks with replacement.
+Each resampled unit retained all its questions or outputs, models and attempts in both conditions.
+We also omitted each WorkflowBench task in turn and recalculated the difference with equal weights for the remaining tasks.
 
-## Statistical analysis
-
-Confidence intervals are 95% percentile bootstrap intervals from 200,000 resamples with seed 20261028, computed by `analysis/verify_outline_claims.py`.
-They resample the 33 BixBench data capsules or the ten WorkflowBench tasks with replacement, keeping all questions, models and attempts within each unit.
-Intervals on the difference between conditions resample the same units for both conditions.
-CompBioBench releases one official score per submission and no per-question grades, so its questions cannot be resampled.
-Its interval on the difference between conditions instead resamples submissions.
-For each model and condition, the three official submission scores are resampled with replacement, and the difference between conditions is taken over models weighted equally.
-Submissions are not paired between conditions.
-This interval describes variation between repeat submissions on the same 100 questions, not variation over the choice of questions, so it is narrower than, and not comparable with, the BixBench and WorkflowBench intervals, which resample tasks.
-With three submissions per model and condition it is also approximate.
-Intervals describe uncertainty over the tested tasks and models and are not equivalence or noninferiority tests.
-Omitting each WorkflowBench task in turn is an exploratory sensitivity analysis that keeps equal weights for the remaining tasks, and without the multiplex imaging task the difference between conditions was 1.1 percentage points.
+CompBioBench publishes one official score per submission and no individual question grades.
+To estimate uncertainty in the difference, we independently resampled the three submissions with replacement within each model and condition and averaged the differences across models.
+This approximate interval reflects variation among submissions on a fixed set of questions.
+It cannot capture uncertainty due to sampling questions, so it has a different interpretation from the BixBench and WorkflowBench intervals.
+All estimates are conditional on the models tested.
+We conducted no equivalence or noninferiority tests.
 
 ## Repeated attempts
 
-For each combination of BixBench question and model, and of WorkflowBench required output and model, we counted correct attempts out of three within each condition.
-We classified groups with none as consistently failing, those with one or two as mixed and those with three as consistently passing.
+For each model and condition, we counted how often the three attempts yielded a correct answer to each BixBench question or a passing result for each required WorkflowBench output.
+We calculated the mean pass rate per attempt and the proportions of groups with at least two passes or at least one pass.
+All summaries use reference grades.
+The fraction with at least two passes measures how often a majority of attempts were correct, without comparing the answers themselves.
+The fraction with at least one pass is an upper bound on performance if a reviewer could always select a correct answer.
 
-- The single attempt score is the mean pass rate.
-- Majority correctness means at least two correct attempts.
-- Correctness in any attempt means at least one correct attempt.
+For WorkflowBench, different attempts could pass different outputs of the same task.
+We therefore also calculated the highest fraction of outputs passed in any single attempt for each task and model.
+We averaged these scores across models and then across tasks, giving each task equal weight.
+We did not evaluate a procedure for selecting attempts without reference grades.
 
-Majority correctness and correctness in any attempt both use reference grades.
-They therefore bound what selecting among attempts could achieve and are not selection procedures, and majority correctness is not answer voting.
-WorkflowBench summaries average within tasks before weighting tasks equally.
-Correctness in any attempt on WorkflowBench can combine correct outputs from different attempts.
-We therefore also report the best single attempt, which is the highest attempt score among the three per task and model, averaged with equal task weights.
+## Outcomes by question and output
+
+Extended Data Fig. 2 displays outcomes for each BixBench question and WorkflowBench output across attempts.
+The 137 columns comprise 50 questions and 87 outputs.
+We grouped rejected and absent answers with failed and missing outputs and excluded untested combinations from all calculations.
+The source tables also include the classification of user-defined tools.
+
+We omitted CompBioBench from this plot because its official scores cannot be resolved into individual grades.
+For diagnostic purposes, we compared each answer with a reconstructed reference using an exact, case-insensitive text match.
+Match counts differed from official scores in 18 of 24 submissions, by −3 to +4 points.
+For two models, the diagnostic counts reversed the ranking of the conditions, and for a third they indicated a difference where the official scores were tied.
+We used only official scores to compare conditions.
 
 ## Failure analysis and history inspection
 
+Of 133 incorrect BixBench attempts, the initial audit attributed 77 to problems with the task specification or reference answer and 7 to the evaluator.
+We examined the remaining 49 attempts, including those without an initial attribution.
 <!-- AUTHOR: describe the earlier review that attributed incorrect BixBench attempts to benchmark problems, including who performed it, by what criteria and how many attempts it excluded. -->
-We examined the 49 incorrect BixBench attempts that this review had not attributed to benchmark problems.
-One reviewer read each attempt's execution log and assigned one of two categories.
 
-- A knowledge error is an unsuitable approach, concept, method, parameter or reading of the question.
-- An execution error is a suitable approach applied incorrectly, including slips in data handling, differences in tools or implementation, and missing answers.
+One reviewer examined the execution logs with knowledge of the accepted answers.
+The reviewer classified an unsuitable method, parameter choice or interpretation of the question as a knowledge error.
+Execution errors involved an appropriate approach applied incorrectly, including data-handling mistakes, implementation discrepancies and failures to return an answer.
+Four attempts remained unclassified.
+For each Galaxy execution error, the reviewer assessed whether the mistake was identifiable directly in the history.
+For each failed attempt, we checked whether the same model answered correctly in another attempt at the same question under the same condition.
+These retrospective assessments do not measure blinded error detection.
 
-Four attempts remained unresolved.
-For each Galaxy execution error, the reviewer judged whether the mistake was identifiable directly from the Galaxy history.
-For every failure, the reviewer recorded how many other attempts by the same model were correct.
-All judgments were retrospective and made with knowledge of the accepted answer, so they do not measure blinded error detection.
-
-The bix-52-q7 header case was checked independently against the public Galaxy history datasets.
-The check distinguished physical lines from data rows and recomputed the number of measurements that met the specified filter.
-For bix-28-q3, the PhyKIT jobs, parameters and outputs of the three public GPT-5.6 Sol histories were retrieved from usegalaxy.org and compared with the submitted answers.
-Supplementary Note 1 describes both cases, together with the preset gene count parameter and the multiplex imaging task.
-WorkflowBench failure descriptions in Supplementary Table 1 come from narratives on the task pages and from evaluator explanations, and are not a census of causes per attempt.
-
-## Token accounting
-
-Token totals are input plus output tokens, with cached input counted once.
-Benchmark ratios divide pooled Galaxy tokens by pooled custom code tokens.
-One Galaxy CompBioBench attempt lacks usage data and was not imputed.
-In the main runs, Galaxy used 4.1, 2.5 and 1.5 times as many tokens as custom code on BixBench, CompBioBench and WorkflowBench (Supplementary Fig. 1).
-On BixBench the ratio was 3.30 for DeepSeek V4 Pro, 3.45 for GPT‑5.6 Sol and 6.29 for GPT‑5.6 Luna.
-Approximate early values reported by the developers are marked in Supplementary Fig. 2.
-Token use is not converted to financial cost and excludes computation, storage and review effort.
+For BixBench question `bix-52-q7`, we independently counted the input rows with methylation percentages from 10% to 90%, inclusive, excluding the header.
+We compared this count with the filtered tables and line counts in the public Galaxy histories.
+For `bix-28-q3`, we retrieved the PhyKIT parameters and outputs from all three GPT-5.6 Sol histories and compared the median of the per-taxon long-branch scores with the submitted answers [@phykit].
+Supplementary Note 1 describes these checks, a preset gene count parameter and the multiplex imaging task.
+Supplementary Table 1 summarizes WorkflowBench task reports and evaluator explanations, which do not assign a cause to every failed attempt.
+Supplementary Table 2 reports the BixBench classifications.
 
 ## Independent checks
 
-Analysis and verification scripts recompute benchmark scores, summaries of repeated attempts, token ratios and supplementary evidence from the frozen export.
-BixBench outcomes were reconciled with the results manifest, official CompBioBench scores were kept separate from diagnostic matches, and WorkflowBench decisions, denominators and attempt scores were reconciled with the raw export.
-Spot checks against external ground truth covered three things.
-They checked the GC content of a promoter window from GENCODE and UCSC records [@gencode; @ucsc], the overlap between significant genes in agent and reference DESeq2 [@deseq2] outputs, and the regrading of PhyKIT answers under the benchmark tolerance.
-These checks do not independently validate every answer or classification.
+We recomputed scores, summaries of repeated attempts and token ratios from the archived results.
+We reconciled BixBench outcomes with the results manifest and verified the WorkflowBench output grades, denominators and attempt scores against the raw export.
+We independently checked the GC content of a promoter interval using GENCODE and UCSC records [@gencode; @ucsc], compared significant genes in agent and reference DESeq2 outputs [@deseq2] and regraded PhyKIT answers using the benchmark tolerance.
+These checks covered selected results and did not independently adjudicate the error classifications.
 
 ## Data availability
 
-Scores, answers, Galaxy history links and token use for each attempt are available through the benchmark results website [@results], and the analyzed release is archived with checksums in the manuscript repository (`data/site/`).
-The results manifest (`data/results_manifest.csv`) links each BixBench and CompBioBench attempt to its score and answer and, for Galaxy attempts, to its history.
-Its CompBioBench trace paths point to dataset folders rather than individual attempts.
-WorkflowBench outcomes come from the frozen `iwc/long-chain` export through the analysis scripts.
-Agent traces are in the Hugging Face dataset goeckslab/galaxy-agent-benchmark-run-traces.
-Source tables for Extended Data Fig. 2 include plotted outcomes, task identifiers, required output identities and comparisons between conditions.
+The benchmark results site [@results] provides the scores, submitted answers, Galaxy history links and available token counts.
+The manuscript repository contains the archived release and checksums in `data/site/`.
+The results manifest (`data/results_manifest.csv`) records BixBench grades and CompBioBench diagnostic matches, submitted answers and Galaxy history links.
+For CompBioBench, trace paths refer to dataset folders and official scores are available at the submission level.
+WorkflowBench outcomes are available in the archived `iwc/long-chain` export.
+The source tables for Extended Data Fig. 2 identify each task, required output, attempt and condition.
+Agent traces are deposited in the Hugging Face dataset `goeckslab/galaxy-agent-benchmark-run-traces`.
 <!-- AUTHOR: access conditions for traces and the DOI of the archived release. -->
 
 ## Code availability
 
-Analysis, figure and verification code are available at https://github.com/goeckslab/agent-galaxy-benchmark-manuscript under the MIT license.
+The code for analysis, figure generation and verification is available under the MIT license at <https://github.com/goeckslab/agent-galaxy-benchmark-manuscript>.
+The Galaxy plugin is available under the MIT license at <https://github.com/galaxyproject/galaxy-hosted-plugin>.
 <!-- AUTHOR: Galaxy MCP server, skills and plugin repositories, versioned releases and archive DOIs, plus matching entries in references.bib. -->
 
 ## Use of AI tools
 
 Cortex Code (openai-gpt-6-astra) assisted with exploratory analysis and drafting, and Claude (Anthropic) assisted with editing and reference checking of an earlier version.
-Cortex Code (claude-opus-5-5) restructured and edited the main text, figure legends and Methods of this version.
-Numerical claims were checked against the frozen results and existing analysis code.
+Claude Code assisted with classifying BixBench failures from execution logs and WorkflowBench failures from archived reports.
+Cortex Code (claude-opus-5-5) assisted with restructuring and editing the main text, figure legends and Methods.
+OpenAI Codex (GPT-6) assisted with revising these sections and checking numerical claims against the archived results and analysis scripts.
+Claude Code (claude-opus-5-5) assisted with reframing the abstract, main text and figure legends and with checking their numbers against the analysis outputs.
 <!-- AUTHOR: consolidate the AI tool disclosure for the whole project, including the OpenAI Codex and Claude Code use recorded in the repository, and document author verification of the final text and classifications. -->

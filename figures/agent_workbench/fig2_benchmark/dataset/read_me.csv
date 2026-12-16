@@ -1,5 +1,5 @@
 field,value
-figure,"Figure 2 | Agents are as accurate through Galaxy as with custom code, and histories show where answers need checking."
+figure,Figure 2 | Agents score similarly with Galaxy and custom code but often fail tasks they solve in other attempts.
 endpoints,"a: attempts by benchmark; b: accuracy (BixBench reviewed acceptance, CompBioBench official points, WorkflowBench required outputs passed); c: classified BixBench failures; d: correct attempts out of three"
 legend,../legend.md
 source_data,source_data.csv

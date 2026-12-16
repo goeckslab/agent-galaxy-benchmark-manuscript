@@ -1,19 +1,18 @@
-Large language model (LLM)-based agents can now plan, execute, and interpret multistep computational biomedical analyses [@biomni2026; @cellvoyager2026; @biomedagent2026].
-As these agents operate with less human oversight, they make analytical decisions that researchers once made and verified.
-A correct final answer alone therefore does not make an analysis trustworthy.
-An analysis becomes trustworthy only when its methods, parameters, and intermediate results are accessible and it can be reproduced [@heil2021].
-Yet existing benchmarks evaluate agents primarily on final-answer accuracy [@bixbench2025; @compbiobench2026].
-An agent can select an inappropriate method, misapply an appropriate one, or misinterpret its output [@liu2026singlecell].
-Such errors may not prevent execution from completing, allowing them to go undetected.
-The final answer alone cannot establish whether a correct result reflects a valid analysis or where a flawed one diverged.
+Artificial intelligence (AI) agents are automating and accelerating computational biomedical analyses [@biomni2026; @cellvoyager2026], yet scientists often struggle to know when to trust agent outputs.
+An analysis becomes trustworthy only when its methods, parameters and intermediate results are accessible and it can be reproduced [@sandve2013; @heil2021].
+However, agents working in local environments leave a trail of disposable scripts [@baker2026].
+This trail is hard for researchers to follow and obscures how a result was produced.
+A correct final answer is therefore not enough to earn trust, because it can come from reasoning that departs from standard practice [@qu2026].
 
-Scientific workbenches help ground trust in agent analyses within the analytical record rather than in the final answer.
-Galaxy is an open-source workbench for biomedical data analysis with more than 650,000 registered users [@goecks2010; @galaxy2026].
-In Galaxy, each analysis step runs a tool as a job, and shared tools are maintained in version-controlled repositories [@blankenberg2014].
-The tool version, parameters, inputs, and outputs of each job are stored in a history that scientists can inspect and rerun [@goecks2010; @baker2026].
-Recent work has connected agents to Galaxy and other tool platforms [@baker2026; @tooluniverse2026].
-However, whether agents perform as accurately in Galaxy as with custom code has not been systematically evaluated.
-If they do, Galaxy can enable trustworthy agent-driven analyses that scientists validate step by step.
-Scientific agents could then be evaluated by how they reach an answer, not only by the answer itself.
+Scientific workbenches help ground trust in agent analyses within the analytical record rather than in the final answer [@baker2026].
+The Galaxy workbench was first built for researchers without programming expertise who need accessible, reproducible and scalable analyses that follow best practices [@goecks2010; @galaxy2026; @iwc].
+It offers nearly 11,000 tools for genomics, proteomics, metabolomics, imaging and other domains [@galaxy2026].
+Each step is recorded with its tool version, parameters and outputs in a history that researchers can inspect, share and rerun [@goecks2010].
+A Model Context Protocol (MCP) server now opens these features to AI agents, so researchers can follow and steer agent analyses in shared histories [@mcp; @galaxymcp; @baker2026].
 
-Here we extend Galaxy so that agents can carry out complete analyses through it, and we test them on established benchmarks.
+Working through the Galaxy workbench might, however, constrain how agents carry out their plans and raise their token cost.
+If so, Galaxy's benefits would come at the price of lower accuracy or higher token usage.
+To our knowledge, this possibility has not been tested.
+To bridge this gap, we developed a Galaxy MCP server and benchmarked agents using it against agents that run their own code.
+The two efforts ran in parallel, and execution logs from the benchmark showed how to change the MCP interface to cut agents' token use without losing accuracy.
+We also examined the errors behind incorrect answers.

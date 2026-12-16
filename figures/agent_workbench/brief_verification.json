@@ -3,14 +3,14 @@
     {
       "figure": "fig1_platform_a",
       "width_mm": 180,
-      "height_mm": 38,
+      "height_mm": 40,
       "embedded_fonts": true,
       "text_overlaps": 0,
       "png_dpi": 450
     },
     {
       "figure": "fig1_platform_b",
-      "width_mm": 112,
+      "width_mm": 66,
       "height_mm": 75,
       "embedded_fonts": true,
       "text_overlaps": 0,
@@ -18,7 +18,7 @@
     },
     {
       "figure": "fig1_platform_c",
-      "width_mm": 64,
+      "width_mm": 112,
       "height_mm": 75,
       "embedded_fonts": true,
       "text_overlaps": 0,
@@ -27,7 +27,7 @@
     {
       "figure": "fig1_platform",
       "width_mm": 180,
-      "height_mm": 114,
+      "height_mm": 116,
       "embedded_fonts": true,
       "text_overlaps": 0,
       "png_dpi": 450

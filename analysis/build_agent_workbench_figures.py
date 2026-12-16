@@ -339,7 +339,7 @@ def prepare_stages(data, usage):
     same(stages.loc[stages.approximate, "ratio"], [20, 8], "author-reported approximations")
     stages["panel"] = "Supplementary Fig. 2"
     # plot_x is the display position: stage category plus a small per-model offset at the shared MCP stage.
-    stages["plot_x"] = stages["order"].map(STAGE_X)
+    stages["plot_x"] = stages["order"].map(STAGE_X).astype(float)
     mcp = stages.stage.eq("MCP execution")
     stages.loc[mcp, "plot_x"] += stages.loc[mcp, "model"].map(
         dict(zip(MODELS, [-.12, -.12, .12, .12])))

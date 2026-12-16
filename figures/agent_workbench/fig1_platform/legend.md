@@ -1,13 +1,9 @@
-# Figure 1 | Galaxy extensions for agent analyses.
+# Figure 1 | An agent interface for Galaxy records every analysis step and lowers token overhead.
 
-**a**, How the parts connect.
-The agent selects tools and parameters and interprets the outputs.
-The Galaxy MCP server and skills pass its requests to Galaxy.
-Galaxy runs each job and records inputs, parameters and outputs in a history.
-A plugin shows that history in the agent's chat window.
-**b**, Tokens used with Galaxy relative to custom code on BixBench‑Verified‑50 across development stages.
-Values for the first two stages are approximate reports from the developers.
-Open markers indicate approximate values and the shaded band marks the MCP stage.
-Later stages are measured over 50 or 150 runs.
-Stages are sequential, not a controlled ablation.
-**c**, Functions the Galaxy MCP server gives the agent, grouped by task.
+**a**, Components, from the researcher's request through the AI agent, the MCP server and Galaxy to the history, which the researcher reviews in Galaxy or, through the Galaxy plugin, in the chat.
+**b**, How the MCP server used here differs from the community galaxy-mcp server (main branch, December 2026).
+The final server is shown, and the main benchmark used an earlier version (Methods).
+**c**, Tokens per BixBench attempt with Galaxy relative to custom code across successive development stages, by model.
+Open symbols are developer estimates, and filled symbols are measured over 50 or 150 attempts.
+Shading marks the interface used in the main benchmark.
+Stages are sequential and do not form a controlled ablation.
