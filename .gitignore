@@ -22,3 +22,8 @@ traces/
 
 # Quarto render by-products
 manuscript/index_files/
+
+# Galaxy plugin demonstration videos and frames extracted from them (large; re-download from the
+# galaxy-hosted-plugin README and rerun figures/galaxy_plugin/scripts/extract_frames.ps1)
+figures/galaxy_plugin/videos/
+figures/galaxy_plugin/frames/
