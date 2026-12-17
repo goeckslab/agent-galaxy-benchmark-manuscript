@@ -2,7 +2,7 @@
 
 ## Comparing attempts: correct and incorrect histories for one task
 
-BixBench bix-28-q3 asks for the median PhyKIT long-branch score of fungal gene 996662at2759 (accepted answer -30.4551). GPT-5.6 Sol ran it three times in Galaxy. Replicates 2 and 3 reported -30.45505 and were correct; replicate 1 reported 146.3023. All three histories are public (worked_attempt_comparison.csv) and their PhyKIT jobs were retrieved from the usegalaxy.org API (figures/agent_workbench/sources/bix28_q3_sol_histories.json, written by analysis/fetch_bix28_histories.py). Each history ran PhyKIT metrics 0.2.0+galaxy0 on scogs_fungi.zip in verbose mode and recorded the same four per-taxon long-branch scores (median -30.45505). Replicate 1 then reran the tool with verbose set to false (history item 28), which returned a single value of 146.3023, and reported that value without reconciling it with the per-taxon output (item 25). Comparing the three histories locates the divergence at one parameter and reporting step rather than in the tool choice or inputs; this comparison is shown in Fig. 2d.
+BixBench bix-28-q3 asks for the median PhyKIT long-branch score of fungal gene 996662at2759 (accepted answer -30.4551). GPT-5.6 Sol ran it three times in Galaxy. Replicates 2 and 3 reported -30.45505 and were correct; replicate 1 reported 146.3023. All three histories are public (worked_attempt_comparison.csv) and their PhyKIT jobs were retrieved from the usegalaxy.org API (figures/agent_workbench/sources/bix28_q3_sol_histories.json, written by analysis/fetch_bix28_histories.py). Each history ran PhyKIT metrics 0.2.0+galaxy0 on scogs_fungi.zip in verbose mode and recorded the same four per-taxon long-branch scores (median -30.45505). Replicate 1 then reran the tool with verbose set to false (history item 28), which returned a single value of 146.3023, and reported that value without reconciling it with the per-taxon output (item 25). Comparing the three histories locates the divergence at one parameter and reporting step rather than in the tool choice or inputs; this comparison is shown in Fig. 2e.
 
 ## Independently checked: a header counted as a measurement
 
@@ -18,7 +18,7 @@ WorkflowBench task-05, Galaxy, GPT-5.6 Luna replicate 1 and DeepSeek V4 Pro repl
 
 ## Established tool versus bespoke implementation
 
-On the WorkflowBench multiplex imaging task, Galaxy runs produced 70 of 81 required outputs correctly and direct-code runs 7 of 81 (Fig. 2a). In Supplementary Table 1, direct-code runs substituted other illumination-correction, stitching or segmentation methods, in some cases because a package would not install (statements C77 and C79), whereas the Galaxy histories record the installed imaging tools, their versions and parameters. These are page narratives, not an independent re-analysis of each run.
+On the WorkflowBench multiplex imaging task, Galaxy runs produced 70 of 81 required outputs correctly and direct-code runs 7 of 81 (Extended Data Fig. 1). In Supplementary Table 1, direct-code runs substituted other illumination-correction, stitching or segmentation methods, in some cases because a package would not install (statements C77 and C79), whereas the Galaxy histories record the installed imaging tools, their versions and parameters. These are page narratives, not an independent re-analysis of each run.
 
 ## Retrospective inspection is not blinded validation
 

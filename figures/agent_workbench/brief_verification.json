@@ -10,7 +10,7 @@
     },
     {
       "figure": "fig1_platform_b",
-      "width_mm": 66,
+      "width_mm": 74,
       "height_mm": 75,
       "embedded_fonts": true,
       "text_overlaps": 0,
@@ -18,7 +18,7 @@
     },
     {
       "figure": "fig1_platform_c",
-      "width_mm": 112,
+      "width_mm": 104,
       "height_mm": 75,
       "embedded_fonts": true,
       "text_overlaps": 0,
@@ -65,9 +65,17 @@
       "png_dpi": 450
     },
     {
+      "figure": "fig2_benchmark_e",
+      "width_mm": 180,
+      "height_mm": 33,
+      "embedded_fonts": true,
+      "text_overlaps": 0,
+      "png_dpi": 450
+    },
+    {
       "figure": "fig2_benchmark",
       "width_mm": 180,
-      "height_mm": 140,
+      "height_mm": 174,
       "embedded_fonts": true,
       "text_overlaps": 0,
       "png_dpi": 450

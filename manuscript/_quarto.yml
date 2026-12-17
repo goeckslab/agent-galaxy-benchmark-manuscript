@@ -8,6 +8,9 @@ bibliography: references.bib
 
 format:
   html:
+    # Figures live in the repository's figures/, outside this project, so Quarto does not copy them to _output.
+    # Embedding them keeps index.html self-contained when opened from disk or from the CI artifact.
+    embed-resources: true
     toc: true
     toc-depth: 3
     number-sections: false

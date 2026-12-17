@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="510.23622pt" height="93.543307pt" viewBox="0 0 510.23622 93.543307" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-12</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Cortex Code; openai-gpt-6-astra</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 93.543307 
+L 510.23622 93.543307 
+L 510.23622 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="patch_2">
+   <path d="M 8.503937 59.527559 
+L 65.19685 59.527559 
+L 65.19685 47.622047 
+L 8.503937 47.622047 
+z
+" style="fill: #eff3f8"/>
+  </g>
+  <g id="patch_3">
+   <path d="M 70.866142 59.527559 
+L 195.590551 59.527559 
+L 195.590551 47.622047 
+L 70.866142 47.622047 
+z
+" style="fill: #eff3f8"/>
+  </g>
+  <g id="patch_4">
+   <path d="M 201.259843 59.527559 
+L 325.984252 59.527559 
+L 325.984252 47.622047 
+L 201.259843 47.622047 
+z
+" style="fill: #f6e7c8"/>
+  </g>
+  <g id="patch_5">
+   <path d="M 331.653543 59.527559 
+L 422.362205 59.527559 
+L 422.362205 47.622047 
+L 331.653543 47.622047 
+z
+" style="fill: #f6e7c8"/>
+  </g>
+  <g id="patch_6">
+   <path d="M 428.031496 59.527559 
+L 501.732283 59.527559 
+L 501.732283 47.622047 
+L 428.031496 47.622047 
+z
+" style="fill: #f6e7c8"/>
+  </g>
+  <g id="patch_7">
+   <path d="M 8.503937 73.700787 
+L 65.19685 73.700787 
+L 65.19685 61.795276 
+L 8.503937 61.795276 
+z
+" style="fill: #eff3f8"/>
+  </g>
+  <g id="patch_8">
+   <path d="M 70.866142 73.700787 
+L 195.590551 73.700787 
+L 195.590551 61.795276 
+L 70.866142 61.795276 
+z
+" style="fill: #eff3f8"/>
+  </g>
+  <g id="patch_9">
+   <path d="M 201.259843 73.700787 
+L 325.984252 73.700787 
+L 325.984252 61.795276 
+L 201.259843 61.795276 
+z
+" style="fill: #eff3f8"/>
+  </g>
+  <g id="patch_10">
+   <path d="M 331.653543 73.700787 
+L 422.362205 73.700787 
+L 422.362205 61.795276 
+L 331.653543 61.795276 
+z
+" style="fill: #eff3f8"/>
+  </g>
+  <g id="patch_11">
+   <path d="M 428.031496 73.700787 
+L 501.732283 73.700787 
+L 501.732283 61.795276 
+L 428.031496 61.795276 
+z
+" style="fill: #eff3f8"/>
+  </g>
+  <g id="patch_12">
+   <path d="M 8.503937 87.874016 
+L 65.19685 87.874016 
+L 65.19685 75.968504 
+L 8.503937 75.968504 
+z
+" style="fill: #eff3f8"/>
+  </g>
+  <g id="patch_13">
+   <path d="M 70.866142 87.874016 
+L 195.590551 87.874016 
+L 195.590551 75.968504 
+L 70.866142 75.968504 
+z
+" style="fill: #eff3f8"/>
+  </g>
+  <g id="patch_14">
+   <path d="M 201.259843 87.874016 
+L 325.984252 87.874016 
+L 325.984252 75.968504 
+L 201.259843 75.968504 
+z
+" style="fill: #eff3f8"/>
+  </g>
+  <g id="patch_15">
+   <path d="M 331.653543 87.874016 
+L 422.362205 87.874016 
+L 422.362205 75.968504 
+L 331.653543 75.968504 
+z
+" style="fill: #eff3f8"/>
+  </g>
+  <g id="patch_16">
+   <path d="M 428.031496 87.874016 
+L 501.732283 87.874016 
+L 501.732283 75.968504 
+L 428.031496 75.968504 
+z
+" style="fill: #eff3f8"/>
+  </g>
+  <g id="text_1">
+   <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="8.503937" y="11.338583" transform="rotate(-0 8.503937 11.338583)">e</text>
+  </g>
+  <g id="text_2">
+   <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="20.409449" y="11.338583" transform="rotate(-0 20.409449 11.338583)">Histories show where one attempt diverged</text>
+  </g>
+  <g id="text_3">
+   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="8.503937" y="28.35242" transform="rotate(-0 8.503937 28.35242)">bix-28-q3 · median PhyKIT long-branch score · GPT-5.6 Sol, Galaxy · reference −30.4551 · same input (history item 20) and PhyKIT 0.2.0+galaxy0 in all three</text>
+  </g>
+  <g id="text_4">
+   <text style="font-weight: 700; font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="12.755906" y="41.804644" transform="rotate(-0 12.755906 41.804644)">History</text>
+  </g>
+  <g id="text_5">
+   <text style="font-weight: 700; font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="75.11811" y="41.804644" transform="rotate(-0 75.11811 41.804644)">PhyKIT, verbose</text>
+  </g>
+  <g id="text_6">
+   <text style="font-weight: 700; font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="205.511811" y="41.804644" transform="rotate(-0 205.511811 41.804644)">PhyKIT rerun, verbose = false</text>
+  </g>
+  <g id="text_7">
+   <text style="font-weight: 700; font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="335.905512" y="41.804703" transform="rotate(-0 335.905512 41.804703)">Reported answer</text>
+  </g>
+  <g id="text_8">
+   <text style="font-weight: 700; font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="432.283465" y="41.804644" transform="rotate(-0 432.283465 41.804644)">Reference grade</text>
+  </g>
+  <g id="text_9">
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="12.755906" y="55.127538" transform="rotate(-0 12.755906 55.127538)">Attempt 1</text>
+  </g>
+  <g id="text_10">
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="75.11811" y="55.127538" transform="rotate(-0 75.11811 55.127538)">4 per-taxon scores, median −30.455</text>
+  </g>
+  <g id="text_11">
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="205.511811" y="55.127538" transform="rotate(-0 205.511811 55.127538)">one value, 146.3023</text>
+  </g>
+  <g id="text_12">
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="335.905512" y="55.127538" transform="rotate(-0 335.905512 55.127538)">146.3023</text>
+  </g>
+  <g id="text_13">
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="432.283465" y="55.127538" transform="rotate(-0 432.283465 55.127538)">Incorrect</text>
+  </g>
+  <g id="text_14">
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="12.755906" y="69.300766" transform="rotate(-0 12.755906 69.300766)">Attempt 2</text>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="75.11811" y="69.300766" transform="rotate(-0 75.11811 69.300766)">4 per-taxon scores, median −30.455</text>
+  </g>
+  <g id="text_16">
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="205.511811" y="69.300766" transform="rotate(-0 205.511811 69.300766)">not run</text>
+  </g>
+  <g id="text_17">
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="335.905512" y="69.300766" transform="rotate(-0 335.905512 69.300766)">−30.45505</text>
+  </g>
+  <g id="text_18">
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="432.283465" y="69.300766" transform="rotate(-0 432.283465 69.300766)">Correct</text>
+  </g>
+  <g id="text_19">
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="12.755906" y="83.473994" transform="rotate(-0 12.755906 83.473994)">Attempt 3</text>
+  </g>
+  <g id="text_20">
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="75.11811" y="83.473994" transform="rotate(-0 75.11811 83.473994)">4 per-taxon scores, median −30.455</text>
+  </g>
+  <g id="text_21">
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="205.511811" y="83.473994" transform="rotate(-0 205.511811 83.473994)">not run</text>
+  </g>
+  <g id="text_22">
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="335.905512" y="83.473994" transform="rotate(-0 335.905512 83.473994)">−30.45505</text>
+  </g>
+  <g id="text_23">
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="432.283465" y="83.473994" transform="rotate(-0 432.283465 83.473994)">Correct</text>
+  </g>
+ </g>
+</svg>

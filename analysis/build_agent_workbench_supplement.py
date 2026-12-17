@@ -363,7 +363,7 @@ def stages_figure(pdf):
 
 
 def replicate_figure(pdf):
-    """Supplementary Fig. 3: replicate-level variability behind Figure 1c-e (current cohorts only)."""
+    """Supplementary Fig. 3: replicate-level variability behind Fig. 2b (current cohorts only)."""
     folder = "figS3_replicates"
     directory = FIG / folder
     directory.mkdir(parents=True, exist_ok=True)
@@ -416,13 +416,62 @@ def replicate_figure(pdf):
         ax.tick_params(axis="y", length=0)
         ax.spines["left"].set_visible(False)
         ax.set_xlabel(label)
-    legend = ("Replicate-level scores behind Fig. 1c-e. Open symbols, the three independent attempts per model and condition: "
+    legend = ("Replicate-level scores behind Fig. 2b. Open symbols, the three independent attempts per model and condition: "
         "the mean over tasks within a replicate for BixBench-Verified-50 and WorkflowBench (equal task weights), and the official "
-        "submission score for CompBioBench. Filled symbols, condition means as in Fig. 1. Replicates are independent trajectories and are "
+        "submission score for CompBioBench. Filled symbols, condition means as in Fig. 2b. Replicates are independent trajectories and are "
         "not paired between conditions. Axes a and b span 70-100%; c spans 0-100%. GPT-5.5 was not evaluated on WorkflowBench. "
         "The earlier IWC workflow-generation cohort is a separate experiment and is not shown. Source data: source_data.xlsx.")
     save_figure(plate.fig, folder, pdf)
     return legend
+
+
+PLUGIN = ROOT / "figures/galaxy_plugin"
+
+
+def plugin_cards_figure(pdf):
+    """Supplementary Fig. 4: the Galaxy plugin's interactive cards, cropped from its public demonstration video."""
+    cards = PLUGIN / "cards"
+    provenance = read_json(cards / "provenance.json")
+    INPUTS.add(cards / "provenance.json")
+    images = {}
+    for record in provenance["cards"]:
+        path = cards / record["file"]
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == record["sha256"], path
+        INPUTS.add(path)
+        images[path.stem] = plt.imread(path)
+    width, gap, top = 88, 4, 9
+    def height(name):
+        rows, columns = images[name].shape[:2]
+        return (width - 2) * rows / columns
+    layout = [("a", "Run status", "run_status_card", 0, top),
+              ("b", "History", "history_card", width + gap, top),
+              ("c", "Dataset", "dataset_card", 0, top + height("run_status_card") + 10)]
+    page_height = max(y + height(name) for *_, name, _, y in layout) + 2
+    plate = style.Plate(page_height)
+    for letter, heading, name, left, y in layout:
+        plate.panel(left + 1, y - 3, letter, heading)
+        ax = plate.axes(left + 1, y, width - 2, height(name))
+        ax.imshow(images[name], interpolation="antialiased")
+        ax.set_xticks([])
+        ax.set_yticks([])
+        for spine in ax.spines.values():
+            spine.set_visible(True)
+            spine.set_color(style.GRID)
+            spine.set_linewidth(.5)
+    check_page_bounds(plate.fig)
+    output = PLUGIN / "output"
+    output.mkdir(parents=True, exist_ok=True)
+    for suffix in ["pdf", "svg", "png"]:
+        plate.fig.savefig(output / f"figS4_plugin_cards.{suffix}", dpi=450, facecolor="white")
+    pdf.savefig(plate.fig)
+    plt.close(plate.fig)
+    times = ", ".join(f"{record['frame_time_s']} s" for record in provenance["cards"])
+    return ("Frames from the public demonstration video \"Install and run a first analysis\" in the Galaxy plugin repository, "
+            f"in which Claude runs a yeast RNA-seq analysis on usegalaxy.org (frame times {times}). "
+            "a, Run-status card for a DESeq2 job, with job counts, automatic refresh every 15 s and buttons to refresh the status "
+            "or view the history. b, History card listing the latest outputs and their states, with buttons to open the history in "
+            "Galaxy and to upload files. c, Dataset card showing a volcano plot from the same history, with a link to the original in "
+            "Galaxy. The benchmark runs did not use the plugin. Crops, crop boxes and the video's SHA-256 are in figures/galaxy_plugin/cards.")
 
 
 def note_page(pdf, title, sections, filename):
@@ -485,11 +534,11 @@ def notes(pdf, causes, header, runs):
     pair["evidence_status"] = "Answers and history URLs from frozen results; mechanism from the single-reviewer audit, inspected with knowledge of the answer"
     csv(pair, OUT / "worked_attempt_comparison.csv")
     sections = [
-        ("Comparing attempts: correct and incorrect histories for one task", "BixBench bix-28-q3 asks for the median PhyKIT long-branch score of fungal gene 996662at2759 (accepted answer -30.4551). GPT-5.6 Sol ran it three times in Galaxy. Replicates 2 and 3 reported -30.45505 and were correct; replicate 1 reported 146.3023. All three histories are public (worked_attempt_comparison.csv) and their PhyKIT jobs were retrieved from the usegalaxy.org API (figures/agent_workbench/sources/bix28_q3_sol_histories.json, written by analysis/fetch_bix28_histories.py). Each history ran PhyKIT metrics 0.2.0+galaxy0 on scogs_fungi.zip in verbose mode and recorded the same four per-taxon long-branch scores (median -30.45505). Replicate 1 then reran the tool with verbose set to false (history item 28), which returned a single value of 146.3023, and reported that value without reconciling it with the per-taxon output (item 25). Comparing the three histories locates the divergence at one parameter and reporting step rather than in the tool choice or inputs; this comparison is shown in Fig. 2d."),
+        ("Comparing attempts: correct and incorrect histories for one task", "BixBench bix-28-q3 asks for the median PhyKIT long-branch score of fungal gene 996662at2759 (accepted answer -30.4551). GPT-5.6 Sol ran it three times in Galaxy. Replicates 2 and 3 reported -30.45505 and were correct; replicate 1 reported 146.3023. All three histories are public (worked_attempt_comparison.csv) and their PhyKIT jobs were retrieved from the usegalaxy.org API (figures/agent_workbench/sources/bix28_q3_sol_histories.json, written by analysis/fetch_bix28_histories.py). Each history ran PhyKIT metrics 0.2.0+galaxy0 on scogs_fungi.zip in verbose mode and recorded the same four per-taxon long-branch scores (median -30.45505). Replicate 1 then reran the tool with verbose set to false (history item 28), which returned a single value of 146.3023, and reported that value without reconciling it with the per-taxon output (item 25). Comparing the three histories locates the divergence at one parameter and reporting step rather than in the tool choice or inputs; this comparison is shown in Fig. 2e."),
         ("Independently checked: a header counted as a measurement", "For BixBench bix-52-q7, GPT-5.6 Sol Galaxy replicate 3 and GPT-5.6 Luna Galaxy replicate 2 reported 19,160 rather than 19,159. The existing independent checker reads public history datasets, not just the accepted-answer label. It counts measurements with 10 <= MethylationPercentage <= 90, excluding the header, in history item 5. In both failed histories, item 6 is the filtered table and item 7 is the line-count output. The retained header makes 19,160 physical lines but only 19,159 data rows. The correct comparator, Luna replicate 1, used Table Compute rather than the failing filter/count route."),
         ("Evidence boundary and reproducibility", "The source-fingerprinted check was retrieved on " + provenance["retrieved_utc"].split("T")[0] + ". This build reconciles those derived check outputs and the checker fingerprint; it does not refetch histories. Run python analysis/check_bixbench_header.py --refresh to repeat the live check. worked_header_history_evidence.csv gives exact history URLs and counts. The original public-response fingerprints are in data/outline_verification/header_history_sources.json. Independent verification of this mechanism does not validate every audit classification."),
         ("Reported, not independently verified: variable-gene default", "WorkflowBench task-05, Galaxy, GPT-5.6 Luna replicate 1 and DeepSeek V4 Pro replicate 1 are named in narrative statement C34. That statement reports an older variable-gene tool pre-filling the top 2,000 genes, overriding requested mean and dispersion cutoffs. The page-derived table reports failures of result 5 and downstream results. The history links and scorer outcomes are traceable, but the underlying job parameters and causal attribution have not been independently checked. Treat the override as a reported explanation, not an established mechanism. worked_gene_count_evidence.csv identifies the two histories. No invented job IDs or tool versions are supplied."),
-        ("Established tool versus bespoke implementation", "On the WorkflowBench multiplex imaging task, Galaxy runs produced 70 of 81 required outputs correctly and direct-code runs 7 of 81 (Fig. 2a). In Supplementary Table 1, direct-code runs substituted other illumination-correction, stitching or segmentation methods, in some cases because a package would not install (statements C77 and C79), whereas the Galaxy histories record the installed imaging tools, their versions and parameters. These are page narratives, not an independent re-analysis of each run."),
+        ("Established tool versus bespoke implementation", "On the WorkflowBench multiplex imaging task, Galaxy runs produced 70 of 81 required outputs correctly and direct-code runs 7 of 81 (Extended Data Fig. 1). In Supplementary Table 1, direct-code runs substituted other illumination-correction, stitching or segmentation methods, in some cases because a package would not install (statements C77 and C79), whereas the Galaxy histories record the installed imaging tools, their versions and parameters. These are page narratives, not an independent re-analysis of each run."),
         ("Retrospective inspection is not blinded validation", "All examples were inspected with knowledge of the accepted answer. They show that Galaxy histories contain evidence that can locate some errors; they do not show that a researcher without the ground truth would identify the correct attempt, how long that would take, or whether histories are easier to review than direct-code artifacts. Galaxy histories record computational operations, not the agent's full reasoning."),
         ("How to read the accompanying audit tables", "Supplementary Table 1 preserves all reported page statements and their ambiguity; an accompanying coverage sheet lists every frozen run and keeps causal adjudication unknown. Scorer symptoms are separate from causes. Supplementary Table 2 retains all 49 traced cases, with 45 classified and four unresolved in separate sheets. Knowledge/execution labels and history visibility reproduce one reviewer's audit, not a new blinded adjudication.")]
     note_page(pdf, "Supplementary Note 1 | Identifying analytical errors and comparing independent agent-generated analyses through Galaxy histories", sections, "note_1")
@@ -539,10 +588,11 @@ Supplementary material for the manuscript in `manuscript/`.
 
 ## Deliverables
 
-- [Supplementary information PDF](supplementary_information.pdf): Supplementary Fig. 1 (token consumption), Supplementary Fig. 2 (token development across interface-engineering stages), Supplementary Fig. 3 (replicate-level accuracy), Supplementary Note 1 (identifying analytical errors and comparing independent attempts through Galaxy histories) and a scope and provenance note.
+- [Supplementary information PDF](supplementary_information.pdf): Supplementary Fig. 1 (token consumption), Supplementary Fig. 2 (token development across interface-engineering stages), Supplementary Fig. 3 (replicate-level accuracy), Supplementary Fig. 4 (interactive cards of the Galaxy plugin), Supplementary Note 1 (identifying analytical errors and comparing independent attempts through Galaxy histories) and a scope and provenance note.
 - [Supplementary tables](Supplementary_Tables.xlsx): Supplementary Table 1 (computational failure modes on WorkflowBench), Supplementary Table 2 (classification and inspectability of BixBench failures) and the worked-history evidence behind Supplementary Note 1. An `index` sheet gives each sheet's purpose, units and source.
+- [Supplementary Table 3](supplementary_table_3.xlsx): the nine tools of the Galaxy MCP server and its comparison with the community galaxy-mcp server, both read from source code. Written by `analysis/build_brief_figures.py`, also as `supplementary_table_3_mcp_tools.csv` and `supplementary_table_3_community_comparison.csv`.
 - The same tables as CSV files and as the three source workbooks they are assembled from.
-- [Supplementary Fig. 1](../../figures/agent_workbench_supplement/figS1_tokens/figS1_tokens.pdf) , [Supplementary Fig. 2](../../figures/agent_workbench_supplement/figS2_token_development/figS2_token_development.pdf) and [Supplementary Fig. 3](../../figures/agent_workbench_supplement/figS3_replicates/figS3_replicates.pdf) as PDF, SVG and PNG, each with a source workbook.
+- [Supplementary Fig. 1](../../figures/agent_workbench_supplement/figS1_tokens/figS1_tokens.pdf) , [Supplementary Fig. 2](../../figures/agent_workbench_supplement/figS2_token_development/figS2_token_development.pdf) and [Supplementary Fig. 3](../../figures/agent_workbench_supplement/figS3_replicates/figS3_replicates.pdf) as PDF, SVG and PNG, each with a source workbook. [Supplementary Fig. 4](../../figures/galaxy_plugin/output/figS4_plugin_cards.pdf) as PDF, SVG and PNG, built from the card crops and provenance in `figures/galaxy_plugin/cards/`.
 - [Legend](figure_legends.md), [notes as text](supplementary_notes.md), [input fingerprints](inputs.csv) and [build checks](verification.json).
 
 ## Rebuild
@@ -577,14 +627,16 @@ def main():
         legend1 = token_figure(tokens, summaries, pooled, source, comp, pdf)
         legend2 = stages_figure(pdf)
         legend3 = replicate_figure(pdf)
+        legend4 = plugin_cards_figure(pdf)
         notes(pdf, causes, header, runs)
         pages = pdf.get_pagecount()
-        assert pages == 6, pages
+        assert pages == 7, pages
     consolidated_tables()
     package_readme()
     (OUT / "figure_legends.md").write_text("# Supplementary Fig. 1 | Token consumption by benchmark and condition\n\n" + legend1
         + "\n\n# Supplementary Fig. 2 | Interface engineering reduced the token overhead of Galaxy-mediated execution\n\n" + legend2
-        + "\n\n# Supplementary Fig. 3 | Replicate-level accuracy by model and execution condition\n\n" + legend3 + "\n", encoding="utf8")
+        + "\n\n# Supplementary Fig. 3 | Replicate-level accuracy by model and execution condition\n\n" + legend3
+        + "\n\n# Supplementary Fig. 4 | Interactive cards of the Galaxy plugin\n\n" + legend4 + "\n", encoding="utf8")
     INPUTS.update([Path(__file__).resolve(), ROOT / "analysis/benchmark_records.py", ROOT / "analysis/site_data.py",
         ROOT / "analysis/verify_outline_claims.py", ROOT / "figures/agent_workbench/plot_style.py"])
     csv(pd.DataFrame([dict(path=path.relative_to(ROOT).as_posix(),

@@ -78,46 +78,46 @@ z
 " style="fill: #555555; stroke: #555555; stroke-width: 0.7; stroke-linecap: round"/>
   </g>
   <g id="text_1">
-   <text style="fill: #222222; font: 700 8px 'Arial', sans-serif; text-anchor: start" x="8.503937" y="14.173228" transform="rotate(-0 8.503937 14.173228)">a</text>
+   <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="8.503937" y="14.173228" transform="rotate(-0 8.503937 14.173228)">a</text>
   </g>
   <g id="text_2">
-   <text style="fill: #222222; font: 7px 'Arial', sans-serif; text-anchor: start" x="20.409449" y="14.173228" transform="rotate(-0 20.409449 14.173228)">Study design</text>
+   <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="20.409449" y="14.173228" transform="rotate(-0 20.409449 14.173228)">Study design</text>
   </g>
   <g id="text_3">
-   <text style="fill: #152d78; font: 700 6px 'Arial', sans-serif; text-anchor: start" x="14.173228" y="32.736415" transform="rotate(-0 14.173228 32.736415)">BixBench-Verified-50</text>
+   <text style="font-weight: 700; font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="14.173228" y="32.733837" transform="rotate(-0 14.173228 32.733837)">BixBench-Verified-50</text>
   </g>
   <g id="text_4">
-   <text style="fill: #222222; font: 5.5px 'Arial', sans-serif; text-anchor: start" x="14.173228" y="43.941521" transform="rotate(-0 14.173228 43.941521)">50 tasks · 4 models · 1,200 runs</text>
+   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="14.173228" y="43.943025" transform="rotate(-0 14.173228 43.943025)">50 tasks · 4 models · 1,200 runs</text>
   </g>
   <g id="text_5">
-   <text style="fill: #555555; font: 5.5px 'Arial', sans-serif; text-anchor: start" x="14.173228" y="52.445458" transform="rotate(-0 14.173228 52.445458)">All four models</text>
+   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="14.173228" y="52.446962" transform="rotate(-0 14.173228 52.446962)">All four models</text>
   </g>
   <g id="text_6">
-   <text style="fill: #152d78; font: 700 6px 'Arial', sans-serif; text-anchor: start" x="127.559055" y="32.772977" transform="rotate(-0 127.559055 32.772977)">CompBioBench</text>
+   <text style="font-weight: 700; font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="127.559055" y="32.733837" transform="rotate(-0 127.559055 32.733837)">CompBioBench</text>
   </g>
   <g id="text_7">
-   <text style="fill: #222222; font: 5.5px 'Arial', sans-serif; text-anchor: start" x="127.559055" y="43.941521" transform="rotate(-0 127.559055 43.941521)">100 tasks · 4 models · 2,400 runs</text>
+   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="127.559055" y="43.943025" transform="rotate(-0 127.559055 43.943025)">100 tasks · 4 models · 2,400 runs</text>
   </g>
   <g id="text_8">
-   <text style="fill: #555555; font: 5.5px 'Arial', sans-serif; text-anchor: start" x="127.559055" y="52.445458" transform="rotate(-0 127.559055 52.445458)">All four models</text>
+   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="127.559055" y="52.446962" transform="rotate(-0 127.559055 52.446962)">All four models</text>
   </g>
   <g id="text_9">
-   <text style="fill: #152d78; font: 700 6px 'Arial', sans-serif; text-anchor: start" x="240.944882" y="32.736415" transform="rotate(-0 240.944882 32.736415)">WorkflowBench</text>
+   <text style="font-weight: 700; font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="240.944882" y="32.733837" transform="rotate(-0 240.944882 32.733837)">WorkflowBench</text>
   </g>
   <g id="text_10">
-   <text style="fill: #222222; font: 5.5px 'Arial', sans-serif; text-anchor: start" x="240.944882" y="43.941521" transform="rotate(-0 240.944882 43.941521)">10 tasks · 3 models · 180 runs</text>
+   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="240.944882" y="43.943025" transform="rotate(-0 240.944882 43.943025)">10 tasks · 3 models · 180 runs</text>
   </g>
   <g id="text_11">
-   <text style="fill: #555555; font: 5.5px 'Arial', sans-serif; text-anchor: start" x="240.944882" y="52.445458" transform="rotate(-0 240.944882 52.445458)">GPT-5.5 not tested</text>
+   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="240.944882" y="52.446962" transform="rotate(-0 240.944882 52.446962)">GPT-5.5 not tested</text>
   </g>
   <g id="text_12">
-   <text style="fill: #222222; font: 700 6px 'Arial', sans-serif; text-anchor: start" x="371.338583" y="29.898957" transform="rotate(-0 371.338583 29.898957)">Galaxy and custom code</text>
+   <text style="font-weight: 700; font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="371.338583" y="29.899132" transform="rotate(-0 371.338583 29.899132)">Galaxy and custom code</text>
   </g>
   <g id="text_13">
-   <text style="fill: #222222; font: 5.5px 'Arial', sans-serif; text-anchor: start" x="371.338583" y="41.082813" transform="rotate(-0 371.338583 41.082813)">3 attempts · one agent harness</text>
+   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="371.338583" y="41.108326" transform="rotate(-0 371.338583 41.108326)">3 attempts · one agent harness</text>
   </g>
   <g id="text_14">
-   <text style="fill: #152d78; font: 700 6px 'Arial', sans-serif; text-anchor: start" x="371.338583" y="52.587841" transform="rotate(-0 371.338583 52.587841)">3,780 total attempts</text>
+   <text style="font-weight: 700; font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="371.338583" y="52.576356" transform="rotate(-0 371.338583 52.576356)">3,780 total attempts</text>
   </g>
  </g>
 </svg>

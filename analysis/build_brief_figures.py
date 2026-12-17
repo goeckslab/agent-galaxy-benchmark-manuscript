@@ -2,11 +2,14 @@
 
 Run: python analysis/build_brief_figures.py
 
-Figure 1 (fig1_platform) shows the technical work: the agent, plugin, MCP server and Galaxy
-integration with every component (a), what the MCP server changes relative to the community
-galaxy-mcp server (b) and the token-engineering stages (c).
+Figure 1 (fig1_platform) shows the technical work: the request and return paths from the
+researcher through the agent, MCP server and Galaxy to the history, with the plugin (a), the
+steps of one server call read from source code (b) and the token-engineering stages (c).
+Supplementary Table 3 (supplement/agent_workbench/supplementary_table_3.xlsx) lists the
+server's tools and compares it with the community galaxy-mcp server.
 Figure 2 (fig2_benchmark) shows the benchmarks: study design (a), accuracy by benchmark and
-model (b), error classes (c) and correct attempts out of three (d).
+model (b), error classes (c), correct attempts out of three (d) and the records of three public
+Galaxy histories of one BixBench question, where one attempt diverged (e).
 
 Every plotted number comes from build_agent_workbench_figures.prepare() and prepare_stages(),
 which recompute the values from the frozen export and reconcile them with
@@ -14,6 +17,7 @@ data/outline_verification before anything is drawn.
 """
 from __future__ import annotations
 
+import ast
 import json
 import re
 import sys
@@ -27,17 +31,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_agent_workbench_figures as f
 from benchmark_records import records
 import site_data as sd
+from verify_outline_claims import SEED, submission_interval, submission_score_interval
 
 style = f.style
 INK, GRID = f.INK, f.GRID
 LABELS = {sd.GALAXY: "Galaxy", sd.CUSTOM: "Custom code"}
-FIG1_HEIGHT, FIG2_HEIGHT = 116, 140
+FIG1_HEIGHT, FIG2_HEIGHT = 116, 174
 TOOL = "Cortex Code; openai-gpt-6-astra"
 COLORS = {sd.GALAXY: "#152D78", sd.CUSTOM: "#6498CE"}
 MODEL_STYLES = {"GPT-5.5": ("#2D7CD0", "o"), "GPT-5.6 Sol": ("#DA4B48", "s"),
                 "GPT-5.6 Luna": ("#139A78", "^"), "DeepSeek V4 Pro": ("#D69B00", "D")}
 PALE, GUIDE = "#EFF3F8", "#DFE4EB"
 ATTEMPTS = ["#EDF0F4", "#C8DCF0", "#79ABD5", COLORS[sd.GALAXY]]
+DIFFERS = f.DIFFERS
+HISTORY_EXPORT = f.ROOT / "figures/agent_workbench/sources/bix28_q3_sol_histories.json"
 
 
 class Panel:
@@ -67,9 +74,9 @@ class Panel:
     def mark(self, x, y, marker, edge, face, **kwargs):
         self.plate.mark(x + self.left, y + self.top, marker, edge, face, **kwargs)
 
-# Fig. 1b compares the community galaxy-mcp server with the benchmark's MCP server, read from source code
-# on 2026-12-15. Community: github.com/galaxyproject/galaxy-mcp main branch (485 commits after v1.12.0),
-# python/src/galaxy_mcp/server.py (run_tool and run_user_tool docstrings, _preflight_tool_inputs) and
+# Supplementary Table 3 compares the community galaxy-mcp server with the benchmark's MCP server, read from
+# source code on 2026-12-15. Community: github.com/galaxyproject/galaxy-mcp main branch (485 commits after
+# v1.12.0), python/src/galaxy_mcp/server.py (run_tool and run_user_tool docstrings, _preflight_tool_inputs) and
 # tool_inputs.py. This work: Galaxy_benchmark commit 9da2d8c68 (2026-10-07),
 # token_improvment/hf_batch/protocol/galaxy_execute_mcp.py (run_tool_and_wait: tools build validation and
 # parameter comparison before submission, wait_for_jobs, _parameter_provenance_summary after the run;
@@ -84,6 +91,56 @@ MCP_COMPARISON = [
 COMPARISON_SOURCE = ("community: galaxyproject/galaxy-mcp main branch read 2026-12-15 (server.py run_tool, run_user_tool, "
                      "_preflight_tool_inputs; tool_inputs.py); this work: Galaxy_benchmark commit 9da2d8c68, "
                      "galaxy_execute_mcp.py and galaxy_wait_mcp.py")
+SERVER_SOURCE = "Galaxy_benchmark commit 9da2d8c68, token_improvment/hf_batch/protocol/"
+# Fig. 1b: one analysis call through the server, read from run_galaxy_tool_and_wait, run_galaxy_udt_and_wait,
+# search_galaxy_tools and inspect_galaxy_tool in galaxy_execute_mcp.py at commit 9da2d8c68.
+# (phase, y in mm, sender, receiver, label, function it was read from); receiver None marks a note on the sender.
+MCP_SEQUENCE = [
+    ("Find", 19, "agent", "server", "find tool · read schema", "search_galaxy_tools, inspect_galaxy_tool"),
+    ("Find", 24, "server", "galaxy", "live tool list, form", "galaxy.tools.get_tools, tools.build, tools.show_tool"),
+    ("Check", 30.5, "agent", "server", "run tool or own code", "run_galaxy_tool_and_wait, run_galaxy_udt_and_wait"),
+    ("Check", 35, "server", "galaxy", "build job from request", "run_tool_and_wait: build_tool before submission"),
+    ("Check", 39.5, "galaxy", "server", "resolved parameters", "_validation_parameter_summary"),
+    ("Check", 43.5, "server", None, "error or changed parameter stops it", "status validation_failed or validation_parameter_mismatch"),
+    ("Run", 49, "server", "galaxy", "submit", "submit_tool (galaxy.tools.run_tool)"),
+    ("Run", 53.5, "galaxy", "server", "job finished", "wait_for_jobs, polling every 10 s"),
+    ("Verify", 57.5, "server", None, "checks datasets, parameters used", "_provenance_summary, _parameter_provenance_summary"),
+    ("Reply", 63, "server", "agent", "state · checks · previews", "summary returned to the agent"),
+    ("Reply", 63, "galaxy", None, "history recorded", "Galaxy history of the job"),
+]
+# Supplementary Table 3: the nine tools the agent sees, read from the same commit.
+MCP_TOOLS = [
+    ("Find", "search_galaxy_tools", "A search term naming a package, tool family, operation or metric",
+     "Searches the live tool list (GET /api/tools?q=, tools.get_tools)", "A short ranked list of matching tools",
+     "galaxy_execute_mcp.py: search_galaxy_tools, search_tool_list"),
+    ("Find", "inspect_galaxy_tool", "Tool ID, optional history, fields of interest and branch selections",
+     "Builds the tool form in the history and reads its inputs and outputs (tools.build, tools.show_tool)",
+     "A compact live schema of up to 80 fields, narrowed to the requested fields and branches, with unchanged repeat replies abbreviated",
+     "galaxy_execute_mcp.py: inspect_galaxy_tool, inspect_tool_schema"),
+    ("Inspect", "inspect_galaxy_history", "History ID, optional name or extension filter",
+     "Reads the history contents (histories.show_history)", "A compact list of up to 20 matching datasets",
+     "galaxy_execute_mcp.py: inspect_galaxy_history, history_inventory"),
+    ("Inspect", "peek_galaxy_dataset", "History and dataset IDs", "Reads the dataset record (datasets.show_dataset)",
+     "A preview of up to 12,000 characters and column metadata", "galaxy_execute_mcp.py: peek_galaxy_dataset, dataset_preview"),
+    ("Inspect", "inspect_archive_inventory", "A workspace path, or Galaxy dataset and history IDs, with optional filters",
+     "For a Galaxy dataset, checks that it belongs to the history and is ready, then downloads it (datasets.show_dataset, datasets.download_dataset)",
+     "A compact list of archive members with a sample of matches", "galaxy_execute_mcp.py: inspect_archive_inventory"),
+    ("Stage", "stage_workspace_file", "History ID, workspace path, optional name and datatype",
+     "Uploads the file (tools.upload_file) and waits until the dataset is ready or fails", "The upload outcome",
+     "galaxy_execute_mcp.py: stage_workspace_file, stage_file_and_wait"),
+    ("Check and run", "run_galaxy_tool_and_wait", "History ID, tool ID and inputs",
+     "By default asks Galaxy to build the job from the request (tools.build) and refuses it on an error or a changed parameter. "
+     "Then submits it (tools.run_tool), checks the job every 10 s until it finishes (jobs.show_job), compares the input datasets "
+     "and parameters used with the request and waits until the outputs are ready",
+     "Status, job states, check results, output dataset references and output previews",
+     "galaxy_execute_mcp.py: run_galaxy_tool_and_wait, run_tool_and_wait"),
+    ("Run own code", "run_galaxy_udt_and_wait", "History ID, a user-defined tool definition, inputs and optional workspace files",
+     "Uploads workspace inputs, checks the definition, resolves a quay.io container tag to its digest and creates the tool "
+     "(unprivileged_tools.create_user_tool). Then submits, waits and checks as above, without the build step",
+     "As above, plus the container resolution", "galaxy_execute_mcp.py: run_galaxy_udt_and_wait, run_udt_and_wait"),
+    ("Wait", "wait_for_galaxy_jobs", "Job IDs", "Checks the jobs every 10 s until they finish, without resubmitting them (jobs.show_job)",
+     "Final job states", "galaxy_wait_mcp.py: wait_for_galaxy_jobs, wait_for_jobs"),
+]
 STAGE_TICKS = ["Baseline", "Initial\nprompts", "Refined\nprompts", "MCP", "Compact\nreplies", "Longer\nwaits"]
 
 
@@ -94,38 +151,50 @@ def condition_key(plate, x, y):
 
 
 def integration_panel(plate):
-    """Every component, from the researcher's request to the history the researcher reviews."""
-    plate.panel(2, 4, "a", "Agent and workbench integration")
-    boxes = [(2, 23, "Researcher", "Asks for analyses\nReviews each step", ""),
-             (31, 35, "AI agent", "Plans the analysis\nChooses tools, parameters", ""),
-             (72, 35, "MCP server + skills", "Checks each request\nRuns, waits, compares", "This work (b, c)"),
-             (113, 30, "Galaxy", "~11,000 tools + UDTs\nPublic computing", "usegalaxy.org"),
-             (149, 29, "History", "Tool versions\nParameters, outputs", "Inspect · share · rerun")]
-    for left, width, title, body, footer in boxes:
-        plate.box(left, 7, width, 22, color=PALE, edge=GUIDE, round_mm=1)
-        plate.text(left + 2.5, 11, title, weight="bold", fontsize=7, color=COLORS[sd.GALAXY])
-        plate.text(left + 2.5, 17, body, fontsize=6, linespacing=1.35)
+    """The request path from researcher to Galaxy, the return path, and the plugin around the assistant."""
+    blue = COLORS[sd.GALAXY]
+    plate.panel(2, 4, "a", "Agents use Galaxy as virtual users")
+    width, gap, top, height = 27, 10, 11, 18
+    boxes = [("Researcher", "Asks for an analysis\nReviews the history", ""),
+             ("AI agent", "Plans with skills\nCalls MCP tools", ""),
+             ("MCP server", "Checks and submits\nWaits and verifies", "This work (b, c)"),
+             ("Galaxy", "~11,000 tools + UDTs\nRuns each job", "usegalaxy.org"),
+             ("History", "Tools, parameters\nInputs, outputs", "Inspect · share · rerun")]
+    lefts = [2.5 + index * (width + gap) for index in range(len(boxes))]
+    # The plugin brings the researcher and the assistant to Galaxy through its own hosted service (Methods).
+    plate.box(1, 8, lefts[1] + width + 1.5 - 1, 23, color="white", edge=blue, round_mm=1.2)
+    plate.text(4, 8, "Galaxy plugin · Claude, ChatGPT, Codex, Grok", fontsize=5.5, color=blue,
+               bbox=dict(facecolor="white", edgecolor="none", pad=.6))
+    for left, (title, body, footer) in zip(lefts, boxes):
+        plate.box(left, top, width, height, color=PALE, edge=GUIDE, round_mm=1)
+        plate.text(left + 2, top + 3.2, title, weight="bold", fontsize=7, color=blue)
+        plate.text(left + 2, top + 9, body, fontsize=6, linespacing=1.35)
         if footer:
-            plate.text(left + 2.5, 25.5, footer, fontsize=5.5, color=style.MUTED)
-    plate.box(33, 22.5, 31, 5, color="white", edge=COLORS[sd.GALAXY], round_mm=.6)
-    plate.text(48.5, 25, "Plugin · history in chat", ha="center", fontsize=6, color=COLORS[sd.GALAXY])
-    for (left, width, *_), (right, *_) in zip(boxes, boxes[1:]):
-        plate.arrow(left + width, 17, right, 17, both=right != 149, color=COLORS[sd.GALAXY])
-    plate.line(163.5, 29, 163.5, 32.5, color=COLORS[sd.GALAXY])
-    plate.line(163.5, 32.5, 13.5, 32.5, color=COLORS[sd.GALAXY])
-    plate.arrow(13.5, 32.5, 13.5, 29, color=COLORS[sd.GALAXY])
-    plate.text(88.5, 36, "Shared history for researcher review, in Galaxy or in the chat", ha="center",
-               fontsize=6, color=COLORS[sd.GALAXY])
+            plate.text(left + 2, top + 15.3, footer, fontsize=5.5, color=style.MUTED)
+    forward, back = ["asks", "calls", "submits", "records"], ["reports", "replies", "returns"]
+    for index, left in enumerate(lefts[:-1]):
+        start, end, middle = left + width, lefts[index + 1], left + width + gap / 2
+        plate.arrow(start + .4, top + 6, end - .4, top + 6, color=blue)
+        plate.text(middle, top + 4.2, forward[index], ha="center", fontsize=5.5, color=blue)
+        if index < len(back):
+            plate.arrow(end - .4, top + 12, start + .4, top + 12, dashed=True, color=blue)
+            plate.text(middle, top + 13.9, back[index], ha="center", fontsize=5.5, color=blue)
+    history, researcher = lefts[-1] + width / 2, lefts[0] + width / 2
+    plate.line(history, top + height, history, 33.5, color=blue, lw=.7)
+    plate.line(history, 33.5, researcher, 33.5, color=blue, lw=.7)
+    plate.arrow(researcher, 33.5, researcher, top + height + .2, color=blue)
+    plate.text((history + researcher) / 2, 36.6, "The researcher reviews the history in Galaxy or, with the plugin, in the chat",
+               ha="center", fontsize=6, color=blue)
 
 
 def stages_panel(plate, stages):
     """Slide-inspired trajectories, retaining separate models and evidence classes."""
     plate.panel(2, 4, "c", "Lower token overhead")
     for index, (model, (color, marker)) in enumerate(MODEL_STYLES.items()):
-        left, top = 5 + (index % 2) * 52, 9 + (index // 2) * 4
+        left, top = 5 + (index % 2) * 48, 9 + (index // 2) * 4
         plate.mark(left, top, marker, color, color, size=4.8)
         plate.text(left + 3, top, model, fontsize=6.2)
-    ax = plate.axes(13, 19, 94, 39)
+    ax = plate.axes(13, 19, 87, 39)
     ax.axvspan(2.58, 3.42, color=PALE, zorder=0)
     ax.set_axisbelow(True)
     ax.grid(axis="y", color=GUIDE, lw=.5)
@@ -163,27 +232,46 @@ def stages_panel(plate, stages):
     plate.text(2, 72, "Sequential stages, not a controlled ablation", fontsize=5.5, color=style.MUTED)
 
 
-def comparison_panel(plate):
-    """What the benchmark's MCP server changes relative to the community galaxy-mcp server."""
-    plate.panel(2, 4, "b", "What the MCP server changes")
-    columns = [(2, style.MUTED, "normal"), (19, style.MUTED, "normal"), (43, COLORS[sd.GALAXY], "normal")]
-    plate.text(19, 10.5, "Community\ngalaxy-mcp", fontsize=6, weight="bold", color=style.MUTED, linespacing=1.2)
-    plate.text(43, 10.5, "This work", fontsize=6, weight="bold", color=COLORS[sd.GALAXY])
-    plate.line(2, 14, 65, 14, color=INK, lw=.5)
-    for index, cells in enumerate(MCP_COMPARISON):
-        middle = 19.5 + index * 10.6
-        for (left, color, weight), text in zip(columns, cells):
-            plate.text(left, middle, text, fontsize=5.5, color=INK if left == 2 else color,
-                       weight="bold" if left == 2 else weight, linespacing=1.2)
-        plate.line(2, middle + 5.3, 65, middle + 5.3, color=GUIDE)
-    plate.text(2, 71.5, "Final server shown (Methods)", fontsize=5.5, color=style.MUTED)
+def sequence_panel(plate):
+    """One analysis call through the MCP server, from the agent's request to the reply and the history."""
+    blue = COLORS[sd.GALAXY]
+    plate.panel(2, 4, "b", "How the MCP server runs a step")
+    lanes = {"agent": 20, "server": 44, "galaxy": 65}
+    for name, title in [("agent", "AI agent"), ("server", "MCP server"), ("galaxy", "Galaxy")]:
+        x = lanes[name]
+        plate.box(x - 8, 8.5, 16, 5, color=PALE if name != "server" else blue, edge=GUIDE, round_mm=.8)
+        plate.text(x, 11, title, ha="center", fontsize=6, weight="bold", color="white" if name == "server" else blue)
+        plate.line(x, 13.5, x, 66, color=GUIDE, lw=.6, style=(0, (2, 1.5)))
+    phases = {}
+    for phase, y, sender, receiver, label, _ in MCP_SEQUENCE:
+        phases.setdefault(phase, []).append(y)
+        if receiver is None:
+            plate.text(lanes[sender], y, label, ha="center", fontsize=5.5, style="italic",
+                       color=INK if sender == "server" else blue,
+                       bbox=dict(facecolor="white", edgecolor="none", pad=.4))
+            continue
+        start, end = lanes[sender], lanes[receiver]
+        step = .5 if end > start else -.5
+        plate.arrow(start + step, y, end - step, y, dashed=receiver == "server" and sender == "galaxy"
+                    or receiver == "agent", color=blue)
+        plate.text((start + end) / 2, y - 1.6, label, ha="center", fontsize=5.5, color=INK,
+                   bbox=dict(facecolor="white", edgecolor="none", pad=.3))
+    ranges = list(phases.items())
+    for (phase, ys), following in zip(ranges, ranges[1:] + [None]):
+        plate.text(2, (min(ys) + max(ys)) / 2 - .8, phase, fontsize=5.5, weight="bold", color=style.MUTED)
+        if following:
+            plate.line(2, (max(ys) + min(following[1]) - 2.4) / 2, 73, (max(ys) + min(following[1]) - 2.4) / 2,
+                       color=GUIDE, lw=.4)
+    plate.text(2, 70, "Full responses are saved to files in the agent's workspace", fontsize=5.5, color=style.MUTED)
+    plate.text(2, 73.3, "Final server shown · comparison with galaxy-mcp in Supplementary Table 3", fontsize=5.5,
+               color=style.MUTED)
 
 
 def figure1(stages):
     return assemble("fig1_platform", FIG1_HEIGHT, [
         ("a", 0, 0, 180, 40, integration_panel, ()),
-        ("b", 0, 41, 66, 75, comparison_panel, ()),
-        ("c", 68, 41, 112, 75, stages_panel, (stages,)),
+        ("b", 0, 41, 74, 75, sequence_panel, ()),
+        ("c", 76, 41, 104, 75, stages_panel, (stages,)),
     ])
 
 
@@ -211,8 +299,10 @@ def accuracy_panel(plate, scores):
     labels = [*f.MODELS, "Pooled"]
     rows = {label: index for index, label in enumerate(f.MODELS)} | {"Pooled": 4.45}
     for left, benchmark, axis_label, lower, ticks in [
-            (31, "BixBench-Verified-50", "Correct answers (%)", 60, [60, 80, 100]),
-            (81, "CompBioBench", "Official score (%)", 80, [80, 90, 100]),
+            # BixBench and CompBioBench share a 70-100% axis so they can be compared directly; WorkflowBench
+            # scores spread too widely for that range and keep their own.
+            (31, "BixBench-Verified-50", "Correct answers (%)", 70, [70, 80, 90, 100]),
+            (81, "CompBioBench", "Official score (%)", 70, [70, 80, 90, 100]),
             (131, "WorkflowBench", "Required outputs passed (%)", 10, [10, 40, 70, 100])]:
         plate.text(left + 22.5, top + 5, benchmark, ha="center", fontsize=style.TICK, weight="bold")
         ax = plate.axes(left, top + 7.5, 45, 24)
@@ -249,21 +339,25 @@ def accuracy_panel(plate, scores):
 
 
 def errors_panel(plate, classes):
-    """Figure 2c: knowledge and execution errors, and Galaxy execution errors visible in the history."""
+    """Figure 2c: knowledge and execution errors by condition, across the full panel width.
+
+    The count of Galaxy execution errors found in the histories (7 of 12) is reported in the text and
+    Supplementary Table 2, not drawn here.
+    """
     top = 4
     plate.panel(3, top, "c", "BixBench error types")
-    for x, color, label in [(116, style.KNOWLEDGE, "Knowledge error"), (140, style.EXECUTION, "Execution error")]:
+    for x, color, label in [(122, style.KNOWLEDGE, "Knowledge error"), (150, style.EXECUTION, "Execution error")]:
         plate.mark(x, top, "s", color, color, size=4)
         plate.text(x + 2.4, top, label, fontsize=style.TICK)
-    ax = plate.axes(32, top + 5, 77, 10)
+    ax = plate.axes(32, top + 5, 144, 10)
     for ypos, condition in enumerate(f.CONDITIONS):
         block = classes[classes.condition.eq(condition)].set_index("category")
         start = 0
         for category, color in [("Knowledge", style.KNOWLEDGE), ("Execution", style.EXECUTION)]:
             count = int(block.loc[category, "runs"])
-            ax.barh(ypos, count, left=start, height=.55, color=color, linewidth=0)
+            ax.barh(ypos, count, left=start, height=.62, color=color, linewidth=0)
             ax.text(start + count / 2, ypos, str(count), color="white" if category == "Execution" else INK,
-                    va="center", ha="center", fontsize=style.TICK)
+                    va="center", ha="center", fontsize=style.LABEL)
             start += count
     totals = classes[classes.category.ne("Unresolved")].groupby("condition").runs.sum()
     ax.set_yticks([0, 1], [f"{LABELS[c]} (n = {totals[c]})" for c in f.CONDITIONS])
@@ -273,20 +367,6 @@ def errors_panel(plate, classes):
     ax.set_xticks([0, 6, 12, 18, 24], [0, 6, 12, 18, 24])
     ax.set_xlabel("Classified failures (count)")
     ax.set_ylim(1.6, -.6)
-    galaxy = classes[classes.category.eq("Execution") & classes.condition.eq(sd.GALAXY)]
-    shown, total = int(galaxy.visible_in_history.item()), int(galaxy.runs.item())
-    plate.text(116, top + 6, f"{shown}/{total} execution errors identified in histories",
-               fontsize=style.TICK, color=style.G, weight="bold", linespacing=1.3)
-    inspect = plate.axes(116, top + 10.5, 60, 3.4)
-    inspect.barh(0, shown, color=style.G, height=1, linewidth=0)
-    inspect.barh(0, total - shown, left=shown, color=GRID, height=1, linewidth=0)
-    inspect.text(shown / 2, 0, "Identified", color="white", ha="center", va="center", fontsize=style.NOTE)
-    inspect.text(shown + (total - shown) / 2, 0, "Not identified", ha="center", va="center", fontsize=style.NOTE)
-    inspect.set_xlim(0, total)
-    inspect.set_ylim(-.5, .5)
-    inspect.axis("off")
-    plate.text(116, top + 18, "Retrospective review with reference answers", fontsize=style.NOTE,
-               color=style.MUTED, linespacing=1.3)
 
 
 def repeats_panel(plate, repeat):
@@ -314,9 +394,15 @@ def repeats_panel(plate, repeat):
             share = 100 * count / row.groups
             distribution.barh(ypos, share, left=start, height=.65, color=ATTEMPTS[index],
                               edgecolor="white", linewidth=.4)
-            if index in (0, 3):
-                distribution.text(start + share / 2, ypos, str(count), ha="center", va="center",
-                                  fontsize=5.5, color="white" if index == 3 else INK)
+            # Every segment carries its count. A count goes inside its segment when it fits (51 mm axis,
+            # about 1.1 mm per 5.5 pt digit); otherwise just outside, above the Galaxy bar or below the
+            # custom-code bar, so labels never sit between the two bars of a benchmark.
+            if count:
+                fits = share * 51 / 100 >= 1.1 * len(str(count)) + .8
+                outside = -.58 if condition == sd.GALAXY else .58
+                distribution.text(start + share / 2, ypos if fits else ypos + outside, str(count),
+                                  ha="center", va="center", fontsize=5.5,
+                                  color="white" if index == 3 and fits else INK)
             start += share
         distribution.text(102, ypos, f"n={row.groups}", va="center", fontsize=5.5, color=style.MUTED)
         page_y = 12 + 23 * (ypos + .6) / 4.7
@@ -346,6 +432,56 @@ def repeats_panel(plate, repeat):
     metrics.set_axisbelow(True)
     metrics.set_xlabel("Correctness (%)", fontsize=6)
     # The caption, not the plotting area, explains the reference-based selection bounds.
+
+
+def minus(value):
+    """Typeset a number with a true minus sign."""
+    return str(value).replace("-", "−")
+
+
+def history_table(history):
+    """Fig. 2e rows: the verified bix-28-q3 records from history_example(), with the shared input and the reference.
+
+    history_example() already checks the per-taxon medians, the non-verbose value and the grades against the
+    frozen export and the reviewed results. Here the input item and the accepted answer are read, not typed.
+    """
+    export = json.loads(HISTORY_EXPORT.read_text(encoding="utf8"))
+    branch = [r for r in export["records"] if r["operation"]["metric"] == "long_branch_score"]
+    inputs = {r["name"].rsplit(" ", 1)[-1] for r in branch}
+    assert inputs == {"20"}, inputs  # every long-branch run in all three histories read history item 20
+    assert {r["replicate"] for r in branch} == {1, 2, 3}
+    bix = json.loads((f.ROOT / "data/site/bixbench/data/results.json").read_text(encoding="utf8"))
+    item = next(entry for entry in bix["items"] if entry["item_id"] == "bix-28-q3")
+    accepted = item["accepted_answers"]
+    accepted = ast.literal_eval(accepted) if isinstance(accepted, str) else list(accepted)
+    assert accepted == ["-30.4551"], accepted
+    table = history.sort_values("replicate").assign(input_item=20, accepted_answer=accepted[0], panel="e")
+    assert table.tool_version.nunique() == 1
+    return table.reset_index(drop=True)
+
+
+def history_panel(plate, history):
+    """Figure 2e: one question in three Galaxy histories; shaded cells occur only in the incorrect attempt."""
+    plate.panel(3, 4, "e", "Histories show where one attempt diverged")
+    first = history.iloc[0]
+    plate.text(3, 9.5, f"{first.task} · median PhyKIT long-branch score · {first.model}, Galaxy · reference "
+               f"{minus(first.accepted_answer)} · same input (history item {first.input_item}) and PhyKIT "
+               f"{first.tool_version} in all three", fontsize=style.NOTE, color=style.MUTED)
+    columns = [(3, 20, "History"), (25, 44, "PhyKIT, verbose"), (71, 44, "PhyKIT rerun, verbose = false"),
+               (117, 32, "Reported answer"), (151, 26, "Reference grade")]
+    for left, _, title in columns:
+        plate.text(left + 1.5, 14.2, title, fontsize=style.TICK, weight="bold", color=COLORS[sd.GALAXY])
+    for index, attempt in enumerate(history.itertuples()):
+        top = 16.8 + index * 5
+        rerun = pd.notna(attempt.nonverbose_value)
+        cells = [f"Attempt {attempt.replicate}",
+                 f"{attempt.verbose_values} per-taxon scores, median {minus(f'{attempt.verbose_median:.3f}')}",
+                 f"one value, {attempt.nonverbose_value:.4f}" if rerun else "not run",
+                 minus(attempt.reported), attempt.grade.capitalize()]
+        for column, ((left, width, _), text) in enumerate(zip(columns, cells)):
+            plate.box(left, top, width, 4.2, color=DIFFERS if rerun and column >= 2 else PALE)
+            plate.text(left + 1.5, top + 2.1, text, fontsize=style.TICK,
+                       color=style.MUTED if text == "not run" else INK)
 
 
 def save_artwork(plate, path):
@@ -388,6 +524,7 @@ def figure2(tables):
         ("b", 0, 23, 180, 43, accuracy_panel, (tables["scores"],)),
         ("c", 0, 67, 180, 27, errors_panel, (tables["classification"],)),
         ("d", 0, 95, 180, 45, repeats_panel, (tables["repeat"],)),
+        ("e", 0, 141, 180, 33, history_panel, (tables["history_e"],)),
     ])
 
 
@@ -438,6 +575,62 @@ def write_tables(name, sheets, endpoints):
         'runpy.run_path(str(root / "analysis/build_brief_figures.py"), run_name="__main__")\n', encoding="utf8")
 
 
+def supplementary_table_3():
+    """Write the server's tools and its comparison with the community server, both read from source code."""
+    folder = f.ROOT / "supplement/agent_workbench"
+    tools = pd.DataFrame(MCP_TOOLS, columns=["step", "tool", "agent_provides", "server_and_galaxy",
+                                             "returns_to_agent", "read_from"])
+    tools["read_from"] = SERVER_SOURCE + tools.read_from
+    comparison = pd.DataFrame(MCP_COMPARISON, columns=["step", "community_galaxy_mcp", "this_work"]).replace(
+        "\n", " ", regex=True).assign(evidence_status="read from source code", source=COMPARISON_SOURCE)
+    read_me = pd.DataFrame([
+        {"field": "title", "value": "Supplementary Table 3 | Tools of the Galaxy MCP server and comparison with the community galaxy-mcp server"},
+        {"field": "tools", "value": "The nine tools the agent sees, what the agent provides, what the server does with Galaxy "
+                                    "(BioBlend or Galaxy API calls in parentheses) and what returns to the agent."},
+        {"field": "saved_evidence", "value": "Every call saves the Galaxy responses and the tool's own summary as JSON files in a "
+                                             "new folder under run_trace/ in the agent's workspace, with the API key removed."},
+        {"field": "compact_replies", "value": "In the full server, run replies include output previews of up to 64 KiB per output "
+                                              "and 128 KiB per reply for up to 12 outputs. In the compact variant "
+                                              "(galaxy_execute_mcp_blocking.py, six tools), run replies keep job IDs, states and "
+                                              "check results, cap previews at 4 KiB per output and 8 KiB per reply and mark unchanged outputs."},
+        {"field": "comparison", "value": "Community galaxy-mcp main branch read on 2026-12-15, 485 commits after release 1.12.0."},
+        {"field": "version", "value": "Final server, Galaxy_benchmark commit 9da2d8c68 (2026-10-07). The main benchmark used an "
+                                      "earlier version (Methods)."},
+        {"field": "builder", "value": "analysis/build_brief_figures.py"},
+        {"field": "tool_model", "value": "Claude Code; claude-opus-5-5"},
+    ])
+    tools.to_csv(folder / "supplementary_table_3_mcp_tools.csv", index=False, lineterminator="\n")
+    comparison.to_csv(folder / "supplementary_table_3_community_comparison.csv", index=False, lineterminator="\n")
+    with pd.ExcelWriter(folder / "supplementary_table_3.xlsx", engine="openpyxl") as writer:
+        for label, table in [("read_me", read_me), ("mcp_tools", tools), ("community_comparison", comparison)]:
+            table.to_excel(writer, sheet_name=label, index=False)
+        writer.book.properties.creator = "Claude Code; claude-opus-5-5"
+
+
+def add_compbiobench_intervals(scores, official):
+    """Fig. 2b: CompBioBench intervals over complete runs, written into the score table in place.
+
+    CompBioBench publishes one official score per complete run of 100 questions and no per-question grades, so
+    its intervals resample the three runs of each model and condition (verify_outline_claims.submission_score_interval)
+    instead of questions. The difference interval quoted in the text comes from the same run resampling.
+    """
+    models = sorted(official.model.unique())
+    rows = scores.index[scores.benchmark.eq("CompBioBench")]
+    assert len(rows) == 2 * (len(models) + 1) and scores.loc[rows, "lower_95"].isna().all()
+    for index in rows:
+        row = scores.loc[index]
+        selected = models if row.model == "Pooled" else [row.model]
+        low, high = submission_score_interval(official, row.condition, selected, np.random.default_rng(SEED))
+        runs = official[official.model.isin(selected) & official.condition.eq(row.condition)].official_pct
+        f.same(runs.mean(), row.score, f"CompBioBench {row.model} {row.condition} score")
+        if len(selected) == 1:
+            f.same([low, high], [runs.min(), runs.max()], f"{row.model} {row.condition} interval spans its three runs")
+        scores.loc[index, ["lower_95", "upper_95", "resampling_units"]] = [low, high, len(runs)]
+        scores.loc[index, "interval_basis"] = ("condition score; percentile bootstrap over complete runs "
+                                               "(3 official submissions per model and condition)")
+    f.same(np.round(submission_interval(official), 1), [-1.2, 1.7], "CompBioBench difference interval in text")
+
+
 def verify_artwork(path, width, height):
     import pymupdf as fitz
     from PIL import Image
@@ -479,6 +672,7 @@ def main():
         current = actual.set_index(keys).sort_index()[columns]
         pd.testing.assert_frame_equal(current, reference, check_dtype=False, check_exact=False,
                                       rtol=1e-9, atol=1e-9)
+    add_compbiobench_intervals(tables["scores"], tables["official_submissions"])
     # Values quoted in the main text; stop if the data no longer support them.
     sol = stages[stages.model.eq("GPT-5.6 Sol")].set_index("stage")
     f.same(sol.loc[["MCP execution", "Compact replies", "Longer waits"], "ratio"].round(2), [3.45, 2.42, 1.53],
@@ -504,20 +698,30 @@ def main():
                        ("WorkflowBench", sd.GALAXY), ("WorkflowBench", sd.CUSTOM)]],
            [89.5, 88.3, 87.0, 86.8, 67.5, 58.7], "pooled accuracy in text")
 
-    comparison = pd.DataFrame(MCP_COMPARISON, columns=["step", "community_galaxy_mcp", "this_work"]).replace(
-        "\n", " ", regex=True).assign(panel="b", evidence_status="read from source code", source=COMPARISON_SOURCE)
+    sequence = pd.DataFrame(MCP_SEQUENCE, columns=["phase", "y_mm", "sender", "receiver", "label", "read_from"]).assign(
+        panel="b", evidence_status="read from source code", source=SERVER_SOURCE + "galaxy_execute_mcp.py")
     write_tables("fig1_platform", dict(source_data=stages.assign(panel="c"), development_stages=stages.assign(panel="c"),
-                 current_reviewed_accuracy=reviewed, mcp_comparison=comparison),
-                 "a: conceptual diagram, no data; b: comparison read from source code, no data; "
+                 current_reviewed_accuracy=reviewed, mcp_sequence=sequence),
+                 "a: conceptual diagram, no data; b: steps of one server call read from source code, no data; "
                  "c: Galaxy/custom code token ratio by stage and model")
+    supplementary_table_3()
     repeat = tables["repeat"][tables["repeat"].benchmark.isin(f.REPEAT_BENCHMARKS)].assign(panel="d")
+    history = history_table(tables["history"])
+    tables["history_e"] = history
+    # Fig. 2e must show the same records as the earlier, separately built history example.
+    previous = pd.read_csv(f.OUT / "fig2_interface/dataset/history_example.csv").set_index("replicate").sort_index()
+    pd.testing.assert_frame_equal(history.set_index("replicate")[["verbose_values", "verbose_median", "nonverbose_value"]],
+                                  previous[["verbose_values", "verbose_median", "nonverbose_value"]], check_dtype=False)
+    assert history.grade.tolist() == previous.grade.tolist() and history.history_url.tolist() == previous.history_url.tolist()
     write_tables("fig2_benchmark", dict(source_data=pd.concat([tables["design"].assign(panel="a"),
-                 tables["scores"].assign(panel="b"), tables["classification"].assign(panel="c"), repeat], ignore_index=True),
+                 tables["scores"].assign(panel="b"), tables["classification"].assign(panel="c"), repeat, history],
+                 ignore_index=True),
                  study_design=tables["design"].assign(panel="a"), scores=tables["scores"].assign(panel="b"),
                  classifications=tables["classification"].assign(panel="c"),
-                 repeat_diagnostics=repeat),
+                 repeat_diagnostics=repeat, history_example=history),
                  "a: attempts by benchmark; b: accuracy (BixBench reviewed acceptance, CompBioBench official points, "
-                 "WorkflowBench required outputs passed); c: classified BixBench failures; d: correct attempts out of three")
+                 "WorkflowBench required outputs passed); c: classified BixBench failures; d: correct attempts out of three; "
+                 "e: records from three public Galaxy histories of bix-28-q3 (GPT-5.6 Sol), retrieved 2026-12-02")
     report = figure1(stages) + figure2(tables)
     (f.OUT / "brief_verification.json").write_text(json.dumps(dict(figures=report,
         checked="all plotted numeric metrics unchanged from previous source tables; headline claims; all panel and assembled PDF sizes, embedded fonts, text overlap and PNG resolution",

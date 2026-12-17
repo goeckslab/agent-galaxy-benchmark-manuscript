@@ -1,0 +1,12 @@
+phase,y_mm,sender,receiver,label,read_from,panel,evidence_status,source
+Find,19,agent,server,find tool · read schema,"search_galaxy_tools, inspect_galaxy_tool",b,read from source code,"Galaxy_benchmark commit 9da2d8c68, token_improvment/hf_batch/protocol/galaxy_execute_mcp.py"
+Find,24,server,galaxy,"live tool list, form","galaxy.tools.get_tools, tools.build, tools.show_tool",b,read from source code,"Galaxy_benchmark commit 9da2d8c68, token_improvment/hf_batch/protocol/galaxy_execute_mcp.py"
+Check,30.5,agent,server,run tool or own code,"run_galaxy_tool_and_wait, run_galaxy_udt_and_wait",b,read from source code,"Galaxy_benchmark commit 9da2d8c68, token_improvment/hf_batch/protocol/galaxy_execute_mcp.py"
+Check,35,server,galaxy,build job from request,run_tool_and_wait: build_tool before submission,b,read from source code,"Galaxy_benchmark commit 9da2d8c68, token_improvment/hf_batch/protocol/galaxy_execute_mcp.py"
+Check,39.5,galaxy,server,resolved parameters,_validation_parameter_summary,b,read from source code,"Galaxy_benchmark commit 9da2d8c68, token_improvment/hf_batch/protocol/galaxy_execute_mcp.py"
+Check,43.5,server,,error or changed parameter stops it,status validation_failed or validation_parameter_mismatch,b,read from source code,"Galaxy_benchmark commit 9da2d8c68, token_improvment/hf_batch/protocol/galaxy_execute_mcp.py"
+Run,49,server,galaxy,submit,submit_tool (galaxy.tools.run_tool),b,read from source code,"Galaxy_benchmark commit 9da2d8c68, token_improvment/hf_batch/protocol/galaxy_execute_mcp.py"
+Run,53.5,galaxy,server,job finished,"wait_for_jobs, polling every 10 s",b,read from source code,"Galaxy_benchmark commit 9da2d8c68, token_improvment/hf_batch/protocol/galaxy_execute_mcp.py"
+Verify,57.5,server,,"checks datasets, parameters used","_provenance_summary, _parameter_provenance_summary",b,read from source code,"Galaxy_benchmark commit 9da2d8c68, token_improvment/hf_batch/protocol/galaxy_execute_mcp.py"
+Reply,63,server,agent,state · checks · previews,summary returned to the agent,b,read from source code,"Galaxy_benchmark commit 9da2d8c68, token_improvment/hf_batch/protocol/galaxy_execute_mcp.py"
+Reply,63,galaxy,,history recorded,Galaxy history of the job,b,read from source code,"Galaxy_benchmark commit 9da2d8c68, token_improvment/hf_batch/protocol/galaxy_execute_mcp.py"

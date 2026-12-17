@@ -1,18 +1,16 @@
-Artificial intelligence (AI) agents are automating and accelerating computational biomedical analyses [@biomni2026; @cellvoyager2026], yet scientists often struggle to know when to trust agent outputs.
-An analysis becomes trustworthy only when its methods, parameters and intermediate results are accessible and it can be reproduced [@sandve2013; @heil2021].
-However, agents working in local environments leave a trail of disposable scripts [@baker2026].
-This trail is hard for researchers to follow and obscures how a result was produced.
-A correct final answer is therefore not enough to earn trust, because it can come from reasoning that departs from standard practice [@qu2026].
+Artificial intelligence (AI) agents are automating computational biomedical analyses [@biomni2026; @cellvoyager2026], yet assessing whether their results can be trusted remains difficult.
+A correct final answer alone does not show that the analysis behind it was sound [@qu2026].
+Assessing an analysis requires access to its methods, parameters and intermediate results [@sandve2013; @heil2021].
+Agents working in local environments, however, can leave disposable scripts from which the analysis is hard to reconstruct [@baker2026].
 
-Scientific workbenches help ground trust in agent analyses within the analytical record rather than in the final answer [@baker2026].
-The Galaxy workbench was first built for researchers without programming expertise who need accessible, reproducible and scalable analyses that follow best practices [@goecks2010; @galaxy2026; @iwc].
-It offers nearly 11,000 tools for genomics, proteomics, metabolomics, imaging and other domains [@galaxy2026].
-Each step is recorded with its tool version, parameters and outputs in a history that researchers can inspect, share and rerun [@goecks2010].
-A Model Context Protocol (MCP) server now opens these features to AI agents, so researchers can follow and steer agent analyses in shared histories [@mcp; @galaxymcp; @baker2026].
+Scientific workbenches such as Galaxy keep this record [@baker2026].
+Galaxy was built for researchers without programming expertise [@goecks2010].
+Galaxy servers have access to nearly 11,000 tools for genomics, proteomics, metabolomics, imaging and other domains [@galaxy2026].
+Galaxy records the inputs, tool version, parameters and outputs of each analysis step in a history that researchers can inspect, share and rerun [@goecks2010].
+A community Model Context Protocol (MCP) server gives AI agents programmatic access to Galaxy [@mcp; @galaxymcp; @baker2026].
 
-Working through the Galaxy workbench might, however, constrain how agents carry out their plans and raise their token cost.
-If so, Galaxy's benefits would come at the price of lower accuracy or higher token usage.
-To our knowledge, this possibility has not been tested.
-To bridge this gap, we developed a Galaxy MCP server and benchmarked agents using it against agents that run their own code.
-The two efforts ran in parallel, and execution logs from the benchmark showed how to change the MCP interface to cut agents' token use without losing accuracy.
-We also examined the errors behind incorrect answers.
+Whether working through Galaxy affects agents' accuracy or token use remains unclear.
+To find out, we built an MCP server that checks each Galaxy job before and after it runs.
+We compared agents in two conditions on 160 tasks from three benchmarks.
+In the Galaxy condition, agents ran every analysis step, including their own code, as a Galaxy job.
+In the custom-code condition, they installed software and ran their own code in a local workspace.

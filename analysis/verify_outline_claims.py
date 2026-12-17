@@ -74,6 +74,26 @@ def submission_interval(official, rng=None):
     return np.quantile(boot, [.025, .975])
 
 
+def submission_score_interval(official, condition, models, rng=None):
+    """Interval for one condition's CompBioBench score over repeat official submissions (complete runs).
+
+    Used for the CompBioBench error bars in Fig. 2b. As in submission_interval(), questions cannot be resampled,
+    so each listed model's three submissions in this condition are resampled with replacement and averaged, and
+    the model means are averaged with equal weights, as in the reported score. With three submissions, the 95%
+    percentile interval for a single model spans its lowest and highest submission, because each extreme is drawn
+    three times with probability 1/27, above 2.5%. The interval reflects run-to-run variation on the same 100
+    questions only, not question sampling, so it is not comparable to the task-resampling intervals.
+    """
+    if rng is None:
+        rng = np.random.default_rng(SEED)
+    boot = np.zeros(DRAWS)
+    for model in models:
+        scores = official[(official.model == model) & (official.condition == condition)].official_pct.to_numpy(float)
+        assert len(scores) == 3
+        boot += scores[rng.integers(len(scores), size=(DRAWS, len(scores)))].mean(1) / len(models)
+    return np.quantile(boot, [.025, .975])
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     data, official, usage, _ = records()  # checks source hashes and exported summary totals

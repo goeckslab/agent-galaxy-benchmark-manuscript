@@ -31,43 +31,43 @@ z
   <g id="axes_1">
    <g id="patch_2">
     <path d="M 90.708661 53.858268 
-L 308.976378 53.858268 
-L 308.976378 25.511811 
+L 498.897638 53.858268 
+L 498.897638 25.511811 
 L 90.708661 25.511811 
 z
 " style="fill: #ffffff"/>
    </g>
    <g id="patch_3">
-    <path d="M 90.708661 29.699356 
-L 195.477165 29.699356 
-L 195.477165 36.78597 
-L 90.708661 36.78597 
+    <path d="M 90.708661 29.248389 
+L 286.63937 29.248389 
+L 286.63937 37.236936 
+L 90.708661 37.236936 
 z
-" clip-path="url(#p8e1da42522)" style="fill: #a6a6a6"/>
+" clip-path="url(#pcf34a9a97a)" style="fill: #a6a6a6"/>
    </g>
    <g id="patch_4">
-    <path d="M 195.477165 29.699356 
-L 300.245669 29.699356 
-L 300.245669 36.78597 
-L 195.477165 36.78597 
+    <path d="M 286.63937 29.248389 
+L 482.570079 29.248389 
+L 482.570079 37.236936 
+L 286.63937 37.236936 
 z
-" clip-path="url(#p8e1da42522)" style="fill: #9b83b4"/>
+" clip-path="url(#pcf34a9a97a)" style="fill: #9b83b4"/>
    </g>
    <g id="patch_5">
-    <path d="M 90.708661 42.584109 
-L 221.669291 42.584109 
-L 221.669291 49.670723 
-L 90.708661 49.670723 
+    <path d="M 90.708661 42.133142 
+L 335.622047 42.133142 
+L 335.622047 50.121689 
+L 90.708661 50.121689 
 z
-" clip-path="url(#p8e1da42522)" style="fill: #a6a6a6"/>
+" clip-path="url(#pcf34a9a97a)" style="fill: #a6a6a6"/>
    </g>
    <g id="patch_6">
-    <path d="M 221.669291 42.584109 
-L 274.053543 42.584109 
-L 274.053543 49.670723 
-L 221.669291 49.670723 
+    <path d="M 335.622047 42.133142 
+L 433.587402 42.133142 
+L 433.587402 50.121689 
+L 335.622047 50.121689 
 z
-" clip-path="url(#p8e1da42522)" style="fill: #9b83b4"/>
+" clip-path="url(#pcf34a9a97a)" style="fill: #9b83b4"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
@@ -82,107 +82,83 @@ L 0 2.5
       </g>
      </g>
      <g id="text_1">
-      <text style="fill: #222222; font: 6px 'Arial', sans-serif; text-anchor: middle" x="90.708661" y="62.652955" transform="rotate(-0 90.708661 62.652955)">0</text>
+      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="90.708661" y="62.726432" transform="rotate(-0 90.708661 62.726432)">0</text>
      </g>
     </g>
     <g id="xtick_2">
      <g id="line2d_2">
       <g>
-       <use xlink:href="#m33e53dd08c" x="143.092913" y="53.858268" style="fill: #222222; stroke: #222222; stroke-width: 0.6"/>
+       <use xlink:href="#m33e53dd08c" x="188.674016" y="53.858268" style="fill: #222222; stroke: #222222; stroke-width: 0.6"/>
       </g>
      </g>
      <g id="text_2">
-      <text style="fill: #222222; font: 6px 'Arial', sans-serif; text-anchor: middle" x="143.092913" y="62.652955" transform="rotate(-0 143.092913 62.652955)">6</text>
+      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="188.674016" y="62.726432" transform="rotate(-0 188.674016 62.726432)">6</text>
      </g>
     </g>
     <g id="xtick_3">
      <g id="line2d_3">
       <g>
-       <use xlink:href="#m33e53dd08c" x="195.477165" y="53.858268" style="fill: #222222; stroke: #222222; stroke-width: 0.6"/>
+       <use xlink:href="#m33e53dd08c" x="286.63937" y="53.858268" style="fill: #222222; stroke: #222222; stroke-width: 0.6"/>
       </g>
      </g>
      <g id="text_3">
-      <text style="fill: #222222; font: 6px 'Arial', sans-serif; text-anchor: middle" x="195.477165" y="62.652955" transform="rotate(-0 195.477165 62.652955)">12</text>
+      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="286.63937" y="62.726432" transform="rotate(-0 286.63937 62.726432)">12</text>
      </g>
     </g>
     <g id="xtick_4">
      <g id="line2d_4">
       <g>
-       <use xlink:href="#m33e53dd08c" x="247.861417" y="53.858268" style="fill: #222222; stroke: #222222; stroke-width: 0.6"/>
+       <use xlink:href="#m33e53dd08c" x="384.604724" y="53.858268" style="fill: #222222; stroke: #222222; stroke-width: 0.6"/>
       </g>
      </g>
      <g id="text_4">
-      <text style="fill: #222222; font: 6px 'Arial', sans-serif; text-anchor: middle" x="247.861417" y="62.652955" transform="rotate(-0 247.861417 62.652955)">18</text>
+      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="384.604724" y="62.726432" transform="rotate(-0 384.604724 62.726432)">18</text>
      </g>
     </g>
     <g id="xtick_5">
      <g id="line2d_5">
       <g>
-       <use xlink:href="#m33e53dd08c" x="300.245669" y="53.858268" style="fill: #222222; stroke: #222222; stroke-width: 0.6"/>
+       <use xlink:href="#m33e53dd08c" x="482.570079" y="53.858268" style="fill: #222222; stroke: #222222; stroke-width: 0.6"/>
       </g>
      </g>
      <g id="text_5">
-      <text style="fill: #222222; font: 6px 'Arial', sans-serif; text-anchor: middle" x="300.245669" y="62.652955" transform="rotate(-0 300.245669 62.652955)">24</text>
+      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="482.570079" y="62.726432" transform="rotate(-0 482.570079 62.726432)">24</text>
      </g>
     </g>
     <g id="text_6">
-     <text style="fill: #222222; font: 6.5px 'Arial', sans-serif; text-anchor: middle" x="199.84252" y="72.577252" transform="rotate(-0 199.84252 72.577252)">Classified failures (count)</text>
+     <text style="font-size: 6.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="294.80315" y="72.721305" transform="rotate(-0 294.80315 72.721305)">Classified failures (count)</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
     <g id="ytick_1">
      <g id="line2d_6"/>
      <g id="text_7">
-      <text style="fill: #222222; font: 6px 'Arial', sans-serif; text-anchor: end" x="88.708661" y="35.426569" transform="rotate(-0 88.708661 35.426569)">Galaxy (n = 24)</text>
+      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="88.708661" y="35.426745" transform="rotate(-0 88.708661 35.426745)">Galaxy (n = 24)</text>
      </g>
     </g>
     <g id="ytick_2">
      <g id="line2d_7"/>
      <g id="text_8">
-      <text style="fill: #222222; font: 6px 'Arial', sans-serif; text-anchor: end" x="88.708661" y="48.311322" transform="rotate(-0 88.708661 48.311322)">Custom code (n = 21)</text>
+      <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #222222" x="88.708661" y="48.311498" transform="rotate(-0 88.708661 48.311498)">Custom code (n = 21)</text>
      </g>
     </g>
    </g>
    <g id="patch_7">
     <path d="M 90.708661 53.858268 
-L 308.976378 53.858268 
+L 498.897638 53.858268 
 " style="fill: none; stroke: #222222; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_9">
-    <text style="fill: #222222; font: 6px 'Arial', sans-serif; text-anchor: middle" x="143.092913" y="34.793757" transform="rotate(-0 143.092913 34.793757)">12</text>
+    <text style="font-size: 6.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="188.674016" y="34.924792" transform="rotate(-0 188.674016 34.924792)">12</text>
    </g>
    <g id="text_10">
-    <text style="fill: #ffffff; font: 6px 'Arial', sans-serif; text-anchor: middle" x="247.861417" y="34.793757" transform="rotate(-0 247.861417 34.793757)">12</text>
+    <text style="font-size: 6.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="384.604724" y="34.924792" transform="rotate(-0 384.604724 34.924792)">12</text>
    </g>
    <g id="text_11">
-    <text style="fill: #222222; font: 6px 'Arial', sans-serif; text-anchor: middle" x="156.188976" y="47.67851" transform="rotate(-0 156.188976 47.67851)">15</text>
+    <text style="font-size: 6.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="213.165354" y="47.809545" transform="rotate(-0 213.165354 47.809545)">15</text>
    </g>
    <g id="text_12">
-    <text style="fill: #ffffff; font: 6px 'Arial', sans-serif; text-anchor: middle" x="247.861417" y="47.67851" transform="rotate(-0 247.861417 47.67851)">6</text>
-   </g>
-  </g>
-  <g id="axes_2">
-   <g id="patch_8">
-    <path d="M 328.818898 50.740157 
-L 428.031496 50.740157 
-L 428.031496 41.102362 
-L 328.818898 41.102362 
-z
-" clip-path="url(#p0a62a28619)" style="fill: #0072b2"/>
-   </g>
-   <g id="patch_9">
-    <path d="M 428.031496 50.740157 
-L 498.897638 50.740157 
-L 498.897638 41.102362 
-L 428.031496 41.102362 
-z
-" clip-path="url(#p0a62a28619)" style="fill: #d9d9d9"/>
-   </g>
-   <g id="text_13">
-    <text style="fill: #ffffff; font: 5.5px 'Arial', sans-serif; text-anchor: middle" x="378.425197" y="47.343096" transform="rotate(-0 378.425197 47.343096)">Identified</text>
-   </g>
-   <g id="text_14">
-    <text style="fill: #222222; font: 5.5px 'Arial', sans-serif; text-anchor: middle" x="463.464567" y="47.343096" transform="rotate(-0 463.464567 47.343096)">Not identified</text>
+    <text style="font-size: 6.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="384.604724" y="47.809545" transform="rotate(-0 384.604724 47.809545)">6</text>
    </g>
   </g>
   <g id="line2d_8">
@@ -195,7 +171,7 @@ z
 " style="stroke: #a6a6a6; stroke-width: 0.8; stroke-linejoin: miter"/>
    </defs>
    <g>
-    <use xlink:href="#mb0c63e08e6" x="328.818898" y="11.338583" style="fill: #a6a6a6; stroke: #a6a6a6; stroke-width: 0.8; stroke-linejoin: miter"/>
+    <use xlink:href="#mb0c63e08e6" x="345.826772" y="11.338583" style="fill: #a6a6a6; stroke: #a6a6a6; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
   </g>
   <g id="line2d_9">
@@ -208,34 +184,25 @@ z
 " style="stroke: #9b83b4; stroke-width: 0.8; stroke-linejoin: miter"/>
    </defs>
    <g>
-    <use xlink:href="#mda878d560b" x="396.850394" y="11.338583" style="fill: #9b83b4; stroke: #9b83b4; stroke-width: 0.8; stroke-linejoin: miter"/>
+    <use xlink:href="#mda878d560b" x="425.19685" y="11.338583" style="fill: #9b83b4; stroke: #9b83b4; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
   </g>
+  <g id="text_13">
+   <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="8.503937" y="11.338583" transform="rotate(-0 8.503937 11.338583)">c</text>
+  </g>
+  <g id="text_14">
+   <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="20.409449" y="11.338583" transform="rotate(-0 20.409449 11.338583)">BixBench error types</text>
+  </g>
   <g id="text_15">
-   <text style="fill: #222222; font: 700 8px 'Arial', sans-serif; text-anchor: start" x="8.503937" y="11.338583" transform="rotate(-0 8.503937 11.338583)">c</text>
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="352.629921" y="12.891258" transform="rotate(-0 352.629921 12.891258)">Knowledge error</text>
   </g>
   <g id="text_16">
-   <text style="fill: #222222; font: 7px 'Arial', sans-serif; text-anchor: start" x="20.409449" y="11.338583" transform="rotate(-0 20.409449 11.338583)">BixBench error types</text>
-  </g>
-  <g id="text_17">
-   <text style="fill: #222222; font: 6px 'Arial', sans-serif; text-anchor: start" x="335.622047" y="12.85452" transform="rotate(-0 335.622047 12.85452)">Knowledge error</text>
-  </g>
-  <g id="text_18">
-   <text style="fill: #222222; font: 6px 'Arial', sans-serif; text-anchor: start" x="403.653543" y="12.889676" transform="rotate(-0 403.653543 12.889676)">Execution error</text>
-  </g>
-  <g id="text_19">
-   <text style="fill: #0072b2; font: 700 6px 'Arial', sans-serif; text-anchor: start" x="328.818898" y="29.901769" transform="rotate(-0 328.818898 29.901769)">7/12 execution errors identified in histories</text>
-  </g>
-  <g id="text_20">
-   <text style="fill: #555555; font: 5.5px 'Arial', sans-serif; text-anchor: start" x="328.818898" y="63.817556" transform="rotate(-0 328.818898 63.817556)">Retrospective review with reference answers</text>
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="432" y="12.891317" transform="rotate(-0 432 12.891317)">Execution error</text>
   </g>
  </g>
  <defs>
-  <clipPath id="p8e1da42522">
-   <rect x="90.708661" y="25.511811" width="218.267717" height="28.346457"/>
-  </clipPath>
-  <clipPath id="p0a62a28619">
-   <rect x="328.818898" y="41.102362" width="170.07874" height="9.637795"/>
+  <clipPath id="pcf34a9a97a">
+   <rect x="90.708661" y="25.511811" width="408.188976" height="28.346457"/>
   </clipPath>
  </defs>
 </svg>
