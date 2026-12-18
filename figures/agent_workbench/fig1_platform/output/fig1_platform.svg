@@ -29,80 +29,80 @@ z
 " style="fill: #ffffff"/>
   </g>
   <g id="patch_2">
-   <path d="M 6.23622 87.874016 
-L 189.354331 87.874016 
-Q 192.755906 87.874016 192.755906 85.68189 
-L 192.755906 24.869291 
-Q 192.755906 22.677165 189.354331 22.677165 
-L 6.23622 22.677165 
-Q 2.834646 22.677165 2.834646 24.869291 
-L 2.834646 85.68189 
-Q 2.834646 87.874016 6.23622 87.874016 
-z
-" style="fill: #ffffff; stroke: #152d78; stroke-width: 0.6; stroke-linejoin: miter"/>
-  </g>
-  <g id="patch_3">
-   <path d="M 9.92126 82.204724 
-L 80.787402 82.204724 
-Q 83.622047 82.204724 83.622047 80.377953 
-L 83.622047 33.007874 
-Q 83.622047 31.181102 80.787402 31.181102 
-L 9.92126 31.181102 
-Q 7.086614 31.181102 7.086614 33.007874 
-L 7.086614 80.377953 
-Q 7.086614 82.204724 9.92126 82.204724 
+   <path d="M 8.503937 83.622047 
+L 69.448819 83.622047 
+Q 72.283465 83.622047 72.283465 81.795276 
+L 72.283465 34.425197 
+Q 72.283465 32.598425 69.448819 32.598425 
+L 8.503937 32.598425 
+Q 5.669291 32.598425 5.669291 34.425197 
+L 5.669291 81.795276 
+Q 5.669291 83.622047 8.503937 83.622047 
 z
 " style="fill: #eff3f8; stroke: #dfe4eb; stroke-width: 0.6; stroke-linejoin: miter"/>
   </g>
+  <g id="patch_3">
+   <path d="M 98.929134 83.622047 
+L 154.204724 83.622047 
+Q 157.03937 83.622047 157.03937 81.795276 
+L 157.03937 34.425197 
+Q 157.03937 32.598425 154.204724 32.598425 
+L 98.929134 32.598425 
+Q 96.094488 32.598425 96.094488 34.425197 
+L 96.094488 81.795276 
+Q 96.094488 83.622047 98.929134 83.622047 
+z
+" style="fill: #ffffff; stroke-dasharray: 1.8,1.2; stroke-dashoffset: 0; stroke: #152d78; stroke-width: 0.6; stroke-linejoin: miter"/>
+  </g>
   <g id="patch_4">
-   <path d="M 114.80315 82.204724 
-L 185.669291 82.204724 
-Q 188.503937 82.204724 188.503937 80.377953 
-L 188.503937 33.007874 
-Q 188.503937 31.181102 185.669291 31.181102 
-L 114.80315 31.181102 
-Q 111.968504 31.181102 111.968504 33.007874 
-L 111.968504 80.377953 
-Q 111.968504 82.204724 114.80315 82.204724 
+   <path d="M 183.685039 83.622047 
+L 231.874016 83.622047 
+Q 234.708661 83.622047 234.708661 81.795276 
+L 234.708661 34.425197 
+Q 234.708661 32.598425 231.874016 32.598425 
+L 183.685039 32.598425 
+Q 180.850394 32.598425 180.850394 34.425197 
+L 180.850394 81.795276 
+Q 180.850394 83.622047 183.685039 83.622047 
 z
 " style="fill: #eff3f8; stroke: #dfe4eb; stroke-width: 0.6; stroke-linejoin: miter"/>
   </g>
   <g id="patch_5">
-   <path d="M 219.685039 82.204724 
-L 290.551181 82.204724 
-Q 293.385827 82.204724 293.385827 80.377953 
-L 293.385827 33.007874 
-Q 293.385827 31.181102 290.551181 31.181102 
-L 219.685039 31.181102 
-Q 216.850394 31.181102 216.850394 33.007874 
-L 216.850394 80.377953 
-Q 216.850394 82.204724 219.685039 82.204724 
+   <path d="M 261.354331 83.622047 
+L 322.299213 83.622047 
+Q 325.133858 83.622047 325.133858 81.795276 
+L 325.133858 34.425197 
+Q 325.133858 32.598425 322.299213 32.598425 
+L 261.354331 32.598425 
+Q 258.519685 32.598425 258.519685 34.425197 
+L 258.519685 81.795276 
+Q 258.519685 83.622047 261.354331 83.622047 
 z
 " style="fill: #eff3f8; stroke: #dfe4eb; stroke-width: 0.6; stroke-linejoin: miter"/>
   </g>
   <g id="patch_6">
-   <path d="M 324.566929 82.204724 
-L 395.433071 82.204724 
-Q 398.267717 82.204724 398.267717 80.377953 
-L 398.267717 33.007874 
-Q 398.267717 31.181102 395.433071 31.181102 
-L 324.566929 31.181102 
-Q 321.732283 31.181102 321.732283 33.007874 
-L 321.732283 80.377953 
-Q 321.732283 82.204724 324.566929 82.204724 
+   <path d="M 351.779528 83.622047 
+L 415.559055 83.622047 
+Q 418.393701 83.622047 418.393701 81.795276 
+L 418.393701 34.425197 
+Q 418.393701 32.598425 415.559055 32.598425 
+L 351.779528 32.598425 
+Q 348.944882 32.598425 348.944882 34.425197 
+L 348.944882 81.795276 
+Q 348.944882 83.622047 351.779528 83.622047 
 z
 " style="fill: #eff3f8; stroke: #dfe4eb; stroke-width: 0.6; stroke-linejoin: miter"/>
   </g>
   <g id="patch_7">
-   <path d="M 429.448819 82.204724 
-L 500.314961 82.204724 
-Q 503.149606 82.204724 503.149606 80.377953 
-L 503.149606 33.007874 
-Q 503.149606 31.181102 500.314961 31.181102 
-L 429.448819 31.181102 
-Q 426.614173 31.181102 426.614173 33.007874 
-L 426.614173 80.377953 
-Q 426.614173 82.204724 429.448819 82.204724 
+   <path d="M 445.03937 83.622047 
+L 501.732283 83.622047 
+Q 504.566929 83.622047 504.566929 81.795276 
+L 504.566929 34.425197 
+Q 504.566929 32.598425 501.732283 32.598425 
+L 445.03937 32.598425 
+Q 442.204724 32.598425 442.204724 34.425197 
+L 442.204724 81.795276 
+Q 442.204724 83.622047 445.03937 83.622047 
 z
 " style="fill: #eff3f8; stroke: #dfe4eb; stroke-width: 0.6; stroke-linejoin: miter"/>
   </g>
@@ -477,86 +477,126 @@ z
    </g>
   </g>
   <g id="patch_13">
-   <path d="M 84.755906 48.188976 
-Q 97.795276 48.188976 110.052022 48.188976 
+   <path d="M 73.417323 49.606299 
+Q 84.188976 49.606299 94.178006 49.606299 
 " style="fill: none; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
-   <path d="M 107.852022 47.088976 
-L 110.052022 48.188976 
-L 107.852022 49.288976 
+   <path d="M 91.978006 48.506299 
+L 94.178006 49.606299 
+L 91.978006 50.706299 
 z
 " style="fill: #152d78; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
   </g>
   <g id="patch_14">
-   <path d="M 110.834646 65.19685 
-Q 97.795276 65.19685 85.538529 65.19685 
+   <path d="M 94.96063 66.614173 
+Q 84.188976 66.614173 74.199947 66.614173 
 " style="fill: none; stroke-dasharray: 1.75,1.05; stroke-dashoffset: 0; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
-   <path d="M 87.738529 66.29685 
-L 85.538529 65.19685 
-L 87.738529 64.09685 
+   <path d="M 76.399947 67.714173 
+L 74.199947 66.614173 
+L 76.399947 65.514173 
 z
 " style="fill: #152d78; stroke-dasharray: 1.75,1.05; stroke-dashoffset: 0; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
   </g>
   <g id="patch_15">
-   <path d="M 189.637795 48.188976 
-Q 202.677165 48.188976 214.933912 48.188976 
+   <path d="M 158.173228 49.606299 
+Q 168.944882 49.606299 178.933912 49.606299 
 " style="fill: none; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
-   <path d="M 212.733912 47.088976 
-L 214.933912 48.188976 
-L 212.733912 49.288976 
+   <path d="M 176.733912 48.506299 
+L 178.933912 49.606299 
+L 176.733912 50.706299 
 z
 " style="fill: #152d78; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
   </g>
   <g id="patch_16">
-   <path d="M 215.716535 65.19685 
-Q 202.677165 65.19685 190.420419 65.19685 
+   <path d="M 179.716535 66.614173 
+Q 168.944882 66.614173 158.955852 66.614173 
 " style="fill: none; stroke-dasharray: 1.75,1.05; stroke-dashoffset: 0; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
-   <path d="M 192.620419 66.29685 
-L 190.420419 65.19685 
-L 192.620419 64.09685 
+   <path d="M 161.155852 67.714173 
+L 158.955852 66.614173 
+L 161.155852 65.514173 
 z
 " style="fill: #152d78; stroke-dasharray: 1.75,1.05; stroke-dashoffset: 0; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
   </g>
   <g id="patch_17">
-   <path d="M 294.519685 48.188976 
-Q 307.559055 48.188976 319.815801 48.188976 
+   <path d="M 235.84252 49.606299 
+Q 246.614173 49.606299 256.603203 49.606299 
 " style="fill: none; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
-   <path d="M 317.615801 47.088976 
-L 319.815801 48.188976 
-L 317.615801 49.288976 
+   <path d="M 254.403203 48.506299 
+L 256.603203 49.606299 
+L 254.403203 50.706299 
 z
 " style="fill: #152d78; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
   </g>
   <g id="patch_18">
-   <path d="M 320.598425 65.19685 
-Q 307.559055 65.19685 295.302309 65.19685 
+   <path d="M 257.385827 66.614173 
+Q 246.614173 66.614173 236.625143 66.614173 
 " style="fill: none; stroke-dasharray: 1.75,1.05; stroke-dashoffset: 0; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
-   <path d="M 297.502309 66.29685 
-L 295.302309 65.19685 
-L 297.502309 64.09685 
+   <path d="M 238.825143 67.714173 
+L 236.625143 66.614173 
+L 238.825143 65.514173 
 z
 " style="fill: #152d78; stroke-dasharray: 1.75,1.05; stroke-dashoffset: 0; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
   </g>
   <g id="patch_19">
-   <path d="M 399.401575 48.188976 
-Q 412.440945 48.188976 424.697691 48.188976 
+   <path d="M 326.267717 49.606299 
+Q 337.03937 49.606299 347.0284 49.606299 
 " style="fill: none; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
-   <path d="M 422.497691 47.088976 
-L 424.697691 48.188976 
-L 422.497691 49.288976 
+   <path d="M 344.8284 48.506299 
+L 347.0284 49.606299 
+L 344.8284 50.706299 
 z
 " style="fill: #152d78; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
   </g>
   <g id="patch_20">
-   <path d="M 45.354331 94.96063 
-Q 45.354331 88.866142 45.354331 83.554277 
+   <path d="M 347.811024 66.614173 
+Q 337.03937 66.614173 327.05034 66.614173 
+" style="fill: none; stroke-dasharray: 1.75,1.05; stroke-dashoffset: 0; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
+   <path d="M 329.25034 67.714173 
+L 327.05034 66.614173 
+L 329.25034 65.514173 
+z
+" style="fill: #152d78; stroke-dasharray: 1.75,1.05; stroke-dashoffset: 0; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
+  </g>
+  <g id="patch_21">
+   <path d="M 419.527559 49.606299 
+Q 430.299213 49.606299 440.288242 49.606299 
 " style="fill: none; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
-   <path d="M 44.254331 85.754277 
-L 45.354331 83.554277 
-L 46.454331 85.754277 
+   <path d="M 438.088242 48.506299 
+L 440.288242 49.606299 
+L 438.088242 50.706299 
 z
 " style="fill: #152d78; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
   </g>
-  <g id="patch_21">
+  <g id="patch_22">
+   <path d="M 38.976378 24.377953 
+Q 38.976378 28.204724 38.976378 31.248872 
+" style="fill: none; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
+   <path d="M 40.076378 29.048872 
+L 38.976378 31.248872 
+L 37.876378 29.048872 
+z
+" style="fill: #152d78; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
+  </g>
+  <g id="patch_23">
+   <path d="M 207.779528 24.377953 
+Q 207.779528 28.204724 207.779528 31.248872 
+" style="fill: none; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
+   <path d="M 208.879528 29.048872 
+L 207.779528 31.248872 
+L 206.679528 29.048872 
+z
+" style="fill: #152d78; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
+  </g>
+  <g id="patch_24">
+   <path d="M 38.976378 94.96063 
+Q 38.976378 89.574803 38.976378 84.9716 
+" style="fill: none; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
+   <path d="M 37.876378 87.1716 
+L 38.976378 84.9716 
+L 40.076378 87.1716 
+z
+" style="fill: #152d78; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
+  </g>
+  <g id="patch_25">
    <path d="M 58.110236 170.07874 
 Q 90.708661 170.07874 122.524463 170.07874 
 " style="fill: none; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
@@ -566,7 +606,7 @@ L 120.324463 171.17874
 z
 " style="fill: #152d78; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
   </g>
-  <g id="patch_22">
+  <g id="patch_26">
    <path d="M 126.141732 184.251969 
 Q 154.488189 184.251969 182.052022 184.251969 
 " style="fill: none; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
@@ -576,7 +616,7 @@ L 179.852022 185.351969
 z
 " style="fill: #152d78; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
   </g>
-  <g id="patch_23">
+  <g id="patch_27">
    <path d="M 58.110236 202.677165 
 Q 90.708661 202.677165 122.524463 202.677165 
 " style="fill: none; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
@@ -586,7 +626,7 @@ L 120.324463 203.777165
 z
 " style="fill: #152d78; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
   </g>
-  <g id="patch_24">
+  <g id="patch_28">
    <path d="M 126.141732 215.433071 
 Q 154.488189 215.433071 182.052022 215.433071 
 " style="fill: none; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
@@ -596,7 +636,7 @@ L 179.852022 216.533071
 z
 " style="fill: #152d78; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
   </g>
-  <g id="patch_25">
+  <g id="patch_29">
    <path d="M 182.834646 228.188976 
 Q 154.488189 228.188976 126.924356 228.188976 
 " style="fill: none; stroke-dasharray: 1.75,1.05; stroke-dashoffset: 0; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
@@ -606,7 +646,7 @@ L 129.124356 227.088976
 z
 " style="fill: #152d78; stroke-dasharray: 1.75,1.05; stroke-dashoffset: 0; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
   </g>
-  <g id="patch_26">
+  <g id="patch_30">
    <path d="M 126.141732 255.11811 
 Q 154.488189 255.11811 182.052022 255.11811 
 " style="fill: none; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
@@ -616,7 +656,7 @@ L 179.852022 256.21811
 z
 " style="fill: #152d78; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
   </g>
-  <g id="patch_27">
+  <g id="patch_31">
    <path d="M 182.834646 267.874016 
 Q 154.488189 267.874016 126.924356 267.874016 
 " style="fill: none; stroke-dasharray: 1.75,1.05; stroke-dashoffset: 0; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
@@ -626,7 +666,7 @@ L 129.124356 266.774016
 z
 " style="fill: #152d78; stroke-dasharray: 1.75,1.05; stroke-dashoffset: 0; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
   </g>
-  <g id="patch_28">
+  <g id="patch_32">
    <path d="M 123.307087 294.80315 
 Q 90.708661 294.80315 58.89286 294.80315 
 " style="fill: none; stroke-dasharray: 1.75,1.05; stroke-dashoffset: 0; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
@@ -637,51 +677,56 @@ z
 " style="fill: #152d78; stroke-dasharray: 1.75,1.05; stroke-dashoffset: 0; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
   </g>
   <g id="line2d_32">
-   <path d="M 464.88189 82.204724 
-L 464.88189 94.96063 
+   <path d="M 38.976378 24.377953 
+L 207.779528 24.377953 
 " style="fill: none; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
   </g>
   <g id="line2d_33">
-   <path d="M 464.88189 94.96063 
-L 45.354331 94.96063 
+   <path d="M 473.385827 83.622047 
+L 473.385827 94.96063 
 " style="fill: none; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
   </g>
   <g id="line2d_34">
+   <path d="M 473.385827 94.96063 
+L 38.976378 94.96063 
+" style="fill: none; stroke: #152d78; stroke-width: 0.7; stroke-linecap: round"/>
+  </g>
+  <g id="line2d_35">
    <path d="M 56.692913 154.488189 
 L 56.692913 303.307087 
 " style="fill: none; stroke-dasharray: 1.2,0.9; stroke-dashoffset: 0; stroke: #dfe4eb; stroke-width: 0.6"/>
   </g>
-  <g id="line2d_35">
+  <g id="line2d_36">
    <path d="M 124.724409 154.488189 
 L 124.724409 303.307087 
 " style="fill: none; stroke-dasharray: 1.2,0.9; stroke-dashoffset: 0; stroke: #dfe4eb; stroke-width: 0.6"/>
   </g>
-  <g id="line2d_36">
+  <g id="line2d_37">
    <path d="M 184.251969 154.488189 
 L 184.251969 303.307087 
 " style="fill: none; stroke-dasharray: 1.2,0.9; stroke-dashoffset: 0; stroke: #dfe4eb; stroke-width: 0.6"/>
   </g>
-  <g id="line2d_37">
+  <g id="line2d_38">
    <path d="M 5.669291 190.062992 
 L 206.929134 190.062992 
 " style="fill: none; stroke: #dfe4eb; stroke-width: 0.4; stroke-linecap: round"/>
   </g>
-  <g id="line2d_38">
+  <g id="line2d_39">
    <path d="M 5.669291 243.92126 
 L 206.929134 243.92126 
 " style="fill: none; stroke: #dfe4eb; stroke-width: 0.4; stroke-linecap: round"/>
   </g>
-  <g id="line2d_39">
+  <g id="line2d_40">
    <path d="M 5.669291 270.141732 
 L 206.929134 270.141732 
 " style="fill: none; stroke: #dfe4eb; stroke-width: 0.4; stroke-linecap: round"/>
   </g>
-  <g id="line2d_40">
+  <g id="line2d_41">
    <path d="M 5.669291 283.606299 
 L 206.929134 283.606299 
 " style="fill: none; stroke: #dfe4eb; stroke-width: 0.4; stroke-linecap: round"/>
   </g>
-  <g id="line2d_41">
+  <g id="line2d_42">
    <defs>
     <path id="mb5bf43deab" d="M 0 2.4 
 C 0.636487 2.4 1.246992 2.147121 1.697056 1.697056 
@@ -699,7 +744,7 @@ z
     <use xlink:href="#mb5bf43deab" x="229.606299" y="141.732283" style="fill: #2d7cd0; stroke: #2d7cd0; stroke-width: 0.8"/>
    </g>
   </g>
-  <g id="line2d_42">
+  <g id="line2d_43">
    <defs>
     <path id="m7b26054c0a" d="M -2.4 2.4 
 L 2.4 2.4 
@@ -712,7 +757,7 @@ z
     <use xlink:href="#m7b26054c0a" x="365.669291" y="141.732283" style="fill: #da4b48; stroke: #da4b48; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
   </g>
-  <g id="line2d_43">
+  <g id="line2d_44">
    <defs>
     <path id="m8a672a8a14" d="M 0 -2.4 
 L -2.4 2.4 
@@ -724,7 +769,7 @@ z
     <use xlink:href="#m8a672a8a14" x="229.606299" y="153.070866" style="fill: #139a78; stroke: #139a78; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
   </g>
-  <g id="line2d_44">
+  <g id="line2d_45">
    <defs>
     <path id="m4e8d941f1d" d="M 0 3.394113 
 L 3.394113 0 
@@ -737,7 +782,7 @@ z
     <use xlink:href="#m4e8d941f1d" x="365.669291" y="153.070866" style="fill: #d69b00; stroke: #d69b00; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
   </g>
-  <g id="line2d_45">
+  <g id="line2d_46">
    <defs>
     <path id="md343547715" d="M 0 2 
 C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
@@ -762,101 +807,103 @@ z
    <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="17.574803" y="11.338583" transform="rotate(-0 17.574803 11.338583)">Agents use Galaxy as virtual users</text>
   </g>
   <g id="text_26">
-   <g id="patch_29">
-    <path d="M 10.733583 25.86303 
-L 126.878973 25.86303 
-L 126.878973 19.491301 
-L 10.733583 19.491301 
-z
-" style="fill: #ffffff"/>
-   </g>
-   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="11.338583" y="24.100451" transform="rotate(-0 11.338583 24.100451)">Galaxy plugin · Claude, ChatGPT, Codex, Grok</text>
+   <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="11.338583" y="43.480815" transform="rotate(-0 11.338583 43.480815)">Researcher</text>
   </g>
   <g id="text_27">
-   <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="12.755906" y="42.063492" transform="rotate(-0 12.755906 42.063492)">Researcher</text>
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(11.338583 55.861906)">Asks for an analysis</text>
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(11.338583 63.427004)">Reviews the history</text>
   </g>
   <g id="text_28">
-   <text style="font-size: 6px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(12.755906 54.444583)">Asks for an analysis</text>
-   <text style="font-size: 6px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(12.755906 62.009681)">Reviews the history</text>
+   <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="101.76378" y="43.480746" transform="rotate(-0 101.76378 43.480746)">Galaxy plugin</text>
   </g>
   <g id="text_29">
-   <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="117.637795" y="42.063424" transform="rotate(-0 117.637795 42.063424)">AI agent</text>
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(101.76378 56.421594)">Hosted service</text>
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(101.76378 64.05841)">Cards in the chat</text>
   </g>
   <g id="text_30">
-   <text style="font-size: 6px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(117.637795 55.004271)">Plans with skills</text>
-   <text style="font-size: 6px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(117.637795 62.641087)">Calls MCP tools</text>
+   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="101.76378" y="77.391844" transform="rotate(-0 101.76378 77.391844)">Claude, ChatGPT, …</text>
   </g>
   <g id="text_31">
-   <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="222.519685" y="42.063492" transform="rotate(-0 222.519685 42.063492)">MCP server</text>
+   <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="186.519685" y="43.480746" transform="rotate(-0 186.519685 43.480746)">AI agent</text>
   </g>
   <g id="text_32">
-   <text style="font-size: 6px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(222.519685 55.039427)">Checks and submits</text>
-   <text style="font-size: 6px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(222.519685 62.642493)">Waits and verifies</text>
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(186.519685 56.421594)">Plans with skills</text>
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(186.519685 64.05841)">Calls MCP tools</text>
   </g>
   <g id="text_33">
-   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="222.519685" y="75.974467" transform="rotate(-0 222.519685 75.974467)">This work (b, c)</text>
+   <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="264.188976" y="43.480815" transform="rotate(-0 264.188976 43.480815)">MCP server</text>
   </g>
   <g id="text_34">
-   <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="327.401575" y="42.063424" transform="rotate(-0 327.401575 42.063424)">Galaxy</text>
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(264.188976 56.45675)">Checks and submits</text>
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(264.188976 64.059816)">Waits and verifies</text>
   </g>
   <g id="text_35">
-   <text style="font-size: 6px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(327.401575 54.623646)">~11,000 tools + UDTs</text>
-   <text style="font-size: 6px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(327.401575 62.009681)">Runs each job</text>
+   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="264.188976" y="77.39179" transform="rotate(-0 264.188976 77.39179)">This work (b, c)</text>
   </g>
   <g id="text_36">
-   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="327.401575" y="75.974467" transform="rotate(-0 327.401575 75.974467)">usegalaxy.org</text>
+   <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="354.614173" y="43.480746" transform="rotate(-0 354.614173 43.480746)">Galaxy</text>
   </g>
   <g id="text_37">
-   <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="432.283465" y="42.063424" transform="rotate(-0 432.283465 42.063424)">History</text>
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(354.614173 56.040969)">~11,000 tools + UDTs</text>
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(354.614173 63.427004)">Runs each job</text>
   </g>
   <g id="text_38">
-   <text style="font-size: 6px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(432.283465 54.443177)">Tools, parameters</text>
-   <text style="font-size: 6px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(432.283465 62.044837)">Inputs, outputs</text>
+   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="354.614173" y="77.39179" transform="rotate(-0 354.614173 77.39179)">usegalaxy.org</text>
   </g>
   <g id="text_39">
-   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="432.283465" y="75.974521" transform="rotate(-0 432.283465 75.974521)">Inspect · share · rerun</text>
+   <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="447.874016" y="43.480746" transform="rotate(-0 447.874016 43.480746)">History</text>
   </g>
   <g id="text_40">
-   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #152d78" x="97.795276" y="44.509954" transform="rotate(-0 97.795276 44.509954)">asks</text>
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(447.874016 55.8605)">Tools, parameters</text>
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; fill: #222222" transform="translate(447.874016 63.46216)">Inputs, outputs</text>
   </g>
   <g id="text_41">
-   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #152d78" x="97.795276" y="72.006017" transform="rotate(-0 97.795276 72.006017)">reports</text>
+   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="447.874016" y="77.391844" transform="rotate(-0 447.874016 77.391844)">Inspect · share · rerun</text>
   </g>
   <g id="text_42">
-   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #152d78" x="202.677165" y="44.509954" transform="rotate(-0 202.677165 44.509954)">calls</text>
+   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #152d78" x="84.188976" y="45.927277" transform="rotate(-0 84.188976 45.927277)">asks</text>
   </g>
   <g id="text_43">
-   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #152d78" x="202.677165" y="72.006017" transform="rotate(-0 202.677165 72.006017)">replies</text>
+   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #152d78" x="84.188976" y="73.42334" transform="rotate(-0 84.188976 73.42334)">reports</text>
   </g>
   <g id="text_44">
-   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #152d78" x="307.559055" y="44.509954" transform="rotate(-0 307.559055 44.509954)">submits</text>
+   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #152d78" x="246.614173" y="45.927277" transform="rotate(-0 246.614173 45.927277)">calls</text>
   </g>
   <g id="text_45">
-   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #152d78" x="307.559055" y="72.006017" transform="rotate(-0 307.559055 72.006017)">returns</text>
+   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #152d78" x="246.614173" y="73.42334" transform="rotate(-0 246.614173 73.42334)">replies</text>
   </g>
   <g id="text_46">
-   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #152d78" x="412.440945" y="44.509954" transform="rotate(-0 412.440945 44.509954)">records</text>
+   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #152d78" x="337.03937" y="45.927277" transform="rotate(-0 337.03937 45.927277)">submits</text>
   </g>
   <g id="text_47">
-   <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #152d78" x="255.11811" y="105.300707" transform="rotate(-0 255.11811 105.300707)">The researcher reviews the history in Galaxy or, with the plugin, in the chat</text>
+   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #152d78" x="337.03937" y="73.42334" transform="rotate(-0 337.03937 73.42334)">returns</text>
   </g>
   <g id="text_48">
-   <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="5.669291" y="127.559055" transform="rotate(-0 5.669291 127.559055)">b</text>
+   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #152d78" x="430.299213" y="45.927277" transform="rotate(-0 430.299213 45.927277)">records</text>
   </g>
   <g id="text_49">
-   <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="17.574803" y="127.559055" transform="rotate(-0 17.574803 127.559055)">How the MCP server runs a step</text>
+   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #152d78" x="123.377953" y="21.54927" transform="rotate(-0 123.377953 21.54927)">without the plugin</text>
   </g>
   <g id="text_50">
-   <text style="font-weight: 700; font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #152d78" x="56.692913" y="148.954251" transform="rotate(-0 56.692913 148.954251)">AI agent</text>
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #152d78" x="256.181102" y="105.300707" transform="rotate(-0 256.181102 105.300707)">The researcher reviews the history in Galaxy or, with the plugin, in the chat</text>
   </g>
   <g id="text_51">
-   <text style="font-weight: 700; font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="124.724409" y="148.954309" transform="rotate(-0 124.724409 148.954309)">MCP server</text>
+   <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="5.669291" y="127.559055" transform="rotate(-0 5.669291 127.559055)">b</text>
   </g>
   <g id="text_52">
-   <text style="font-weight: 700; font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #152d78" x="184.251969" y="148.954251" transform="rotate(-0 184.251969 148.954251)">Galaxy</text>
+   <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="17.574803" y="127.559055" transform="rotate(-0 17.574803 127.559055)">How the MCP server runs a step</text>
   </g>
   <g id="text_53">
-   <g id="patch_30">
+   <text style="font-weight: 700; font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #152d78" x="56.692913" y="148.954251" transform="rotate(-0 56.692913 148.954251)">AI agent</text>
+  </g>
+  <g id="text_54">
+   <text style="font-weight: 700; font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="124.724409" y="148.954309" transform="rotate(-0 124.724409 148.954309)">MCP server</text>
+  </g>
+  <g id="text_55">
+   <text style="font-weight: 700; font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #152d78" x="184.251969" y="148.954251" transform="rotate(-0 184.251969 148.954251)">Galaxy</text>
+  </g>
+  <g id="text_56">
+   <g id="patch_33">
     <path d="M 62.463154 168.399118 
 L 118.954169 168.399118 
 L 118.954169 162.687497 
@@ -866,8 +913,8 @@ z
    </g>
    <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="90.708661" y="166.966647" transform="rotate(-0 90.708661 166.966647)">find tool · read schema</text>
   </g>
-  <g id="text_54">
-   <g id="patch_31">
+  <g id="text_57">
+   <g id="patch_34">
     <path d="M 133.736861 182.572346 
 L 175.239517 182.572346 
 L 175.239517 176.860725 
@@ -877,8 +924,8 @@ z
    </g>
    <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="154.488189" y="181.139875" transform="rotate(-0 154.488189 181.139875)">live tool list, form</text>
   </g>
-  <g id="text_55">
-   <g id="patch_32">
+  <g id="text_58">
+   <g id="patch_35">
     <path d="M 65.517802 200.997543 
 L 115.899521 200.997543 
 L 115.899521 195.285922 
@@ -888,8 +935,8 @@ z
    </g>
    <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="90.708661" y="199.565072" transform="rotate(-0 90.708661 199.565072)">run tool or own code</text>
   </g>
-  <g id="text_56">
-   <g id="patch_33">
+  <g id="text_59">
+   <g id="patch_36">
     <path d="M 127.77065 213.753502 
 L 181.205728 213.753502 
 L 181.205728 208.041774 
@@ -899,8 +946,8 @@ z
    </g>
    <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="154.488189" y="212.320924" transform="rotate(-0 154.488189 212.320924)">build job from request</text>
   </g>
-  <g id="text_57">
-   <g id="patch_34">
+  <g id="text_60">
+   <g id="patch_37">
     <path d="M 129.148228 226.509354 
 L 179.82815 226.509354 
 L 179.82815 220.797733 
@@ -910,8 +957,8 @@ z
    </g>
    <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="154.488189" y="225.076883" transform="rotate(-0 154.488189 225.076883)">resolved parameters</text>
   </g>
-  <g id="text_58">
-   <g id="patch_35">
+  <g id="text_61">
+   <g id="patch_38">
     <path d="M 81.238745 242.485313 
 L 168.210074 242.485313 
 L 168.210074 236.569805 
@@ -921,8 +968,8 @@ z
    </g>
    <text style="font-style: italic; font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="124.724409" y="240.958956" transform="rotate(-0 124.724409 240.958956)">error or changed parameter stops it</text>
   </g>
-  <g id="text_59">
-   <g id="patch_36">
+  <g id="text_62">
+   <g id="patch_39">
     <path d="M 146.114009 253.438488 
 L 162.862369 253.438488 
 L 162.862369 247.726867 
@@ -932,8 +979,8 @@ z
    </g>
    <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="154.488189" y="252.006017" transform="rotate(-0 154.488189 252.006017)">submit</text>
   </g>
-  <g id="text_60">
-   <g id="patch_37">
+  <g id="text_63">
+   <g id="patch_40">
     <path d="M 140.301626 266.194447 
 L 168.674751 266.194447 
 L 168.674751 260.482718 
@@ -943,8 +990,8 @@ z
    </g>
    <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="154.488189" y="264.761869" transform="rotate(-0 154.488189 264.761869)">job finished</text>
   </g>
-  <g id="text_61">
-   <g id="patch_38">
+  <g id="text_64">
+   <g id="patch_41">
     <path d="M 82.459917 282.170352 
 L 166.988902 282.170352 
 L 166.988902 276.254845 
@@ -954,8 +1001,8 @@ z
    </g>
    <text style="font-style: italic; font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="124.724409" y="280.643995" transform="rotate(-0 124.724409 280.643995)">checks datasets, parameters used</text>
   </g>
-  <g id="text_62">
-   <g id="patch_39">
+  <g id="text_65">
+   <g id="patch_42">
     <path d="M 60.175927 293.123527 
 L 121.241396 293.123527 
 L 121.241396 287.411906 
@@ -965,8 +1012,8 @@ z
    </g>
    <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="90.708661" y="291.691056" transform="rotate(-0 90.708661 291.691056)">state · checks · previews</text>
   </g>
-  <g id="text_63">
-   <g id="patch_40">
+  <g id="text_66">
+   <g id="patch_43">
     <path d="M 164.151187 297.769014 
 L 204.35275 297.769014 
 L 204.35275 291.837285 
@@ -976,49 +1023,49 @@ z
    </g>
    <text style="font-style: italic; font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #152d78" x="184.251969" y="296.226436" transform="rotate(-0 184.251969 296.226436)">history recorded</text>
   </g>
-  <g id="text_64">
+  <g id="text_67">
    <text style="font-weight: 700; font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="5.669291" y="176.320978" transform="rotate(-0 5.669291 176.320978)">Find</text>
   </g>
-  <g id="text_65">
+  <g id="text_68">
    <text style="font-weight: 700; font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="5.669291" y="220.257986" transform="rotate(-0 5.669291 220.257986)">Check</text>
   </g>
-  <g id="text_66">
+  <g id="text_69">
    <text style="font-weight: 700; font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="5.669291" y="260.651686" transform="rotate(-0 5.669291 260.651686)">Run</text>
   </g>
-  <g id="text_67">
+  <g id="text_70">
    <text style="font-weight: 700; font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="5.669291" y="278.368168" transform="rotate(-0 5.669291 278.368168)">Verify</text>
   </g>
-  <g id="text_68">
+  <g id="text_71">
    <text style="font-weight: 700; font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="5.669291" y="293.958719" transform="rotate(-0 5.669291 293.958719)">Reply</text>
   </g>
-  <g id="text_69">
+  <g id="text_72">
    <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="5.669291" y="316.068955" transform="rotate(-0 5.669291 316.068955)">Full responses are saved to files in the agent's workspace</text>
   </g>
-  <g id="text_70">
+  <g id="text_73">
    <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="5.669291" y="325.423286" transform="rotate(-0 5.669291 325.423286)">Final server shown · comparison with galaxy-mcp in Supplementary Table 3</text>
   </g>
-  <g id="text_71">
+  <g id="text_74">
    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="221.102362" y="127.559055" transform="rotate(-0 221.102362 127.559055)">c</text>
   </g>
-  <g id="text_72">
+  <g id="text_75">
    <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="233.007874" y="127.559055" transform="rotate(-0 233.007874 127.559055)">Lower token overhead</text>
   </g>
-  <g id="text_73">
+  <g id="text_76">
    <text style="font-size: 6.2px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="238.110236" y="143.336776" transform="rotate(-0 238.110236 143.336776)">GPT-5.5</text>
   </g>
-  <g id="text_74">
+  <g id="text_77">
    <text style="font-size: 6.2px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="374.173228" y="143.336776" transform="rotate(-0 374.173228 143.336776)">GPT-5.6 Sol</text>
   </g>
-  <g id="text_75">
+  <g id="text_78">
    <text style="font-size: 6.2px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="238.110236" y="154.675358" transform="rotate(-0 238.110236 154.675358)">GPT-5.6 Luna</text>
   </g>
-  <g id="text_76">
+  <g id="text_79">
    <text style="font-size: 6.2px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="374.173228" y="154.675358" transform="rotate(-0 374.173228 154.675358)">DeepSeek V4 Pro</text>
   </g>
-  <g id="text_77">
+  <g id="text_80">
    <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="235.275591" y="310.401275" transform="rotate(-0 235.275591 310.401275)">Open markers are approximate reports</text>
   </g>
-  <g id="text_78">
+  <g id="text_81">
    <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="221.102362" y="321.738247" transform="rotate(-0 221.102362 321.738247)">Sequential stages, not a controlled ablation</text>
   </g>
  </g>

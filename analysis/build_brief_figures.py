@@ -36,7 +36,7 @@ from verify_outline_claims import SEED, submission_interval, submission_score_in
 style = f.style
 INK, GRID = f.INK, f.GRID
 LABELS = {sd.GALAXY: "Galaxy", sd.CUSTOM: "Custom code"}
-FIG1_HEIGHT, FIG2_HEIGHT = 116, 174
+FIG1_HEIGHT, FIG2_HEIGHT = 116, 188
 TOOL = "Cortex Code; openai-gpt-6-astra"
 COLORS = {sd.GALAXY: "#152D78", sd.CUSTOM: "#6498CE"}
 MODEL_STYLES = {"GPT-5.5": ("#2D7CD0", "o"), "GPT-5.6 Sol": ("#DA4B48", "s"),
@@ -151,35 +151,50 @@ def condition_key(plate, x, y):
 
 
 def integration_panel(plate):
-    """The request path from researcher to Galaxy, the return path, and the plugin around the assistant."""
+    """The request path from researcher to Galaxy and back, with the optional Galaxy plugin between the
+    researcher and the agent. Researchers work through the plugin (arrows through its box) or with the agent
+    directly (the two-way arrow arching over it)."""
     blue = COLORS[sd.GALAXY]
     plate.panel(2, 4, "a", "Agents use Galaxy as virtual users")
-    width, gap, top, height = 27, 10, 11, 18
-    boxes = [("Researcher", "Asks for an analysis\nReviews the history", ""),
-             ("AI agent", "Plans with skills\nCalls MCP tools", ""),
-             ("MCP server", "Checks and submits\nWaits and verifies", "This work (b, c)"),
-             ("Galaxy", "~11,000 tools + UDTs\nRuns each job", "usegalaxy.org"),
-             ("History", "Tools, parameters\nInputs, outputs", "Inspect · share · rerun")]
-    lefts = [2.5 + index * (width + gap) for index in range(len(boxes))]
-    # The plugin brings the researcher and the assistant to Galaxy through its own hosted service (Methods).
-    plate.box(1, 8, lefts[1] + width + 1.5 - 1, 23, color="white", edge=blue, round_mm=1.2)
-    plate.text(4, 8, "Galaxy plugin · Claude, ChatGPT, Codex, Grok", fontsize=5.5, color=blue,
-               bbox=dict(facecolor="white", edgecolor="none", pad=.6))
-    for left, (title, body, footer) in zip(lefts, boxes):
-        plate.box(left, top, width, height, color=PALE, edge=GUIDE, round_mm=1)
+    top, height, gap = 11.5, 18, 8.4
+    # Widths fit each box's longest text at its font size, measured with matplotlib (Arial), plus padding.
+    boxes = [("Researcher", "Asks for an analysis\nReviews the history", "", 23.5),
+             ("Galaxy plugin", "Hosted service\nCards in the chat", "Claude, ChatGPT, …", 21.5),
+             ("AI agent", "Plans with skills\nCalls MCP tools", "", 19),
+             ("MCP server", "Checks and submits\nWaits and verifies", "This work (b, c)", 23.5),
+             ("Galaxy", "~11,000 tools + UDTs\nRuns each job", "usegalaxy.org", 24.5),
+             ("History", "Tools, parameters\nInputs, outputs", "Inspect · share · rerun", 22)]
+    lefts = [2.0]
+    for *_, width in boxes[:-1]:
+        lefts.append(lefts[-1] + width + gap)
+    assert lefts[-1] + boxes[-1][3] <= 178.5
+    for left, (title, body, footer, width) in zip(lefts, boxes):
+        plugin = title == "Galaxy plugin"
+        patch = plate.box(left, top, width, height, color="white" if plugin else PALE,
+                          edge=blue if plugin else GUIDE, round_mm=1)
+        if plugin:
+            patch.set_linestyle((0, (3, 2)))  # dashed outline: the plugin is optional
         plate.text(left + 2, top + 3.2, title, weight="bold", fontsize=7, color=blue)
         plate.text(left + 2, top + 9, body, fontsize=6, linespacing=1.35)
         if footer:
             plate.text(left + 2, top + 15.3, footer, fontsize=5.5, color=style.MUTED)
-    forward, back = ["asks", "calls", "submits", "records"], ["reports", "replies", "returns"]
-    for index, left in enumerate(lefts[:-1]):
-        start, end, middle = left + width, lefts[index + 1], left + width + gap / 2
+    forward = ["asks", "", "calls", "submits", "records"]
+    back = ["reports", "", "replies", "returns", None]
+    for index in range(len(boxes) - 1):
+        start, end = lefts[index] + boxes[index][3], lefts[index + 1]
+        middle = (start + end) / 2
         plate.arrow(start + .4, top + 6, end - .4, top + 6, color=blue)
         plate.text(middle, top + 4.2, forward[index], ha="center", fontsize=5.5, color=blue)
-        if index < len(back):
+        if back[index] is not None:
             plate.arrow(end - .4, top + 12, start + .4, top + 12, dashed=True, color=blue)
             plate.text(middle, top + 13.9, back[index], ha="center", fontsize=5.5, color=blue)
-    history, researcher = lefts[-1] + width / 2, lefts[0] + width / 2
+    # Without the plugin: a two-way arrow from the researcher to the agent, outside the plugin box.
+    researcher, agent, over = lefts[0] + boxes[0][3] / 2, lefts[2] + boxes[2][3] / 2, 8.6
+    plate.line(researcher, over, agent, over, color=blue, lw=.7)
+    plate.arrow(researcher, over, researcher, top - .2, color=blue)
+    plate.arrow(agent, over, agent, top - .2, color=blue)
+    plate.text((researcher + agent) / 2, over - 1.5, "without the plugin", ha="center", fontsize=5.5, color=blue)
+    history = lefts[-1] + boxes[-1][3] / 2
     plate.line(history, top + height, history, 33.5, color=blue, lw=.7)
     plate.line(history, 33.5, researcher, 33.5, color=blue, lw=.7)
     plate.arrow(researcher, 33.5, researcher, top + height + .2, color=blue)
@@ -275,20 +290,74 @@ def figure1(stages):
     ])
 
 
-def design_panel(plate, design):
-    """Dense design strip; counts are taken directly from the cohort table."""
-    plate.panel(3, 5, "a", "Study design")
+def design_panel(plate, design, scores):
+    """Figure 2a: models x execution conditions x benchmarks x attempts, after the authors' design sketch.
+
+    Every count comes from the cohort table (design) and the score table; the model left out of a benchmark is
+    read from the scores, not typed. Model markers and colors match Fig. 1c, condition colors match panels b and d.
+    """
+    blue, light = COLORS[sd.GALAXY], COLORS[sd.CUSTOM]
+    plate.panel(3, 4, "a", "Study design")
+    models = list(MODEL_STYLES)
+    assert models == list(f.MODELS) and design.conditions.eq(2).all() and design.replicates.nunique() == 1
+    tested = scores.groupby("benchmark").model.apply(lambda names: set(names) - {"Pooled"})
+    untested = {benchmark: set(models) - names for benchmark, names in tested.items() if set(models) - names}
+    assert list(untested) == ["WorkflowBench"] and design.set_index("benchmark").models.to_dict() == {
+        benchmark: len(models) - len(untested.get(benchmark, ())) for benchmark in design.benchmark}
+    starred = set().union(*untested.values())
+    attempts = int(design.replicates.iloc[0])
+    top, bottom, header = 13, 32, 10
+    columns = [(3, 34, f"{len(models)} models"), (43, 44, "2 execution conditions"),
+               (93, 38, f"{len(design)} benchmarks"), (137, 40, f"{attempts} attempts")]
+    for left, _, title in columns:
+        plate.text(left, header, title, fontsize=7, weight="bold", color=blue)
+    # Multiplication signs drawn as lines: text is capped at 8 pt, which makes "×" too small to read as an operator.
+    for x in [39.5, 89.5, 133.5]:
+        y, arm = (top + bottom) / 2 if x < 130 else top + 3.6, 1.15
+        plate.line(x - arm, y - arm, x + arm, y + arm, color=blue, lw=1.6)
+        plate.line(x - arm, y + arm, x + arm, y - arm, color=blue, lw=1.6)
+    # Models, with their Fig. 1c markers.
+    step = (bottom - top + 1) / len(models)
+    for index, model in enumerate(models):
+        y = top + index * step
+        color, marker = MODEL_STYLES[model]
+        plate.box(3, y, 34, step - 1, color=PALE, round_mm=.8)
+        plate.mark(6.2, y + (step - 1) / 2, marker, color, color, size=4.2)
+        plate.text(9.2, y + (step - 1) / 2, model + ("*" if model in starred else ""), fontsize=6.5, weight="bold")
+    # Execution conditions, with a screen for Galaxy and a code glyph for custom code.
+    height = (bottom - top - 1) / 2
+    for index, (condition, label, note) in enumerate([(sd.GALAXY, "Galaxy", "Jobs on usegalaxy.org"),
+                                                     (sd.CUSTOM, "Custom code", "Local workspace")]):
+        y, color = top + index * (height + 1), COLORS[condition]
+        plate.box(43, y, 44, height, color=PALE, round_mm=.8)
+        if condition == sd.GALAXY:
+            plate.box(46, y + 1.7, 7.5, 4.6, color="white", edge=color, lw=1, round_mm=.5)
+            plate.line(49.75, y + 6.3, 49.75, y + 7.4, color=color, lw=1.2)
+            plate.line(47.9, y + 7.5, 51.6, y + 7.5, color=color, lw=1.2)
+        else:  # a "</>" glyph the size of the screen icon, drawn as lines
+            middle, half = y + height / 2, 2.1
+            for tip, back in [(46.2, 48.4), (53.3, 51.1)]:
+                plate.line(back, middle - half, tip, middle, color=color, lw=1.3)
+                plate.line(tip, middle, back, middle + half, color=color, lw=1.3)
+            plate.line(50.4, middle - half - .3, 49.1, middle + half + .3, color=color, lw=1.3)
+        plate.text(56, y + 3.3, label, fontsize=7.5, weight="bold", color=color)
+        plate.text(56, y + 6.6, note, fontsize=5.5, color=style.MUTED)
+    # Benchmarks with their task counts.
+    step = (bottom - top + 1) / len(design)
     for index, row in enumerate(design.itertuples()):
-        left = 3 + index * 40
-        plate.box(left, 8, 38, 12, color=PALE, round_mm=.8)
-        plate.text(left + 2, 11, row.benchmark, fontsize=6, weight="bold", color=COLORS[sd.GALAXY])
-        plate.text(left + 2, 15, f"{row.tasks} tasks · {row.models} models · {row.assigned_runs:,} runs", fontsize=5.5)
-        plate.text(left + 2, 18, "GPT-5.5 not tested" if row.models == 3 else "All four models", fontsize=5.5, color=style.MUTED)
-    plate.arrow(122, 14, 128, 14)
-    plate.text(131, 10, "Galaxy and custom code", fontsize=6, weight="bold")
-    plate.text(131, 14, "3 attempts · one agent harness", fontsize=5.5)
-    plate.text(131, 18, f"{design.assigned_runs.sum():,} total attempts", fontsize=6, weight="bold",
-               color=COLORS[sd.GALAXY])
+        y = top + index * step
+        plate.box(93, y, 38, step - 1, color=PALE, round_mm=.8)
+        plate.text(95, y + 2.1, row.benchmark, fontsize=6.5, weight="bold", color=blue)
+        plate.text(95, y + 4.5, f"{row.tasks} tasks", fontsize=5.5, color=style.MUTED)
+    # Attempts per task, then the total.
+    plate.box(137, top, 40, 7.2, color=PALE, round_mm=.8)
+    plate.text(157, top + 3.6, "per task, model and condition", ha="center", fontsize=6)
+    plate.arrow(157, top + 7.6, 157, top + 11)
+    plate.box(137, top + 11.4, 40, bottom - top - 11.4, color=blue, round_mm=.8)
+    plate.text(157, (top + 11.4 + bottom) / 2, f"{design.assigned_runs.sum():,} attempts", ha="center",
+               fontsize=8, weight="bold", color="white")
+    if starred:
+        plate.text(3, bottom + 2.6, f"*Not tested on {', '.join(sorted(untested))}", fontsize=5.5, color=style.MUTED)
 
 
 def accuracy_panel(plate, scores):
@@ -520,11 +589,11 @@ def assemble(name, height, specifications):
 
 def figure2(tables):
     return assemble("fig2_benchmark", FIG2_HEIGHT, [
-        ("a", 0, 0, 180, 22, design_panel, (tables["design"],)),
-        ("b", 0, 23, 180, 43, accuracy_panel, (tables["scores"],)),
-        ("c", 0, 67, 180, 27, errors_panel, (tables["classification"],)),
-        ("d", 0, 95, 180, 45, repeats_panel, (tables["repeat"],)),
-        ("e", 0, 141, 180, 33, history_panel, (tables["history_e"],)),
+        ("a", 0, 0, 180, 36, design_panel, (tables["design"], tables["scores"])),
+        ("b", 0, 37, 180, 43, accuracy_panel, (tables["scores"],)),
+        ("c", 0, 81, 180, 27, errors_panel, (tables["classification"],)),
+        ("d", 0, 109, 180, 45, repeats_panel, (tables["repeat"],)),
+        ("e", 0, 155, 180, 33, history_panel, (tables["history_e"],)),
     ])
 
 

@@ -35,7 +35,7 @@
     {
       "figure": "fig2_benchmark_a",
       "width_mm": 180,
-      "height_mm": 22,
+      "height_mm": 36,
       "embedded_fonts": true,
       "text_overlaps": 0,
       "png_dpi": 450
@@ -75,7 +75,7 @@
     {
       "figure": "fig2_benchmark",
       "width_mm": 180,
-      "height_mm": 174,
+      "height_mm": 188,
       "embedded_fonts": true,
       "text_overlaps": 0,
       "png_dpi": 450

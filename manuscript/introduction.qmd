@@ -1,6 +1,6 @@
 Artificial intelligence (AI) agents are automating computational biomedical analyses [@biomni2026; @cellvoyager2026], yet assessing whether their results can be trusted remains difficult.
-A correct final answer alone does not show that the analysis behind it was sound [@qu2026].
-Assessing an analysis requires access to its methods, parameters and intermediate results [@sandve2013; @heil2021].
+A correct final answer alone does not reveal whether the analysis followed best practices [@qu2026].
+Determining whether an agent's analysis is trustworthy requires access to its methods, parameters and intermediate results [@sandve2013; @heil2021].
 Agents working in local environments, however, can leave disposable scripts from which the analysis is hard to reconstruct [@baker2026].
 
 Scientific workbenches such as Galaxy keep this record [@baker2026].

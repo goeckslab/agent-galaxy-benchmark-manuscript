@@ -21,7 +21,7 @@ GPT-5.6 Sol answered correctly in 136 of 150 attempts before these changes and i
 
 ![**An agent interface for Galaxy records every analysis step and lowers token overhead.**
 **a**, The request path from the researcher through the AI agent, the MCP server and Galaxy to the history, and the return path (dashed arrows).
-The Galaxy plugin brings this connection into AI assistants through a hosted service and shows the history in the chat.
+Researchers can work through the Galaxy plugin, a hosted service that shows the history in the chat (dashed box), or with the agent directly (upper arrow).
 The benchmark runs used the MCP server without the plugin.
 **b**, Steps of one analysis call, from the agent's request to the reply.
 Galaxy tools are built from the request before submission, and user-defined tools skip this step.
@@ -53,7 +53,6 @@ Mean scores with Galaxy therefore matched or exceeded those with custom code on 
 
 ![**Agents score similarly with Galaxy and custom code but often fail tasks they solve in other attempts.**
 **a**, Study design.
-GPT-5.5 was not tested on WorkflowBench.
 **b**, Scores by model and for all models, with 95% bootstrap CIs across BixBench data capsules or WorkflowBench tasks.
 CompBioBench releases scores only for complete runs, so its CIs resample the three runs per model and condition and reflect only variation between runs (Methods).
 **c**, Classification of 45 incorrect BixBench attempts not attributed to the benchmark.

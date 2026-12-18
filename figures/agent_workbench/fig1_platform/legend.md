@@ -1,7 +1,7 @@
 # Figure 1 | An agent interface for Galaxy records every analysis step and lowers token overhead.
 
 **a**, The request path from the researcher through the AI agent, the MCP server and Galaxy to the history, and the return path (dashed arrows).
-The Galaxy plugin brings this connection into AI assistants through a hosted service and shows the history in the chat.
+Researchers can work through the Galaxy plugin, a hosted service that shows the history in the chat (dashed box), or with the agent directly (upper arrow).
 The benchmark runs used the MCP server without the plugin.
 **b**, Steps of one analysis call, from the agent's request to the reply.
 Galaxy tools are built from the request before submission, and user-defined tools skip this step.

@@ -1,7 +1,6 @@
 # Figure 2 | Agents score similarly with Galaxy and custom code but often fail tasks they solve in other attempts.
 
 **a**, Study design.
-GPT-5.5 was not tested on WorkflowBench.
 **b**, Scores by model and for all models, with 95% bootstrap CIs across BixBench data capsules or WorkflowBench tasks.
 CompBioBench releases scores only for complete runs, so its CIs resample the three runs per model and condition and reflect only variation between runs (Methods).
 **c**, Classification of 45 incorrect BixBench attempts not attributed to the benchmark.
