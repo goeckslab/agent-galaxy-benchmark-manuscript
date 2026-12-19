@@ -204,7 +204,7 @@ def integration_panel(plate):
 
 def stages_panel(plate, stages):
     """Slide-inspired trajectories, retaining separate models and evidence classes."""
-    plate.panel(2, 4, "c", "Lower token overhead")
+    plate.panel(2, 4, "c", "Lower token usage on BixBench")
     for index, (model, (color, marker)) in enumerate(MODEL_STYLES.items()):
         left, top = 5 + (index % 2) * 48, 9 + (index // 2) * 4
         plate.mark(left, top, marker, color, color, size=4.8)
@@ -758,6 +758,8 @@ def main():
            "error subtypes in text")
     gpt55 = stages[stages.model.eq("GPT-5.5") & ~stages.approximate].set_index("stage")
     f.same(gpt55.loc[["Prompt and skills", "MCP execution"], "ratio"].round(2), [5.48, 2.81], "GPT-5.5 token ratios in text")
+    mcp = stages[stages.stage.eq("MCP execution") & ~stages.approximate].ratio
+    f.same([round(mcp.min(), 2), round(mcp.max(), 2)], [2.81, 6.29], "MCP-stage BixBench ratio range in text")
     f.same(stages.loc[stages.approximate, "ratio"], [20, 8], "developer estimates in text and Methods")
     f.same(sol.loc[["MCP execution", "Longer waits"], "correct"], [136, 137], "Sol stage accuracy in text")
     scores = tables["scores"]

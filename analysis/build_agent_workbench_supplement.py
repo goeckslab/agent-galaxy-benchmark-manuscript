@@ -634,7 +634,7 @@ def main():
     consolidated_tables()
     package_readme()
     (OUT / "figure_legends.md").write_text("# Supplementary Fig. 1 | Token consumption by benchmark and condition\n\n" + legend1
-        + "\n\n# Supplementary Fig. 2 | Interface engineering reduced the token overhead of Galaxy-mediated execution\n\n" + legend2
+        + "\n\n# Supplementary Fig. 2 | Interface engineering reduced token usage in the Galaxy condition\n\n" + legend2
         + "\n\n# Supplementary Fig. 3 | Replicate-level accuracy by model and execution condition\n\n" + legend3
         + "\n\n# Supplementary Fig. 4 | Interactive cards of the Galaxy plugin\n\n" + legend4 + "\n", encoding="utf8")
     INPUTS.update([Path(__file__).resolve(), ROOT / "analysis/benchmark_records.py", ROOT / "analysis/site_data.py",

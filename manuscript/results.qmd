@@ -18,17 +18,18 @@ The plugin thus extends Galaxy's founding principles of accessibility and reprod
 We measured the token cost of running analyses through Galaxy on BixBench-Verified-50 (hereafter BixBench) [@bixbench2025; @verified50] (Fig. [-@fig-platform]c).
 The first experiments ran without the MCP server.
 Guided by their execution logs, we reduced token use in successive steps (Methods).
-By the end of this phase, Galaxy attempts with GPT-5.5 used 5.48 times as many tokens as custom-code attempts.
+By the end of this phase, Galaxy attempts with GPT-5.5 used 5.48 times as many tokens as custom-code attempts (Fig. [-@fig-platform]c).
 We then ran the main experiments with the MCP server in place.
-Across the three benchmarks, Galaxy attempts used 1.5 to 4.1 times as many tokens as custom-code attempts (Supplementary Fig. 1).
+On BixBench, Galaxy attempts with the four models used 2.81 to 6.29 times as many tokens as custom-code attempts (Fig. [-@fig-platform]c).
+Pooled over models, Galaxy attempts used 1.5 to 4.1 times as many tokens across the three benchmarks (Supplementary Fig. 1).
 We further optimized token use afterwards.
 For GPT-5.6 Sol, shorter replies and longer waits between job checks lowered the BixBench ratio from 3.45 with the main-experiment interface to 1.53.
 Importantly, GPT-5.6 Sol answered 136 of 150 attempts correctly before these changes and 137 after (Supplementary Fig. 2).
 Interface engineering thus reduced Galaxy's token cost while accuracy stayed similar.
-<!-- 1.5 to 4.1: pooled ratios 4.07 (BixBench), 2.48 (CompBioBench) and 1.47 (WorkflowBench) from figures/agent_workbench_supplement/figS1_tokens/source_data.csv, as in Methods. The developer estimates (about 20 and 8) stay in Fig. 1c and Methods only, because their run totals are unavailable. -->
+<!-- 2.81 to 6.29: MCP-stage ratios in figures/agent_workbench/fig1_platform/dataset/source_data.csv (GPT-5.5 2.81, DeepSeek V4 Pro 3.30, GPT-5.6 Sol 3.45, GPT-5.6 Luna 6.29; 150 attempts per condition each), checked by analysis/build_brief_figures.py. 1.5 to 4.1: pooled ratios 4.07 (BixBench), 2.48 (CompBioBench) and 1.47 (WorkflowBench) from figures/agent_workbench_supplement/figS1_tokens/source_data.csv, as in Methods. The developer estimates (about 20 and 8) stay in Fig. 1c and Methods only, because their run totals are unavailable. -->
 
 
-![**A Galaxy MCP server and plugin bring Galaxy to AI agents and researchers, and interface engineering lowers token overhead.**
+![**A Galaxy MCP server and plugin bring Galaxy to AI agents and researchers, and interface engineering lowers token usage.**
 **a**, Request path from the researcher to the AI agent, directly (upper arrow) or through the optional Galaxy plugin (dashed box), then through the Galaxy MCP server built here and Galaxy to the history.
 Dashed arrows show the return path.
 The plugin shows run status, histories and datasets in the chat and was not used in the benchmark.

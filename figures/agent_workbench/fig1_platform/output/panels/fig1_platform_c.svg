@@ -437,7 +437,7 @@ z
    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="5.669291" y="11.338583" transform="rotate(-0 5.669291 11.338583)">c</text>
   </g>
   <g id="text_25">
-   <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="17.574803" y="11.338583" transform="rotate(-0 17.574803 11.338583)">Lower token overhead</text>
+   <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="17.574803" y="11.338583" transform="rotate(-0 17.574803 11.338583)">Lower token usage on BixBench</text>
   </g>
   <g id="text_26">
    <text style="font-size: 6.2px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="22.677165" y="27.116303" transform="rotate(-0 22.677165 27.116303)">GPT-5.5</text>

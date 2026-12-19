@@ -1,5 +1,5 @@
 field,value
-figure,"Figure 1 | A Galaxy MCP server and plugin bring Galaxy to AI agents and researchers, and interface engineering lowers token overhead."
+figure,"Figure 1 | A Galaxy MCP server and plugin bring Galaxy to AI agents and researchers, and interface engineering lowers token usage."
 endpoints,"a: conceptual diagram, no data; b: steps of one server call read from source code, no data; c: Galaxy/custom code token ratio by stage and model"
 legend,../legend.md
 source_data,source_data.csv

@@ -1,4 +1,4 @@
-# Figure 1 | A Galaxy MCP server and plugin bring Galaxy to AI agents and researchers, and interface engineering lowers token overhead.
+# Figure 1 | A Galaxy MCP server and plugin bring Galaxy to AI agents and researchers, and interface engineering lowers token usage.
 
 **a**, Request path from the researcher to the AI agent, directly (upper arrow) or through the optional Galaxy plugin (dashed box), then through the Galaxy MCP server built here and Galaxy to the history.
 Dashed arrows show the return path.

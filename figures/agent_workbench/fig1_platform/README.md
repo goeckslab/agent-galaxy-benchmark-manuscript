@@ -16,7 +16,7 @@ same formats under `output/panels/`, at their assembled physical sizes
   server's source code at Galaxy_benchmark commit 9da2d8c68
   (`dataset/mcp_sequence.csv` names the function behind each arrow). The final
   server is shown.
-- c shows token ratios by model and development stage. Open markers and dotted
+- c shows BixBench token ratios by model and development stage. Open markers and dotted
   links identify approximate author reports. The MCP stage is shaded.
 
 `dataset/source_data.csv` contains all plotted token values. The workbook also
