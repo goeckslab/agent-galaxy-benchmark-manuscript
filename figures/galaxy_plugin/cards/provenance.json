@@ -1,0 +1,62 @@
+{
+  "video": {
+    "title": "Install and run a first analysis",
+    "readme": "https://github.com/galaxyproject/galaxy-hosted-plugin#install-and-run-a-first-analysis",
+    "asset": "https://github.com/user-attachments/assets/73e3d7d0-0d66-4c52-be39-4d5b3fd44571",
+    "duration_s": 118.3,
+    "retrieved": "2026-12-17",
+    "sha256": "b2ca3572077ec969d2ec7753321d18e0b518cb180e72dcf08fef0f9edb64ebfa"
+  },
+  "cards": [
+    {
+      "file": "run_status_card.png",
+      "frame_time_s": 97,
+      "crop_box_px": [
+        952,
+        145,
+        2248,
+        822
+      ],
+      "frame_size_px": [
+        2560,
+        1440
+      ],
+      "content": "Run-status card for a DESeq2 job on usegalaxy.org",
+      "sha256": "5eeaf25dfcd38ee2eeb93c3bc2dff65ab278b1e2bfac9f7cb72c92f1e3a2cf08"
+    },
+    {
+      "file": "history_card.png",
+      "frame_time_s": 99,
+      "crop_box_px": [
+        933,
+        160,
+        2268,
+        1038
+      ],
+      "frame_size_px": [
+        2560,
+        1440
+      ],
+      "content": "History card for 'Yeast RNA-seq: from counts to plots'",
+      "sha256": "a772ed0076e86e4f0c1f8488bd3dade0f5f6d5bcefd32ce6caff9d00df477c18"
+    },
+    {
+      "file": "dataset_card.png",
+      "frame_time_s": 101,
+      "crop_box_px": [
+        933,
+        222,
+        2268,
+        1250
+      ],
+      "frame_size_px": [
+        2560,
+        1440
+      ],
+      "content": "Dataset card showing 'Volcano Plot on dataset 6: PDF'",
+      "sha256": "5f604bb810f6a4927928c32c3b0c79d382e2bac518a914026ea76a7c5aa1aee7"
+    }
+  ],
+  "extraction": "Windows.Media.Editing.MediaComposition.GetThumbnailAsync, nearest frame, 2560 px wide (figures/galaxy_plugin/scripts/extract_frames.ps1)",
+  "checked": "Inspected by eye for personal data: none visible (no names, e-mail addresses or keys)."
+}

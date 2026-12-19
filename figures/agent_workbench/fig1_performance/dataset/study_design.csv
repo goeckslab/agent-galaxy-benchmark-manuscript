@@ -1,0 +1,4 @@
+benchmark,tasks,models,conditions,replicates,assigned_runs
+BixBench-Verified-50,50,4,2,3,1200
+CompBioBench,100,4,2,3,2400
+WorkflowBench,10,3,2,3,180

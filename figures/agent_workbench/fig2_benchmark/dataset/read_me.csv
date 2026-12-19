@@ -1,0 +1,7 @@
+field,value
+figure,Figure 2 | Agents score similarly with Galaxy and custom code but often fail tasks they solve in other attempts.
+endpoints,"a: attempts by benchmark; b: accuracy (BixBench reviewed acceptance, CompBioBench official points, WorkflowBench required outputs passed); c: classified BixBench failures; d: correct attempts out of three; e: records from three public Galaxy histories of bix-28-q3 (GPT-5.6 Sol), retrieved 2026-12-02"
+legend,../legend.md
+source_data,source_data.csv
+builder,analysis/build_brief_figures.py
+tool_model,Cortex Code; openai-gpt-6-astra

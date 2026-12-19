@@ -1,5 +1,5 @@
 ---
-title: "Workbench-mediated execution for reproducible AI agent analyses in bioinformatics"
+title: "Enabling trustworthy agent-driven computational biomedical analyses with the Galaxy workbench"
 author:
   - name: Junhao Qiu
     affiliations:
@@ -53,21 +53,27 @@ My suggestion would be something like "Agentic systems can use a computational w
 
 {{< include abstract.qmd >}}
 
-# Introduction
+# Main text {.unnumbered}
+
+<!-- Brief Communication: the main text has no section headings. The three files below are read in order as one continuous text. -->
 
 {{< include introduction.qmd >}}
 
-# Results
-
 {{< include results.qmd >}}
-
-# Discussion
 
 {{< include discussion.qmd >}}
 
 # Online Methods
 
 {{< include methods.qmd >}}
+
+# Acknowledgements {.unnumbered}
+
+<!-- AUTHOR: funding and acknowledgements. -->
+
+# Author contributions {.unnumbered}
+
+<!-- AUTHOR: author contributions. -->
 
 # Competing interests {.unnumbered}
 
@@ -77,3 +83,7 @@ J.G. has a significant financial interest in GalaxyWorks, a company that may hav
 
 ::: {#refs}
 :::
+
+# Extended Data figure legends {.unnumbered}
+
+{{< include extended_data.qmd >}}

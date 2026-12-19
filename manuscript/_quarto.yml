@@ -5,9 +5,15 @@ project:
     - index.qmd
 
 bibliography: references.bib
+# Numbered citations in brackets, [1] or [2-4], with the Nature reference list. The nmeth profile keeps
+# Nature's own superscript numbers (nature.csl) for submission.
+csl: nature-brackets.csl
 
 format:
   html:
+    # Figures live in the repository's figures/, outside this project, so Quarto does not copy them to _output.
+    # Embedding them keeps index.html self-contained when opened from disk or from the CI artifact.
+    embed-resources: true
     toc: true
     toc-depth: 3
     number-sections: false

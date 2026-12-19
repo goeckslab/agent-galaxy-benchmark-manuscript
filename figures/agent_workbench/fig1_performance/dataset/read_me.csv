@@ -1,0 +1,9 @@
+field,value
+figure,Figure 1 | Structured execution with comparable analytical accuracy
+endpoints,a: conceptual architecture; b: assigned runs; c: BixBench reviewed answer acceptance; d: official CompBioBench submission points; e: WorkflowBench required outputs passed
+units,Scores and limits: percent; paired differences: percentage points; study design: task/model/condition/replicate/run counts
+uncertainty,"c,e: 95% condition-score percentile bootstrap intervals, 200000 draws, seed 20261028; BixBench dataset clusters and WorkflowBench tasks. d: no interval. Paired-difference intervals are separate, not score error bars."
+legend,../legend.md
+source_data,source_data.csv
+source_fingerprints,../../inputs.csv
+tool_model,Cortex Code; claude-opus-5-5

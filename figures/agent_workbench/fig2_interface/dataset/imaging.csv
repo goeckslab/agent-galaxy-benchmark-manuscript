@@ -1,0 +1,3 @@
+condition,correct,required,score,panel,task,evidence_status,source
+Galaxy,70,81,86.4197530864,a,task-09,recomputed from frozen per-output evaluator labels,data/site/iwc/long-chain/data/results.json
+custom code,7,81,8.64197530864,a,task-09,recomputed from frozen per-output evaluator labels,data/site/iwc/long-chain/data/results.json

@@ -1,0 +1,88 @@
+{
+  "figures": [
+    {
+      "figure": "fig1_platform_a",
+      "width_mm": 180,
+      "height_mm": 40,
+      "embedded_fonts": true,
+      "text_overlaps": 0,
+      "png_dpi": 450
+    },
+    {
+      "figure": "fig1_platform_b",
+      "width_mm": 74,
+      "height_mm": 75,
+      "embedded_fonts": true,
+      "text_overlaps": 0,
+      "png_dpi": 450
+    },
+    {
+      "figure": "fig1_platform_c",
+      "width_mm": 104,
+      "height_mm": 75,
+      "embedded_fonts": true,
+      "text_overlaps": 0,
+      "png_dpi": 450
+    },
+    {
+      "figure": "fig1_platform",
+      "width_mm": 180,
+      "height_mm": 116,
+      "embedded_fonts": true,
+      "text_overlaps": 0,
+      "png_dpi": 450
+    },
+    {
+      "figure": "fig2_benchmark_a",
+      "width_mm": 180,
+      "height_mm": 36,
+      "embedded_fonts": true,
+      "text_overlaps": 0,
+      "png_dpi": 450
+    },
+    {
+      "figure": "fig2_benchmark_b",
+      "width_mm": 180,
+      "height_mm": 43,
+      "embedded_fonts": true,
+      "text_overlaps": 0,
+      "png_dpi": 450
+    },
+    {
+      "figure": "fig2_benchmark_c",
+      "width_mm": 180,
+      "height_mm": 27,
+      "embedded_fonts": true,
+      "text_overlaps": 0,
+      "png_dpi": 450
+    },
+    {
+      "figure": "fig2_benchmark_d",
+      "width_mm": 180,
+      "height_mm": 45,
+      "embedded_fonts": true,
+      "text_overlaps": 0,
+      "png_dpi": 450
+    },
+    {
+      "figure": "fig2_benchmark_e",
+      "width_mm": 180,
+      "height_mm": 33,
+      "embedded_fonts": true,
+      "text_overlaps": 0,
+      "png_dpi": 450
+    },
+    {
+      "figure": "fig2_benchmark",
+      "width_mm": 180,
+      "height_mm": 188,
+      "embedded_fonts": true,
+      "text_overlaps": 0,
+      "png_dpi": 450
+    }
+  ],
+  "checked": "all plotted numeric metrics unchanged from previous source tables; headline claims; all panel and assembled PDF sizes, embedded fonts, text overlap and PNG resolution",
+  "visual_review": "Automated checks do not establish visual quality; inspect output PNGs",
+  "tool": "Cortex Code",
+  "model": "openai-gpt-6-astra"
+}
