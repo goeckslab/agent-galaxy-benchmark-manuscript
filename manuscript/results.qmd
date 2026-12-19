@@ -1,11 +1,17 @@
-Through our server, an AI agent finds, configures and runs Galaxy tools as a virtual user, guided by instruction files called skills (Fig. [-@fig-platform]a and Methods).
-The server is our own implementation of a subset of the community server's operations [@galaxymcp] (Supplementary Table 3).
-The community server returns once a job is submitted.
-Ours first has Galaxy build the job from the request and refuses to submit it if Galaxy reports an error or resolves a requested parameter to a different value (Fig. [-@fig-platform]b).
-It then waits for the job, compares the parameters Galaxy used with the request and returns the job state, these checks and output previews.
-User-defined tools [@galaxyudt] also let agents run their own code as Galaxy jobs, and Galaxy keeps that code with the job (Methods).
+Through our Galaxy MCP server, an AI agent finds, configures and runs Galaxy tools as a virtual user, guided by skill files (Fig. [-@fig-platform]a and Methods).
+We engineered it to cover a new subset of operations extending the current Galaxy MCP server [@galaxymcp] (Supplementary Table 3).
+It was implemented to have Galaxy build each job from the agent's request before the actual submission.
+The server refuses to submit the job if Galaxy reports an error or resolves a requested parameter to a different value (Fig. [-@fig-platform]b).
+It then waits for the job and returns the job state, the check results and output previews.
+Importantly, user-defined tools were enabled [@galaxyudt], which let agents run their own code as Galaxy jobs (Methods).
+
 To bring Galaxy into AI assistants such as Claude and ChatGPT, we also developed a hosted Galaxy plugin [@galaxyplugin].
-Its interactive cards show run status, histories and datasets in the chat and link to the full record in Galaxy (Supplementary Fig. 4).
+The plugin adds an interface for the researcher inside the chat.
+Its interactive cards show run status, histories and datasets, so researchers can follow what ran in Galaxy without switching screens.
+Links on the cards open the full record in Galaxy when more detail is needed (Supplementary Fig. 4).
+The plugin thus extends Galaxy's founding principles of accessibility and reproducibility to AI-assisted analysis.
+<!-- Hosted MCP service at mcp.galaxyproject.org (galaxy-hosted-plugin README; Methods "Galaxy plugin for AI assistants"). Whether that service runs the benchmark server's code is not verifiable from public sources; the benchmark used the local server without the plugin. -->
+
 <!-- Supplementary Fig. 4 shows frames from the plugin's public demonstration video "Install and run a first analysis", cropped by figures/galaxy_plugin/scripts/crop_cards.py and built by analysis/build_agent_workbench_supplement.py. AUTHOR: confirm that the video's authors agree to its frames appearing in the supplement. -->
 <!-- The community server's submit-and-return behavior and the absence of a build-before-submit and parameter comparison are from the source-code reading in Methods ("Galaxy interface for AI agents"). That user-defined-tool code stays with the job was checked on two public jobs (Methods). -->
 
@@ -16,21 +22,21 @@ The main experiments used this interface.
 Across the three benchmarks, Galaxy attempts used 1.5 to 4.1 times as many tokens as custom-code attempts (Supplementary Fig. 1).
 For GPT-5.6 Sol, shorter replies and longer waits between job checks later lowered the BixBench ratio from 3.45 to 1.53.
 GPT-5.6 Sol answered correctly in 136 of 150 attempts before these changes and in 137 after (Supplementary Fig. 2).
+Interface engineering thus reduced Galaxy's token overhead while accuracy stayed similar.
 <!-- 1.5 to 4.1: pooled ratios 4.07 (BixBench), 2.48 (CompBioBench) and 1.47 (WorkflowBench) from figures/agent_workbench_supplement/figS1_tokens/source_data.csv, as in Methods. The developer estimates (about 20 and 8) stay in Fig. 1c and Methods only, because their run totals are unavailable. -->
 
 
-![**An agent interface for Galaxy records every analysis step and lowers token overhead.**
-**a**, The request path from the researcher through the AI agent, the MCP server and Galaxy to the history, and the return path (dashed arrows).
-Researchers can work through the Galaxy plugin, a hosted service that shows the history in the chat (dashed box), or with the agent directly (upper arrow).
-The benchmark runs used the MCP server without the plugin.
-**b**, Steps of one analysis call, from the agent's request to the reply.
-Galaxy tools are built from the request before submission, and user-defined tools skip this step.
-The final server is shown, and the main benchmark used an earlier version (Methods).
-Supplementary Table 3 lists the server's nine tools and compares the server with the community galaxy-mcp server.
-**c**, Tokens per BixBench attempt with Galaxy relative to custom code across successive development stages, by model.
+![**A Galaxy MCP server and plugin bring Galaxy to AI agents and researchers, and interface engineering lowers token overhead.**
+**a**, Request path from the researcher to the AI agent, directly (upper arrow) or through the optional Galaxy plugin (dashed box), then through the Galaxy MCP server built here and Galaxy to the history.
+Dashed arrows show the return path.
+The plugin shows run status, histories and datasets in the chat and was not used in the benchmark.
+**b**, One analysis call, from the agent's request to the reply.
+Galaxy builds each job before submission, except for user-defined tools, and the server refuses jobs with an error or a changed parameter.
+The final server is shown, and the main experiments used an earlier version (Methods).
+Supplementary Table 3 lists its nine tools and compares it with the community Galaxy MCP server.
+**c**, Galaxy-to-custom-code token ratio per BixBench attempt across sequential interface-engineering stages (not a controlled ablation), by model.
 Open symbols are developer estimates, and filled symbols are measured over 50 or 150 attempts.
-Shading marks the interface used in the main benchmark.
-Stages are sequential and do not form a controlled ablation.](../figures/agent_workbench/fig1_platform/output/fig1_platform.png){#fig-platform width=100%}
+Shading marks the interface of the main experiments.](../figures/agent_workbench/fig1_platform/output/fig1_platform.png){#fig-platform width=100%}
 
 <!-- Built by analysis/build_brief_figures.py. Panel b and Supplementary Table 3 were read from source code (MCP_SEQUENCE, MCP_TOOLS and MCP_COMPARISON in the builder). AUTHOR: confirm that both match your understanding of the servers. -->
 

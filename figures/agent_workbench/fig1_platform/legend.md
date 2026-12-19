@@ -1,13 +1,12 @@
-# Figure 1 | An agent interface for Galaxy records every analysis step and lowers token overhead.
+# Figure 1 | A Galaxy MCP server and plugin bring Galaxy to AI agents and researchers, and interface engineering lowers token overhead.
 
-**a**, The request path from the researcher through the AI agent, the MCP server and Galaxy to the history, and the return path (dashed arrows).
-Researchers can work through the Galaxy plugin, a hosted service that shows the history in the chat (dashed box), or with the agent directly (upper arrow).
-The benchmark runs used the MCP server without the plugin.
-**b**, Steps of one analysis call, from the agent's request to the reply.
-Galaxy tools are built from the request before submission, and user-defined tools skip this step.
-The final server is shown, and the main benchmark used an earlier version (Methods).
-Supplementary Table 3 lists the server's nine tools and compares the server with the community galaxy-mcp server.
-**c**, Tokens per BixBench attempt with Galaxy relative to custom code across successive development stages, by model.
+**a**, Request path from the researcher to the AI agent, directly (upper arrow) or through the optional Galaxy plugin (dashed box), then through the Galaxy MCP server built here and Galaxy to the history.
+Dashed arrows show the return path.
+The plugin shows run status, histories and datasets in the chat and was not used in the benchmark.
+**b**, One analysis call, from the agent's request to the reply.
+Galaxy builds each job before submission, except for user-defined tools, and the server refuses jobs with an error or a changed parameter.
+The final server is shown, and the main experiments used an earlier version (Methods).
+Supplementary Table 3 lists its nine tools and compares it with the community Galaxy MCP server.
+**c**, Galaxy-to-custom-code token ratio per BixBench attempt across sequential interface-engineering stages (not a controlled ablation), by model.
 Open symbols are developer estimates, and filled symbols are measured over 50 or 150 attempts.
-Shading marks the interface used in the main benchmark.
-Stages are sequential and do not form a controlled ablation.
+Shading marks the interface of the main experiments.

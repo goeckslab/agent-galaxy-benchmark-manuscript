@@ -7,9 +7,10 @@ vector PDF, editable SVG and 450 dpi PNG. The three panels are exported in the
 same formats under `output/panels/`, at their assembled physical sizes
 (a, 180 by 40 mm; b, 74 by 75 mm; c, 104 by 75 mm).
 
-- a shows the request path from the researcher through the AI agent, the MCP
-  server and Galaxy to the history, the return path (dashed) and the Galaxy
-  plugin around the researcher and the assistant.
+- a shows the request path from the researcher to the AI agent, either through
+  the optional Galaxy plugin (dashed box) or directly (upper two-way arrow),
+  then through the MCP server and Galaxy to the history, and the return path
+  (dashed).
 - b shows the steps of one analysis call (find, check, run, verify, reply)
   across the agent, the MCP server and Galaxy. Each step was read from the
   server's source code at Galaxy_benchmark commit 9da2d8c68
@@ -34,4 +35,6 @@ for replacing the frozen benchmark results. Model colour is used only in panel c
 
 Restyled with Cortex Code, model `openai-gpt-6-astra`. Panels reordered, panel a
 redrawn with the return path and plugin, and panel b rebuilt as a step diagram
-read from source code with Claude Code, model `claude-opus-5-5`.
+read from source code with Claude Code, model `claude-opus-5-5`. On 2026-12-18
+panel a was redrawn with the plugin as its own box between the researcher and
+the agent, also with Claude Code, model `claude-opus-5-5`.

@@ -3,14 +3,17 @@ A correct final answer alone does not reveal whether the analysis followed best 
 Determining whether an agent's analysis is trustworthy requires access to its methods, parameters and intermediate results [@sandve2013; @heil2021].
 Agents working in local environments, however, can leave disposable scripts from which the analysis is hard to reconstruct [@baker2026].
 
-Scientific workbenches such as Galaxy keep this record [@baker2026].
-Galaxy was built for researchers without programming expertise [@goecks2010].
+Scientific workbenches such as Galaxy keep these records [@baker2026].
+Built for researchers, Galaxy makes their analyses accessible, reproducible and scalable and helps them follow best practices [@goecks2010; @galaxy2026; @iwc].
 Galaxy servers have access to nearly 11,000 tools for genomics, proteomics, metabolomics, imaging and other domains [@galaxy2026].
-Galaxy records the inputs, tool version, parameters and outputs of each analysis step in a history that researchers can inspect, share and rerun [@goecks2010].
-A community Model Context Protocol (MCP) server gives AI agents programmatic access to Galaxy [@mcp; @galaxymcp; @baker2026].
+Each analysis step runs as a Galaxy job.
+Its inputs, tool version, parameters and outputs are saved in a history that researchers can inspect, share and rerun from a web browser [@goecks2010].
+Recently, a community Model Context Protocol (MCP) server has given AI agents programmatic access to Galaxy [@mcp; @galaxymcp; @baker2026].
+<!-- Sources (checked 2026-12-15, see memory notes): goecks2010 "open, web-based platform for performing accessible, reproducible, and transparent genomic science"; provenance, inputs, parameters and outputs per tool; rerun and share histories. galaxy2026: servers on national computing infrastructure (scalable), nearly 11,000 tools. iwc: review checks that a workflow "adheres to the best practices in terms of tools, parameters, and Galaxy usage". -->
+
 
 Whether working through Galaxy affects agents' accuracy or token use remains unclear.
-To find out, we built an MCP server that checks each Galaxy job before and after it runs.
-We compared agents in two conditions on 160 tasks from three benchmarks.
-In the Galaxy condition, agents ran every analysis step, including their own code, as a Galaxy job.
+To find out, we built a dedicated MCP server that checks each Galaxy job before and after it runs.
+We compared agents in two execution conditions on 160 tasks from three benchmarks.
+In the Galaxy condition, agents ran every analysis step as a Galaxy job, using predefined tools or user-defined tools.
 In the custom-code condition, they installed software and ran their own code in a local workspace.
