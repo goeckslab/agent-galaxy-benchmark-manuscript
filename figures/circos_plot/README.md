@@ -3,7 +3,7 @@
 Run `python figures/circos_plot/make_figure.py` from the repository root.
 The builder reads frozen exports only; it does not change source data or existing manuscript figures.
 
-The plot shows two benchmarks: BixBench (Verified-50) and IWC-WorkflowBench.
+The plot shows two benchmarks: BixBench (Verified-50) and WorkflowBench, the IWC multi-step set (labelled "WorkflowBench" in the plot, as in the manuscript; data files keep the key "IWC-WorkflowBench").
 CompBioBench is not plotted because it publishes only one official score per 100-answer submission, not official per-question grades.
 Its per-question labels can only be reconstructed by exact text matching, and these diagnostic counts differ from the official scores in 18 of 24 submissions (by -3 to +4 points).
 CompBioBench results are reported from the official submission scores in `figures/result_table` (tab "CompBio grading").

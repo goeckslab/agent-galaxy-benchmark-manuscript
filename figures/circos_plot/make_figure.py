@@ -332,7 +332,9 @@ def draw(ax, data, tasks, sectors, condition=None, publication=False, task_font=
         arc(ax, sector["start"], sector["end"], 1, color=TEXT, linewidth=.8)
         middle = (sector["start"] + sector["end"]) / 2
         rotation = -middle if middle <= 90 or middle >= 270 else 180 - middle
-        ax.text(*xy(middle, 1.37 if publication else 1.17), sector["benchmark"], rotation=rotation, ha="center", va="center",
+        # Drawn as "WorkflowBench", the manuscript's name for the IWC multi-step set; data keys keep WORKFLOW.
+        heading = "WorkflowBench" if sector["benchmark"] == WORKFLOW else sector["benchmark"]
+        ax.text(*xy(middle, 1.37 if publication else 1.17), heading, rotation=rotation, ha="center", va="center",
                 fontsize=7 if publication else 10 if combined else 12, weight="bold", rotation_mode="anchor")
         for model_index in range(1, 4):
             separator = (.965 - (model_index - 1) * COMBINED_MODEL_PITCH - (COMBINED_MODEL_PITCH + 5 * COMBINED_RUN_PITCH) / 2 if combined

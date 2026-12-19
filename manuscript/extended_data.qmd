@@ -1,9 +1,12 @@
-**Extended Data Fig. 1 | Multiplex imaging.**
+**Extended Data Fig. 1 | Outcome of every BixBench and WorkflowBench attempt.**
+Each dot is one BixBench answer or one WorkflowBench required output from a single attempt.
+From outside in, rings show GPT-5.6 Sol, GPT-5.6 Luna, DeepSeek V4 Pro and GPT-5.5, each with three Galaxy attempts (blue band) followed by three custom-code attempts.
+Green indicates a pass, red a failure or missing output and white an untested combination.
+CompBioBench is not shown because it publishes no grades for individual questions.
+
+![](../figures/circos_plot/white_circos_single_publication.png){width=100%}
+
+**Extended Data Fig. 2 | Multiplex imaging.**
 Agents passed 70 of 81 required outputs with Galaxy and 7 of 81 with custom code across nine attempts per condition.
 
-**Extended Data Fig. 2 | Repeated attempts.**
-From outside in, rings show GPT-5.6 Sol, GPT-5.6 Luna, DeepSeek V4 Pro and GPT-5.5.
-Blue bands mark Galaxy attempts.
-Green indicates a pass, red a failure or missing output and white an untested combination.
-
-<!-- TODO (authors): Extended Data Fig. 1 is panel a of figures/agent_workbench/fig2_interface; build it as its own figure from code with its own source_data.csv. Extended Data Fig. 2 is figures/circos_plot/black_circos_single_publication. The former Extended Data Figs. 2 and 3 (error classes, repeated attempts) are now Fig. 2c and 2d. -->
+<!-- TODO (authors): Extended Data Fig. 1 is figures/circos_plot/white_circos_single_publication (white background, 180 x 190 mm), built by figures/circos_plot/make_figure.py with its source_data.csv. Extended Data Fig. 2 is panel a of figures/agent_workbench/fig2_interface; build it as its own figure from code with its own source_data.csv. The two were swapped on 2026-12-19 so that they are numbered in the order the text cites them. The former Extended Data Figs. 2 and 3 (error classes, repeated attempts) are now Fig. 2c and 2d. -->

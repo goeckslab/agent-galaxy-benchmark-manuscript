@@ -173,6 +173,9 @@ These intervals show how much scores vary when agents answer the same 100 questi
 Unlike the BixBench and WorkflowBench intervals, they do not include uncertainty from the choice of questions, so the two kinds of interval are not directly comparable.
 <!-- Code: analysis/verify_outline_claims.py, submission_score_interval() for the Fig. 2b intervals and submission_interval() for the difference; called by add_compbiobench_intervals() in analysis/build_brief_figures.py, which checks that each single-model interval equals the range of its three runs and that the difference interval rounds to -1.2 to 1.7. Pooled intervals: Galaxy 86.42 to 87.58, custom code 85.50 to 88.00 (figures/agent_workbench/fig2_benchmark/dataset/scores.csv). With three runs, a single extreme run is drawn three times with probability 1/27, above 2.5%, so percentile limits fall on the extremes. -->
 
+The differences were 1.2 percentage points on BixBench (95% confidence interval (CI), −1.5 to 4.2), 0.25 points on CompBioBench (95% CI, −1.2 to 1.7) and 8.8 percentage points on WorkflowBench (95% CI, −6.1 to 27.1).
+Per-model differences ranged from −0.7 to 3.3 points on BixBench and from −0.7 to 1.3 points on CompBioBench.
+Without the multiplex imaging task, the WorkflowBench difference fell to 1.1 percentage points.
 All estimates are conditional on the models tested.
 We conducted no equivalence or noninferiority tests.
 
@@ -191,7 +194,7 @@ We did not evaluate a procedure for selecting attempts without reference grades.
 
 ## Outcomes by question and output
 
-Extended Data Fig. 2 displays outcomes for each BixBench question and WorkflowBench output across attempts.
+Extended Data Fig. 1 displays outcomes for each BixBench question and WorkflowBench output across attempts.
 The 137 columns comprise 50 questions and 87 outputs.
 We grouped rejected and absent answers with failed and missing outputs and excluded untested combinations from all calculations.
 The source tables also include the classification of user-defined tools.
@@ -237,7 +240,7 @@ The manuscript repository contains the archived release and checksums in `data/s
 The results manifest (`data/results_manifest.csv`) records BixBench grades and CompBioBench diagnostic matches, submitted answers and Galaxy history links.
 For CompBioBench, trace paths refer to dataset folders and official scores are available at the submission level.
 WorkflowBench outcomes are available in the archived `iwc/long-chain` export.
-The source tables for Extended Data Fig. 2 identify each task, required output, attempt and condition.
+The source tables for Extended Data Fig. 1 identify each task, required output, attempt and condition.
 Agent traces are deposited in the Hugging Face dataset `goeckslab/galaxy-agent-benchmark-run-traces`.
 <!-- AUTHOR: access conditions for traces and the DOI of the archived release. -->
 
