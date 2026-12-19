@@ -15,14 +15,16 @@ The plugin thus extends Galaxy's founding principles of accessibility and reprod
 <!-- Supplementary Fig. 4 shows frames from the plugin's public demonstration video "Install and run a first analysis", cropped by figures/galaxy_plugin/scripts/crop_cards.py and built by analysis/build_agent_workbench_supplement.py. AUTHOR: confirm that the video's authors agree to its frames appearing in the supplement. -->
 <!-- The community server's submit-and-return behavior and the absence of a build-before-submit and parameter comparison are from the source-code reading in Methods ("Galaxy interface for AI agents"). That user-defined-tool code stays with the job was checked on two public jobs (Methods). -->
 
-We measured the token overhead of working through Galaxy on BixBench-Verified-50 (hereafter BixBench) [@bixbench2025; @verified50] (Fig. [-@fig-platform]c).
-Execution logs showed that repeated exchanges with Galaxy and long Galaxy responses drove this overhead, and we reduced both in sequential stages (Methods).
-For GPT-5.5, Galaxy attempts used 5.48 times as many tokens as custom-code attempts with revised instructions and 2.81 times with the MCP server.
-The main experiments used this interface.
+We measured the token cost of running analyses through Galaxy on BixBench-Verified-50 (hereafter BixBench) [@bixbench2025; @verified50] (Fig. [-@fig-platform]c).
+The first experiments ran without the MCP server.
+Guided by their execution logs, we reduced token use in successive steps (Methods).
+By the end of this phase, Galaxy attempts with GPT-5.5 used 5.48 times as many tokens as custom-code attempts.
+We then ran the main experiments with the MCP server in place.
 Across the three benchmarks, Galaxy attempts used 1.5 to 4.1 times as many tokens as custom-code attempts (Supplementary Fig. 1).
-For GPT-5.6 Sol, shorter replies and longer waits between job checks later lowered the BixBench ratio from 3.45 to 1.53.
-GPT-5.6 Sol answered correctly in 136 of 150 attempts before these changes and in 137 after (Supplementary Fig. 2).
-Interface engineering thus reduced Galaxy's token overhead while accuracy stayed similar.
+We further optimized token use afterwards.
+For GPT-5.6 Sol, shorter replies and longer waits between job checks lowered the BixBench ratio from 3.45 with the main-experiment interface to 1.53.
+Importantly, GPT-5.6 Sol answered 136 of 150 attempts correctly before these changes and 137 after (Supplementary Fig. 2).
+Interface engineering thus reduced Galaxy's token cost while accuracy stayed similar.
 <!-- 1.5 to 4.1: pooled ratios 4.07 (BixBench), 2.48 (CompBioBench) and 1.47 (WorkflowBench) from figures/agent_workbench_supplement/figS1_tokens/source_data.csv, as in Methods. The developer estimates (about 20 and 8) stay in Fig. 1c and Methods only, because their run totals are unavailable. -->
 
 
@@ -40,13 +42,10 @@ Shading marks the interface of the main experiments.](../figures/agent_workbench
 
 <!-- Built by analysis/build_brief_figures.py. Panel b and Supplementary Table 3 were read from source code (MCP_SEQUENCE, MCP_TOOLS and MCP_COMPARISON in the builder). AUTHOR: confirm that both match your understanding of the servers. -->
 
-To test whether agents stay accurate when working through Galaxy, we compared the two conditions on three benchmarks (Fig. [-@fig-benchmark]a).
-BixBench and CompBioBench [@compbio; @compbiobench2026] pose 50 and 100 analysis questions with reference answers.
-WorkflowBench, which we derived from workflows curated by the Intergalactic Workflow Commission [@iwc], poses ten multistep analyses with 87 required outputs.
-In the Galaxy condition, agents ran jobs on usegalaxy.org and used user-defined tools in 242 of 600 BixBench attempts and 844 of 1,200 CompBioBench attempts (Methods).
-We ran the Codex command-line agent [@codex] with four models, three of which we also tested on WorkflowBench.
-Each model made three attempts per task and condition, each from a fresh workspace or history, for 3,780 attempts in total.
-
+To test whether agents stay accurate when working through Galaxy, we compared the two execution conditions on three benchmarks (Fig. [-@fig-benchmark]a).
+BixBench and CompBioBench [@compbio; @compbiobench2026] pose 50 and 100 analysis questions, respectively, and WorkflowBench poses ten multistep analyses derived from Intergalactic Workflow Commission workflows [@iwc].
+Agents with four language models made three independent attempts per task and condition, 3,780 in total (Methods).
+<!-- Moved to Methods (already there): user-defined tools in 242 of 600 BixBench and 844 of 1,200 CompBioBench attempts; the Codex agent [@codex]; GPT-5.5 not tested on WorkflowBench (also in Fig. 2a); a fresh workspace or history per attempt; 87 required outputs; the 3,780 breakdown. -->
 Agents scored similarly in the two conditions on both question benchmarks (Fig. [-@fig-benchmark]b).
 On BixBench, 88.3% of custom-code answers and 89.5% of Galaxy answers were correct (difference, 1.2 percentage points, 95% confidence interval (CI), −1.5 to 4.2).
 Mean CompBioBench scores were 86.75 and 87.00 points, respectively (difference, 0.25 points, 95% CI, −1.2 to 1.7).
