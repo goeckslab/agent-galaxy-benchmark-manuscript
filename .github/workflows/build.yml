@@ -20,6 +20,10 @@ jobs:
         run: pip install -r requirements.txt
 
       - uses: quarto-dev/quarto-actions/setup@v2
+        env:
+          # Quarto looks up the latest TinyTeX release through the GitHub API and sends a token only when
+          # GH_TOKEN is set. Without it, shared runners hit the anonymous rate limit (403 Forbidden).
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tinytex: true
 
