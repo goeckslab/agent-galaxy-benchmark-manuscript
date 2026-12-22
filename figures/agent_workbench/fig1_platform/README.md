@@ -7,15 +7,19 @@ vector PDF, editable SVG and 450 dpi PNG. The three panels are exported in the
 same formats under `output/panels/`, at their assembled physical sizes
 (a, 180 by 40 mm; b, 74 by 75 mm; c, 104 by 75 mm).
 
-- a shows the request path from the researcher to the AI agent, either through
-  the optional Galaxy plugin (dashed box) or directly (upper two-way arrow),
-  then through the MCP server and Galaxy to the history, and the return path
-  (dashed).
-- b shows the steps of one analysis call (find, check, run, verify, reply)
-  across the agent, the MCP server and Galaxy. Each step was read from the
-  server's source code at Galaxy_benchmark commit 9da2d8c68
-  (`dataset/mcp_sequence.csv` names the function behind each arrow). The final
-  server is shown.
+- a groups the optional Galaxy plugin, AI agent and MCP server as three
+  layers of one interface. Dotted lines separate the layers. The upper arrow
+  bypasses the plugin and dashed arrows show replies. Galaxy records each job
+  in the history inside its box. The lower arrow links that history back to
+  the researcher for review.
+- b follows one predefined Galaxy tool through five stages. Read each row
+  from the solid request arrows to the dashed replies. The two shaded notes
+  describe the server's checks before and after execution. Tool discovery
+  includes search and inspection. The job record used for verification
+  includes the details from the final status check. The arrows group related
+  operations and do not count API calls. `dataset/mcp_sequence.csv` links
+  each exchange to the final server at Galaxy_benchmark commit 9da2d8c68.
+  User-defined tools have a separate validation path.
 - c shows BixBench token ratios by model and development stage. Open markers and dotted
   links identify approximate author reports. The MCP stage is shaded.
 
@@ -38,3 +42,7 @@ redrawn with the return path and plugin, and panel b rebuilt as a step diagram
 read from source code with Claude Code, model `claude-opus-5-5`. On 2026-12-18
 panel a was redrawn with the plugin as its own box between the researcher and
 the agent, also with Claude Code, model `claude-opus-5-5`.
+On 2026-12-22, panel a was revised with Codex (GPT-6) to group the three
+interface layers and place the history inside Galaxy. Panel b was revised
+with Codex (GPT-6) to follow a single tool run and distinguish requests,
+replies and the two server checks.

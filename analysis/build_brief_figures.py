@@ -4,7 +4,7 @@ Run: python analysis/build_brief_figures.py
 
 Figure 1 (fig1_platform) shows the technical work: the request and return paths from the
 researcher through the agent, MCP server and Galaxy to the history, with the plugin (a), the
-steps of one server call read from source code (b) and the token-engineering stages (c).
+exchanges during one analysis step (b) and the token-engineering stages (c).
 Supplementary Table 3 (supplement/agent_workbench/supplementary_table_3.xlsx) lists the
 server's tools and compares it with the community galaxy-mcp server.
 Figure 2 (fig2_benchmark) shows the benchmarks: study design (a), accuracy by benchmark and
@@ -42,6 +42,7 @@ COLORS = {sd.GALAXY: "#152D78", sd.CUSTOM: "#6498CE"}
 MODEL_STYLES = {"GPT-5.5": ("#2D7CD0", "o"), "GPT-5.6 Sol": ("#DA4B48", "s"),
                 "GPT-5.6 Luna": ("#139A78", "^"), "DeepSeek V4 Pro": ("#D69B00", "D")}
 PALE, GUIDE = "#EFF3F8", "#DFE4EB"
+PLATFORM_BORDER, GALAXY_FILL = "#8298B5", "#E3EEF9"
 ATTEMPTS = ["#EDF0F4", "#C8DCF0", "#79ABD5", COLORS[sd.GALAXY]]
 DIFFERS = f.DIFFERS
 HISTORY_EXPORT = f.ROOT / "figures/agent_workbench/sources/bix28_q3_sol_histories.json"
@@ -92,21 +93,30 @@ COMPARISON_SOURCE = ("community: galaxyproject/galaxy-mcp main branch read 2026-
                      "_preflight_tool_inputs; tool_inputs.py); this work: Galaxy_benchmark commit 9da2d8c68, "
                      "galaxy_execute_mcp.py and galaxy_wait_mcp.py")
 SERVER_SOURCE = "Galaxy_benchmark commit 9da2d8c68, token_improvment/hf_batch/protocol/"
-# Fig. 1b: one analysis call through the server, read from run_galaxy_tool_and_wait, run_galaxy_udt_and_wait,
-# search_galaxy_tools and inspect_galaxy_tool in galaxy_execute_mcp.py at commit 9da2d8c68.
-# (phase, y in mm, sender, receiver, label, function it was read from); receiver None marks a note on the sender.
+# Fig. 1b groups exchanges for one predefined tool. Find combines search and inspection.
+# Verify shows the job details the server reads, including the final poll's saved job record.
+# Each row gives the phase, y in mm, sender, receiver (None for a note), label and source.
 MCP_SEQUENCE = [
-    ("Find", 19, "agent", "server", "find tool · read schema", "search_galaxy_tools, inspect_galaxy_tool"),
-    ("Find", 24, "server", "galaxy", "live tool list, form", "galaxy.tools.get_tools, tools.build, tools.show_tool"),
-    ("Check", 30.5, "agent", "server", "run tool or own code", "run_galaxy_tool_and_wait, run_galaxy_udt_and_wait"),
-    ("Check", 35, "server", "galaxy", "build job from request", "run_tool_and_wait: build_tool before submission"),
-    ("Check", 39.5, "galaxy", "server", "resolved parameters", "_validation_parameter_summary"),
-    ("Check", 43.5, "server", None, "error or changed parameter stops it", "status validation_failed or validation_parameter_mismatch"),
-    ("Run", 49, "server", "galaxy", "submit", "submit_tool (galaxy.tools.run_tool)"),
-    ("Run", 53.5, "galaxy", "server", "job finished", "wait_for_jobs, polling every 10 s"),
-    ("Verify", 57.5, "server", None, "checks datasets, parameters used", "_provenance_summary, _parameter_provenance_summary"),
-    ("Reply", 63, "server", "agent", "state · checks · previews", "summary returned to the agent"),
-    ("Reply", 63, "galaxy", None, "history recorded", "Galaxy history of the job"),
+    ("Find", 17.6, "agent", "server", "Find a tool", "search_galaxy_tools, inspect_galaxy_tool"),
+    ("Find", 17.6, "server", "galaxy", "Fetch tool details",
+     "galaxy.tools.get_tools, galaxy.tools.build, galaxy.tools.show_tool"),
+    ("Find", 22.5, "galaxy", "server", "Tools and input fields", "search_tool_list, inspect_tool_schema"),
+    ("Find", 22.5, "server", "agent", "Tool options", "search_galaxy_tools, inspect_galaxy_tool: compact replies"),
+    ("Check", 28.6, "agent", "server", "Tool and inputs", "run_galaxy_tool_and_wait: tool_id, tool_inputs"),
+    ("Check", 28.6, "server", "galaxy", "Build the job", "run_tool_and_wait: build_tool before submission"),
+    ("Check", 33.5, "galaxy", "server", "Parameter values", "_validation_parameter_summary"),
+    ("Check", 36.9, "server", None, "Server blocks jobs with errors or changed values",
+     "run_tool_and_wait: validation_failed or validation_parameter_mismatch"),
+    ("Run", 43.8, "server", "galaxy", "Submit and track job", "submit_tool (galaxy.tools.run_tool), wait_for_jobs"),
+    ("Run", 45.3, "agent", None, "The agent waits\nfor results", "run_galaxy_tool_and_wait: blocking call"),
+    ("Run", 48.6, "galaxy", "server", "Job complete", "wait_for_jobs: poll galaxy.jobs.show_job until completion"),
+    ("Verify", 54.7, "server", "galaxy", "Read job record",
+     "run_galaxy_tool_and_wait: galaxy.jobs.show_job(full_details=True), galaxy.datasets.show_dataset"),
+    ("Verify", 59.5, "galaxy", "server", "Inputs and parameters", "run_tool_and_wait: full_jobs, wait_result"),
+    ("Verify", 62.9, "server", None, "Server checks the job record against the request",
+     "_provenance_summary, _parameter_provenance_summary"),
+    ("Reply", 69.7, "galaxy", None, "Galaxy keeps the run\nin its history", "Galaxy history of the job"),
+    ("Reply", 72.4, "server", "agent", "Status, checks and\noutput previews", "run_tool_and_wait: summary, inline_outputs"),
 ]
 # Supplementary Table 3: the nine tools the agent sees, read from the same commit.
 MCP_TOOLS = [
@@ -150,56 +160,81 @@ def condition_key(plate, x, y):
         plate.text(x + offset + 2.4, y, LABELS[condition], fontsize=style.TICK)
 
 
+def layer_divider(plate, x, start, end):
+    """Use the same dotted boundary between interface layers in both panels."""
+    with style.plt.rc_context({"lines.dash_capstyle": "round"}):
+        plate.line(x, start, x, end, color="#526D93", lw=1, style=(0, (.02, 2.16)))
+
+
 def integration_panel(plate):
-    """The request path from researcher to Galaxy and back, with the optional Galaxy plugin between the
-    researcher and the agent. Researchers work through the plugin (arrows through its box) or with the agent
-    directly (the two-way arrow arching over it)."""
-    blue = COLORS[sd.GALAXY]
-    plate.panel(2, 4, "a", "Agents use Galaxy as virtual users")
-    top, height, gap = 11.5, 18, 8.4
-    # Widths fit each box's longest text at its font size, measured with matplotlib (Arial), plus padding.
-    boxes = [("Researcher", "Asks for an analysis\nReviews the history", "", 23.5),
-             ("Galaxy plugin", "Hosted service\nCards in the chat", "Claude, ChatGPT, …", 21.5),
-             ("AI agent", "Plans with skills\nCalls MCP tools", "", 19),
-             ("MCP server", "Checks and submits\nWaits and verifies", "This work (b, c)", 23.5),
-             ("Galaxy", "~11,000 tools + UDTs\nRuns each job", "usegalaxy.org", 24.5),
-             ("History", "Tools, parameters\nInputs, outputs", "Inspect · share · rerun", 22)]
-    lefts = [2.0]
-    for *_, width in boxes[:-1]:
-        lefts.append(lefts[-1] + width + gap)
-    assert lefts[-1] + boxes[-1][3] <= 178.5
-    for left, (title, body, footer, width) in zip(lefts, boxes):
-        plugin = title == "Galaxy plugin"
-        patch = plate.box(left, top, width, height, color="white" if plugin else PALE,
-                          edge=blue if plugin else GUIDE, round_mm=1)
-        if plugin:
-            patch.set_linestyle((0, (3, 2)))  # dashed outline: the plugin is optional
-        plate.text(left + 2, top + 3.2, title, weight="bold", fontsize=7, color=blue)
-        plate.text(left + 2, top + 9, body, fontsize=6, linespacing=1.35)
+    """Show the three layers of the agent interface and the history kept by Galaxy."""
+    blue, border = COLORS[sd.GALAXY], PLATFORM_BORDER
+    plate.panel(2, 4, "a", "How AI agents run analyses in Galaxy")
+    top, height = 11.5, 18
+    researcher, system, galaxy, history = 2, 35.5, 121.5, 154
+    researcher_end, system_end, right = 25.5, 111.5, 178
+    plugin_agent, agent_server = 59, 84.5  # centres of the two dotted dividers
+    inset = 2
+    outer_top, outer_height = top - inset, height + 2 * inset
+    forward, back = top + 6, top + 12
+
+    plate.box(researcher, top, researcher_end - researcher, height, color=PALE, edge=GUIDE, round_mm=1)
+    plate.box(system, outer_top, system_end - system, outer_height, color=PALE, edge=border, round_mm=1)
+    plate.box(galaxy, outer_top, right - galaxy, outer_height, color=GALAXY_FILL, edge=border, round_mm=1)
+    plate.box(history, top, right - inset - history, height, color="white", edge=border, round_mm=1)
+
+    # Leave gaps in the dotted dividers for the two exchanges across each boundary.
+    for x, gap in ((plugin_agent, .85), (agent_server, 3.3)):
+        for start, end in ((outer_top + .9, forward - gap), (forward + .85, back - .85),
+                           (back + gap, outer_top + outer_height - .9)):
+            layer_divider(plate, x, start, end)
+
+    for x, title, body, footer in [
+        (researcher + 2, "Researcher", "Asks for an analysis\nReviews the history", ""),
+        (system + 2, "Galaxy plugin", "Hosted service\nShows chat cards", "Claude, ChatGPT"),
+        (plugin_agent + 5.5, "AI agent", "Plans each step\nCalls MCP tools", "Guided by skills"),
+        (agent_server + 5.5, "MCP server", "Checks and submits\nWaits and verifies", "This work (b, c)"),
+        (galaxy + 2, "Galaxy", "Runs each job\n~11,000 tools + UDTs", "usegalaxy.org"),
+        (history + 1.5, "History", "Tools, parameters\nInputs, outputs", "Inspect · share · rerun"),
+    ]:
+        plate.text(x, top + 3.2, title, weight="bold", fontsize=7, color=blue)
+        plate.text(x, top + 9, body, fontsize=6, linespacing=1.35)
         if footer:
-            plate.text(left + 2, top + 15.3, footer, fontsize=5.5, color=style.MUTED)
-    forward = ["asks", "", "calls", "submits", "records"]
-    back = ["reports", "", "replies", "returns", None]
-    for index in range(len(boxes) - 1):
-        start, end = lefts[index] + boxes[index][3], lefts[index + 1]
+            plate.text(x, top + 15.3, footer, fontsize=5.5, color=style.MUTED)
+
+    for start, end, request, response in [
+        (researcher_end, system, "asks", "reports"),
+        (plugin_agent - 4, plugin_agent + 4, "", ""),
+        (agent_server - 4, agent_server + 4, "calls", "replies"),
+        (system_end, galaxy, "submits", "returns"),
+        (history - 9, history, "records", None),
+    ]:
         middle = (start + end) / 2
-        plate.arrow(start + .4, top + 6, end - .4, top + 6, color=blue)
-        plate.text(middle, top + 4.2, forward[index], ha="center", fontsize=5.5, color=blue)
-        if back[index] is not None:
-            plate.arrow(end - .4, top + 12, start + .4, top + 12, dashed=True, color=blue)
-            plate.text(middle, top + 13.9, back[index], ha="center", fontsize=5.5, color=blue)
-    # Without the plugin: a two-way arrow from the researcher to the agent, outside the plugin box.
-    researcher, agent, over = lefts[0] + boxes[0][3] / 2, lefts[2] + boxes[2][3] / 2, 8.6
-    plate.line(researcher, over, agent, over, color=blue, lw=.7)
-    plate.arrow(researcher, over, researcher, top - .2, color=blue)
-    plate.arrow(agent, over, agent, top - .2, color=blue)
-    plate.text((researcher + agent) / 2, over - 1.5, "without the plugin", ha="center", fontsize=5.5, color=blue)
-    history = lefts[-1] + boxes[-1][3] / 2
-    plate.line(history, top + height, history, 33.5, color=blue, lw=.7)
-    plate.line(history, 33.5, researcher, 33.5, color=blue, lw=.7)
-    plate.arrow(researcher, 33.5, researcher, top + height + .2, color=blue)
-    plate.text((history + researcher) / 2, 36.6, "The researcher reviews the history in Galaxy or, with the plugin, in the chat",
-               ha="center", fontsize=6, color=blue)
+        plate.arrow(start + .5, forward, end - .5, forward, color=blue)
+        if request:
+            plate.text(middle, forward - 1.8, request, ha="center", fontsize=5.5)
+        if response is not None:
+            plate.arrow(end - .5, back, start + .5, back, dashed=True, color=blue)
+            if response:
+                plate.text(middle, back + 1.9, response, ha="center", fontsize=5.5)
+
+    # Direct access bypasses the optional plugin. Review starts at the nested history.
+    user_x = (researcher + researcher_end) / 2
+    agent_x = (plugin_agent + agent_server) / 2
+    history_x = (history + right - inset) / 2
+    over, under = 7.45, 35.2
+    plate.line(user_x, over, agent_x, over, color=blue, lw=.7)
+    plate.arrow(user_x, over, user_x, top - .2, color=blue)
+    plate.arrow(agent_x, over, agent_x, outer_top - .1, color=blue)
+    plate.line(history_x, top + height, history_x, under, color=blue, lw=.7)
+    plate.line(history_x, under, user_x, under, color=blue, lw=.7)
+    plate.arrow(user_x, under, user_x, top + height + .2, color=blue)
+    for x, y, text in [
+        ((user_x + agent_x) / 2, over, "Direct access without the plugin"),
+        ((history_x + user_x) / 2, under, "Review the history in Galaxy or in chat via the plugin"),
+    ]:
+        plate.text(x, y, text, ha="center", fontsize=6,
+                   bbox=dict(facecolor="white", edgecolor="none", pad=2.5))
 
 
 def stages_panel(plate, stages):
@@ -248,38 +283,49 @@ def stages_panel(plate, stages):
 
 
 def sequence_panel(plate):
-    """One analysis call through the MCP server, from the agent's request to the reply and the history."""
+    """Follow one predefined tool from discovery to the server's reply."""
     blue = COLORS[sd.GALAXY]
-    plate.panel(2, 4, "b", "How the MCP server runs a step")
-    lanes = {"agent": 20, "server": 44, "galaxy": 65}
+    plate.panel(2, 4, "b", "One analysis step in Galaxy")
+    plate.arrow(44.5, 3.2, 49.7, 3.2, color=blue)
+    plate.text(50.8, 3.2, "Request", fontsize=5.5)
+    plate.arrow(65.9, 3.2, 60.7, 3.2, dashed=True, color=blue)
+    plate.text(67, 3.2, "Reply", fontsize=5.5)
+
+    # Keep the layer boundary and the separate Galaxy box from panel a.
+    lanes = {"agent": 14.5, "server": 39.5, "galaxy": 64.5}
+    plate.box(2, 7, 50, 6, color=PALE, edge=PLATFORM_BORDER, round_mm=.8)
+    plate.box(57, 7, 15, 6, color=GALAXY_FILL, edge=PLATFORM_BORDER, round_mm=.8)
+    layer_divider(plate, 27, 7.7, 12.3)
     for name, title in [("agent", "AI agent"), ("server", "MCP server"), ("galaxy", "Galaxy")]:
         x = lanes[name]
-        plate.box(x - 8, 8.5, 16, 5, color=PALE if name != "server" else blue, edge=GUIDE, round_mm=.8)
-        plate.text(x, 11, title, ha="center", fontsize=6, weight="bold", color="white" if name == "server" else blue)
-        plate.line(x, 13.5, x, 66, color=GUIDE, lw=.6, style=(0, (2, 1.5)))
-    phases = {}
-    for phase, y, sender, receiver, label, _ in MCP_SEQUENCE:
-        phases.setdefault(phase, []).append(y)
+        plate.text(x, 10, title, ha="center", fontsize=7, weight="bold", color=blue)
+        plate.line(x, 13, x, 73.3, color="#BCCBDE", lw=.55)
+
+    # The two checks have an extra line for the server's decision.
+    phases = dict.fromkeys(row[0] for row in MCP_SEQUENCE)
+    edges = [13, 24.1, 39.8, 50.4, 65.8, 74]
+    for number, (phase, top, bottom) in enumerate(zip(phases, edges[:-1], edges[1:], strict=True), 1):
+        if number > 1:
+            plate.line(2, top, 72, top, color=GUIDE, lw=.45)
+        middle = (top + bottom) / 2
+        plate.text(2, middle, str(number), fontsize=6, color=blue, weight="bold")
+        plate.text(4.7, middle, phase, fontsize=6, color=blue, weight="bold")
+
+    for _, y, sender, receiver, label, _ in MCP_SEQUENCE:
+        start = lanes[sender]
         if receiver is None:
-            plate.text(lanes[sender], y, label, ha="center", fontsize=5.5, style="italic",
-                       color=INK if sender == "server" else blue,
-                       bbox=dict(facecolor="white", edgecolor="none", pad=.4))
+            if sender == "server":
+                plate.text(start, y, label, ha="center", fontsize=5.5,
+                           bbox=dict(facecolor=PALE, edgecolor=PLATFORM_BORDER, lw=.45, boxstyle="round,pad=.34"))
+            else:
+                x = (start + lanes["server"]) / 2
+                plate.text(x, y, label, ha="center", fontsize=5.5, linespacing=1.3, color=style.MUTED)
             continue
-        start, end = lanes[sender], lanes[receiver]
-        step = .5 if end > start else -.5
-        plate.arrow(start + step, y, end - step, y, dashed=receiver == "server" and sender == "galaxy"
-                    or receiver == "agent", color=blue)
-        plate.text((start + end) / 2, y - 1.6, label, ha="center", fontsize=5.5, color=INK,
-                   bbox=dict(facecolor="white", edgecolor="none", pad=.3))
-    ranges = list(phases.items())
-    for (phase, ys), following in zip(ranges, ranges[1:] + [None]):
-        plate.text(2, (min(ys) + max(ys)) / 2 - .8, phase, fontsize=5.5, weight="bold", color=style.MUTED)
-        if following:
-            plate.line(2, (max(ys) + min(following[1]) - 2.4) / 2, 73, (max(ys) + min(following[1]) - 2.4) / 2,
-                       color=GUIDE, lw=.4)
-    plate.text(2, 70, "Full responses are saved to files in the agent's workspace", fontsize=5.5, color=style.MUTED)
-    plate.text(2, 73.3, "Final server shown · comparison with galaxy-mcp in Supplementary Table 3", fontsize=5.5,
-               color=style.MUTED)
+        end = lanes[receiver]
+        step = .45 if end > start else -.45
+        plate.arrow(start + step, y, end - step, y, dashed=end < start, color=blue)
+        offset = 3 if "\n" in label else 1.75
+        plate.text((start + end) / 2, y - offset, label, ha="center", fontsize=6, linespacing=1.2)
 
 
 def figure1(stages):
@@ -565,8 +611,11 @@ def save_artwork(plate, path):
             assert box.x0 >= -1 and box.y0 >= -1 and box.x1 <= plate.fig.bbox.x1 + 1 and box.y1 <= plate.fig.bbox.y1 + 1, artist.get_text()
             assert 5.5 <= artist.get_fontsize() <= 8, artist.get_text()
     stamp = datetime(2026, 12, 12, tzinfo=timezone.utc)
-    plate.fig.savefig(path.with_suffix(".pdf"), metadata={"Creator": TOOL, "CreationDate": stamp, "ModDate": stamp})
-    plate.fig.savefig(path.with_suffix(".svg"), metadata={"Date": "2026-12-12", "Creator": TOOL})
+    revised = path.stem in {"fig1_platform", "fig1_platform_a", "fig1_platform_b"}
+    modified = datetime(2026, 12, 22, tzinfo=timezone.utc) if revised else stamp
+    creator = "Codex (GPT-6)" if revised else TOOL
+    plate.fig.savefig(path.with_suffix(".pdf"), metadata={"Creator": creator, "CreationDate": stamp, "ModDate": modified})
+    plate.fig.savefig(path.with_suffix(".svg"), metadata={"Date": modified.date().isoformat(), "Creator": creator})
     plate.fig.savefig(path.with_suffix(".png"), dpi=450)
     style.plt.close(plate.fig)
 
@@ -619,6 +668,7 @@ def write_tables(name, sheets, endpoints):
     caption = next(text for text, figure in captions if figure == name)
     title, body = caption.split("\n", 1)
     figure_number = 1 if name == "fig1_platform" else 2
+    creator = f"{TOOL} / Codex (GPT-6), panels a and b" if figure_number == 1 else TOOL
     legend = f"# Figure {figure_number} | {title.strip('*')}\n\n{body}\n"
     read_me = pd.DataFrame([
         {"field": "figure", "value": legend.splitlines()[0].lstrip("# ")},
@@ -626,7 +676,7 @@ def write_tables(name, sheets, endpoints):
         {"field": "legend", "value": "../legend.md"},
         {"field": "source_data", "value": "source_data.csv"},
         {"field": "builder", "value": "analysis/build_brief_figures.py"},
-        {"field": "tool_model", "value": TOOL},
+        {"field": "tool_model", "value": creator},
     ])
     sheets = {"read_me": read_me, **sheets}
     for label, table in sheets.items():
@@ -634,7 +684,7 @@ def write_tables(name, sheets, endpoints):
     with pd.ExcelWriter(dataset / f"{name}_source_data.xlsx", engine="openpyxl") as writer:
         for label, table in sheets.items():
             table.to_excel(writer, sheet_name=label[:31], index=False)
-        writer.book.properties.creator = TOOL
+        writer.book.properties.creator = creator
     (folder / "legend.md").write_text(legend, encoding="utf8")
     code = folder / "code"
     code.mkdir(exist_ok=True)
@@ -771,9 +821,10 @@ def main():
 
     sequence = pd.DataFrame(MCP_SEQUENCE, columns=["phase", "y_mm", "sender", "receiver", "label", "read_from"]).assign(
         panel="b", evidence_status="read from source code", source=SERVER_SOURCE + "galaxy_execute_mcp.py")
+    sequence["label"] = sequence.label.str.replace("\n", " ", regex=False)
     write_tables("fig1_platform", dict(source_data=stages.assign(panel="c"), development_stages=stages.assign(panel="c"),
                  current_reviewed_accuracy=reviewed, mcp_sequence=sequence),
-                 "a: conceptual diagram, no data; b: steps of one server call read from source code, no data; "
+                 "a: conceptual diagram, no data; b: grouped exchanges for one predefined tool (mcp_sequence.csv); "
                  "c: Galaxy/custom code token ratio by stage and model")
     supplementary_table_3()
     repeat = tables["repeat"][tables["repeat"].benchmark.isin(f.REPEAT_BENCHMARKS)].assign(panel="d")
