@@ -12,4 +12,3 @@ Gold shading marks the extra PhyKIT run, its reported value and the resulting gr
 Left, counts of question–model or output–model groups by number of correct attempts.
 Right, scores based on reference grades.
 WorkflowBench scores weight tasks equally.
-The best run is the highest-scoring whole attempt per WorkflowBench task and model.

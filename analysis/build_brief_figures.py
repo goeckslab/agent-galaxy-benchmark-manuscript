@@ -602,8 +602,9 @@ def repeats_panel(plate, repeat):
         plate.mark(x, 8.8, "s", style.NEUTRAL if index == 0 else color, color, size=3.7)
         plate.text(x + 1.7, 8.8, str(index), fontsize=5.8)
     plate.text(102, 8.8, "Groups", weight="bold", ha="center", fontsize=5.8)
-    metrics = [("single", 115.7, "Per attempt"), ("majority", 132, "≥2 correct"),
-               ("oracle", 150, "≥1 correct"), ("best_run", 168.5, "Best run")]
+    # Three score columns share the space right of the divider (108 to 177 mm) equally.
+    metrics = [("single", 119.5, "Per attempt"), ("majority", 142.5, "≥2 correct"),
+               ("oracle", 165.5, "≥1 correct")]
     for _, x, name in metrics:
         plate.text(x, 8.8, name + " (%)", weight="bold", ha="center", fontsize=5.5)
     plate.line(3, 11, 177, 11, color=PLATFORM_BORDER, lw=.45)
@@ -908,7 +909,8 @@ def main():
                  "a: conceptual diagram, no data; b: grouped exchanges for one predefined tool (mcp_sequence.csv); "
                  "c: Galaxy/custom code token ratio by stage and model")
     supplementary_table_3()
-    repeat = tables["repeat"][tables["repeat"].benchmark.isin(f.REPEAT_BENCHMARKS)].assign(panel="e")
+    # Panel e no longer shows the WorkflowBench best run, so its source data leave it out.
+    repeat = tables["repeat"][tables["repeat"].benchmark.isin(f.REPEAT_BENCHMARKS)].drop(columns="best_run").assign(panel="e")
     history = history_table(tables["history"])
     tables["history_d"] = history
     # Fig. 2d must show the same records as the earlier, separately built history example.
