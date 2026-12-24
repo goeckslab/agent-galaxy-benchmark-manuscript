@@ -2,7 +2,7 @@
 
 ## Comparing attempts: correct and incorrect histories for one task
 
-BixBench bix-28-q3 asks for the median PhyKIT long-branch score of fungal gene 996662at2759 (accepted answer -30.4551). GPT-5.6 Sol ran it three times in Galaxy. Replicates 2 and 3 reported -30.45505 and were correct; replicate 1 reported 146.3023. All three histories are public (worked_attempt_comparison.csv) and their PhyKIT jobs were retrieved from the usegalaxy.org API (figures/agent_workbench/sources/bix28_q3_sol_histories.json, written by analysis/fetch_bix28_histories.py). Each history ran PhyKIT metrics 0.2.0+galaxy0 on scogs_fungi.zip in verbose mode and recorded the same four per-taxon long-branch scores (median -30.45505). Replicate 1 then reran the tool with verbose set to false (history item 28), which returned a single value of 146.3023, and reported that value without reconciling it with the per-taxon output (item 25). Comparing the three histories locates the divergence at one parameter and reporting step rather than in the tool choice or inputs; this comparison is shown in Fig. 2e.
+BixBench bix-28-q3 asks for the median PhyKIT long-branch score of fungal gene 996662at2759 (accepted answer -30.4551). GPT-5.6 Sol ran it three times in Galaxy. Replicates 2 and 3 reported -30.45505 and were correct; replicate 1 reported 146.3023. All three histories are public (worked_attempt_comparison.csv) and their PhyKIT jobs were retrieved from the usegalaxy.org API (figures/agent_workbench/sources/bix28_q3_sol_histories.json, written by analysis/fetch_bix28_histories.py). Each history ran PhyKIT metrics 0.2.0+galaxy0 on scogs_fungi.zip in verbose mode and recorded the same four per-taxon long-branch scores (median -30.45505). Replicate 1 then reran the tool with verbose set to false (history item 28), which returned a single value of 146.3023, and reported that value without reconciling it with the per-taxon output (item 25). Comparing the three histories locates the divergence at one parameter and reporting step rather than in the tool choice or inputs; this comparison is shown in Fig. 2d.
 
 ## Independently checked: a header counted as a measurement
 
@@ -44,4 +44,4 @@ Supplementary Table 1 contains 92 overlapping narrative statements from the Work
 
 ## Reproduction and disclosure
 
-Build with python analysis/build_agent_workbench_supplement.py and check with python analysis/verify_agent_workbench_package.py --rebuild. inputs.csv records LF-normalized SHA-256 fingerprints of every input. Tool: Cortex Code; model: claude-opus-5-5. Labels were prepared with AI assistance and await author review.
+Build with python analysis/build_agent_workbench_supplement.py and check with python analysis/verify_agent_workbench_package.py --rebuild. inputs.csv records LF-normalized SHA-256 fingerprints of every input. Tool: Cortex Code; model: claude-opus-5-5. Panel headings revised with Codex (GPT-6). Labels were prepared with AI assistance and await author review.

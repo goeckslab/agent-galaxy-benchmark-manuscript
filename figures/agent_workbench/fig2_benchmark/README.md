@@ -1,26 +1,30 @@
 # Figure 2
 
-Rebuild from the repository root with `python analysis/build_brief_figures.py`.
+Run `python analysis/build_brief_figures.py` in the manuscript repository.
+The 180 × 150 mm figure and five panels are exported as vector PDF, editable SVG
+and 450 dpi PNG. The design uses the same model symbols as Figure 1. Navy
+identifies Galaxy and dark orange identifies custom code. Labels identify
+both conditions even in grayscale.
 
-The assembled figure is 180 by 140 mm. `output/fig2_benchmark` is supplied as
-vector PDF, editable SVG and 450 dpi PNG. The four panels are exported in the
-same formats under `output/panels/`, at their assembled physical sizes.
+- **a** shows how the 3,780 attempts were allocated. Three models ran WorkflowBench.
+- **b** is a table of pooled scores, the Galaxy minus custom code difference
+  and its 95% bootstrap interval, one row per benchmark. The model-level plot
+  is in `output/detail/`.
+- **c** uses two equal-width bars to compare composition within classified
+  failures. Unclassified attempts are retained in the data.
+- **d** compares three histories for the same question. Gold marks the extra
+  PhyKIT run, the answer it supplied and the grade.
+- **e** uses unweighted group counts on the left and reference-based scores
+  on the right. WorkflowBench scores give each task equal weight. The best
+  whole run is defined only for WorkflowBench.
 
-- a summarizes the benchmark design and attempt counts.
-- b shows accuracy and available confidence intervals. Each benchmark has an
-  explicitly labelled focused axis range. No estimate or interval is cropped.
-- c shows the classified BixBench failures and retrospective history inspection.
-- d shows counts of correct attempts and reference-based correctness summaries.
+The builder checks pooled score intervals against the archived estimates,
+recalculates the ten omission estimates and verifies the two header counts.
+The omission estimates and header counts are not plotted. They support the
+Results text and are labelled `text` in the panel column.
+`dataset/source_data.csv` identifies each table in its measure column.
+The workbook separates these tables into worksheets. The Figure 2 caption in
+`manuscript/results.qmd` supplies `legend.md`.
 
-Dark blue circles identify Galaxy and light blue squares identify custom code
-in panel b. In panel d, colour identifies condition and shape identifies the
-summary metric. Open symbols use reference grades, not a tested selection
-method. WorkflowBench correctness weights tasks equally, unlike the unweighted
-distribution of output and model groups.
-
-`dataset/source_data.csv` contains all plotted numeric values. The workbook has
-separate design, score, classification and repeated-attempt tables. The builder
-checks every plotted metric against previous source tables before exporting.
-The manuscript caption is the source for `legend.md`.
-
-Restyled with Cortex Code, model `openai-gpt-6-astra`.
+Figure redesign and checks by Codex (GPT-6) using the existing manuscript builder.
+Source-data labels and packaging finished with Claude Code (claude-opus-5-5).

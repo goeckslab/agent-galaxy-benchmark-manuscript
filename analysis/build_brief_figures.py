@@ -7,9 +7,9 @@ researcher through the agent, MCP server and Galaxy to the history, with the plu
 exchanges during one analysis step (b) and the token-engineering stages (c).
 Supplementary Table 3 (supplement/agent_workbench/supplementary_table_3.xlsx) lists the
 server's tools and compares it with the community galaxy-mcp server.
-Figure 2 (fig2_benchmark) shows the benchmarks: study design (a), accuracy by benchmark and
-model (b), error classes (c), correct attempts out of three (d) and the records of three public
-Galaxy histories of one BixBench question, where one attempt diverged (e).
+Figure 2 (fig2_benchmark) shows the benchmarks: study design (a), pooled score differences (b),
+error composition (c), three public Galaxy histories for one BixBench question (d)
+and correct attempts out of three (e).
 
 Every plotted number comes from build_agent_workbench_figures.prepare() and prepare_stages(),
 which recompute the values from the frozen export and reconcile them with
@@ -36,13 +36,14 @@ from verify_outline_claims import SEED, submission_interval, submission_score_in
 style = f.style
 INK, GRID = f.INK, f.GRID
 LABELS = {sd.GALAXY: "Galaxy", sd.CUSTOM: "Custom code"}
-FIG1_HEIGHT, FIG2_HEIGHT = 116, 188
+FIG1_HEIGHT, FIG2_HEIGHT = 110, 150
 TOOL = "Cortex Code; openai-gpt-6-astra"
-COLORS = {sd.GALAXY: "#152D78", sd.CUSTOM: "#6498CE"}
+COLORS = {sd.GALAXY: "#152D78", sd.CUSTOM: "#A64414"}
 MODEL_STYLES = {"GPT-5.5": ("#2D7CD0", "o"), "GPT-5.6 Sol": ("#DA4B48", "s"),
                 "GPT-5.6 Luna": ("#139A78", "^"), "DeepSeek V4 Pro": ("#D69B00", "D")}
 PALE, GUIDE = "#EFF3F8", "#DFE4EB"
 PLATFORM_BORDER, GALAXY_FILL = "#8298B5", "#E3EEF9"
+MCP_FILL, MCP_STROKE = "#8BD5CF", "#006B68"
 ATTEMPTS = ["#EDF0F4", "#C8DCF0", "#79ABD5", COLORS[sd.GALAXY]]
 DIFFERS = f.DIFFERS
 HISTORY_EXPORT = f.ROOT / "figures/agent_workbench/sources/bix28_q3_sol_histories.json"
@@ -169,88 +170,76 @@ def layer_divider(plate, x, start, end):
 def integration_panel(plate):
     """Show the three layers of the agent interface and the history kept by Galaxy."""
     blue, border = COLORS[sd.GALAXY], PLATFORM_BORDER
-    plate.panel(2, 4, "a", "How AI agents run analyses in Galaxy")
+    plate.panel(2, 4, "a", "Overview of computational biomedical analysis with AI agents and Galaxy")
     top, height = 11.5, 18
     researcher, system, galaxy, history = 2, 35.5, 121.5, 154
     researcher_end, system_end, right = 25.5, 111.5, 178
-    plugin_agent, agent_server = 59, 84.5  # centres of the two dotted dividers
+    plugin_agent, agent_server = 61, 86  # centres of the two dotted dividers
     inset = 2
     outer_top, outer_height = top - inset, height + 2 * inset
     forward, back = top + 6, top + 12
 
     plate.box(researcher, top, researcher_end - researcher, height, color=PALE, edge=GUIDE, round_mm=1)
-    plate.box(system, outer_top, system_end - system, outer_height, color=PALE, edge=border, round_mm=1)
+    # A shared top rule marks both contributions even when the diagram is printed in grayscale.
+    frame = plate.box(system, outer_top, system_end - system, outer_height, color="none", edge=border, round_mm=1)
+    frame.set_zorder(1)
+    for start, stop, fill in [(system, plugin_agent, MCP_FILL),
+                              (plugin_agent, agent_server, PALE),
+                              (agent_server, system_end, MCP_FILL)]:
+        plate.box(start, outer_top, stop - start, outer_height, color=fill).set_clip_path(frame)
+        if start != plugin_agent:
+            plate.box(start, outer_top, stop - start, .85, color="#193758").set_clip_path(frame)
     plate.box(galaxy, outer_top, right - galaxy, outer_height, color=GALAXY_FILL, edge=border, round_mm=1)
     plate.box(history, top, right - inset - history, height, color="white", edge=border, round_mm=1)
 
-    # Leave gaps in the dotted dividers for the two exchanges across each boundary.
-    for x, gap in ((plugin_agent, .85), (agent_server, 3.3)):
-        for start, end in ((outer_top + .9, forward - gap), (forward + .85, back - .85),
-                           (back + gap, outer_top + outer_height - .9)):
-            layer_divider(plate, x, start, end)
+    for x in (plugin_agent, agent_server):
+        layer_divider(plate, x, outer_top + .9, outer_top + outer_height - .9)
 
     for x, title, body, footer in [
         (researcher + 2, "Researcher", "Asks for an analysis\nReviews the history", ""),
-        (system + 2, "Galaxy plugin", "Hosted service\nShows chat cards", "Claude, ChatGPT"),
-        (plugin_agent + 5.5, "AI agent", "Plans each step\nCalls MCP tools", "Guided by skills"),
-        (agent_server + 5.5, "MCP server", "Checks and submits\nWaits and verifies", "This work (b, c)"),
+        (system + 2, "Galaxy plugin", "Hosted service\nShows chat cards", "AI agent chat"),
+        (plugin_agent + 2.5, "AI agent", "Plans each step\nUses MCP tools", "Guided by skills"),
+        (agent_server + 2.5, "MCP server", "Checks and submits\nWaits and verifies", ""),
         (galaxy + 2, "Galaxy", "Runs each job\n~11,000 tools + UDTs", "usegalaxy.org"),
         (history + 1.5, "History", "Tools, parameters\nInputs, outputs", "Inspect · share · rerun"),
     ]:
-        plate.text(x, top + 3.2, title, weight="bold", fontsize=7, color=blue)
+        plate.text(x, top + 3.2, title, weight="bold", fontsize=7, color=INK)
         plate.text(x, top + 9, body, fontsize=6, linespacing=1.35)
         if footer:
-            plate.text(x, top + 15.3, footer, fontsize=5.5, color=style.MUTED)
+            plate.text(x, top + 15.3, footer, fontsize=5.5, color="#404040")
 
     for start, end, request, response in [
         (researcher_end, system, "asks", "reports"),
-        (plugin_agent - 4, plugin_agent + 4, "", ""),
-        (agent_server - 4, agent_server + 4, "calls", "replies"),
         (system_end, galaxy, "submits", "returns"),
         (history - 9, history, "records", None),
     ]:
         middle = (start + end) / 2
         plate.arrow(start + .5, forward, end - .5, forward, color=blue)
-        if request:
-            plate.text(middle, forward - 1.8, request, ha="center", fontsize=5.5)
+        plate.text(middle, forward - 1.8, request, ha="center", fontsize=5.5)
         if response is not None:
             plate.arrow(end - .5, back, start + .5, back, dashed=True, color=blue)
-            if response:
-                plate.text(middle, back + 1.9, response, ha="center", fontsize=5.5)
-
-    # Direct access bypasses the optional plugin. Review starts at the nested history.
-    user_x = (researcher + researcher_end) / 2
-    agent_x = (plugin_agent + agent_server) / 2
-    history_x = (history + right - inset) / 2
-    over, under = 7.45, 35.2
-    plate.line(user_x, over, agent_x, over, color=blue, lw=.7)
-    plate.arrow(user_x, over, user_x, top - .2, color=blue)
-    plate.arrow(agent_x, over, agent_x, outer_top - .1, color=blue)
-    plate.line(history_x, top + height, history_x, under, color=blue, lw=.7)
-    plate.line(history_x, under, user_x, under, color=blue, lw=.7)
-    plate.arrow(user_x, under, user_x, top + height + .2, color=blue)
-    for x, y, text in [
-        ((user_x + agent_x) / 2, over, "Direct access without the plugin"),
-        ((history_x + user_x) / 2, under, "Review the history in Galaxy or in chat via the plugin"),
-    ]:
-        plate.text(x, y, text, ha="center", fontsize=6,
-                   bbox=dict(facecolor="white", edgecolor="none", pad=2.5))
+            plate.text(middle, back + 1.9, response, ha="center", fontsize=5.5)
 
 
 def stages_panel(plate, stages):
     """Slide-inspired trajectories, retaining separate models and evidence classes."""
-    plate.panel(2, 4, "c", "Lower token usage on BixBench")
+    plate.panel(2, 4, "c", "Galaxy-to-custom-code token ratio on BixBench across interface-engineering stages")
     for index, (model, (color, marker)) in enumerate(MODEL_STYLES.items()):
         left, top = 5 + (index % 2) * 48, 9 + (index // 2) * 4
         plate.mark(left, top, marker, color, color, size=4.8)
         plate.text(left + 3, top, model, fontsize=6.2)
-    ax = plate.axes(13, 19, 87, 39)
-    ax.axvspan(2.58, 3.42, color=PALE, zorder=0)
+    plate.mark(78, 9, "o", style.MUTED, "white", size=4)
+    plate.text(81, 9, "Approximate reports", fontsize=6.2, color=style.MUTED)
+    ax = plate.axes(13, 19, 87, 47)
+    # A 40% tint of the interface teal keeps labels and markers clear at print size.
+    from matplotlib.colors import to_rgb
+    band = tuple(.6 + .4 * channel for channel in to_rgb(MCP_FILL))
+    ax.axvspan(2.58, 3.42, facecolor=band, edgecolor="none", zorder=0)
     ax.set_axisbelow(True)
     ax.grid(axis="y", color=GUIDE, lw=.5)
     ax.axhline(1, color="#9A7136", linestyle=(0, (4, 3)), lw=.8)
     ax.text(-.22, 1.1, "Custom code = 1×", fontsize=5.5, color=style.MUTED)
-    ax.text(3, 26, "MCP", ha="center", fontsize=6, color=style.MUTED)
+    ax.text(3, 26, "MCP", ha="center", fontsize=6, weight="bold", color=INK)
     for model, (color, marker) in MODEL_STYLES.items():
         block = stages[stages.model.eq(model)].sort_values("order")
         for index in range(len(block) - 1):
@@ -258,17 +247,22 @@ def stages_panel(plate, stages):
             ax.plot(segment.plot_x, segment.ratio, color=color, lw=1.2,
                     linestyle=":" if segment.approximate.any() else "-", zorder=2)
         for row in block.itertuples():
-            ax.plot(row.plot_x, row.ratio, marker=marker, ms=5.5, color=color,
-                    mfc="white" if row.approximate else color, mew=.9, linestyle="none", zorder=4)
             offset, align = (0, 6), "center"
+            label_color = color
             if row.stage == "MCP execution":
+                # Keep the model hues but darken the four labels that cross the teal band.
+                label_color = {"GPT-5.5": "#123D7B", "GPT-5.6 Sol": "#852320",
+                               "GPT-5.6 Luna": "#005141", "DeepSeek V4 Pro": "#654300"}[model]
                 offset, align = {"GPT-5.5": ((-3, -10), "right"),
-                                 "GPT-5.6 Sol": ((-6, 5), "right"),
-                                 "GPT-5.6 Luna": ((5, 5), "left"),
+                                 "GPT-5.6 Sol": ((0, 4), "center"),
+                                 "GPT-5.6 Luna": ((0, 4), "center"),
                                  "DeepSeek V4 Pro": ((8, 4), "left")}[model]
+            ax.plot(row.plot_x, row.ratio, marker=marker, ms=5.5, color=color,
+                    mfc="white" if row.approximate else color, mec=label_color,
+                    mew=.5 if row.stage == "MCP execution" else .9, linestyle="none", zorder=4)
             label = f"~{row.ratio:.0f}×" if row.approximate else f"{row.ratio:.2f}×"
             ax.annotate(label, (row.plot_x, row.ratio), xytext=offset, textcoords="offset points",
-                        ha=align, va="bottom", fontsize=6, weight="bold", color=color, zorder=5)
+                        ha=align, va="bottom", fontsize=6, weight="bold", color=label_color, zorder=5)
     ax.set_yscale("log")
     ax.set_ylim(.85, 35)
     ax.set_xlim(-.4, 5.4)
@@ -277,15 +271,27 @@ def stages_panel(plate, stages):
     ax.set_xticks(range(6), STAGE_TICKS, fontsize=5.5)
     ax.set_ylabel("Galaxy / custom code tokens", fontsize=6)
     ax.spines[["left", "bottom"]].set_visible(False)
-    plate.mark(4, 68, "o", style.MUTED, "white", size=4)
-    plate.text(7, 68, "Open markers are approximate reports", fontsize=5.5, color=style.MUTED)
-    plate.text(2, 72, "Sequential stages, not a controlled ablation", fontsize=5.5, color=style.MUTED)
+
+
+def mcp_arrow(plate, start, end, y):
+    """Match the server fill with a darker edge for contrast on the white page."""
+    from matplotlib.patches import FancyArrowPatch
+    from matplotlib.patheffects import withStroke
+
+    page = plate.plate
+    h = 1 - (y + plate.top) / page.height
+    x0, x1 = (start + plate.left) / page.width, (end + plate.left) / page.width
+    arrow = FancyArrowPatch((x0, h), (x1, h), transform=page.fig.transFigure, arrowstyle="-|>",
+                            color=MCP_FILL, mutation_scale=5.5, linewidth=.52, shrinkA=0, shrinkB=0,
+                            linestyle=(0, (4.2, 4.0)) if end < start else "-",
+                            path_effects=[withStroke(linewidth=1.25, foreground=MCP_STROKE)])
+    page.fig.add_artist(arrow)
 
 
 def sequence_panel(plate):
     """Follow one predefined tool from discovery to the server's reply."""
     blue = COLORS[sd.GALAXY]
-    plate.panel(2, 4, "b", "One analysis step in Galaxy")
+    plate.panel(2, 4, "b", "Calls in one analysis step")
     plate.arrow(44.5, 3.2, 49.7, 3.2, color=blue)
     plate.text(50.8, 3.2, "Request", fontsize=5.5)
     plate.arrow(65.9, 3.2, 60.7, 3.2, dashed=True, color=blue)
@@ -293,12 +299,16 @@ def sequence_panel(plate):
 
     # Keep the layer boundary and the separate Galaxy box from panel a.
     lanes = {"agent": 14.5, "server": 39.5, "galaxy": 64.5}
-    plate.box(2, 7, 50, 6, color=PALE, edge=PLATFORM_BORDER, round_mm=.8)
+    frame = plate.box(2, 7, 50, 6, color="none", edge=PLATFORM_BORDER, round_mm=.8)
+    frame.set_zorder(1)
+    plate.box(2, 7, 25, 6, color=PALE).set_clip_path(frame)
+    plate.box(27, 7, 25, 6, color=MCP_FILL).set_clip_path(frame)
+    plate.box(27, 7, 25, .65, color="#193758").set_clip_path(frame)
     plate.box(57, 7, 15, 6, color=GALAXY_FILL, edge=PLATFORM_BORDER, round_mm=.8)
     layer_divider(plate, 27, 7.7, 12.3)
     for name, title in [("agent", "AI agent"), ("server", "MCP server"), ("galaxy", "Galaxy")]:
         x = lanes[name]
-        plate.text(x, 10, title, ha="center", fontsize=7, weight="bold", color=blue)
+        plate.text(x, 10, title, ha="center", fontsize=7, weight="bold", color=INK)
         plate.line(x, 13, x, 73.3, color="#BCCBDE", lw=.55)
 
     # The two checks have an extra line for the server's decision.
@@ -323,16 +333,20 @@ def sequence_panel(plate):
             continue
         end = lanes[receiver]
         step = .45 if end > start else -.45
-        plate.arrow(start + step, y, end - step, y, dashed=end < start, color=blue)
+        # Server requests to Galaxy and server replies to the agent share one teal.
+        if sender == "server":
+            mcp_arrow(plate, start + step, end - step, y)
+        else:
+            plate.arrow(start + step, y, end - step, y, dashed=end < start, color=blue)
         offset = 3 if "\n" in label else 1.75
         plate.text((start + end) / 2, y - offset, label, ha="center", fontsize=6, linespacing=1.2)
 
 
 def figure1(stages):
     return assemble("fig1_platform", FIG1_HEIGHT, [
-        ("a", 0, 0, 180, 40, integration_panel, ()),
-        ("b", 0, 41, 74, 75, sequence_panel, ()),
-        ("c", 76, 41, 104, 75, stages_panel, (stages,)),
+        ("a", 0, 0, 180, 34, integration_panel, ()),
+        ("b", 0, 35, 74, 75, sequence_panel, ()),
+        ("c", 76, 35, 104, 75, stages_panel, (stages,)),
     ])
 
 
@@ -340,28 +354,27 @@ def design_panel(plate, design, scores):
     """Figure 2a: models x execution conditions x benchmarks x attempts, after the authors' design sketch.
 
     Every count comes from the cohort table (design) and the score table; the model left out of a benchmark is
-    read from the scores, not typed. Model markers and colors match Fig. 1c, condition colors match panels b and d.
+    read from the scores, not typed. Model markers and colors match Fig. 1c, condition colors match panels b, c and e.
     """
-    blue, light = COLORS[sd.GALAXY], COLORS[sd.CUSTOM]
-    plate.panel(3, 4, "a", "Study design")
+    blue = COLORS[sd.GALAXY]
+    plate.panel(3, 4, "a", "Overview of the experimental design")
     models = list(MODEL_STYLES)
     assert models == list(f.MODELS) and design.conditions.eq(2).all() and design.replicates.nunique() == 1
     tested = scores.groupby("benchmark").model.apply(lambda names: set(names) - {"Pooled"})
     untested = {benchmark: set(models) - names for benchmark, names in tested.items() if set(models) - names}
     assert list(untested) == ["WorkflowBench"] and design.set_index("benchmark").models.to_dict() == {
         benchmark: len(models) - len(untested.get(benchmark, ())) for benchmark in design.benchmark}
-    starred = set().union(*untested.values())
     attempts = int(design.replicates.iloc[0])
-    top, bottom, header = 13, 32, 10
+    top, bottom, header = 10.8, 29, 8
     columns = [(3, 34, f"{len(models)} models"), (43, 44, "2 execution conditions"),
                (93, 38, f"{len(design)} benchmarks"), (137, 40, f"{attempts} attempts")]
     for left, _, title in columns:
         plate.text(left, header, title, fontsize=7, weight="bold", color=blue)
     # Multiplication signs drawn as lines: text is capped at 8 pt, which makes "×" too small to read as an operator.
     for x in [39.5, 89.5, 133.5]:
-        y, arm = (top + bottom) / 2 if x < 130 else top + 3.6, 1.15
-        plate.line(x - arm, y - arm, x + arm, y + arm, color=blue, lw=1.6)
-        plate.line(x - arm, y + arm, x + arm, y - arm, color=blue, lw=1.6)
+        y, arm = (top + bottom) / 2, .95
+        plate.line(x - arm, y - arm, x + arm, y + arm, color=blue, lw=.95)
+        plate.line(x - arm, y + arm, x + arm, y - arm, color=blue, lw=.95)
     # Models, with their Fig. 1c markers.
     step = (bottom - top + 1) / len(models)
     for index, model in enumerate(models):
@@ -369,7 +382,7 @@ def design_panel(plate, design, scores):
         color, marker = MODEL_STYLES[model]
         plate.box(3, y, 34, step - 1, color=PALE, round_mm=.8)
         plate.mark(6.2, y + (step - 1) / 2, marker, color, color, size=4.2)
-        plate.text(9.2, y + (step - 1) / 2, model + ("*" if model in starred else ""), fontsize=6.5, weight="bold")
+        plate.text(9.2, y + (step - 1) / 2, model, fontsize=6.5, weight="bold")
     # Execution conditions, with a screen for Galaxy and a code glyph for custom code.
     height = (bottom - top - 1) / 2
     for index, (condition, label, note) in enumerate([(sd.GALAXY, "Galaxy", "Jobs on usegalaxy.org"),
@@ -378,38 +391,39 @@ def design_panel(plate, design, scores):
         plate.box(43, y, 44, height, color=PALE, round_mm=.8)
         if condition == sd.GALAXY:
             plate.box(46, y + 1.7, 7.5, 4.6, color="white", edge=color, lw=1, round_mm=.5)
-            plate.line(49.75, y + 6.3, 49.75, y + 7.4, color=color, lw=1.2)
-            plate.line(47.9, y + 7.5, 51.6, y + 7.5, color=color, lw=1.2)
+            plate.line(49.75, y + 6.3, 49.75, y + 7.4, color=color, lw=.9)
+            plate.line(47.9, y + 7.5, 51.6, y + 7.5, color=color, lw=.9)
         else:  # a "</>" glyph the size of the screen icon, drawn as lines
             middle, half = y + height / 2, 2.1
             for tip, back in [(46.2, 48.4), (53.3, 51.1)]:
-                plate.line(back, middle - half, tip, middle, color=color, lw=1.3)
-                plate.line(tip, middle, back, middle + half, color=color, lw=1.3)
-            plate.line(50.4, middle - half - .3, 49.1, middle + half + .3, color=color, lw=1.3)
-        plate.text(56, y + 3.3, label, fontsize=7.5, weight="bold", color=color)
-        plate.text(56, y + 6.6, note, fontsize=5.5, color=style.MUTED)
+                plate.line(back, middle - half, tip, middle, color=color, lw=1)
+                plate.line(tip, middle, back, middle + half, color=color, lw=1)
+            plate.line(50.4, middle - half - .3, 49.1, middle + half + .3, color=color, lw=1)
+        plate.text(56, y + 2.8, label, fontsize=7, weight="bold", color=color)
+        plate.text(56, y + 6.1, note, fontsize=5.5, color=style.MUTED)
     # Benchmarks with their task counts.
     step = (bottom - top + 1) / len(design)
     for index, row in enumerate(design.itertuples()):
         y = top + index * step
         plate.box(93, y, 38, step - 1, color=PALE, round_mm=.8)
-        plate.text(95, y + 2.1, row.benchmark, fontsize=6.5, weight="bold", color=blue)
-        plate.text(95, y + 4.5, f"{row.tasks} tasks", fontsize=5.5, color=style.MUTED)
+        plate.text(95, y + 1.55, row.benchmark, fontsize=6.5, weight="bold", color=blue)
+        cohort = f"{row.tasks} tasks · {row.models} models"
+        if row.benchmark in untested:
+            cohort += f" (excl. {', '.join(sorted(untested[row.benchmark]))})"
+        plate.text(95, y + 4.05, cohort, fontsize=5.5, color=style.MUTED)
     # Attempts per task, then the total.
     plate.box(137, top, 40, 7.2, color=PALE, round_mm=.8)
     plate.text(157, top + 3.6, "per task, model and condition", ha="center", fontsize=6)
     plate.arrow(157, top + 7.6, 157, top + 11)
     plate.box(137, top + 11.4, 40, bottom - top - 11.4, color=blue, round_mm=.8)
-    plate.text(157, (top + 11.4 + bottom) / 2, f"{design.assigned_runs.sum():,} attempts", ha="center",
-               fontsize=8, weight="bold", color="white")
-    if starred:
-        plate.text(3, bottom + 2.6, f"*Not tested on {', '.join(sorted(untested))}", fontsize=5.5, color=style.MUTED)
+    plate.text(157, (top + 11.4 + bottom) / 2, f"{design.assigned_runs.sum():,} total attempts", ha="center",
+               fontsize=7, weight="bold", color="white")
 
 
-def accuracy_panel(plate, scores):
-    """Figure 2b: accuracy by benchmark for each model and all models together."""
+def model_scores_panel(plate, scores):
+    """Figure 2 detail: accuracy by benchmark for each model and all models together."""
     top = 4
-    plate.panel(3, top, "b", "Accuracy by model and benchmark")
+    plate.panel(3, top, "", "All three models scored higher with Galaxy on WorkflowBench (95% bootstrap intervals)")
     condition_key(plate, 138, top - .5)
     labels = [*f.MODELS, "Pooled"]
     rows = {label: index for index, label in enumerate(f.MODELS)} | {"Pooled": 4.45}
@@ -453,100 +467,171 @@ def accuracy_panel(plate, scores):
         ax.set_xlabel(axis_label)
 
 
-def errors_panel(plate, classes):
-    """Figure 2c: knowledge and execution errors by condition, across the full panel width.
+def benchmark_comparisons(tables):
+    """Select the prespecified endpoints and reconcile the omission analysis with the task scores."""
+    expected = tables["paired_differences"]
+    rows = []
+    for benchmark, endpoint, name in [
+            ("BixBench", "reviewed acceptance", "BixBench-Verified-50"),
+            ("CompBioBench", "official points", "CompBioBench"),
+            ("IWC multi-step", "acc", "WorkflowBench")]:
+        group = expected[expected.benchmark.eq(benchmark) & expected.endpoint.eq(endpoint)
+                         & expected.model.eq("Pooled")]
+        assert len(group) == 1
+        rows.append(group.assign(benchmark=name, panel="b", source="data/outline_verification/performance.csv"))
+    effects = pd.concat(rows, ignore_index=True)
+    f.same(effects.galaxy - effects.custom_code, effects.difference, "score differences in percentage points")
+    # Use the original resampling units. The separate submission bootstrap is unpaired.
+    runs = tables["score_runs"]
+    capsules = tables["clusters"].set_index("task_id").cluster
+    for row in effects.itertuples():
+        if row.benchmark == "CompBioBench":
+            bounds = submission_interval(tables["official_submissions"])
+        else:
+            # The released BixBench analysis draws all four individual model bootstraps before pooling.
+            subset = runs[runs.benchmark.eq(row.benchmark)]
+            bix = row.benchmark == "BixBench-Verified-50"
+            rng = np.random.default_rng(SEED)
+            for model in ([*f.MODELS, "Pooled"] if bix else ["Pooled"]):
+                block = subset if model == "Pooled" else subset[subset.model.eq(model)]
+                scores = block.pivot_table(index="task", columns="condition", values="score") * 100
+                ids = capsules.loc[scores.index] if bix else None
+                bounds = f.interval(scores[sd.GALAXY] - scores[sd.CUSTOM], ids, rng)
+        f.same(bounds, [row.lower_95, row.upper_95], f"{row.benchmark} interval for the pooled difference")
+    assert (effects.lower_95 < 0).all() and (effects.upper_95 > 0).all()
+    assert effects.loc[effects.difference.idxmax(), "benchmark"] == "WorkflowBench"
 
-    The count of Galaxy execution errors found in the histories (7 of 12) is reported in the text and
-    Supplementary Table 2, not drawn here.
-    """
-    top = 4
-    plate.panel(3, top, "c", "BixBench error types")
-    for x, color, label in [(122, style.KNOWLEDGE, "Knowledge error"), (150, style.EXECUTION, "Execution error")]:
-        plate.mark(x, top, "s", color, color, size=4)
-        plate.text(x + 2.4, top, label, fontsize=style.TICK)
-    ax = plate.axes(32, top + 5, 144, 10)
-    for ypos, condition in enumerate(f.CONDITIONS):
+    imaging = tables["imaging"].task.unique()
+    assert len(imaging) == 1
+    path = "data/outline_verification/multistep_leave_one_out.csv"
+    # Not plotted. Supports the omission estimate quoted in Results and Methods.
+    sensitivity = pd.read_csv(f.ROOT / path).assign(panel="text", benchmark="WorkflowBench", source=path)
+    sensitivity["imaging_omitted"] = sensitivity.omitted_task.eq(imaging[0])
+    tasks = runs[runs.benchmark.eq("WorkflowBench")].groupby(["task", "condition"]).score.mean().unstack()
+    assert set(tasks.index) == set(sensitivity.omitted_task) and sensitivity.imaging_omitted.sum() == 1
+    for row in sensitivity.itertuples():
+        means = tasks.drop(row.omitted_task).mean() * 100
+        f.same([means[sd.GALAXY], means[sd.CUSTOM], means[sd.GALAXY] - means[sd.CUSTOM]],
+               [row.galaxy, row.custom_code, row.difference], "leave-one-task-out differences")
+    return effects, sensitivity
+
+
+def classified_failures(tables):
+    """Use classified attempts as the denominator within each condition. Retain unresolved counts separately."""
+    classes = tables["classification"].copy().assign(panel="c")
+    resolved = classes.category.ne("Unresolved")
+    totals = classes[resolved].groupby("condition").runs.sum()
+    classes["classified_total"] = classes.condition.map(totals)
+    classes["classified_pct"] = (100 * classes.runs / classes.classified_total).where(resolved)
+    f.same(classes.groupby("condition").classified_pct.sum(), [100, 100], "classified percentages")
+    audit = tables["audit"]
+    missing = audit[audit.subcategory.eq("No answer returned")]
+    assert missing.broad_category.eq("Execution environment").all()
+    classes["no_answer"] = np.where(classes.category.eq("Execution"),
+                                    classes.condition.map(missing.condition.value_counts()).fillna(0), 0)
+    return classes
+
+
+def accuracy_panel(plate, effects):
+    """Compare pooled scores in one row per benchmark, with numerical confidence limits."""
+    plate.panel(3, 4, "b", "Agent scores by benchmark and execution condition, pooled across models")
+    plate.text(4, 8.8, "Benchmark", weight="bold")
+    plate.text(37, 8.8, "Outcome", weight="bold")
+    columns = [(78, sd.GALAXY), (103, sd.CUSTOM)]
+    for x, condition in columns:
+        plate.text(x, 8.8, LABELS[condition] + " (%)", color=COLORS[condition], weight="bold", ha="center")
+    plate.text(130.5, 8.8, "Difference (pp)", ha="center", weight="bold")
+    plate.text(161, 8.8, "95% CI (pp)", ha="center", weight="bold")
+    plate.line(3, 11.3, 177, 11.3, color=PLATFORM_BORDER, lw=.45)
+    plate.box(3, 22.9, 174, 5.8, color=PALE)
+    units = {"BixBench-Verified-50": "Correct answers", "CompBioBench": "Official score",
+             "WorkflowBench": "Required outputs passed"}
+    for index, row in enumerate(effects.itertuples()):
+        y = 14.2 + 5.8 * index
+        plate.text(4, y, row.benchmark, weight="bold", fontsize=6.3)
+        plate.text(37, y, units[row.benchmark], color=style.MUTED, fontsize=6)
+        for (x, condition), value in zip(columns, (row.galaxy, row.custom_code)):
+            plate.text(x, y, f"{value:.2f}", ha="center", color=COLORS[condition], fontsize=6.5)
+        plate.text(130.5, y, minus(f"{row.difference:+.2f}"), ha="center", weight="bold", fontsize=6.6)
+        plate.text(161, y, minus(f"{row.lower_95:.2f} to {row.upper_95:.2f}"), ha="center", fontsize=6.3)
+
+
+def header_counts():
+    """Verify the line count against the independent data-row count in both failed attempts (Results text only)."""
+    source = "data/outline_verification/header_history_check.csv"
+    rows = pd.read_csv(f.ROOT / source)
+    failed = rows[rows.status.eq("fail")].copy().assign(panel="text", source=source)
+    assert len(failed) == 2 and failed.retained_header.eq(True).all()
+    assert failed.independently_counted_removed.nunique() == 1
+    f.same(failed.independently_counted_removed, failed.filtered_data_rows, "independent recount")
+    f.same(failed.filtered_data_rows + 1, failed.filtered_physical_lines, "retained header")
+    f.same(failed.filtered_physical_lines, failed.line_count_output, "line counter")
+    f.same(failed.line_count_output, failed.submitted_answer, "reported line count")
+    return failed
+
+
+def errors_panel(plate, classes):
+    """Compare execution and knowledge shares among classified failures in each condition."""
+    teal, slate = "#006F6B", "#DCE4ED"
+    plate.panel(3, 4, "c", "Classification of agent errors on BixBench by execution condition")
+    for index, condition in enumerate(f.CONDITIONS):
         block = classes[classes.condition.eq(condition)].set_index("category")
-        start = 0
-        for category, color in [("Knowledge", style.KNOWLEDGE), ("Execution", style.EXECUTION)]:
+        y = 10.5 + 8.5 * index
+        total = int(block.loc["Execution", "classified_total"])
+        plate.text(3, y - 1.4, LABELS[condition], weight="bold", color=COLORS[condition], fontsize=6.4)
+        plate.text(3, y + 1.55, f"{total} classified errors", color=style.MUTED, fontsize=5.5)
+        left = 29
+        for category, fill, text in [("Execution", teal, "white"), ("Knowledge", slate, INK)]:
             count = int(block.loc[category, "runs"])
-            ax.barh(ypos, count, left=start, height=.62, color=color, linewidth=0)
-            ax.text(start + count / 2, ypos, str(count), color="white" if category == "Execution" else INK,
-                    va="center", ha="center", fontsize=style.LABEL)
-            start += count
-    totals = classes[classes.category.ne("Unresolved")].groupby("condition").runs.sum()
-    ax.set_yticks([0, 1], [f"{LABELS[c]} (n = {totals[c]})" for c in f.CONDITIONS])
-    ax.tick_params(axis="y", length=0)
-    ax.spines["left"].set_visible(False)
-    ax.set_xlim(0, 25)
-    ax.set_xticks([0, 6, 12, 18, 24], [0, 6, 12, 18, 24])
-    ax.set_xlabel("Classified failures (count)")
-    ax.set_ylim(1.6, -.6)
+            pct = block.loc[category, "classified_pct"]
+            width = (177 - 29) * pct / 100
+            plate.box(left, y - 3.4, width, 6.8, color=fill)
+            plate.text(left + width / 2, y, f"{count} {category.lower()} ({pct:.0f}%)", weight="bold",
+                       ha="center", color=text, fontsize=6.5)
+            left += width
 
 
 def repeats_panel(plate, repeat):
-    """Observed repeat counts beside reference-based bounds, not a validation trial."""
-    plate.panel(3, 4, "d", "Correct attempts out of three")
-    plate.text(43, 8, "Correct attempts", fontsize=5.5)
+    """Unweighted group counts on the left and reference-based scores on the right."""
+    plate.panel(3, 4, "e", "Consistency of outcomes across three attempts on BixBench and WorkflowBench")
+    plate.text(3, 8.8, "Benchmark", weight="bold")
+    plate.text(25, 8.8, "Condition", weight="bold")
+    plate.text(43, 8.8, "Correct attempts per group", weight="bold", fontsize=5.8)
     for index, color in enumerate(ATTEMPTS):
-        left = 64 + index * 7
-        plate.mark(left, 8, "s", style.NEUTRAL if index == 0 else color, color, size=4)
-        plate.text(left + 2, 8, str(index), fontsize=5.5)
-    for left, top, marker, text in [(111, 3, "o", "Single attempt"), (146, 3, "^", "At least 2 correct"),
-                                   (111, 8, "s", "Any correct"), (146, 8, "D", "Best whole run")]:
-        plate.mark(left, top, marker, INK, INK if marker == "o" else "white", size=4)
-        plate.text(left + 2.5, top, text, fontsize=5.5)
-    distribution = plate.axes(43, 12, 51, 23)
-    metrics = plate.axes(111, 12, 65, 23)
-    positions = [("BixBench-Verified-50", sd.GALAXY, 0), ("BixBench-Verified-50", sd.CUSTOM, 1),
-                 ("WorkflowBench", sd.GALAXY, 2.5), ("WorkflowBench", sd.CUSTOM, 3.5)]
-    for benchmark, condition, ypos in positions:
-        row = repeat[repeat.benchmark.eq(benchmark) & repeat.condition.eq(condition)].iloc[0]
-        counts = [int(row[f"correct_{index}"]) for index in range(4)]
-        assert sum(counts) == row.groups
-        start = 0
-        for index, count in enumerate(counts):
-            share = 100 * count / row.groups
-            distribution.barh(ypos, share, left=start, height=.65, color=ATTEMPTS[index],
-                              edgecolor="white", linewidth=.4)
-            # Every segment carries its count. A count goes inside its segment when it fits (51 mm axis,
-            # about 1.1 mm per 5.5 pt digit); otherwise just outside, above the Galaxy bar or below the
-            # custom-code bar, so labels never sit between the two bars of a benchmark.
-            if count:
-                fits = share * 51 / 100 >= 1.1 * len(str(count)) + .8
-                outside = -.58 if condition == sd.GALAXY else .58
-                distribution.text(start + share / 2, ypos if fits else ypos + outside, str(count),
-                                  ha="center", va="center", fontsize=5.5,
-                                  color="white" if index == 3 and fits else INK)
-            start += share
-        distribution.text(102, ypos, f"n={row.groups}", va="center", fontsize=5.5, color=style.MUTED)
-        page_y = 12 + 23 * (ypos + .6) / 4.7
-        plate.text(39, page_y, LABELS[condition], ha="right", fontsize=6, color=COLORS[condition])
-        metrics.hlines(ypos, row.single, row.oracle, color=COLORS[condition], alpha=.28, lw=3)
-        for key, marker in [("single", "o"), ("majority", "^"), ("oracle", "s"), ("best_run", "D")]:
-            value = row.get(key, np.nan)
-            if pd.notna(value):
-                metrics.plot(value, ypos, marker=marker, color=COLORS[condition], ms=4.2,
-                             mfc=COLORS[condition] if key == "single" else "white", mew=.8,
-                             linestyle="none", zorder=3)
-        for value, offset, align in [(row.single, -7, "right"), (row.oracle, 6, "left")]:
-            metrics.annotate(f"{value:.1f}", (value, ypos), xytext=(offset, 0), textcoords="offset points",
-                             ha=align, va="center", fontsize=5.5, weight="bold", color=COLORS[condition])
-    for name, ypos in [("BixBench", .5), ("WorkflowBench", 3)]:
-        plate.text(3, 12 + 23 * (ypos + .6) / 4.7, name, fontsize=6, weight="bold")
-    for ax in [distribution, metrics]:
-        ax.set_ylim(4.1, -.6)
-        ax.set_yticks([])
-        ax.spines["left"].set_visible(False)
-    distribution.set_xlim(0, 100)
-    distribution.set_xticks([0, 50, 100])
-    distribution.set_xlabel("Groups (%)", fontsize=6)
-    metrics.set_xlim(50, 100)
-    metrics.set_xticks([50, 60, 70, 80, 90, 100])
-    metrics.grid(axis="x", color=GUIDE, lw=.4)
-    metrics.set_axisbelow(True)
-    metrics.set_xlabel("Correctness (%)", fontsize=6)
-    # The caption, not the plotting area, explains the reference-based selection bounds.
+        x = 73.5 + index * 6.4
+        plate.mark(x, 8.8, "s", style.NEUTRAL if index == 0 else color, color, size=3.7)
+        plate.text(x + 1.7, 8.8, str(index), fontsize=5.8)
+    plate.text(102, 8.8, "Groups", weight="bold", ha="center", fontsize=5.8)
+    metrics = [("single", 115.7, "Per attempt"), ("majority", 132, "≥2 correct"),
+               ("oracle", 150, "≥1 correct"), ("best_run", 168.5, "Best run")]
+    for _, x, name in metrics:
+        plate.text(x, 8.8, name + " (%)", weight="bold", ha="center", fontsize=5.5)
+    plate.line(3, 11, 177, 11, color=PLATFORM_BORDER, lw=.45)
+    plate.line(3, 23.9, 177, 23.9, color=GUIDE, lw=.5)
+    plate.line(108, 6.5, 108, 33, color=PLATFORM_BORDER, lw=.45)
+    for pair, benchmark in enumerate(f.REPEAT_BENCHMARKS):
+        mid = 17.6 + 11.2 * pair
+        plate.text(3, mid, benchmark.split("-")[0], weight="bold")
+        for i, condition in enumerate(f.CONDITIONS):
+            row = repeat[repeat.benchmark.eq(benchmark) & repeat.condition.eq(condition)].iloc[0]
+            counts = [int(row[f"correct_{j}"]) for j in range(4)]
+            assert sum(counts) == row.groups
+            y = mid - 2.25 + i * 4.5
+            plate.text(25, y, LABELS[condition], color=COLORS[condition])
+            left = 43
+            for j, count in enumerate(counts):
+                width = 52 * count / row.groups
+                plate.box(left, y - 1.75, width, 3.5, color=ATTEMPTS[j], edge="white", lw=.3)
+                fits = width >= 1.1 * len(str(count)) + .8
+                y_label = y if fits else y + (-2.95 if i == 0 else 2.95)
+                plate.text(left + width / 2, y_label, str(count), ha="center", fontsize=5.5,
+                           color="white" if fits and j == 3 else INK)
+                left += width
+            plate.text(102, y, str(row.groups), ha="center", color=style.MUTED)
+            for key, x, _ in metrics:
+                value = row[key]
+                plate.text(x, y, f"{value:.1f}" if pd.notna(value) else "–",
+                           ha="center", weight="bold" if key == "oracle" else "normal")
 
 
 def minus(value):
@@ -555,7 +640,7 @@ def minus(value):
 
 
 def history_table(history):
-    """Fig. 2e rows: the verified bix-28-q3 records from history_example(), with the shared input and the reference.
+    """Fig. 2d rows: the verified bix-28-q3 records from history_example(), with the shared input and the reference.
 
     history_example() already checks the per-taxon medians, the non-verbose value and the grades against the
     frozen export and the reviewed results. Here the input item and the accepted answer are read, not typed.
@@ -570,33 +655,32 @@ def history_table(history):
     accepted = item["accepted_answers"]
     accepted = ast.literal_eval(accepted) if isinstance(accepted, str) else list(accepted)
     assert accepted == ["-30.4551"], accepted
-    table = history.sort_values("replicate").assign(input_item=20, accepted_answer=accepted[0], panel="e")
+    table = history.sort_values("replicate").assign(input_item=20, accepted_answer=accepted[0], panel="d")
     assert table.tool_version.nunique() == 1
     return table.reset_index(drop=True)
 
 
 def history_panel(plate, history):
-    """Figure 2e: one question in three Galaxy histories; shaded cells occur only in the incorrect attempt."""
-    plate.panel(3, 4, "e", "Histories show where one attempt diverged")
+    """Show the common per-taxon median and isolate the extra run and the reported value."""
+    plate.panel(3, 4, "d", "Analysis steps in the Galaxy histories of three attempts at one BixBench question")
     first = history.iloc[0]
-    plate.text(3, 9.5, f"{first.task} · median PhyKIT long-branch score · {first.model}, Galaxy · reference "
-               f"{minus(first.accepted_answer)} · same input (history item {first.input_item}) and PhyKIT "
-               f"{first.tool_version} in all three", fontsize=style.NOTE, color=style.MUTED)
-    columns = [(3, 20, "History"), (25, 44, "PhyKIT, verbose"), (71, 44, "PhyKIT rerun, verbose = false"),
-               (117, 32, "Reported answer"), (151, 26, "Reference grade")]
+    plate.text(177, 3.2, f"{first.task}  ·  {first.model}  ·  Reference {minus(first.accepted_answer)}",
+               ha="right", fontsize=6, color=style.MUTED)
+    columns = [(3, 19, "Attempt"), (23, 52, "PhyKIT with verbose output"),
+               (76, 42, "Rerun without verbose output"), (119, 31, "Reported answer"), (151, 26, "Grade")]
     for left, _, title in columns:
-        plate.text(left + 1.5, 14.2, title, fontsize=style.TICK, weight="bold", color=COLORS[sd.GALAXY])
+        plate.text(left + 1.5, 8.8, title, weight="bold", color=COLORS[sd.GALAXY])
     for index, attempt in enumerate(history.itertuples()):
-        top = 16.8 + index * 5
+        top = 11 + index * 4.6
         rerun = pd.notna(attempt.nonverbose_value)
-        cells = [f"Attempt {attempt.replicate}",
-                 f"{attempt.verbose_values} per-taxon scores, median {minus(f'{attempt.verbose_median:.3f}')}",
-                 f"one value, {attempt.nonverbose_value:.4f}" if rerun else "not run",
+        cells = [str(attempt.replicate),
+                 f"{attempt.verbose_values} per-taxon scores, median {minus(f'{attempt.verbose_median:.5f}')}",
+                 f"Single value {attempt.nonverbose_value:.4f}" if rerun else "No rerun",
                  minus(attempt.reported), attempt.grade.capitalize()]
         for column, ((left, width, _), text) in enumerate(zip(columns, cells)):
-            plate.box(left, top, width, 4.2, color=DIFFERS if rerun and column >= 2 else PALE)
-            plate.text(left + 1.5, top + 2.1, text, fontsize=style.TICK,
-                       color=style.MUTED if text == "not run" else INK)
+            plate.box(left, top, width, 4, color=DIFFERS if rerun and column >= 2 else PALE)
+            plate.text(left + 1.5, top + 2, text, color=style.MUTED if text == "No rerun" else INK,
+                       weight="bold" if rerun and column in [2, 3] else "normal")
 
 
 def save_artwork(plate, path):
@@ -611,7 +695,8 @@ def save_artwork(plate, path):
             assert box.x0 >= -1 and box.y0 >= -1 and box.x1 <= plate.fig.bbox.x1 + 1 and box.y1 <= plate.fig.bbox.y1 + 1, artist.get_text()
             assert 5.5 <= artist.get_fontsize() <= 8, artist.get_text()
     stamp = datetime(2026, 12, 12, tzinfo=timezone.utc)
-    revised = path.stem in {"fig1_platform", "fig1_platform_a", "fig1_platform_b"}
+    revised = (path.stem.startswith("fig2_benchmark")
+               or path.stem.startswith("fig1_platform"))
     modified = datetime(2026, 12, 22, tzinfo=timezone.utc) if revised else stamp
     creator = "Codex (GPT-6)" if revised else TOOL
     plate.fig.savefig(path.with_suffix(".pdf"), metadata={"Creator": creator, "CreationDate": stamp, "ModDate": modified})
@@ -637,25 +722,20 @@ def assemble(name, height, specifications):
 
 
 def figure2(tables):
-    return assemble("fig2_benchmark", FIG2_HEIGHT, [
-        ("a", 0, 0, 180, 36, design_panel, (tables["design"], tables["scores"])),
-        ("b", 0, 37, 180, 43, accuracy_panel, (tables["scores"],)),
-        ("c", 0, 81, 180, 27, errors_panel, (tables["classification"],)),
-        ("d", 0, 109, 180, 45, repeats_panel, (tables["repeat"],)),
-        ("e", 0, 155, 180, 33, history_panel, (tables["history_e"],)),
+    reports = assemble("fig2_benchmark", FIG2_HEIGHT, [
+        ("a", 0, 0, 180, 31, design_panel, (tables["design"], tables["scores"])),
+        ("b", 0, 32, 180, 30, accuracy_panel, (tables["effects"],)),
+        ("c", 0, 63, 180, 24, errors_panel, (tables["classes"],)),
+        ("d", 0, 88, 180, 26, history_panel, (tables["history_d"],)),
+        ("e", 0, 115, 180, 35, repeats_panel, (tables["repeat"],)),
     ])
-
-
-LEGENDS = {
-    "fig1_platform": """# Figure 1 | Galaxy extensions for agent analyses
-
-**a,** How the parts connect. The agent selects tools and parameters and interprets the outputs. The Galaxy MCP server and skills pass its requests to Galaxy. Galaxy runs each job and records inputs, parameters and outputs in a history. A plugin shows that history in the agent's chat window. **b,** Tokens used with Galaxy relative to custom code on BixBench-Verified-50 across development stages, by model. Open symbols and dotted links are approximate reports from the developers. Filled symbols are measured over 50 or 150 runs. Stages are sequential, not a controlled ablation. **c,** Functions the Galaxy MCP server gives the agent, grouped by task. The list is a draft for author confirmation.
-""",
-    "fig2_benchmark": """# Figure 2 | Agents are as accurate through Galaxy as with custom code, and histories show where answers need checking
-
-**a,** Study design with three benchmarks, two conditions, four models and three attempts per task and condition (3,780 attempts). GPT-5.5 was not tested on WorkflowBench. **b,** Accuracy by benchmark for each model and for all models together. Blue, Galaxy. Orange, custom code. Bars show 95% bootstrap intervals over BixBench data capsules or WorkflowBench tasks. CompBioBench has no interval because it publishes no grades for single questions. **c,** Causes of 45 incorrect BixBench attempts, and the Galaxy execution errors visible in the history. One reviewer assigned all labels after the fact, knowing the accepted answers. **d,** Number of correct attempts out of three for each question or output and model. Markers show the score of one attempt and the upper limits reached if a correct attempt were always chosen.
-""",
-}
+    # Preserve model-level resolution separately from the pooled contrast in panel b.
+    detail = f.Plate(43)
+    model_scores_panel(Panel(detail), tables["scores"])
+    path = f.OUT / "fig2_benchmark/output/detail/fig2_benchmark_by_model"
+    save_artwork(detail, path)
+    reports.append(verify_artwork(path, 180, 43))
+    return reports
 
 
 def write_tables(name, sheets, endpoints):
@@ -668,7 +748,8 @@ def write_tables(name, sheets, endpoints):
     caption = next(text for text, figure in captions if figure == name)
     title, body = caption.split("\n", 1)
     figure_number = 1 if name == "fig1_platform" else 2
-    creator = f"{TOOL} / Codex (GPT-6), panels a and b" if figure_number == 1 else TOOL
+    creator = (f"{TOOL} / Codex (GPT-6), panels a and b" if figure_number == 1
+               else "Codex (GPT-6) / Claude Code (claude-opus-5-5), source-data labels")
     legend = f"# Figure {figure_number} | {title.strip('*')}\n\n{body}\n"
     read_me = pd.DataFrame([
         {"field": "figure", "value": legend.splitlines()[0].lstrip("# ")},
@@ -827,28 +908,33 @@ def main():
                  "a: conceptual diagram, no data; b: grouped exchanges for one predefined tool (mcp_sequence.csv); "
                  "c: Galaxy/custom code token ratio by stage and model")
     supplementary_table_3()
-    repeat = tables["repeat"][tables["repeat"].benchmark.isin(f.REPEAT_BENCHMARKS)].assign(panel="d")
+    repeat = tables["repeat"][tables["repeat"].benchmark.isin(f.REPEAT_BENCHMARKS)].assign(panel="e")
     history = history_table(tables["history"])
-    tables["history_e"] = history
-    # Fig. 2e must show the same records as the earlier, separately built history example.
+    tables["history_d"] = history
+    # Fig. 2d must show the same records as the earlier, separately built history example.
     previous = pd.read_csv(f.OUT / "fig2_interface/dataset/history_example.csv").set_index("replicate").sort_index()
     pd.testing.assert_frame_equal(history.set_index("replicate")[["verbose_values", "verbose_median", "nonverbose_value"]],
                                   previous[["verbose_values", "verbose_median", "nonverbose_value"]], check_dtype=False)
     assert history.grade.tolist() == previous.grade.tolist() and history.history_url.tolist() == previous.history_url.tolist()
-    write_tables("fig2_benchmark", dict(source_data=pd.concat([tables["design"].assign(panel="a"),
-                 tables["scores"].assign(panel="b"), tables["classification"].assign(panel="c"), repeat, history],
-                 ignore_index=True),
-                 study_design=tables["design"].assign(panel="a"), scores=tables["scores"].assign(panel="b"),
-                 classifications=tables["classification"].assign(panel="c"),
-                 repeat_diagnostics=repeat, history_example=history),
-                 "a: attempts by benchmark; b: accuracy (BixBench reviewed acceptance, CompBioBench official points, "
-                 "WorkflowBench required outputs passed); c: classified BixBench failures; d: correct attempts out of three; "
-                 "e: records from three public Galaxy histories of bix-28-q3 (GPT-5.6 Sol), retrieved 2026-12-02")
+    tables["effects"], tables["sensitivity"] = benchmark_comparisons(tables)
+    tables["classes"] = classified_failures(tables)
+    tables["header"] = header_counts()
+    sheets = dict(study_design=tables["design"].assign(panel="a"), scores=tables["scores"].assign(panel="b"),
+                  differences=tables["effects"], leave_one_out=tables["sensitivity"],
+                  classifications=tables["classes"], header_counts=tables["header"],
+                  history_example=history, repeat_diagnostics=repeat)
+    source = pd.concat([table.assign(measure=key) for key, table in sheets.items()], ignore_index=True)
+    write_tables("fig2_benchmark", dict(source_data=source, **sheets),
+                 "a: attempts by benchmark; b: pooled scores, Galaxy minus custom code with 95% bootstrap intervals; "
+                 "c: percentages among classified BixBench failures by condition; "
+                 "d: three public Galaxy histories of bix-28-q3 (GPT-5.6 Sol); e: correct attempts out of three; "
+                 "text (not plotted): WorkflowBench omission analysis (leave_one_out) and bix-52-q7 header counts "
+                 "(header_counts); visible_in_history in classifications supports the 7 of 12 in Results")
     report = figure1(stages) + figure2(tables)
     (f.OUT / "brief_verification.json").write_text(json.dumps(dict(figures=report,
-        checked="all plotted numeric metrics unchanged from previous source tables; headline claims; all panel and assembled PDF sizes, embedded fonts, text overlap and PNG resolution",
+        checked="score differences, intervals, omissions, error shares, history counts and headline claims; all panel and assembled PDF sizes, embedded fonts, text overlap and PNG resolution",
         visual_review="Automated checks do not establish visual quality; inspect output PNGs",
-        tool="Cortex Code", model="openai-gpt-6-astra"), indent=2) + "\n", encoding="utf8")
+        tool="Codex", model="GPT-6"), indent=2) + "\n", encoding="utf8")
     print("PASS:", ", ".join(r["figure"] for r in report))
 
 

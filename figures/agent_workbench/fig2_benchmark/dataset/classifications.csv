@@ -1,7 +1,7 @@
-condition,broad_category,runs,category,panel,visible_in_history,evidence_status,source
-Galaxy,Execution environment,12,Execution,c,7,reproduced single-reviewer audit labels; not independently adjudicated,data/error_taxonomy/bixbench_agent_failures_traced.csv
-Galaxy,Knowledge,12,Knowledge,c,,reproduced single-reviewer audit labels; not independently adjudicated,data/error_taxonomy/bixbench_agent_failures_traced.csv
-Galaxy,Unclear,3,Unresolved,c,,reproduced single-reviewer audit labels; not independently adjudicated,data/error_taxonomy/bixbench_agent_failures_traced.csv
-custom code,Execution environment,6,Execution,c,,reproduced single-reviewer audit labels; not independently adjudicated,data/error_taxonomy/bixbench_agent_failures_traced.csv
-custom code,Knowledge,15,Knowledge,c,,reproduced single-reviewer audit labels; not independently adjudicated,data/error_taxonomy/bixbench_agent_failures_traced.csv
-custom code,Unclear,1,Unresolved,c,,reproduced single-reviewer audit labels; not independently adjudicated,data/error_taxonomy/bixbench_agent_failures_traced.csv
+condition,broad_category,runs,category,panel,visible_in_history,evidence_status,source,classified_total,classified_pct,no_answer
+Galaxy,Execution environment,12,Execution,c,7,reproduced single-reviewer audit labels; not independently adjudicated,data/error_taxonomy/bixbench_agent_failures_traced.csv,24,50,3
+Galaxy,Knowledge,12,Knowledge,c,,reproduced single-reviewer audit labels; not independently adjudicated,data/error_taxonomy/bixbench_agent_failures_traced.csv,24,50,0
+Galaxy,Unclear,3,Unresolved,c,,reproduced single-reviewer audit labels; not independently adjudicated,data/error_taxonomy/bixbench_agent_failures_traced.csv,24,,0
+custom code,Execution environment,6,Execution,c,,reproduced single-reviewer audit labels; not independently adjudicated,data/error_taxonomy/bixbench_agent_failures_traced.csv,21,28.5714285714,0
+custom code,Knowledge,15,Knowledge,c,,reproduced single-reviewer audit labels; not independently adjudicated,data/error_taxonomy/bixbench_agent_failures_traced.csv,21,71.4285714286,0
+custom code,Unclear,1,Unresolved,c,,reproduced single-reviewer audit labels; not independently adjudicated,data/error_taxonomy/bixbench_agent_failures_traced.csv,21,,0

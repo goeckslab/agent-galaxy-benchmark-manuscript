@@ -237,7 +237,7 @@ def save_figure(fig, folder, pdf):
 
 
 LABELS = {G: "Galaxy", C: "Direct code"}
-TOOL = "Cortex Code; claude-opus-5-5"
+TOOL = "Cortex Code; claude-opus-5-5; headings revised with Codex (GPT-6)"
 
 
 def label_legend(fig, y=.94):
@@ -263,7 +263,7 @@ def token_figure(tokens, summaries, pooled, source, comp, pdf):
     for x, condition in [(122, G), (140, C)]:
         plate.mark(x, 5, MARKERS[condition], COLORS[condition], COLORS[condition], size=4)
         plate.text(x + 2.4, 5, LABELS[condition], fontsize=style.TICK)
-    plate.panel(3, 5, "a", "Tokens per run")
+    plate.panel(3, 5, "a", "Across all models, agents typically used more tokens per run with Galaxy than with direct code")
     short = {"GPT-5.5": "GPT-5.5", "GPT-5.6 Sol": "GPT-5.6\nSol", "GPT-5.6 Luna": "GPT-5.6\nLuna", "DeepSeek V4 Pro": "DeepSeek\nV4 Pro"}
     for column, bench in enumerate(["BixBench", "CompBioBench", "WorkflowBench"]):
         left = 20 + column * 54
@@ -295,7 +295,7 @@ def token_figure(tokens, summaries, pooled, source, comp, pdf):
         detail = "Published aggregate means" if bench == "CompBioBench" else "Run-level distributions"
         plate.text(left + 47, 12, detail, ha="right", fontsize=style.NOTE, color=style.MUTED)
 
-    plate.panel(3, 66, "b", "Token consumption by BixBench outcome (Galaxy)")
+    plate.panel(3, 66, "b", "Median token use was higher for correct Galaxy runs on BixBench")
     ax = plate.axes(20, 74, 60, 30)
     for position, correct in enumerate([True, False]):
         values = tokens.query("benchmark == 'BixBench' and condition == @G and correct == @correct").tokens.to_numpy() / 1e6
@@ -316,7 +316,7 @@ def token_figure(tokens, summaries, pooled, source, comp, pdf):
     ax.set_ylim(1.6, -.6)
     ax.set_xlabel("Tokens per run (millions)")
 
-    plate.panel(115, 66, "c", "Galaxy/direct-code token ratio")
+    plate.panel(115, 66, "c", "Galaxy’s token overhead peaked on BixBench")
     ax = plate.axes(140, 74, 36, 30)
     benches = ["BixBench", "CompBioBench", "WorkflowBench"]
     for position, bench in enumerate(benches):
@@ -332,7 +332,7 @@ def token_figure(tokens, summaries, pooled, source, comp, pdf):
     ax.tick_params(axis="y", length=0)
     ax.spines["left"].set_visible(False)
     ax.set_ylim(2.6, -.6)
-    ax.set_xlabel("Pooled observed totals")
+    ax.set_xlabel("Pooled tokens (Galaxy / direct code)")
     legend = ("a, Tokens per run for Galaxy-mediated and direct code execution on BixBench-Verified-50, CompBioBench and WorkflowBench, by model "
         "(input plus output tokens; cached input counted once). BixBench and WorkflowBench boxes show individual-run medians, quartiles and "
         "5th-95th percentile whiskers; CompBioBench symbols are published total tokens divided by observed runs, because run-level values are not released. "
@@ -355,7 +355,7 @@ def stages_figure(pdf):
     csv(stages, directory / "source_data.csv")
     workbook(directory / "source_data.xlsx", {"development_stages": stages, "current_reviewed_accuracy": reviewed})
     plate = style.Plate(STAGES_HEIGHT)
-    plate.panel(3, 5, None, "Model-specific interface-development trajectories")
+    plate.panel(3, 5, None, "The Galaxy-to-code token ratio fell for GPT-5.5 and GPT-5.6 Sol during interface development on BixBench")
     figures.draw_stages(plate, stages, 12)
     save_figure(plate.fig, folder, pdf)
     return figures.STAGES_LEGEND
@@ -387,17 +387,23 @@ def replicate_figure(pdf):
     csv(replicate, directory / "source_data.csv")
     workbook(directory / "source_data.xlsx", {"replicate_scores": replicate, "condition_means": means})
     plate = style.Plate(70)
-    for x, condition in [(122, G), (140, C)]:
+    for x, condition in [(50, G), (68, C)]:
         plate.mark(x, 5, MARKERS[condition], COLORS[condition], COLORS[condition], size=4)
         plate.text(x + 2.4, 5, LABELS[condition], fontsize=style.TICK)
-    plate.text(122, 9, "Open: individual attempts; filled: mean", fontsize=style.NOTE, color=style.MUTED)
+    plate.text(90, 5, "Open symbols show individual attempts and filled symbols show means", fontsize=style.NOTE, color=style.MUTED)
     rows = {model: index for index, model in enumerate(sd.MODELS)}
     for column, (letter, bench, label, limits) in enumerate([
             ("a", "BixBench-Verified-50", "Correct answers (%)", (70, 100)),
             ("b", "CompBioBench", "Official score (%)", (70, 100)),
             ("c", "WorkflowBench", "Required outputs passed (%)", (0, 100))]):
         left = 31 + column * 50
-        plate.panel(left - 4, 16, letter, bench)
+        finding = {
+            "BixBench-Verified-50": "All models averaged over 80% correct",
+            "CompBioBench": "Mean scores differed by <1.5 points per model",
+            "WorkflowBench": "All three models scored higher with Galaxy",
+        }[bench]
+        plate.panel(left - 4, 12, letter, bench)
+        plate.text(left + .2, 15.5, finding, fontsize=6, color=style.INK)
         ax = plate.axes(left, 20, 43, 36)
         for model, ypos in rows.items():
             block = replicate[replicate.benchmark.eq(bench) & replicate.model.eq(model)]
@@ -443,9 +449,9 @@ def plugin_cards_figure(pdf):
     def height(name):
         rows, columns = images[name].shape[:2]
         return (width - 2) * rows / columns
-    layout = [("a", "Run status", "run_status_card", 0, top),
-              ("b", "History", "history_card", width + gap, top),
-              ("c", "Dataset", "dataset_card", 0, top + height("run_status_card") + 10)]
+    layout = [("a", "Track a DESeq2 job in the chat", "run_status_card", 0, top),
+              ("b", "Review analysis outputs in the Galaxy history", "history_card", width + gap, top),
+              ("c", "Inspect the volcano plot and open the original in Galaxy", "dataset_card", 0, top + height("run_status_card") + 10)]
     page_height = max(y + height(name) for *_, name, _, y in layout) + 2
     plate = style.Plate(page_height)
     for letter, heading, name, left, y in layout:
@@ -534,7 +540,7 @@ def notes(pdf, causes, header, runs):
     pair["evidence_status"] = "Answers and history URLs from frozen results; mechanism from the single-reviewer audit, inspected with knowledge of the answer"
     csv(pair, OUT / "worked_attempt_comparison.csv")
     sections = [
-        ("Comparing attempts: correct and incorrect histories for one task", "BixBench bix-28-q3 asks for the median PhyKIT long-branch score of fungal gene 996662at2759 (accepted answer -30.4551). GPT-5.6 Sol ran it three times in Galaxy. Replicates 2 and 3 reported -30.45505 and were correct; replicate 1 reported 146.3023. All three histories are public (worked_attempt_comparison.csv) and their PhyKIT jobs were retrieved from the usegalaxy.org API (figures/agent_workbench/sources/bix28_q3_sol_histories.json, written by analysis/fetch_bix28_histories.py). Each history ran PhyKIT metrics 0.2.0+galaxy0 on scogs_fungi.zip in verbose mode and recorded the same four per-taxon long-branch scores (median -30.45505). Replicate 1 then reran the tool with verbose set to false (history item 28), which returned a single value of 146.3023, and reported that value without reconciling it with the per-taxon output (item 25). Comparing the three histories locates the divergence at one parameter and reporting step rather than in the tool choice or inputs; this comparison is shown in Fig. 2e."),
+        ("Comparing attempts: correct and incorrect histories for one task", "BixBench bix-28-q3 asks for the median PhyKIT long-branch score of fungal gene 996662at2759 (accepted answer -30.4551). GPT-5.6 Sol ran it three times in Galaxy. Replicates 2 and 3 reported -30.45505 and were correct; replicate 1 reported 146.3023. All three histories are public (worked_attempt_comparison.csv) and their PhyKIT jobs were retrieved from the usegalaxy.org API (figures/agent_workbench/sources/bix28_q3_sol_histories.json, written by analysis/fetch_bix28_histories.py). Each history ran PhyKIT metrics 0.2.0+galaxy0 on scogs_fungi.zip in verbose mode and recorded the same four per-taxon long-branch scores (median -30.45505). Replicate 1 then reran the tool with verbose set to false (history item 28), which returned a single value of 146.3023, and reported that value without reconciling it with the per-taxon output (item 25). Comparing the three histories locates the divergence at one parameter and reporting step rather than in the tool choice or inputs; this comparison is shown in Fig. 2d."),
         ("Independently checked: a header counted as a measurement", "For BixBench bix-52-q7, GPT-5.6 Sol Galaxy replicate 3 and GPT-5.6 Luna Galaxy replicate 2 reported 19,160 rather than 19,159. The existing independent checker reads public history datasets, not just the accepted-answer label. It counts measurements with 10 <= MethylationPercentage <= 90, excluding the header, in history item 5. In both failed histories, item 6 is the filtered table and item 7 is the line-count output. The retained header makes 19,160 physical lines but only 19,159 data rows. The correct comparator, Luna replicate 1, used Table Compute rather than the failing filter/count route."),
         ("Evidence boundary and reproducibility", "The source-fingerprinted check was retrieved on " + provenance["retrieved_utc"].split("T")[0] + ". This build reconciles those derived check outputs and the checker fingerprint; it does not refetch histories. Run python analysis/check_bixbench_header.py --refresh to repeat the live check. worked_header_history_evidence.csv gives exact history URLs and counts. The original public-response fingerprints are in data/outline_verification/header_history_sources.json. Independent verification of this mechanism does not validate every audit classification."),
         ("Reported, not independently verified: variable-gene default", "WorkflowBench task-05, Galaxy, GPT-5.6 Luna replicate 1 and DeepSeek V4 Pro replicate 1 are named in narrative statement C34. That statement reports an older variable-gene tool pre-filling the top 2,000 genes, overriding requested mean and dispersion cutoffs. The page-derived table reports failures of result 5 and downstream results. The history links and scorer outcomes are traceable, but the underlying job parameters and causal attribution have not been independently checked. Treat the override as a reported explanation, not an established mechanism. worked_gene_count_evidence.csv identifies the two histories. No invented job IDs or tool versions are supplied."),
@@ -546,7 +552,7 @@ def notes(pdf, causes, header, runs):
         ("Frozen cohort and score denominators", "WorkflowBench is the scored IWC long-chain export: ten tasks, three models, two conditions and three replicates (180 scored runs), not the older workflow-generation IWC cohort. Trial runs remain included and the frozen held-rerun list is empty. Its score is the proportion of required outputs passing each task's criteria, averaged with equal task weights, then equal model and replicate weights."),
         ("Token units and missingness", "Tokens are input plus output, with cached input counted once. BixBench and WorkflowBench provide individual-run measurements. CompBioBench provides aggregate totals and observed counts only: Galaxy 1,199 of 1,200 assigned runs; direct code 1,200 of 1,200. Ratios divide pooled observed total tokens, with missing usage left missing. Outcome token summaries are descriptive and model-confounded."),
         ("Table scope", "Supplementary Table 1 contains 92 overlapping narrative statements from the WorkflowBench task pages, not 92 independent runs or a complete causal census; unmentioned installation failures, substitutions or parameter mistakes are unknown, not absent. Supplementary Table 2 retains 49 traced BixBench cases, 45 classified and four unresolved; 34 classified cases have a correct attempt by the same model. Its Galaxy execution subset has 12 cases, seven judged identifiable from the history. Only the header example has the independent history-dataset check described above."),
-        ("Reproduction and disclosure", "Build with python analysis/build_agent_workbench_supplement.py and check with python analysis/verify_agent_workbench_package.py --rebuild. inputs.csv records LF-normalized SHA-256 fingerprints of every input. Tool: Cortex Code; model: claude-opus-5-5. Labels were prepared with AI assistance and await author review.")]
+        ("Reproduction and disclosure", "Build with python analysis/build_agent_workbench_supplement.py and check with python analysis/verify_agent_workbench_package.py --rebuild. inputs.csv records LF-normalized SHA-256 fingerprints of every input. Tool: Cortex Code; model: claude-opus-5-5. Panel headings revised with Codex (GPT-6). Labels were prepared with AI assistance and await author review.")]
     note_page(pdf, "Supplementary methods | Scope and provenance", stats, "methods")
     text = "# Supplementary Note 1 | Identifying analytical errors and comparing independent agent-generated analyses through Galaxy histories\n\n" + "\n\n".join("## " + heading + "\n\n" + paragraph for heading, paragraph in sections)
     text += "\n\n# Statistical and provenance notes\n\n" + "\n\n".join("## " + heading + "\n\n" + paragraph for heading, paragraph in stats) + "\n"

@@ -1,0 +1,4 @@
+benchmark,endpoint,model,galaxy,custom_code,difference,lower_95,upper_95,runs_per_condition,resampling_units,interval_basis,panel,source
+BixBench-Verified-50,reviewed acceptance,Pooled,89.5,88.3333333333,1.16666666667,-1.48148148148,4.24836601307,600,33,paired dataset-cluster bootstrap,b,data/outline_verification/performance.csv
+CompBioBench,official points,Pooled,87,86.75,0.25,-1.16666666667,1.66666666667,1200,12,"repeat-submission bootstrap stratified by model (3 official submissions per model and condition); run-to-run variation on the same 100 questions, not question resampling",b,data/outline_verification/performance.csv
+WorkflowBench,acc,Pooled,67.4845679012,58.725308642,8.75925925926,-6.09259259259,27.1388888889,90,10,paired task bootstrap; equal task and model weights,b,data/outline_verification/performance.csv

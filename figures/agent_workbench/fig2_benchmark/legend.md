@@ -1,12 +1,15 @@
-# Figure 2 | Agents score similarly with Galaxy and custom code but often fail tasks they solve in other attempts.
+# Figure 2 | Performance and errors of AI agents with Galaxy and custom code.
 
-**a**, Study design.
-**b**, Scores by model and for all models, with 95% bootstrap CIs across BixBench data capsules or WorkflowBench tasks.
-CompBioBench releases scores only for complete runs, so its CIs resample the three runs per model and condition and reflect only variation between runs (Methods).
-**c**, Classification of 45 incorrect BixBench attempts not attributed to the benchmark.
-One reviewer assigned all labels retrospectively, knowing the reference answers.
-**d**, Correct attempts out of three per question or required output and model (left), and single-attempt accuracy beside upper bounds computed from reference grades (right).
-The best whole run is the highest-scoring attempt per task and model.
-WorkflowBench rates weight tasks equally.
-**e**, Records from the three Galaxy histories of GPT-5.6 Sol for BixBench question bix-28-q3, which asks for a median PhyKIT long-branch score.
-Shaded records appear only in the incorrect attempt, and grades are reference grades assigned after the runs.
+**a**, Experimental design, with three attempts per task, model and execution condition.
+**b**, Agent scores pooled across models, with differences and 95% bootstrap CIs.
+Differences are Galaxy minus custom code in percentage points (pp), calculated before rounding.
+We resampled BixBench data capsules and WorkflowBench tasks across both conditions.
+For CompBioBench, we resampled complete submissions within each model and condition, capturing only variation between runs.
+**c**, Classification of 45 BixBench failures as execution or knowledge errors, excluding four unresolved cases.
+**d**, Analysis steps in three Galaxy histories for BixBench question bix-28-q3.
+Gold shading marks the extra PhyKIT run, its reported value and the resulting grade.
+**e**, Consistency across three attempts.
+Left, counts of question–model or output–model groups by number of correct attempts.
+Right, scores based on reference grades.
+WorkflowBench scores weight tasks equally.
+The best run is the highest-scoring whole attempt per WorkflowBench task and model.

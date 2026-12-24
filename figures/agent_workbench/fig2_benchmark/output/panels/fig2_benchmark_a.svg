@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="510.23622pt" height="102.047244pt" viewBox="0 0 510.23622 102.047244" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="510.23622pt" height="87.874016pt" viewBox="0 0 510.23622 87.874016" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-12</dc:date>
+    <dc:date>2026-12-22</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
-      <dc:title>Cortex Code; openai-gpt-6-astra</dc:title>
+      <dc:title>Codex (GPT-6)</dc:title>
      </cc:Agent>
     </dc:creator>
    </cc:Work>
@@ -21,208 +21,208 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 102.047244 
-L 510.23622 102.047244 
+   <path d="M 0 87.874016 
+L 510.23622 87.874016 
 L 510.23622 0 
 L 0 0 
 z
 " style="fill: #ffffff"/>
   </g>
   <g id="patch_2">
-   <path d="M 10.771654 48.188976 
-L 102.614173 48.188976 
-Q 104.88189 48.188976 104.88189 47.735433 
-L 104.88189 37.303937 
-Q 104.88189 36.850394 102.614173 36.850394 
-L 10.771654 36.850394 
-Q 8.503937 36.850394 8.503937 37.303937 
-L 8.503937 47.735433 
-Q 8.503937 48.188976 10.771654 48.188976 
+   <path d="M 10.771654 41.385827 
+L 102.614173 41.385827 
+Q 104.88189 41.385827 104.88189 40.995276 
+L 104.88189 31.004724 
+Q 104.88189 30.614173 102.614173 30.614173 
+L 10.771654 30.614173 
+Q 8.503937 30.614173 8.503937 31.004724 
+L 8.503937 40.995276 
+Q 8.503937 41.385827 10.771654 41.385827 
 z
 " style="fill: #eff3f8"/>
   </g>
   <g id="patch_3">
-   <path d="M 10.771654 62.362205 
-L 102.614173 62.362205 
-Q 104.88189 62.362205 104.88189 61.908661 
-L 104.88189 51.477165 
-Q 104.88189 51.023622 102.614173 51.023622 
-L 10.771654 51.023622 
-Q 8.503937 51.023622 8.503937 51.477165 
-L 8.503937 61.908661 
-Q 8.503937 62.362205 10.771654 62.362205 
+   <path d="M 10.771654 54.992126 
+L 102.614173 54.992126 
+Q 104.88189 54.992126 104.88189 54.601575 
+L 104.88189 44.611024 
+Q 104.88189 44.220472 102.614173 44.220472 
+L 10.771654 44.220472 
+Q 8.503937 44.220472 8.503937 44.611024 
+L 8.503937 54.601575 
+Q 8.503937 54.992126 10.771654 54.992126 
 z
 " style="fill: #eff3f8"/>
   </g>
   <g id="patch_4">
-   <path d="M 10.771654 76.535433 
-L 102.614173 76.535433 
-Q 104.88189 76.535433 104.88189 76.08189 
-L 104.88189 65.650394 
-Q 104.88189 65.19685 102.614173 65.19685 
-L 10.771654 65.19685 
-Q 8.503937 65.19685 8.503937 65.650394 
-L 8.503937 76.08189 
-Q 8.503937 76.535433 10.771654 76.535433 
+   <path d="M 10.771654 68.598425 
+L 102.614173 68.598425 
+Q 104.88189 68.598425 104.88189 68.207874 
+L 104.88189 58.217323 
+Q 104.88189 57.826772 102.614173 57.826772 
+L 10.771654 57.826772 
+Q 8.503937 57.826772 8.503937 58.217323 
+L 8.503937 68.207874 
+Q 8.503937 68.598425 10.771654 68.598425 
 z
 " style="fill: #eff3f8"/>
   </g>
   <g id="patch_5">
-   <path d="M 10.771654 90.708661 
-L 102.614173 90.708661 
-Q 104.88189 90.708661 104.88189 90.255118 
-L 104.88189 79.823622 
-Q 104.88189 79.370079 102.614173 79.370079 
-L 10.771654 79.370079 
-Q 8.503937 79.370079 8.503937 79.823622 
-L 8.503937 90.255118 
-Q 8.503937 90.708661 10.771654 90.708661 
+   <path d="M 10.771654 82.204724 
+L 102.614173 82.204724 
+Q 104.88189 82.204724 104.88189 81.814173 
+L 104.88189 71.823622 
+Q 104.88189 71.433071 102.614173 71.433071 
+L 10.771654 71.433071 
+Q 8.503937 71.433071 8.503937 71.823622 
+L 8.503937 81.814173 
+Q 8.503937 82.204724 10.771654 82.204724 
 z
 " style="fill: #eff3f8"/>
   </g>
   <g id="patch_6">
-   <path d="M 124.15748 62.362205 
-L 244.346457 62.362205 
-Q 246.614173 62.362205 246.614173 61.908661 
-L 246.614173 37.303937 
-Q 246.614173 36.850394 244.346457 36.850394 
-L 124.15748 36.850394 
-Q 121.889764 36.850394 121.889764 37.303937 
-L 121.889764 61.908661 
-Q 121.889764 62.362205 124.15748 62.362205 
+   <path d="M 124.15748 54.992126 
+L 244.346457 54.992126 
+Q 246.614173 54.992126 246.614173 54.601575 
+L 246.614173 31.004724 
+Q 246.614173 30.614173 244.346457 30.614173 
+L 124.15748 30.614173 
+Q 121.889764 30.614173 121.889764 31.004724 
+L 121.889764 54.601575 
+Q 121.889764 54.992126 124.15748 54.992126 
 z
 " style="fill: #eff3f8"/>
   </g>
   <g id="patch_7">
-   <path d="M 131.811024 54.708661 
-L 150.23622 54.708661 
-Q 151.653543 54.708661 151.653543 54.425197 
-L 151.653543 41.952756 
-Q 151.653543 41.669291 150.23622 41.669291 
-L 131.811024 41.669291 
-Q 130.393701 41.669291 130.393701 41.952756 
-L 130.393701 54.425197 
-Q 130.393701 54.708661 131.811024 54.708661 
+   <path d="M 131.811024 48.472441 
+L 150.23622 48.472441 
+Q 151.653543 48.472441 151.653543 48.228346 
+L 151.653543 35.677165 
+Q 151.653543 35.433071 150.23622 35.433071 
+L 131.811024 35.433071 
+Q 130.393701 35.433071 130.393701 35.677165 
+L 130.393701 48.228346 
+Q 130.393701 48.472441 131.811024 48.472441 
 z
 " style="fill: #ffffff; stroke: #152d78; stroke-linejoin: miter"/>
   </g>
   <g id="patch_8">
-   <path d="M 124.15748 90.708661 
-L 244.346457 90.708661 
-Q 246.614173 90.708661 246.614173 90.255118 
-L 246.614173 65.650394 
-Q 246.614173 65.19685 244.346457 65.19685 
-L 124.15748 65.19685 
-Q 121.889764 65.19685 121.889764 65.650394 
-L 121.889764 90.255118 
-Q 121.889764 90.708661 124.15748 90.708661 
+   <path d="M 124.15748 82.204724 
+L 244.346457 82.204724 
+Q 246.614173 82.204724 246.614173 81.814173 
+L 246.614173 58.217323 
+Q 246.614173 57.826772 244.346457 57.826772 
+L 124.15748 57.826772 
+Q 121.889764 57.826772 121.889764 58.217323 
+L 121.889764 81.814173 
+Q 121.889764 82.204724 124.15748 82.204724 
 z
 " style="fill: #eff3f8"/>
   </g>
   <g id="patch_9">
-   <path d="M 265.889764 52.913386 
-L 369.070866 52.913386 
-Q 371.338583 52.913386 371.338583 52.459843 
-L 371.338583 37.303937 
-Q 371.338583 36.850394 369.070866 36.850394 
-L 265.889764 36.850394 
-Q 263.622047 36.850394 263.622047 37.303937 
-L 263.622047 52.459843 
-Q 263.622047 52.913386 265.889764 52.913386 
+   <path d="M 265.889764 45.92126 
+L 369.070866 45.92126 
+Q 371.338583 45.92126 371.338583 45.530709 
+L 371.338583 31.004724 
+Q 371.338583 30.614173 369.070866 30.614173 
+L 265.889764 30.614173 
+Q 263.622047 30.614173 263.622047 31.004724 
+L 263.622047 45.530709 
+Q 263.622047 45.92126 265.889764 45.92126 
 z
 " style="fill: #eff3f8"/>
   </g>
   <g id="patch_10">
-   <path d="M 265.889764 71.811024 
-L 369.070866 71.811024 
-Q 371.338583 71.811024 371.338583 71.35748 
-L 371.338583 56.201575 
-Q 371.338583 55.748031 369.070866 55.748031 
-L 265.889764 55.748031 
-Q 263.622047 55.748031 263.622047 56.201575 
-L 263.622047 71.35748 
-Q 263.622047 71.811024 265.889764 71.811024 
+   <path d="M 265.889764 64.062992 
+L 369.070866 64.062992 
+Q 371.338583 64.062992 371.338583 63.672441 
+L 371.338583 49.146457 
+Q 371.338583 48.755906 369.070866 48.755906 
+L 265.889764 48.755906 
+Q 263.622047 48.755906 263.622047 49.146457 
+L 263.622047 63.672441 
+Q 263.622047 64.062992 265.889764 64.062992 
 z
 " style="fill: #eff3f8"/>
   </g>
   <g id="patch_11">
-   <path d="M 265.889764 90.708661 
-L 369.070866 90.708661 
-Q 371.338583 90.708661 371.338583 90.255118 
-L 371.338583 75.099213 
-Q 371.338583 74.645669 369.070866 74.645669 
-L 265.889764 74.645669 
-Q 263.622047 74.645669 263.622047 75.099213 
-L 263.622047 90.255118 
-Q 263.622047 90.708661 265.889764 90.708661 
+   <path d="M 265.889764 82.204724 
+L 369.070866 82.204724 
+Q 371.338583 82.204724 371.338583 81.814173 
+L 371.338583 67.288189 
+Q 371.338583 66.897638 369.070866 66.897638 
+L 265.889764 66.897638 
+Q 263.622047 66.897638 263.622047 67.288189 
+L 263.622047 81.814173 
+Q 263.622047 82.204724 265.889764 82.204724 
 z
 " style="fill: #eff3f8"/>
   </g>
   <g id="patch_12">
-   <path d="M 390.614173 57.259843 
-L 499.464567 57.259843 
-Q 501.732283 57.259843 501.732283 56.806299 
-L 501.732283 37.303937 
-Q 501.732283 36.850394 499.464567 36.850394 
-L 390.614173 36.850394 
-Q 388.346457 36.850394 388.346457 37.303937 
-L 388.346457 56.806299 
-Q 388.346457 57.259843 390.614173 57.259843 
+   <path d="M 390.614173 51.023622 
+L 499.464567 51.023622 
+Q 501.732283 51.023622 501.732283 50.633071 
+L 501.732283 31.004724 
+Q 501.732283 30.614173 499.464567 30.614173 
+L 390.614173 30.614173 
+Q 388.346457 30.614173 388.346457 31.004724 
+L 388.346457 50.633071 
+Q 388.346457 51.023622 390.614173 51.023622 
 z
 " style="fill: #eff3f8"/>
   </g>
   <g id="patch_13">
-   <path d="M 390.614173 90.708661 
-L 499.464567 90.708661 
-Q 501.732283 90.708661 501.732283 90.255118 
-L 501.732283 69.618898 
-Q 501.732283 69.165354 499.464567 69.165354 
-L 390.614173 69.165354 
-Q 388.346457 69.165354 388.346457 69.618898 
-L 388.346457 90.255118 
-Q 388.346457 90.708661 390.614173 90.708661 
+   <path d="M 390.614173 82.204724 
+L 499.464567 82.204724 
+Q 501.732283 82.204724 501.732283 81.814173 
+L 501.732283 63.319685 
+Q 501.732283 62.929134 499.464567 62.929134 
+L 390.614173 62.929134 
+Q 388.346457 62.929134 388.346457 63.319685 
+L 388.346457 81.814173 
+Q 388.346457 82.204724 390.614173 82.204724 
 z
 " style="fill: #152d78"/>
   </g>
   <g id="patch_14">
-   <path d="M 445.03937 58.393701 
-Q 445.03937 63.212598 445.03937 67.248872 
+   <path d="M 445.03937 52.15748 
+Q 445.03937 56.976378 445.03937 61.012652 
 " style="fill: none; stroke: #555555; stroke-width: 0.7; stroke-linecap: round"/>
-   <path d="M 446.13937 65.048872 
-L 445.03937 67.248872 
-L 443.93937 65.048872 
+   <path d="M 446.13937 58.812652 
+L 445.03937 61.012652 
+L 443.93937 58.812652 
 z
 " style="fill: #555555; stroke: #555555; stroke-width: 0.7; stroke-linecap: round"/>
   </g>
   <g id="line2d_1">
-   <path d="M 108.708661 60.519685 
-L 115.228346 67.03937 
-" style="fill: none; stroke: #152d78; stroke-width: 1.6; stroke-linecap: round"/>
+   <path d="M 109.275591 53.716535 
+L 114.661417 59.102362 
+" style="fill: none; stroke: #152d78; stroke-width: 0.95; stroke-linecap: round"/>
   </g>
   <g id="line2d_2">
-   <path d="M 108.708661 67.03937 
-L 115.228346 60.519685 
-" style="fill: none; stroke: #152d78; stroke-width: 1.6; stroke-linecap: round"/>
+   <path d="M 109.275591 59.102362 
+L 114.661417 53.716535 
+" style="fill: none; stroke: #152d78; stroke-width: 0.95; stroke-linecap: round"/>
   </g>
   <g id="line2d_3">
-   <path d="M 250.440945 60.519685 
-L 256.96063 67.03937 
-" style="fill: none; stroke: #152d78; stroke-width: 1.6; stroke-linecap: round"/>
+   <path d="M 251.007874 53.716535 
+L 256.393701 59.102362 
+" style="fill: none; stroke: #152d78; stroke-width: 0.95; stroke-linecap: round"/>
   </g>
   <g id="line2d_4">
-   <path d="M 250.440945 67.03937 
-L 256.96063 60.519685 
-" style="fill: none; stroke: #152d78; stroke-width: 1.6; stroke-linecap: round"/>
+   <path d="M 251.007874 59.102362 
+L 256.393701 53.716535 
+" style="fill: none; stroke: #152d78; stroke-width: 0.95; stroke-linecap: round"/>
   </g>
   <g id="line2d_5">
-   <path d="M 375.165354 43.795276 
-L 381.685039 50.314961 
-" style="fill: none; stroke: #152d78; stroke-width: 1.6; stroke-linecap: round"/>
+   <path d="M 375.732283 53.716535 
+L 381.11811 59.102362 
+" style="fill: none; stroke: #152d78; stroke-width: 0.95; stroke-linecap: round"/>
   </g>
   <g id="line2d_6">
-   <path d="M 375.165354 50.314961 
-L 381.685039 43.795276 
-" style="fill: none; stroke: #152d78; stroke-width: 1.6; stroke-linecap: round"/>
+   <path d="M 375.732283 59.102362 
+L 381.11811 53.716535 
+" style="fill: none; stroke: #152d78; stroke-width: 0.95; stroke-linecap: round"/>
   </g>
   <g id="line2d_7">
    <defs>
@@ -239,7 +239,7 @@ z
 " style="stroke: #2d7cd0; stroke-width: 0.8"/>
    </defs>
    <g>
-    <use xlink:href="#m5d8033b4b4" x="17.574803" y="42.519685" style="fill: #2d7cd0; stroke: #2d7cd0; stroke-width: 0.8"/>
+    <use xlink:href="#m5d8033b4b4" x="17.574803" y="36" style="fill: #2d7cd0; stroke: #2d7cd0; stroke-width: 0.8"/>
    </g>
   </g>
   <g id="line2d_8">
@@ -252,7 +252,7 @@ z
 " style="stroke: #da4b48; stroke-width: 0.8; stroke-linejoin: miter"/>
    </defs>
    <g>
-    <use xlink:href="#m4e8be7dd75" x="17.574803" y="56.692913" style="fill: #da4b48; stroke: #da4b48; stroke-width: 0.8; stroke-linejoin: miter"/>
+    <use xlink:href="#m4e8be7dd75" x="17.574803" y="49.606299" style="fill: #da4b48; stroke: #da4b48; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
   </g>
   <g id="line2d_9">
@@ -264,7 +264,7 @@ z
 " style="stroke: #139a78; stroke-width: 0.8; stroke-linejoin: miter"/>
    </defs>
    <g>
-    <use xlink:href="#m82ddd5ba66" x="17.574803" y="70.866142" style="fill: #139a78; stroke: #139a78; stroke-width: 0.8; stroke-linejoin: miter"/>
+    <use xlink:href="#m82ddd5ba66" x="17.574803" y="63.212598" style="fill: #139a78; stroke: #139a78; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
   </g>
   <g id="line2d_10">
@@ -277,112 +277,109 @@ z
 " style="stroke: #d69b00; stroke-width: 0.8; stroke-linejoin: miter"/>
    </defs>
    <g>
-    <use xlink:href="#m0ed3d9d083" x="17.574803" y="85.03937" style="fill: #d69b00; stroke: #d69b00; stroke-width: 0.8; stroke-linejoin: miter"/>
+    <use xlink:href="#m0ed3d9d083" x="17.574803" y="76.818898" style="fill: #d69b00; stroke: #d69b00; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
   </g>
   <g id="line2d_11">
-   <path d="M 141.023622 54.708661 
-L 141.023622 57.826772 
-" style="fill: none; stroke: #152d78; stroke-width: 1.2; stroke-linecap: round"/>
+   <path d="M 141.023622 48.472441 
+L 141.023622 51.590551 
+" style="fill: none; stroke: #152d78; stroke-width: 0.9; stroke-linecap: round"/>
   </g>
   <g id="line2d_12">
-   <path d="M 135.779528 58.110236 
-L 146.267717 58.110236 
-" style="fill: none; stroke: #152d78; stroke-width: 1.2; stroke-linecap: round"/>
+   <path d="M 135.779528 51.874016 
+L 146.267717 51.874016 
+" style="fill: none; stroke: #152d78; stroke-width: 0.9; stroke-linecap: round"/>
   </g>
   <g id="line2d_13">
-   <path d="M 137.19685 72 
-L 130.96063 77.952756 
-" style="fill: none; stroke: #6498ce; stroke-width: 1.3; stroke-linecap: round"/>
+   <path d="M 137.19685 64.062992 
+L 130.96063 70.015748 
+" style="fill: none; stroke: #a64414; stroke-linecap: round"/>
   </g>
   <g id="line2d_14">
-   <path d="M 130.96063 77.952756 
-L 137.19685 83.905512 
-" style="fill: none; stroke: #6498ce; stroke-width: 1.3; stroke-linecap: round"/>
+   <path d="M 130.96063 70.015748 
+L 137.19685 75.968504 
+" style="fill: none; stroke: #a64414; stroke-linecap: round"/>
   </g>
   <g id="line2d_15">
-   <path d="M 144.850394 72 
-L 151.086614 77.952756 
-" style="fill: none; stroke: #6498ce; stroke-width: 1.3; stroke-linecap: round"/>
+   <path d="M 144.850394 64.062992 
+L 151.086614 70.015748 
+" style="fill: none; stroke: #a64414; stroke-linecap: round"/>
   </g>
   <g id="line2d_16">
-   <path d="M 151.086614 77.952756 
-L 144.850394 83.905512 
-" style="fill: none; stroke: #6498ce; stroke-width: 1.3; stroke-linecap: round"/>
+   <path d="M 151.086614 70.015748 
+L 144.850394 75.968504 
+" style="fill: none; stroke: #a64414; stroke-linecap: round"/>
   </g>
   <g id="line2d_17">
-   <path d="M 142.866142 71.149606 
-L 139.181102 84.755906 
-" style="fill: none; stroke: #6498ce; stroke-width: 1.3; stroke-linecap: round"/>
+   <path d="M 142.866142 63.212598 
+L 139.181102 76.818898 
+" style="fill: none; stroke: #a64414; stroke-linecap: round"/>
   </g>
   <g id="text_1">
    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="8.503937" y="11.338583" transform="rotate(-0 8.503937 11.338583)">a</text>
   </g>
   <g id="text_2">
-   <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="20.409449" y="11.338583" transform="rotate(-0 20.409449 11.338583)">Study design</text>
+   <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="20.409449" y="11.338583" transform="rotate(-0 20.409449 11.338583)">Overview of the experimental design</text>
   </g>
   <g id="text_3">
-   <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="8.503937" y="30.15798" transform="rotate(-0 8.503937 30.15798)">4 models</text>
+   <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="8.503937" y="24.488689" transform="rotate(-0 8.503937 24.488689)">4 models</text>
   </g>
   <g id="text_4">
-   <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="121.889764" y="30.15798" transform="rotate(-0 121.889764 30.15798)">2 execution conditions</text>
+   <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="121.889764" y="24.488689" transform="rotate(-0 121.889764 24.488689)">2 execution conditions</text>
   </g>
   <g id="text_5">
-   <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="263.622047" y="30.15798" transform="rotate(-0 263.622047 30.15798)">3 benchmarks</text>
+   <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="263.622047" y="24.488689" transform="rotate(-0 263.622047 24.488689)">3 benchmarks</text>
   </g>
   <g id="text_6">
-   <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="388.346457" y="30.15798" transform="rotate(-0 388.346457 30.15798)">3 attempts</text>
+   <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="388.346457" y="24.488689" transform="rotate(-0 388.346457 24.488689)">3 attempts</text>
   </g>
   <g id="text_7">
-   <text style="font-weight: 700; font-size: 6.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="26.07874" y="44.201814" transform="rotate(-0 26.07874 44.201814)">GPT-5.5*</text>
+   <text style="font-weight: 700; font-size: 6.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="26.07874" y="37.682129" transform="rotate(-0 26.07874 37.682129)">GPT-5.5</text>
   </g>
   <g id="text_8">
-   <text style="font-weight: 700; font-size: 6.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="26.07874" y="58.375042" transform="rotate(-0 26.07874 58.375042)">GPT-5.6 Sol</text>
+   <text style="font-weight: 700; font-size: 6.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="26.07874" y="51.288428" transform="rotate(-0 26.07874 51.288428)">GPT-5.6 Sol</text>
   </g>
   <g id="text_9">
-   <text style="font-weight: 700; font-size: 6.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="26.07874" y="72.548271" transform="rotate(-0 26.07874 72.548271)">GPT-5.6 Luna</text>
+   <text style="font-weight: 700; font-size: 6.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="26.07874" y="64.894727" transform="rotate(-0 26.07874 64.894727)">GPT-5.6 Luna</text>
   </g>
   <g id="text_10">
-   <text style="font-weight: 700; font-size: 6.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="26.07874" y="86.721499" transform="rotate(-0 26.07874 86.721499)">DeepSeek V4 Pro</text>
+   <text style="font-weight: 700; font-size: 6.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #222222" x="26.07874" y="78.501027" transform="rotate(-0 26.07874 78.501027)">DeepSeek V4 Pro</text>
   </g>
   <g id="text_11">
-   <text style="font-weight: 700; font-size: 7.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="158.740157" y="48.145569" transform="rotate(-0 158.740157 48.145569)">Galaxy</text>
+   <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="158.740157" y="40.362636" transform="rotate(-0 158.740157 40.362636)">Galaxy</text>
   </g>
   <g id="text_12">
-   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="158.740157" y="56.982341" transform="rotate(-0 158.740157 56.982341)">Jobs on usegalaxy.org</text>
+   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="158.740157" y="49.328798" transform="rotate(-0 158.740157 49.328798)">Jobs on usegalaxy.org</text>
   </g>
   <g id="text_13">
-   <text style="font-weight: 700; font-size: 7.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #6498ce" x="158.740157" y="76.492099" transform="rotate(-0 158.740157 76.492099)">Custom code</text>
+   <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #a64414" x="158.740157" y="67.575303" transform="rotate(-0 158.740157 67.575303)">Custom code</text>
   </g>
   <g id="text_14">
-   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="158.740157" y="85.328852" transform="rotate(-0 158.740157 85.328852)">Local workspace</text>
+   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="158.740157" y="76.54145" transform="rotate(-0 158.740157 76.54145)">Local workspace</text>
   </g>
   <g id="text_15">
-   <text style="font-weight: 700; font-size: 6.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="269.291339" y="44.485279" transform="rotate(-0 269.291339 44.485279)">BixBench-Verified-50</text>
+   <text style="font-weight: 700; font-size: 6.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="269.291339" y="36.690003" transform="rotate(-0 269.291339 36.690003)">BixBench-Verified-50</text>
   </g>
   <g id="text_16">
-   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="269.291339" y="51.029639" transform="rotate(-0 269.291339 51.029639)">50 tasks</text>
+   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="269.291339" y="43.517828" transform="rotate(-0 269.291339 43.517828)">50 tasks · 4 models</text>
   </g>
   <g id="text_17">
-   <text style="font-weight: 700; font-size: 6.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="269.291339" y="63.382916" transform="rotate(-0 269.291339 63.382916)">CompBioBench</text>
+   <text style="font-weight: 700; font-size: 6.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="269.291339" y="54.831735" transform="rotate(-0 269.291339 54.831735)">CompBioBench</text>
   </g>
   <g id="text_18">
-   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="269.291339" y="69.927277" transform="rotate(-0 269.291339 69.927277)">100 tasks</text>
+   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="269.291339" y="61.65956" transform="rotate(-0 269.291339 61.65956)">100 tasks · 4 models</text>
   </g>
   <g id="text_19">
-   <text style="font-weight: 700; font-size: 6.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="269.291339" y="82.280554" transform="rotate(-0 269.291339 82.280554)">WorkflowBench</text>
+   <text style="font-weight: 700; font-size: 6.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #152d78" x="269.291339" y="72.973467" transform="rotate(-0 269.291339 72.973467)">WorkflowBench</text>
   </g>
   <g id="text_20">
-   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="269.291339" y="88.824915" transform="rotate(-0 269.291339 88.824915)">10 tasks</text>
+   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="269.291339" y="79.801239" transform="rotate(-0 269.291339 79.801239)">10 tasks · 3 models (excl. GPT-5.5)</text>
   </g>
   <g id="text_21">
-   <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="445.03937" y="48.607852" transform="rotate(-0 445.03937 48.607852)">per task, model and condition</text>
+   <text style="font-size: 6px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #222222" x="445.03937" y="42.371632" transform="rotate(-0 445.03937 42.371632)">per task, model and condition</text>
   </g>
   <g id="text_22">
-   <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="445.03937" y="82.00732" transform="rotate(-0 445.03937 82.00732)">3,780 attempts</text>
-  </g>
-  <g id="text_23">
-   <text style="font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #555555" x="8.503937" y="99.50208" transform="rotate(-0 8.503937 99.50208)">*Not tested on WorkflowBench</text>
+   <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="445.03937" y="74.378453" transform="rotate(-0 445.03937 74.378453)">3,780 total attempts</text>
   </g>
  </g>
 </svg>
