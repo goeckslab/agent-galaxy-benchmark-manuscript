@@ -1,0 +1,67 @@
+benchmark,model,condition,replicate,score,observation
+BixBench-Verified-50,DeepSeek V4 Pro,Galaxy,1,82,replicate mean over tasks
+BixBench-Verified-50,DeepSeek V4 Pro,Galaxy,2,84,replicate mean over tasks
+BixBench-Verified-50,DeepSeek V4 Pro,Galaxy,3,84,replicate mean over tasks
+BixBench-Verified-50,DeepSeek V4 Pro,custom code,1,82,replicate mean over tasks
+BixBench-Verified-50,DeepSeek V4 Pro,custom code,2,82,replicate mean over tasks
+BixBench-Verified-50,DeepSeek V4 Pro,custom code,3,84,replicate mean over tasks
+BixBench-Verified-50,GPT-5.5,Galaxy,1,92,replicate mean over tasks
+BixBench-Verified-50,GPT-5.5,Galaxy,2,94,replicate mean over tasks
+BixBench-Verified-50,GPT-5.5,Galaxy,3,94,replicate mean over tasks
+BixBench-Verified-50,GPT-5.5,custom code,1,92,replicate mean over tasks
+BixBench-Verified-50,GPT-5.5,custom code,2,92,replicate mean over tasks
+BixBench-Verified-50,GPT-5.5,custom code,3,92,replicate mean over tasks
+BixBench-Verified-50,GPT-5.6 Luna,Galaxy,1,94,replicate mean over tasks
+BixBench-Verified-50,GPT-5.6 Luna,Galaxy,2,86,replicate mean over tasks
+BixBench-Verified-50,GPT-5.6 Luna,Galaxy,3,86,replicate mean over tasks
+BixBench-Verified-50,GPT-5.6 Luna,custom code,1,90,replicate mean over tasks
+BixBench-Verified-50,GPT-5.6 Luna,custom code,2,92,replicate mean over tasks
+BixBench-Verified-50,GPT-5.6 Luna,custom code,3,86,replicate mean over tasks
+BixBench-Verified-50,GPT-5.6 Sol,Galaxy,1,92,replicate mean over tasks
+BixBench-Verified-50,GPT-5.6 Sol,Galaxy,2,94,replicate mean over tasks
+BixBench-Verified-50,GPT-5.6 Sol,Galaxy,3,92,replicate mean over tasks
+BixBench-Verified-50,GPT-5.6 Sol,custom code,1,86,replicate mean over tasks
+BixBench-Verified-50,GPT-5.6 Sol,custom code,2,92,replicate mean over tasks
+BixBench-Verified-50,GPT-5.6 Sol,custom code,3,90,replicate mean over tasks
+WorkflowBench,DeepSeek V4 Pro,Galaxy,1,65.5833333333,replicate mean over tasks
+WorkflowBench,DeepSeek V4 Pro,Galaxy,2,68.25,replicate mean over tasks
+WorkflowBench,DeepSeek V4 Pro,Galaxy,3,55.4166666667,replicate mean over tasks
+WorkflowBench,DeepSeek V4 Pro,custom code,1,52.25,replicate mean over tasks
+WorkflowBench,DeepSeek V4 Pro,custom code,2,56.6666666667,replicate mean over tasks
+WorkflowBench,DeepSeek V4 Pro,custom code,3,54.0833333333,replicate mean over tasks
+WorkflowBench,GPT-5.6 Luna,Galaxy,1,49.3333333333,replicate mean over tasks
+WorkflowBench,GPT-5.6 Luna,Galaxy,2,42.8055555556,replicate mean over tasks
+WorkflowBench,GPT-5.6 Luna,Galaxy,3,56.3055555556,replicate mean over tasks
+WorkflowBench,GPT-5.6 Luna,custom code,1,34.0833333333,replicate mean over tasks
+WorkflowBench,GPT-5.6 Luna,custom code,2,28.75,replicate mean over tasks
+WorkflowBench,GPT-5.6 Luna,custom code,3,38.8333333333,replicate mean over tasks
+WorkflowBench,GPT-5.6 Sol,Galaxy,1,94.1666666667,replicate mean over tasks
+WorkflowBench,GPT-5.6 Sol,Galaxy,2,91.75,replicate mean over tasks
+WorkflowBench,GPT-5.6 Sol,Galaxy,3,83.75,replicate mean over tasks
+WorkflowBench,GPT-5.6 Sol,custom code,1,85.9166666667,replicate mean over tasks
+WorkflowBench,GPT-5.6 Sol,custom code,2,88.8333333333,replicate mean over tasks
+WorkflowBench,GPT-5.6 Sol,custom code,3,89.1111111111,replicate mean over tasks
+CompBioBench,GPT-5.5,Galaxy,1,84,official submission score
+CompBioBench,GPT-5.5,Galaxy,2,87,official submission score
+CompBioBench,GPT-5.5,Galaxy,3,86,official submission score
+CompBioBench,GPT-5.5,custom code,1,87,official submission score
+CompBioBench,GPT-5.5,custom code,2,88,official submission score
+CompBioBench,GPT-5.5,custom code,3,84,official submission score
+CompBioBench,GPT-5.6 Sol,Galaxy,1,93,official submission score
+CompBioBench,GPT-5.6 Sol,Galaxy,2,91,official submission score
+CompBioBench,GPT-5.6 Sol,Galaxy,3,93,official submission score
+CompBioBench,GPT-5.6 Sol,custom code,1,88,official submission score
+CompBioBench,GPT-5.6 Sol,custom code,2,90,official submission score
+CompBioBench,GPT-5.6 Sol,custom code,3,95,official submission score
+CompBioBench,DeepSeek V4 Pro,Galaxy,1,86,official submission score
+CompBioBench,DeepSeek V4 Pro,Galaxy,2,85,official submission score
+CompBioBench,DeepSeek V4 Pro,Galaxy,3,85,official submission score
+CompBioBench,DeepSeek V4 Pro,custom code,1,81,official submission score
+CompBioBench,DeepSeek V4 Pro,custom code,2,86,official submission score
+CompBioBench,DeepSeek V4 Pro,custom code,3,88,official submission score
+CompBioBench,GPT-5.6 Luna,Galaxy,1,86,official submission score
+CompBioBench,GPT-5.6 Luna,Galaxy,2,83,official submission score
+CompBioBench,GPT-5.6 Luna,Galaxy,3,85,official submission score
+CompBioBench,GPT-5.6 Luna,custom code,1,85,official submission score
+CompBioBench,GPT-5.6 Luna,custom code,2,85,official submission score
+CompBioBench,GPT-5.6 Luna,custom code,3,84,official submission score

@@ -1,0 +1,20 @@
+benchmark,model,condition,udt_evidence_status,runs
+BixBench,DeepSeek V4 Pro,Custom code,not_applicable,150
+BixBench,DeepSeek V4 Pro,Galaxy,no_analysis_jobs,2
+BixBench,DeepSeek V4 Pro,Galaxy,standard_only,118
+BixBench,DeepSeek V4 Pro,Galaxy,udt_job_in_history,30
+BixBench,GPT-5.5,Custom code,not_applicable,150
+BixBench,GPT-5.5,Galaxy,standard_only,49
+BixBench,GPT-5.5,Galaxy,udt_job_in_history,101
+BixBench,GPT-5.6 Luna,Custom code,not_applicable,150
+BixBench,GPT-5.6 Luna,Galaxy,standard_only,91
+BixBench,GPT-5.6 Luna,Galaxy,udt_job_in_history,59
+BixBench,GPT-5.6 Sol,Custom code,not_applicable,150
+BixBench,GPT-5.6 Sol,Galaxy,standard_only,98
+BixBench,GPT-5.6 Sol,Galaxy,udt_job_in_history,52
+IWC-WorkflowBench,DeepSeek V4 Pro,Custom code,not_applicable,30
+IWC-WorkflowBench,DeepSeek V4 Pro,Galaxy,standard_only,30
+IWC-WorkflowBench,GPT-5.6 Luna,Custom code,not_applicable,30
+IWC-WorkflowBench,GPT-5.6 Luna,Galaxy,standard_only,30
+IWC-WorkflowBench,GPT-5.6 Sol,Custom code,not_applicable,30
+IWC-WorkflowBench,GPT-5.6 Sol,Galaxy,standard_only,30

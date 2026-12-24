@@ -1,0 +1,19 @@
+{
+  "reconciled_with": "figures/agent_workbench/fig1_performance/dataset/source_data.csv; data/outline_verification/replicate_diagnostics.csv; compbiobench public_udt_usage.tsv; data/galaxy_tool_routes/validation.json",
+  "udt_positive_runs": {
+    "Bix-Bench": 242,
+    "CompBio": 844,
+    "IWC-workflow": 0
+  },
+  "galaxy_route_source": "data/galaxy_tool_routes/run_routes.csv",
+  "tool": "Cortex Code",
+  "model": "claude-opus-5-5",
+  "revisions": [
+    {
+      "change": "Galaxy solution tab reads tool routes from Galaxy history jobs, adds IWC-workflow",
+      "tool": "Claude Code",
+      "model": "claude-opus-5-5",
+      "date": "2026-12-10"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+panel,benchmark,model,condition,score,lower_95,upper_95,runs,tasks,resampling_units,endpoint,weighting,interval_basis,submissions
+c,BixBench-Verified-50,GPT-5.5,Galaxy,93.3333333333,85.6209150327,99.3055555556,150,50,33,reviewed answer acceptance,equal tasks; equal models and replicates within task,condition score; dataset-cluster percentile bootstrap,
+c,BixBench-Verified-50,GPT-5.5,custom code,92,84.0277777778,98.1132075472,150,50,33,reviewed answer acceptance,equal tasks; equal models and replicates within task,condition score; dataset-cluster percentile bootstrap,
+c,BixBench-Verified-50,GPT-5.6 Sol,Galaxy,92.6666666667,85.0340136054,98.5815602837,150,50,33,reviewed answer acceptance,equal tasks; equal models and replicates within task,condition score; dataset-cluster percentile bootstrap,
+c,BixBench-Verified-50,GPT-5.6 Sol,custom code,89.3333333333,80.1587301587,96.4285714286,150,50,33,reviewed answer acceptance,equal tasks; equal models and replicates within task,condition score; dataset-cluster percentile bootstrap,
+c,BixBench-Verified-50,GPT-5.6 Luna,Galaxy,88.6666666667,80.4591454273,95.652173913,150,50,33,reviewed answer acceptance,equal tasks; equal models and replicates within task,condition score; dataset-cluster percentile bootstrap,
+c,BixBench-Verified-50,GPT-5.6 Luna,custom code,89.3333333333,81.6993464052,95.5974842767,150,50,33,reviewed answer acceptance,equal tasks; equal models and replicates within task,condition score; dataset-cluster percentile bootstrap,
+c,BixBench-Verified-50,DeepSeek V4 Pro,Galaxy,83.3333333333,72.9166666667,91.8238993711,150,50,33,reviewed answer acceptance,equal tasks; equal models and replicates within task,condition score; dataset-cluster percentile bootstrap,
+c,BixBench-Verified-50,DeepSeek V4 Pro,custom code,82.6666666667,71.4285714286,92,150,50,33,reviewed answer acceptance,equal tasks; equal models and replicates within task,condition score; dataset-cluster percentile bootstrap,
+c,BixBench-Verified-50,Pooled,Galaxy,89.5,81.8027210884,95.4678362573,600,50,33,reviewed answer acceptance,equal tasks; equal models and replicates within task,condition score; dataset-cluster percentile bootstrap,
+c,BixBench-Verified-50,Pooled,custom code,88.3333333333,80.2083333333,94.7916666667,600,50,33,reviewed answer acceptance,equal tasks; equal models and replicates within task,condition score; dataset-cluster percentile bootstrap,
+e,WorkflowBench,GPT-5.6 Sol,Galaxy,89.8888888889,82.25,96.25,30,10,10,required outputs passed,equal tasks; equal models and replicates within task,condition score; task percentile bootstrap,
+e,WorkflowBench,GPT-5.6 Sol,custom code,87.9537037037,72.9444444444,97.3611111111,30,10,10,required outputs passed,equal tasks; equal models and replicates within task,condition score; task percentile bootstrap,
+e,WorkflowBench,GPT-5.6 Luna,Galaxy,49.4814814815,37.9444444444,60.4074074074,30,10,10,required outputs passed,equal tasks; equal models and replicates within task,condition score; task percentile bootstrap,
+e,WorkflowBench,GPT-5.6 Luna,custom code,33.8888888889,17.0833333333,53.3333333333,30,10,10,required outputs passed,equal tasks; equal models and replicates within task,condition score; task percentile bootstrap,
+e,WorkflowBench,DeepSeek V4 Pro,Galaxy,63.0833333333,51.5277777778,73.75,30,10,10,required outputs passed,equal tasks; equal models and replicates within task,condition score; task percentile bootstrap,
+e,WorkflowBench,DeepSeek V4 Pro,custom code,54.3333333333,35.5833333333,71.6666666667,30,10,10,required outputs passed,equal tasks; equal models and replicates within task,condition score; task percentile bootstrap,
+e,WorkflowBench,Pooled,Galaxy,67.4845679012,60.9722222222,73.6574074074,90,10,10,required outputs passed,equal tasks; equal models and replicates within task,condition score; task percentile bootstrap,
+e,WorkflowBench,Pooled,custom code,58.725308642,44.0895061728,71.9444444444,90,10,10,required outputs passed,equal tasks; equal models and replicates within task,condition score; task percentile bootstrap,
+d,CompBioBench,GPT-5.5,Galaxy,85.6666666667,,,300,100,,official submission points,equal model/replicate submissions,none: official item-level scores unavailable,3
+d,CompBioBench,GPT-5.5,custom code,86.3333333333,,,300,100,,official submission points,equal model/replicate submissions,none: official item-level scores unavailable,3
+d,CompBioBench,GPT-5.6 Sol,Galaxy,92.3333333333,,,300,100,,official submission points,equal model/replicate submissions,none: official item-level scores unavailable,3
+d,CompBioBench,GPT-5.6 Sol,custom code,91,,,300,100,,official submission points,equal model/replicate submissions,none: official item-level scores unavailable,3
+d,CompBioBench,GPT-5.6 Luna,Galaxy,84.6666666667,,,300,100,,official submission points,equal model/replicate submissions,none: official item-level scores unavailable,3
+d,CompBioBench,GPT-5.6 Luna,custom code,84.6666666667,,,300,100,,official submission points,equal model/replicate submissions,none: official item-level scores unavailable,3
+d,CompBioBench,DeepSeek V4 Pro,Galaxy,85.3333333333,,,300,100,,official submission points,equal model/replicate submissions,none: official item-level scores unavailable,3
+d,CompBioBench,DeepSeek V4 Pro,custom code,85,,,300,100,,official submission points,equal model/replicate submissions,none: official item-level scores unavailable,3
+d,CompBioBench,Pooled,Galaxy,87,,,1200,100,,official submission points,equal model/replicate submissions,none: official item-level scores unavailable,12
+d,CompBioBench,Pooled,custom code,86.75,,,1200,100,,official submission points,equal model/replicate submissions,none: official item-level scores unavailable,12

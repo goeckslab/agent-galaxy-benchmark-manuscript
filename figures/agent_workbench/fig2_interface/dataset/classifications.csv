@@ -1,0 +1,7 @@
+condition,broad_category,runs,category,panel,visible_in_history,evidence_status,source
+Galaxy,Execution environment,12,Execution,b,7,reproduced single-reviewer audit labels; not independently adjudicated,data/error_taxonomy/bixbench_agent_failures_traced.csv
+Galaxy,Knowledge,12,Knowledge,b,,reproduced single-reviewer audit labels; not independently adjudicated,data/error_taxonomy/bixbench_agent_failures_traced.csv
+Galaxy,Unclear,3,Unresolved,b,,reproduced single-reviewer audit labels; not independently adjudicated,data/error_taxonomy/bixbench_agent_failures_traced.csv
+custom code,Execution environment,6,Execution,b,,reproduced single-reviewer audit labels; not independently adjudicated,data/error_taxonomy/bixbench_agent_failures_traced.csv
+custom code,Knowledge,15,Knowledge,b,,reproduced single-reviewer audit labels; not independently adjudicated,data/error_taxonomy/bixbench_agent_failures_traced.csv
+custom code,Unclear,1,Unresolved,b,,reproduced single-reviewer audit labels; not independently adjudicated,data/error_taxonomy/bixbench_agent_failures_traced.csv

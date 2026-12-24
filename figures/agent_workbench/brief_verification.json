@@ -1,0 +1,96 @@
+{
+  "figures": [
+    {
+      "figure": "fig1_platform_a",
+      "width_mm": 180,
+      "height_mm": 34,
+      "embedded_fonts": true,
+      "text_overlaps": 0,
+      "png_dpi": 450
+    },
+    {
+      "figure": "fig1_platform_b",
+      "width_mm": 74,
+      "height_mm": 75,
+      "embedded_fonts": true,
+      "text_overlaps": 0,
+      "png_dpi": 450
+    },
+    {
+      "figure": "fig1_platform_c",
+      "width_mm": 104,
+      "height_mm": 75,
+      "embedded_fonts": true,
+      "text_overlaps": 0,
+      "png_dpi": 450
+    },
+    {
+      "figure": "fig1_platform",
+      "width_mm": 180,
+      "height_mm": 110,
+      "embedded_fonts": true,
+      "text_overlaps": 0,
+      "png_dpi": 450
+    },
+    {
+      "figure": "fig2_benchmark_a",
+      "width_mm": 180,
+      "height_mm": 31,
+      "embedded_fonts": true,
+      "text_overlaps": 0,
+      "png_dpi": 450
+    },
+    {
+      "figure": "fig2_benchmark_b",
+      "width_mm": 180,
+      "height_mm": 30,
+      "embedded_fonts": true,
+      "text_overlaps": 0,
+      "png_dpi": 450
+    },
+    {
+      "figure": "fig2_benchmark_c",
+      "width_mm": 180,
+      "height_mm": 24,
+      "embedded_fonts": true,
+      "text_overlaps": 0,
+      "png_dpi": 450
+    },
+    {
+      "figure": "fig2_benchmark_d",
+      "width_mm": 180,
+      "height_mm": 26,
+      "embedded_fonts": true,
+      "text_overlaps": 0,
+      "png_dpi": 450
+    },
+    {
+      "figure": "fig2_benchmark_e",
+      "width_mm": 180,
+      "height_mm": 35,
+      "embedded_fonts": true,
+      "text_overlaps": 0,
+      "png_dpi": 450
+    },
+    {
+      "figure": "fig2_benchmark",
+      "width_mm": 180,
+      "height_mm": 150,
+      "embedded_fonts": true,
+      "text_overlaps": 0,
+      "png_dpi": 450
+    },
+    {
+      "figure": "fig2_benchmark_by_model",
+      "width_mm": 180,
+      "height_mm": 43,
+      "embedded_fonts": true,
+      "text_overlaps": 0,
+      "png_dpi": 450
+    }
+  ],
+  "checked": "score differences, intervals, omissions, error shares, history counts and headline claims; all panel and assembled PDF sizes, embedded fonts, text overlap and PNG resolution",
+  "visual_review": "Automated checks do not establish visual quality; inspect output PNGs",
+  "tool": "Codex",
+  "model": "GPT-6"
+}
