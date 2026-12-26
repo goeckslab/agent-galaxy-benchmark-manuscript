@@ -1,0 +1,71 @@
+benchmark,input_format,check,outcome,calls,attempts
+BixBench,flat,off,not submitted: other failure,8,6
+BixBench,flat,off,submitted: requested parameters omitted only,144,79
+BixBench,flat,off,submitted: recorded values match,6,2
+BixBench,flat,off,reply not parsed,7,5
+BixBench,flat,on,refused: build error,51,29
+BixBench,flat,on,refused: requested value differs,29,26
+BixBench,flat,on,refused: requested parameters omitted only,238,166
+BixBench,flat,on,not submitted: other failure,68,55
+BixBench,flat,on,submitted: recorded values match,673,186
+BixBench,flat,on,submitted: no explicit parameters to compare,10,7
+BixBench,nested,off,not submitted: other failure,6,6
+BixBench,nested,off,submitted: requested parameters omitted only,47,28
+BixBench,nested,off,submitted: recorded values match,183,59
+BixBench,nested,off,submitted: no explicit parameters to compare,1,1
+BixBench,nested,on,refused: build error,145,59
+BixBench,nested,on,refused: requested value differs,558,275
+BixBench,nested,on,refused: requested parameters omitted only,392,122
+BixBench,nested,on,not submitted: other failure,60,29
+BixBench,nested,on,submitted: requested parameters omitted only,181,127
+BixBench,nested,on,submitted: recorded values match,1314,239
+BixBench,nested,on,submitted: no explicit parameters to compare,318,92
+BixBench,nested,on,reply not parsed,7,1
+CompBioBench,flat,off,not submitted: other failure,18,9
+CompBioBench,flat,off,submitted: requested parameters omitted only,344,66
+CompBioBench,flat,off,submitted: recorded values match,88,22
+CompBioBench,flat,off,submitted: no explicit parameters to compare,7,2
+CompBioBench,flat,on,refused: build error,117,88
+CompBioBench,flat,on,refused: requested value differs,32,26
+CompBioBench,flat,on,refused: requested parameters omitted only,367,231
+CompBioBench,flat,on,not submitted: other failure,112,90
+CompBioBench,flat,on,submitted: recorded values match,2270,316
+CompBioBench,flat,on,submitted: no explicit parameters to compare,71,32
+CompBioBench,flat,on,reply not parsed,5,4
+CompBioBench,nested,off,not submitted: other failure,82,40
+CompBioBench,nested,off,submitted: requested parameters omitted only,83,41
+CompBioBench,nested,off,submitted: recorded values match,1276,114
+CompBioBench,nested,off,submitted: no explicit parameters to compare,59,20
+CompBioBench,nested,off,reply not parsed,2,2
+CompBioBench,nested,on,refused: build error,469,247
+CompBioBench,nested,on,refused: requested value differs,988,469
+CompBioBench,nested,on,refused: requested parameters omitted only,529,241
+CompBioBench,nested,on,not submitted: other failure,139,81
+CompBioBench,nested,on,submitted: requested parameters omitted only,244,168
+CompBioBench,nested,on,submitted: recorded values match,2934,477
+CompBioBench,nested,on,submitted: no explicit parameters to compare,691,273
+CompBioBench,nested,on,reply not parsed,13,8
+WorkflowBench,flat,off,not submitted: other failure,37,15
+WorkflowBench,flat,off,submitted: requested parameters omitted only,78,11
+WorkflowBench,flat,off,submitted: recorded values match,558,18
+WorkflowBench,flat,off,submitted: no explicit parameters to compare,51,10
+WorkflowBench,flat,off,reply not parsed,6,3
+WorkflowBench,flat,on,refused: build error,126,54
+WorkflowBench,flat,on,refused: requested value differs,7,5
+WorkflowBench,flat,on,refused: requested parameters omitted only,133,33
+WorkflowBench,flat,on,not submitted: other failure,35,10
+WorkflowBench,flat,on,submitted: recorded values match,6259,85
+WorkflowBench,flat,on,submitted: no explicit parameters to compare,767,57
+WorkflowBench,flat,on,reply not parsed,7,7
+WorkflowBench,nested,off,not submitted: other failure,9,5
+WorkflowBench,nested,off,submitted: requested parameters omitted only,36,4
+WorkflowBench,nested,off,submitted: recorded values match,216,4
+WorkflowBench,nested,off,submitted: no explicit parameters to compare,13,4
+WorkflowBench,nested,on,refused: build error,23,10
+WorkflowBench,nested,on,refused: requested value differs,16,2
+WorkflowBench,nested,on,refused: requested parameters omitted only,9,5
+WorkflowBench,nested,on,not submitted: other failure,9,4
+WorkflowBench,nested,on,submitted: requested parameters omitted only,7,3
+WorkflowBench,nested,on,submitted: recorded values match,220,17
+WorkflowBench,nested,on,submitted: no explicit parameters to compare,103,15
+WorkflowBench,nested,on,reply not parsed,2,1

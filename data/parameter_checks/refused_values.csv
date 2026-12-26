@@ -1,0 +1,13 @@
+benchmark,input_format,difference,entries
+BixBench,flat,build returned no value,7
+BixBench,flat,different value,42
+BixBench,flat,same value after normalization,2
+BixBench,nested,build returned no value,157
+BixBench,nested,different value,1020
+CompBioBench,flat,build returned no value,5
+CompBioBench,flat,different value,54
+CompBioBench,nested,build returned no value,274
+CompBioBench,nested,different value,1443
+WorkflowBench,flat,build returned no value,1
+WorkflowBench,flat,different value,13
+WorkflowBench,nested,different value,16

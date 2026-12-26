@@ -1,0 +1,100 @@
+benchmark,measure,numerator,denominator,percent,note
+BixBench,Galaxy attempts with a cached event log,600,600,100.0,
+BixBench,attempts with at least one run_galaxy_tool_and_wait call,430,600,71.7,
+BixBench,run_galaxy_tool_and_wait calls started without a completed reply,1,4447,0.0,excluded from all other rows
+BixBench,calls in nested format,3212,4446,72.2,
+BixBench,calls with the check off,402,4446,9.0,
+BixBench,attempts with at least one call with the check off,148,600,24.7,
+BixBench,calls with the check on: refused: build error,196,4044,4.8,
+BixBench,attempts with at least one call: refused: build error,79,600,13.2,
+BixBench,calls with the check on: refused: requested value differs,587,4044,14.5,
+BixBench,attempts with at least one call: refused: requested value differs,277,600,46.2,
+BixBench,calls with the check on: refused: requested parameters omitted only,630,4044,15.6,
+BixBench,attempts with at least one call: refused: requested parameters omitted only,207,600,34.5,
+BixBench,nested-format calls with the check on: refused: requested value differs,558,2975,18.8,
+BixBench,flat-format calls with the check on: refused: requested value differs,29,1069,2.7,
+BixBench,submitted jobs with the check on: submitted: recorded value differs,0,2496,0.0,
+BixBench,submitted jobs with the check on: submitted: requested parameters omitted only,181,2496,7.3,
+BixBench,submitted jobs with the check off: submitted: recorded value differs,0,381,0.0,
+BixBench,submitted jobs with the check off: submitted: requested parameters omitted only,191,381,50.1,
+BixBench,'refused: requested value differs' refusals later re-sent unchanged with the check off,19,587,3.2,
+BixBench,unchanged re-sends with the check off after 'refused: requested value differs': submitted: recorded value differs,0,19,0.0,re-sends are chosen by the agent and are not a random sample of refusals
+BixBench,unchanged re-sends with the check off after 'refused: requested value differs': submitted: requested parameters omitted only,2,19,10.5,re-sends are chosen by the agent and are not a random sample of refusals
+BixBench,unchanged re-sends with the check off after 'refused: requested value differs': submitted: recorded values match,17,19,89.5,re-sends are chosen by the agent and are not a random sample of refusals
+BixBench,flat-format unchanged re-sends after 'refused: requested value differs': submitted: recorded value differs,0,0,,
+BixBench,'refused: requested parameters omitted only' refusals later re-sent unchanged with the check off,130,630,20.6,
+BixBench,unchanged re-sends with the check off after 'refused: requested parameters omitted only': submitted: recorded value differs,0,130,0.0,re-sends are chosen by the agent and are not a random sample of refusals
+BixBench,unchanged re-sends with the check off after 'refused: requested parameters omitted only': submitted: requested parameters omitted only,101,130,77.7,re-sends are chosen by the agent and are not a random sample of refusals
+BixBench,unchanged re-sends with the check off after 'refused: requested parameters omitted only': submitted: recorded values match,29,130,22.3,re-sends are chosen by the agent and are not a random sample of refusals
+BixBench,flat-format unchanged re-sends after 'refused: requested parameters omitted only': submitted: recorded value differs,0,82,0.0,
+BixBench,"first check-off call per attempt and tool, just after a refusal of that tool",146,225,64.9,
+BixBench,"first check-off call per attempt and tool, just after an omitted-only refusal of that tool",99,225,44.0,
+BixBench,submitted jobs whose reply reports a parameter comparison,2548,2877,88.6,the rest had no explicitly set parameters or no comparison in the reply
+BixBench,submitted jobs with a difference reported without detail,0,2877,0.0,
+BixBench,attempts whose replies show the later interface,16,600,2.7,input templates or shortened run replies; see interface_markers.csv
+CompBioBench,Galaxy attempts with a cached event log,1188,1200,99.0,
+CompBioBench,attempts with at least one run_galaxy_tool_and_wait call,754,1188,63.5,
+CompBioBench,run_galaxy_tool_and_wait calls started without a completed reply,31,10971,0.3,excluded from all other rows
+CompBioBench,calls in nested format,7509,10940,68.6,
+CompBioBench,calls with the check off,1959,10940,17.9,
+CompBioBench,attempts with at least one call with the check off,194,1188,16.3,
+CompBioBench,calls with the check on: refused: build error,586,8981,6.5,
+CompBioBench,attempts with at least one call: refused: build error,291,1188,24.5,
+CompBioBench,calls with the check on: refused: requested value differs,1020,8981,11.4,
+CompBioBench,attempts with at least one call: refused: requested value differs,470,1188,39.6,
+CompBioBench,calls with the check on: refused: requested parameters omitted only,896,8981,10.0,
+CompBioBench,attempts with at least one call: refused: requested parameters omitted only,341,1188,28.7,
+CompBioBench,nested-format calls with the check on: refused: requested value differs,988,6007,16.4,
+CompBioBench,flat-format calls with the check on: refused: requested value differs,32,2974,1.1,
+CompBioBench,submitted jobs with the check on: submitted: recorded value differs,0,6210,0.0,
+CompBioBench,submitted jobs with the check on: submitted: requested parameters omitted only,244,6210,3.9,
+CompBioBench,submitted jobs with the check off: submitted: recorded value differs,0,1857,0.0,
+CompBioBench,submitted jobs with the check off: submitted: requested parameters omitted only,427,1857,23.0,
+CompBioBench,'refused: requested value differs' refusals later re-sent unchanged with the check off,66,1020,6.5,
+CompBioBench,unchanged re-sends with the check off after 'refused: requested value differs': submitted: recorded value differs,0,66,0.0,re-sends are chosen by the agent and are not a random sample of refusals
+CompBioBench,unchanged re-sends with the check off after 'refused: requested value differs': submitted: requested parameters omitted only,2,66,3.0,re-sends are chosen by the agent and are not a random sample of refusals
+CompBioBench,unchanged re-sends with the check off after 'refused: requested value differs': submitted: recorded values match,64,66,97.0,re-sends are chosen by the agent and are not a random sample of refusals
+CompBioBench,flat-format unchanged re-sends after 'refused: requested value differs': submitted: recorded value differs,0,0,,
+CompBioBench,'refused: requested parameters omitted only' refusals later re-sent unchanged with the check off,102,896,11.4,
+CompBioBench,unchanged re-sends with the check off after 'refused: requested parameters omitted only': submitted: recorded value differs,0,102,0.0,re-sends are chosen by the agent and are not a random sample of refusals
+CompBioBench,unchanged re-sends with the check off after 'refused: requested parameters omitted only': submitted: requested parameters omitted only,72,102,70.6,re-sends are chosen by the agent and are not a random sample of refusals
+CompBioBench,unchanged re-sends with the check off after 'refused: requested parameters omitted only': submitted: recorded values match,28,102,27.5,re-sends are chosen by the agent and are not a random sample of refusals
+CompBioBench,flat-format unchanged re-sends after 'refused: requested parameters omitted only': submitted: recorded value differs,0,53,0.0,
+CompBioBench,"first check-off call per attempt and tool, just after a refusal of that tool",185,591,31.3,
+CompBioBench,"first check-off call per attempt and tool, just after an omitted-only refusal of that tool",104,591,17.6,
+CompBioBench,submitted jobs whose reply reports a parameter comparison,7239,8067,89.7,the rest had no explicitly set parameters or no comparison in the reply
+CompBioBench,submitted jobs with a difference reported without detail,0,8067,0.0,
+CompBioBench,attempts whose replies show the later interface,0,1188,0.0,input templates or shortened run replies; see interface_markers.csv
+WorkflowBench,Galaxy attempts with a cached event log,90,90,100.0,
+WorkflowBench,attempts with at least one run_galaxy_tool_and_wait call,90,90,100.0,
+WorkflowBench,run_galaxy_tool_and_wait calls started without a completed reply,2,8729,0.0,excluded from all other rows
+WorkflowBench,calls in nested format,663,8727,7.6,
+WorkflowBench,calls with the check off,1004,8727,11.5,
+WorkflowBench,attempts with at least one call with the check off,32,90,35.6,
+WorkflowBench,calls with the check on: refused: build error,149,7723,1.9,
+WorkflowBench,attempts with at least one call: refused: build error,55,90,61.1,
+WorkflowBench,calls with the check on: refused: requested value differs,23,7723,0.3,
+WorkflowBench,attempts with at least one call: refused: requested value differs,6,90,6.7,
+WorkflowBench,calls with the check on: refused: requested parameters omitted only,142,7723,1.8,
+WorkflowBench,attempts with at least one call: refused: requested parameters omitted only,33,90,36.7,
+WorkflowBench,nested-format calls with the check on: refused: requested value differs,16,389,4.1,
+WorkflowBench,flat-format calls with the check on: refused: requested value differs,7,7334,0.1,
+WorkflowBench,submitted jobs with the check on: submitted: recorded value differs,0,7356,0.0,
+WorkflowBench,submitted jobs with the check on: submitted: requested parameters omitted only,7,7356,0.1,
+WorkflowBench,submitted jobs with the check off: submitted: recorded value differs,0,952,0.0,
+WorkflowBench,submitted jobs with the check off: submitted: requested parameters omitted only,114,952,12.0,
+WorkflowBench,'refused: requested value differs' refusals later re-sent unchanged with the check off,0,23,0.0,
+WorkflowBench,unchanged re-sends with the check off after 'refused: requested value differs': submitted: recorded value differs,0,0,,re-sends are chosen by the agent and are not a random sample of refusals
+WorkflowBench,unchanged re-sends with the check off after 'refused: requested value differs': submitted: requested parameters omitted only,0,0,,re-sends are chosen by the agent and are not a random sample of refusals
+WorkflowBench,unchanged re-sends with the check off after 'refused: requested value differs': submitted: recorded values match,0,0,,re-sends are chosen by the agent and are not a random sample of refusals
+WorkflowBench,flat-format unchanged re-sends after 'refused: requested value differs': submitted: recorded value differs,0,0,,
+WorkflowBench,'refused: requested parameters omitted only' refusals later re-sent unchanged with the check off,4,142,2.8,
+WorkflowBench,unchanged re-sends with the check off after 'refused: requested parameters omitted only': submitted: recorded value differs,0,4,0.0,re-sends are chosen by the agent and are not a random sample of refusals
+WorkflowBench,unchanged re-sends with the check off after 'refused: requested parameters omitted only': submitted: requested parameters omitted only,4,4,100.0,re-sends are chosen by the agent and are not a random sample of refusals
+WorkflowBench,unchanged re-sends with the check off after 'refused: requested parameters omitted only': submitted: recorded values match,0,4,0.0,re-sends are chosen by the agent and are not a random sample of refusals
+WorkflowBench,flat-format unchanged re-sends after 'refused: requested parameters omitted only': submitted: recorded value differs,0,4,0.0,
+WorkflowBench,"first check-off call per attempt and tool, just after a refusal of that tool",23,159,14.5,
+WorkflowBench,"first check-off call per attempt and tool, just after an omitted-only refusal of that tool",10,159,6.3,
+WorkflowBench,submitted jobs whose reply reports a parameter comparison,7374,8308,88.8,the rest had no explicitly set parameters or no comparison in the reply
+WorkflowBench,submitted jobs with a difference reported without detail,0,8308,0.0,
+WorkflowBench,attempts whose replies show the later interface,90,90,100.0,input templates or shortened run replies; see interface_markers.csv

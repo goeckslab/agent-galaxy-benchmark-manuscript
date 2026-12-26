@@ -1,0 +1,25 @@
+benchmark,input_format,refusal,resend_outcome,refusals
+BixBench,flat,refused: requested parameters omitted only,not re-sent unchanged,156
+BixBench,flat,refused: requested parameters omitted only,submitted: requested parameters omitted only,82
+BixBench,flat,refused: requested value differs,not re-sent unchanged,29
+BixBench,nested,refused: requested parameters omitted only,not re-sent unchanged,344
+BixBench,nested,refused: requested parameters omitted only,submitted: recorded values match,29
+BixBench,nested,refused: requested parameters omitted only,submitted: requested parameters omitted only,19
+BixBench,nested,refused: requested value differs,not re-sent unchanged,539
+BixBench,nested,refused: requested value differs,submitted: recorded values match,17
+BixBench,nested,refused: requested value differs,submitted: requested parameters omitted only,2
+CompBioBench,flat,refused: requested parameters omitted only,not re-sent unchanged,314
+CompBioBench,flat,refused: requested parameters omitted only,submitted: requested parameters omitted only,53
+CompBioBench,flat,refused: requested value differs,not re-sent unchanged,32
+CompBioBench,nested,refused: requested parameters omitted only,not re-sent unchanged,480
+CompBioBench,nested,refused: requested parameters omitted only,submitted: no explicit parameters to compare,2
+CompBioBench,nested,refused: requested parameters omitted only,submitted: recorded values match,28
+CompBioBench,nested,refused: requested parameters omitted only,submitted: requested parameters omitted only,19
+CompBioBench,nested,refused: requested value differs,not re-sent unchanged,922
+CompBioBench,nested,refused: requested value differs,submitted: recorded values match,64
+CompBioBench,nested,refused: requested value differs,submitted: requested parameters omitted only,2
+WorkflowBench,flat,refused: requested parameters omitted only,not re-sent unchanged,129
+WorkflowBench,flat,refused: requested parameters omitted only,submitted: requested parameters omitted only,4
+WorkflowBench,flat,refused: requested value differs,not re-sent unchanged,7
+WorkflowBench,nested,refused: requested parameters omitted only,not re-sent unchanged,9
+WorkflowBench,nested,refused: requested value differs,not re-sent unchanged,16

@@ -11,9 +11,11 @@ Ours instruct agents on how to find tools, set parameters, manage datasets and m
 
 The server provides nine tools.
 `search_galaxy_tools` searches the live tool list, and `inspect_galaxy_tool` returns a compact schema of the selected tool.
-By default, `run_galaxy_tool_and_wait` first asks Galaxy to build the tool with the requested inputs.
-It refuses to submit if Galaxy reports an error or resolves any requested parameter to a different value.
-It then submits the job, waits until all jobs finish and compares the parameter values Galaxy used with the request.
+By default, `run_galaxy_tool_and_wait` first asks Galaxy to build the job with the requested inputs.
+Agents could turn this check off for a single call.
+For requests in Galaxy's nested input format, the server converts the request to the flat format before the build, and this conversion can itself produce differences.
+The server refuses to submit if the build reports an error or returns a requested parameter with a different value or without it.
+It then submits the job, waits until all jobs finish and compares the parameter values Galaxy recorded with the request.
 `run_galaxy_udt_and_wait` checks a user-defined tool definition [@galaxyudt], creates the tool and runs it through the same submit, wait and compare path.
 `wait_for_galaxy_jobs` waits on jobs that are already running without resubmitting them.
 `inspect_galaxy_history`, `peek_galaxy_dataset` and `inspect_archive_inventory` return bounded views of histories, datasets and archives, and `stage_workspace_file` uploads a file and waits until Galaxy can use it.
@@ -33,6 +35,20 @@ For a user-defined tool, the record also holds the agent's code, either in the j
 We confirmed this for one BixBench and one CompBioBench job by reading their public job records on usegalaxy.org.
 <!-- Checked 2026-12-17 through the anonymous usegalaxy.org API (GET /api/jobs/<id>?full=true). BixBench bix-6-q4, GPT-5.5, Galaxy replicate 1, history bbd44e69cb8906b5fda6e4ee426abc7e, job bbd44e69cb8906b53634002951f3c1c9 (tool mageck-pvalue-spearman-chronic-r1-v3): the command line holds the Python script, base64-encoded. CompBioBench huggingface-entropy-q1, GPT-5.5, history bbd44e69cb8906b5c9b27ff7c2d1712a, tool hg38-interval-diagnostic-v1: the command line runs a Python script passed as an input dataset. Two jobs are a spot check, not a census. -->
 <!-- AUTHOR: Galaxy and server versions used in the benchmark. -->
+
+## Parameter checks in the run logs
+
+We counted the outcomes of all completed `run_galaxy_tool_and_wait` calls in the event logs of the Galaxy attempts.
+Logs were available for all 600 BixBench and 90 WorkflowBench attempts and for 1,188 of 1,200 CompBioBench attempts.
+With the check on, the server refused 587 of 4,044 BixBench calls and 1,020 of 8,981 CompBioBench calls because a requested value differed.
+These refusals were more frequent for nested than for flat requests, 18.8% against 2.7% on BixBench and 16.4% against 1.1% on CompBioBench.
+Agents later re-sent 85 of the refused requests unchanged with the check off.
+Galaxy recorded the requested values in 81 of these jobs and omitted requested parameters from the record of the other 4, with no differing value.
+Agents chose which requests to re-send, so these jobs do not show how often refusals in general were false alarms.
+Agents turned the check off in 402 of 4,446 BixBench calls, 1,959 of 10,940 CompBioBench calls and 1,004 of 8,727 WorkflowBench calls.
+The comparison after the job was reported for 2,548 of 2,877 submitted BixBench jobs, 7,239 of 8,067 CompBioBench jobs and 7,374 of 8,308 WorkflowBench jobs, and in none did a recorded value differ from the request.
+We counted requested parameters missing from the job record separately.
+<!-- Code: analysis/parameter_checks.py; tables in data/parameter_checks/ (summary.csv holds every number above with its denominator). Input format follows the server's own rule at Galaxy_benchmark commit 9da2d8c68 (_select_input_format: "auto", the default, is flat only if a top-level key contains "|"). Refusal rates use calls with the check on. The comparison after the job is computed for every submitted job; shortened replies of the later interface report only its status. The rest of the submitted jobs had no explicitly set parameters or no comparison in the reply. -->
 
 ## Galaxy plugin for AI assistants
 
@@ -63,23 +79,28 @@ We used BixBench execution logs to identify repeated exchanges between the agent
 In the initial implementation, the agent interacted with Galaxy without an MCP server.
 We first shortened the instructions and directed agents to save full responses to files and read summaries.
 We then combined job submission, waiting and retrieval of job details in a single MCP call.
-This version served as the basis for the main benchmark experiments.
+This version (server \<version\>, Codex \<version\>) ran all CompBioBench attempts and 584 of the 600 BixBench Galaxy attempts.
 Fig. 1b shows the server after the later changes described below.
 Because BixBench was used both to develop the interface and to evaluate it, the interface may be better suited to BixBench than to other tasks.
 <!-- AUTHOR: say whether CompBioBench or WorkflowBench logs informed any interface or skill change, and how the six BixBench domain skills (Models and execution conditions) were written, for example from BixBench failures. If neither benchmark informed development, state it here, because it answers the reviewer question on task-specific tuning. -->
 
 In subsequent BixBench experiments, we limited inline output to 4 KiB per output and 8 KiB per reply, flagged unchanged content, supplied input templates and revised parameter checks.
 We then instructed agents to wait 5–30 min before checking a running job again.
-Some later CompBioBench runs also used the longer waiting intervals.
-<!-- AUTHOR: quantify the CompBioBench runs that used the longer-wait instructions. -->
+The longer waits were used only in these BixBench experiments.
+The WorkflowBench attempts and the other 16 BixBench attempts ran with the shorter replies and input templates of the later interface (server \<version\>, Codex \<version\>).
+<!-- Authors (2026-12-21): the longer waits were used only in the BixBench token-improvement runs; CompBioBench ran with the MCP-stage interface. The 16 BixBench attempts (DeepSeek V4 Pro, source runs integrity_reruns_20261023 in data/results_manifest.csv) replaced attempts that violated the experimental conditions; the authors chose not to describe the replacement runs in the text. AUTHOR: replace each <version> with the server and Codex versions. Source for which attempts used the later interface: data/parameter_checks/interface_markers.csv (replies with an input template from inspect_galaxy_tool or a shortened run reply: BixBench DeepSeek V4 Pro 16 of 150, all other BixBench and CompBioBench 0, WorkflowBench 90 of 90). WorkflowBench traces: iwc/run_traces_october2026_multistep. -->
 
 For each development stage, we divided the mean token count per Galaxy attempt by the corresponding mean for custom code.
 The developers estimated ratios of approximately 20 and 8 for the initial implementation and the first revision, respectively, using GPT-5.5 with one attempt per task.
 Run totals were unavailable for these estimates.
 With three attempts per task, the ratio for GPT-5.5 was 5.48 with the revised instructions and 2.81 with the MCP server.
+The two GPT-5.5 ratios used different custom-code attempts.
+Between them, Galaxy token usage fell by 55% and custom-code token usage by 13%.
 For GPT-5.6 Sol, the ratios were 3.45 with the MCP server (150 Galaxy attempts), 2.42 with shorter replies (50 attempts) and 1.53 with longer waits (150 attempts).
-The last two comparisons reused the same custom-code runs.
+All three GPT-5.6 Sol ratios used the same custom-code attempts.
 The sequential design precludes attributing the change to any single modification.
+We did not compare run times.
+<!-- 55% and 13%: Galaxy 446.7 to 199.94 million and custom code 81.5 to 71.21 million total tokens over 150 attempts (data/token_optimization_ratios.csv). GPT-5.6 Sol custom-code baseline 106,541,536 tokens for all three stages (figures/agent_workbench/fig1_platform/dataset/source_data.csv). -->
 <!-- AUTHOR: confirm which stages each ratio spans. -->
 
 The historical releases recorded 136 and 137 accepted answers out of 150 for GPT-5.6 Sol at the MCP and final stages, respectively.
@@ -117,7 +138,13 @@ On BixBench, reasoning effort was set to maximum for GPT-5.6 Luna and high for t
 <!-- AUTHOR: GPT-5.5 harness version, DeepSeek serving configuration, reasoning setting for GPT-5.6 Luna on CompBioBench, time limits, network access policies and location of prompts and skills. -->
 
 In the Galaxy condition, agents submitted all analytical jobs to usegalaxy.org through the MCP server, including jobs that ran user-defined tools.
-In the custom-code condition, agents installed software and wrote and ran code and command-line programs in a local workspace.
+The Galaxy prompts differed by benchmark.
+The BixBench prompt required all scientific computation to run in Galaxy and allowed local code only to orchestrate Galaxy, stage inputs and extract the answer from Galaxy outputs, for example by counting rows or computing simple summaries of Galaxy-computed values.
+The CompBioBench prompt required all evidence-bearing scientific computation to run in Galaxy and the answer to be traceable to a named Galaxy dataset or job.
+<!-- Sources: prompt.txt of the GPT-5.6 Sol Galaxy run of bix-11-q1 and of the DeepSeek V4 Pro Galaxy run of 1000G-retrieve-genotype-q1, in the run snapshots of ../Galaxy_benchmark (BixBench_50/analysis and CompBio/analysis, source_snapshots/huggingface_traces/files). One prompt per benchmark was read. Authors (2026-12-21): all prompts will be published at <url>, and the authors checked that the attempts followed these instructions. AUTHOR: replace <url>. -->
+All prompts are available at \<url\>.
+The authors checked that the attempts followed these instructions.
+In the custom-code condition, agents could install software and wrote and ran code and command-line programs in a local workspace.
 The protocol specified a fresh Galaxy history or workspace for each attempt.
 
 On BixBench, agents in both conditions received the same six domain skills, for phylogenetic tree metrics, variant call sets, transcriptomics, CRISPR dependency scores, expression-matrix principal components and model fitting.
@@ -134,7 +161,7 @@ For CompBioBench, each model submitted three complete sets of 100 answers per co
 Replicate numbers indexed attempts within a condition and did not pair attempts across conditions.
 We included all scored WorkflowBench trials.
 The release contained no withheld reruns for this benchmark.
-<!-- AUTHOR: reasons for replacement runs in BixBench and CompBioBench, and whether replacement depended on the original outcome. -->
+<!-- Authors (2026-12-21): replacement runs fixed attempts that violated the experimental conditions and are not described in the text. The BixBench release includes 16 such DeepSeek V4 Pro Galaxy attempts (source runs bixbench/local/integrity_reruns_20261023 in data/results_manifest.csv), which used the later interface (Methods, "Interface development and token use"). -->
 
 ## Identification of user-defined tools
 
@@ -153,7 +180,8 @@ These tools accounted for 8.1% and 29.5% of analytical jobs in the available Bix
 
 For BixBench, we calculated the fraction of attempts marked as correct in the reviewed results.
 For CompBioBench, we averaged the official scores of the three submissions for each model and condition and weighted the models equally.
-For WorkflowBench, an output passed if its evaluator score was at least 0.8.
+For WorkflowBench, we used the evaluator’s recorded pass or fail decision for each required output.
+Passing required a score of at least 0.80 and satisfaction of the evaluator’s additional task-specific criteria.
 We calculated the fraction of required outputs that passed in each attempt, averaged across attempts and models within each task and weighted the ten tasks equally.
 
 We calculated differences as Galaxy minus custom code.
@@ -165,17 +193,17 @@ We also omitted each WorkflowBench task in turn and recalculated the difference 
 CompBioBench required a different approach because it publishes one official score per complete run of its 100 questions and no grades for individual questions.
 Its questions therefore could not be resampled.
 Instead, we treated each complete run, scored as one official submission, as one observation, which gave three scores per model and condition.
-For the intervals in Fig. 2b, we resampled the three runs of each model and condition with replacement and recalculated the mean score.
+For the condition-specific intervals in the source data for Fig. 2b, we resampled the three runs of each model and condition with replacement and recalculated the mean score.
 For all models together, we resampled each model's runs independently and averaged the four model means.
 For the difference between conditions, we resampled the runs of both conditions in the same way and averaged the differences across models.
 With three runs, the interval for a single model spans its lowest and highest run.
 These intervals show how much scores vary when agents answer the same 100 questions again.
 Unlike the BixBench and WorkflowBench intervals, they do not include uncertainty from the choice of questions, so the two kinds of interval are not directly comparable.
-<!-- Code: analysis/verify_outline_claims.py, submission_score_interval() for the Fig. 2b intervals and submission_interval() for the difference; called by add_compbiobench_intervals() in analysis/build_brief_figures.py, which checks that each single-model interval equals the range of its three runs and that the difference interval rounds to -1.2 to 1.7. Pooled intervals: Galaxy 86.42 to 87.58, custom code 85.50 to 88.00 (figures/agent_workbench/fig2_benchmark/dataset/scores.csv). With three runs, a single extreme run is drawn three times with probability 1/27, above 2.5%, so percentile limits fall on the extremes. -->
+<!-- Code: analysis/verify_outline_claims.py, submission_score_interval() for the condition-specific intervals and submission_interval() for the difference shown in Fig. 2b; called by add_compbiobench_intervals() in analysis/build_brief_figures.py, which checks that each single-model interval equals the range of its three runs and that the difference interval rounds to -1.2 to 1.7. Pooled intervals: Galaxy 86.42 to 87.58, custom code 85.50 to 88.00 (figures/agent_workbench/fig2_benchmark/dataset/scores.csv). With three runs, a single extreme run is drawn three times with probability 1/27, above 2.5%, so percentile limits fall on the extremes. -->
 
-The differences were 1.2 percentage points on BixBench (95% confidence interval (CI), −1.5 to 4.2), 0.25 points on CompBioBench (95% CI, −1.2 to 1.7) and 8.8 percentage points on WorkflowBench (95% CI, −6.1 to 27.1).
+The differences were 1.17 percentage points on BixBench (95% CI, −1.48 to 4.25), 0.25 points on CompBioBench (95% CI, −1.17 to 1.67) and 8.76 points on WorkflowBench (95% CI, −6.09 to 27.14).
 Per-model differences ranged from −0.7 to 3.3 points on BixBench and from −0.7 to 1.3 points on CompBioBench.
-Without the multiplex imaging task, the WorkflowBench difference fell to 1.1 percentage points.
+Without the multiplex imaging task, the WorkflowBench difference fell to 1.09 percentage points.
 All estimates are conditional on the models tested.
 We conducted no equivalence or noninferiority tests.
 
@@ -214,14 +242,15 @@ We examined the remaining 49 attempts, including those without an initial attrib
 One reviewer examined the execution logs with knowledge of the accepted answers.
 The reviewer classified an unsuitable method, parameter choice or interpretation of the question as a knowledge error.
 Execution errors involved an appropriate approach applied incorrectly, including data-handling mistakes, implementation discrepancies and failures to return an answer.
-Four attempts remained unclassified.
+We calculated the percentage in each category among classified attempts within each condition.
+We excluded three unclassified Galaxy attempts and one unclassified custom-code attempt from these percentages.
 For each Galaxy execution error, the reviewer assessed whether the mistake was identifiable directly in the history.
 For each failed attempt, we checked whether the same model answered correctly in another attempt at the same question under the same condition.
-These retrospective assessments do not measure blinded error detection.
+These retrospective assessments do not measure blinded error detection or the effort required to correct an error.
 
 For BixBench question `bix-52-q7`, we independently counted the input rows with methylation percentages from 10% to 90%, inclusive, excluding the header.
 We compared this count with the filtered tables and line counts in the public Galaxy histories.
-For `bix-28-q3`, we retrieved the PhyKIT parameters and outputs from all three GPT-5.6 Sol histories and compared the median of the per-taxon long-branch scores with the submitted answers [@phykit] (Fig. 2e).
+For `bix-28-q3`, we retrieved the PhyKIT parameters and outputs from all three GPT-5.6 Sol histories and compared the median of the per-taxon long-branch scores with the submitted answers [@phykit] (Fig. 2d).
 Supplementary Note 1 describes these checks, a preset gene count parameter and the multiplex imaging task.
 Supplementary Table 1 summarizes WorkflowBench task reports and evaluator explanations, which do not assign a cause to every failed attempt.
 Supplementary Table 2 reports the BixBench classifications.
@@ -257,5 +286,6 @@ Claude Code assisted with classifying BixBench failures from execution logs and 
 Cortex Code (claude-opus-5-5) assisted with restructuring and editing the main text, figure legends and Methods.
 OpenAI Codex (GPT-6) assisted with revising these sections and checking numerical claims against the archived results and analysis scripts.
 Claude Code (claude-opus-5-5) assisted with reframing the abstract, main text and figure legends and with checking their numbers against the analysis outputs.
-Claude Code (claude-opus-5-5) also revised the main text and Methods in response to an editorial evaluation, built Fig. 2e and checked the new statements against run records and public Galaxy job records.
+Claude Code (claude-opus-5-5) also revised the main text and Methods in response to an editorial evaluation, built Fig. 2d and checked the new statements against run records and public Galaxy job records.
+Claude Code (claude-opus-5-5) wrote the analysis of parameter checks in the run logs and revised the introduction, Fig. 1 text, Methods and Discussion in response to further editorial evaluations.
 <!-- AUTHOR: consolidate the AI tool disclosure for the whole project, including the OpenAI Codex and Claude Code use recorded in the repository, and document author verification of the final text and classifications. -->

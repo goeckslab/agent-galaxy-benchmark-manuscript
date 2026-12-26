@@ -1,3 +1,7 @@
-Together, these results show that agents can carry out biomedical analyses through Galaxy with accuracy similar to that of custom code and with token usage that interface engineering reduced, while every step is recorded in a history that scientists can view, validate, share and rerun [@goecks2010].
-Our evaluation covered four models in one agent harness, we developed the interface with BixBench logs, and one reviewer classified errors retrospectively with knowledge of the reference answers.
+Together, these results show that agents can perform biomedical analyses through Galaxy with accuracy similar to that of custom code.
+Galaxy records the tools, parameters and intermediate results behind an agent's answer, so scientists can inspect and rerun the analysis [@goecks2010].
+Agents used more tokens through Galaxy, although changes to the interface reduced this difference.
+Our evaluation covered four models in one agent harness.
+We developed the interface with BixBench logs, and WorkflowBench ran with a later version of it.
+One reviewer classified errors retrospectively with knowledge of the reference answers.
 Among other possibilities, these histories may enable testing whether scientists detect agent errors without reference answers and whether reruns reproduce agent results, selecting correct results among repeated attempts and turning agent analyses into reusable workflows.

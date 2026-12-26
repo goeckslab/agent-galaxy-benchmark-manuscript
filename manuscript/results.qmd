@@ -1,41 +1,37 @@
-Through our Galaxy MCP server, an AI agent finds, configures and runs Galaxy tools as a virtual user, guided by skill files (Fig. [-@fig-platform]a and Methods).
-We engineered it to cover a new subset of operations extending the current Galaxy MCP server [@galaxymcp] (Supplementary Table 3).
-It was implemented to have Galaxy build each job from the agent's request before the actual submission.
-The server refuses to submit the job if Galaxy reports an error or resolves a requested parameter to a different value (Fig. [-@fig-platform]b).
-It then waits for the job and returns the job state, the check results and output previews.
-Importantly, user-defined tools were enabled [@galaxyudt], which let agents run their own code as Galaxy jobs (Methods).
+For the Galaxy condition, we developed a separate MCP server that implements a subset of the community server's operations [@galaxymcp] (Supplementary Table 3).
+Guided by skill files, agents use it to operate Galaxy as virtual users, finding, configuring and running tools in ordinary histories (Fig. [-@fig-platform]a and Methods).
+By default, the server asks Galaxy to build jobs for predefined tools before submission (Fig. [-@fig-platform]b).
+It refuses to submit a job if the build reports an error or returns parameter values that differ from the request.
+For user-defined tools, the server checks the tool definition, and Galaxy stores the agent's code with the job (Methods).
+After the job finishes, the server compares the parameters Galaxy recorded with the request and returns the job state, any differences and output previews.
+Scientists can inspect the history to judge whether the analysis was appropriate for the question.
 
-To bring Galaxy into AI assistants such as Claude and ChatGPT, we also developed a hosted Galaxy plugin [@galaxyplugin].
-The plugin adds an interface for the researcher inside the chat.
-Its interactive cards show run status, histories and datasets, so researchers can follow what ran in Galaxy without switching screens.
-Links on the cards open the full record in Galaxy when more detail is needed (Supplementary Fig. 4).
-The plugin thus extends Galaxy's founding principles of accessibility and reproducibility to AI-assisted analysis.
+We also developed a hosted Galaxy plugin that lets researchers run analyses from AI assistants such as Claude and ChatGPT without local installation [@galaxyplugin].
+Its interactive cards show run status, histories and datasets in the chat and link to the full record in Galaxy (Supplementary Fig. 4).
 <!-- Hosted MCP service at mcp.galaxyproject.org (galaxy-hosted-plugin README; Methods "Galaxy plugin for AI assistants"). Whether that service runs the benchmark server's code is not verifiable from public sources; the benchmark used the local server without the plugin. -->
 
 <!-- Supplementary Fig. 4 shows frames from the plugin's public demonstration video "Install and run a first analysis", cropped by figures/galaxy_plugin/scripts/crop_cards.py and built by analysis/build_agent_workbench_supplement.py. AUTHOR: confirm that the video's authors agree to its frames appearing in the supplement. -->
-<!-- The community server's submit-and-return behavior and the absence of a build-before-submit and parameter comparison are from the source-code reading in Methods ("Galaxy interface for AI agents"). That user-defined-tool code stays with the job was checked on two public jobs (Methods). -->
+<!-- The community server's submit-and-return behavior and the absence of a build-before-submit and parameter comparison are from the source-code reading in Methods ("Galaxy interface for AI agents"). That user-defined-tool code stays with the job was checked on two public jobs (Methods). "By default": agents could turn the check off for a single call (validate_before_submit=false); counts in data/parameter_checks/ (analysis/parameter_checks.py), summarized in Methods ("Parameter checks in the run logs"). The comparison after the job was reported for about 89% of submitted jobs in each benchmark, with no recorded value differing from the request. -->
 
-We measured the token cost of running analyses through Galaxy on BixBench-Verified-50 (hereafter BixBench) [@bixbench2025; @verified50] (Fig. [-@fig-platform]c).
-The first experiments ran without the MCP server.
-Guided by their execution logs, we reduced token use in successive steps (Methods).
-By the end of this phase, Galaxy attempts with GPT-5.5 used 5.48 times as many tokens as custom-code attempts (Fig. [-@fig-platform]c).
-We then ran the main experiments with the MCP server in place.
-On BixBench, Galaxy attempts with the four models used 2.81 to 6.29 times as many tokens as custom-code attempts (Fig. [-@fig-platform]c).
-Pooled over models, Galaxy attempts used 1.5 to 4.1 times as many tokens across the three benchmarks (Supplementary Fig. 1).
-We further optimized token use afterwards.
-For GPT-5.6 Sol, shorter replies and longer waits between job checks lowered the BixBench ratio from 3.45 with the main-experiment interface to 1.53.
-Importantly, GPT-5.6 Sol answered 136 of 150 attempts correctly before these changes and 137 after (Supplementary Fig. 2).
-Interface engineering thus reduced Galaxy's token cost while accuracy stayed similar.
-<!-- 2.81 to 6.29: MCP-stage ratios in figures/agent_workbench/fig1_platform/dataset/source_data.csv (GPT-5.5 2.81, DeepSeek V4 Pro 3.30, GPT-5.6 Sol 3.45, GPT-5.6 Luna 6.29; 150 attempts per condition each), checked by analysis/build_brief_figures.py. 1.5 to 4.1: pooled ratios 4.07 (BixBench), 2.48 (CompBioBench) and 1.47 (WorkflowBench) from figures/agent_workbench_supplement/figS1_tokens/source_data.csv, as in Methods. The developer estimates (about 20 and 8) stay in Fig. 1c and Methods only, because their run totals are unavailable. -->
+Pooled over models, Galaxy attempts used 1.5 to 4.1 times as many tokens as custom-code attempts across the three benchmarks (Supplementary Fig. 1).
+WorkflowBench, with the lowest ratio, ran with a later version of the interface (Methods).
+On BixBench-Verified-50 (hereafter BixBench) [@bixbench2025; @verified50], this ratio ranged from 2.81 to 6.29 across four models (Fig. [-@fig-platform]c).
+During interface development on BixBench, execution logs showed repeated exchanges with Galaxy and long responses that enlarged the agent's context (Methods).
+For GPT-5.5, the ratio fell from 5.48 before the MCP server to 2.81 with the server used in the main BixBench experiments.
+After the main BixBench experiments, further changes, including shorter replies and less frequent job-status requests, lowered the ratio for GPT-5.6 Sol from 3.45 to 1.53.
+GPT-5.6 Sol returned correct answers in 136 of 150 attempts before these changes and 137 after (Supplementary Fig. 2).
+<!-- 2.81 to 6.29: MCP-stage ratios in figures/agent_workbench/fig1_platform/dataset/source_data.csv (GPT-5.5 2.81, DeepSeek V4 Pro 3.30, GPT-5.6 Sol 3.45, GPT-5.6 Luna 6.29; 150 attempts per condition each), checked by analysis/build_brief_figures.py. 1.5 to 4.1: pooled ratios 4.07 (BixBench), 2.48 (CompBioBench) and 1.47 (WorkflowBench) from figures/agent_workbench_supplement/figS1_tokens/source_data.csv, as in Methods. The GPT-5.5 ratios used different custom-code attempts; all GPT-5.6 Sol ratios share one custom-code baseline (data/token_optimization_ratios.csv). WorkflowBench interface: all 90 Galaxy attempts show input templates and shortened replies (data/parameter_checks/interface_markers.csv). The developer estimates (about 20 and 8) stay in Fig. 1c and Methods only, because their run totals are unavailable. -->
 
 
-![**A Galaxy MCP server and plugin bring Galaxy to AI agents and researchers, and interface engineering lowers token usage.**
-**a**, Dotted lines separate the three layers of the agent interface.
-Researchers contact the AI agent directly (upper arrow) or through the optional Galaxy plugin.
+![**Design and token usage of the agent interface to Galaxy.**
+**a**, Overview of computational biomedical analysis with AI agents and Galaxy.
+Dotted lines separate the three layers of the agent interface.
+Teal boxes with dark top borders identify the Galaxy plugin and MCP server developed in this study.
 The MCP server submits jobs to Galaxy, which records them in a history.
 Dashed arrows show replies.
-The plugin shows run status, histories and datasets in the chat and was not used in the benchmark.
-**b**, One analysis step with a predefined tool.
+The optional plugin shows run status, histories and datasets in the chat and was not used in the benchmark.
+**b**, Calls between the AI agent, MCP server and Galaxy in one analysis step with a predefined tool.
+Teal arrows show requests and replies sent by the MCP server.
 By default, the MCP server blocks submission on a build error or a parameter mismatch.
 User-defined tools skip the build.
 The server checks the recorded inputs and parameters, saves full responses in the agent's workspace and returns a summary.
@@ -43,54 +39,58 @@ Supplementary Table 3 compares the final server shown here with the community se
 Most BixBench and all CompBioBench attempts used an earlier version (Methods).
 **c**, Galaxy-to-custom-code token ratio per BixBench attempt across sequential interface-engineering stages (not a controlled ablation), by model.
 Open symbols are developer estimates, and filled symbols are measured over 50 or 150 attempts.
-Shading marks the interface of the main experiments.](../figures/agent_workbench/fig1_platform/output/fig1_platform.png){#fig-platform width=100% fig-pos="H"}
+The teal band marks the MCP stage used in the main BixBench experiments.
+UDTs, user-defined tools.](../figures/agent_workbench/fig1_platform/output/fig1_platform.png){#fig-platform width=100% fig-pos="H"}
 
 <!-- Built by analysis/build_brief_figures.py. Panel b and Supplementary Table 3 were read from source code (MCP_SEQUENCE, MCP_TOOLS and MCP_COMPARISON in the builder). AUTHOR: confirm that both match your understanding of the servers. -->
 
 To test whether agents stay accurate when working through Galaxy, we compared the two execution conditions on three benchmarks (Fig. [-@fig-benchmark]a).
 BixBench and CompBioBench [@compbio; @compbiobench2026] pose 50 and 100 analysis questions, respectively, and WorkflowBench poses ten multistep analyses derived from Intergalactic Workflow Commission workflows [@iwc].
-Agents with four language models made three independent attempts per task and condition, 3,780 in total (Extended Data Fig. 1 and Methods).
+We ran agents with four language models on BixBench and CompBioBench and three on WorkflowBench.
+Each made three independent attempts per task and condition, 3,780 in total (Extended Data Fig. 1 and Methods).
 <!-- Moved to Methods (already there): user-defined tools in 242 of 600 BixBench and 844 of 1,200 CompBioBench attempts; the Codex agent [@codex]; GPT-5.5 not tested on WorkflowBench (also in Fig. 2a); a fresh workspace or history per attempt; 87 required outputs; the 3,780 breakdown. -->
-Agents scored similarly with custom code and with Galaxy (Fig. [-@fig-benchmark]b).
-On BixBench, 88.3% of custom-code answers and 89.5% of Galaxy answers were correct.
-On CompBioBench, mean scores were 86.8% and 87.0%, respectively.
-On WorkflowBench, agents passed 58.7% of required outputs with custom code and 67.5% with Galaxy.
-The difference was mostly due to the execution of one multiplex imaging task (Extended Data Fig. 2).
-WorkflowBench references were also produced in Galaxy, which may favor that condition.
-The 95% confidence intervals (CIs) of all three differences included zero (Methods).
-Galaxy therefore matched or exceeded custom code on all three benchmarks, although this does not establish equivalence.
-<!-- Moved to Methods ("Scoring and statistical analysis"): the three differences with their 95% CIs, the per-model ranges and the WorkflowBench difference without the imaging task. The imaging counts (7 and 70 of 81) are in the Extended Data Fig. 2 legend. -->
+Across models, Galaxy and custom code differed by 1.17 percentage points on BixBench and 0.25 points on CompBioBench (Fig. [-@fig-benchmark]b).
+On WorkflowBench, agents passed 67.5% of required outputs with Galaxy and 58.7% with custom code.
+The difference fell from 8.76 to 1.09 percentage points when we omitted one multiplex imaging task (Extended Data Fig. 2).
+The use of Galaxy to generate WorkflowBench reference outputs may favor that condition.
+All three 95% confidence intervals (CIs) included zero, and we did not test for equivalence.
 
-
-![**Agents score similarly with Galaxy and custom code but often fail tasks they solve in other attempts.**
-**a**, Study design.
-**b**, Scores by model and for all models, with 95% bootstrap CIs across BixBench data capsules or WorkflowBench tasks.
-CompBioBench releases scores only for complete runs, so its CIs resample the three runs per model and condition and reflect only variation between runs (Methods).
-**c**, Classification of 45 incorrect BixBench attempts not attributed to the benchmark.
-One reviewer assigned all labels retrospectively, knowing the reference answers.
-**d**, Correct attempts out of three per question or required output and model (left), and single-attempt accuracy beside upper bounds computed from reference grades (right).
-The best whole run is the highest-scoring attempt per task and model.
-WorkflowBench rates weight tasks equally.
-**e**, Records from the three Galaxy histories of GPT-5.6 Sol for BixBench question bix-28-q3, which asks for a median PhyKIT long-branch score.
-Shaded records appear only in the incorrect attempt, and grades are reference grades assigned after the runs.](../figures/agent_workbench/fig2_benchmark/output/fig2_benchmark.png){#fig-benchmark width=100% fig-pos="H"}
+![**Performance and errors of AI agents with Galaxy and custom code.**
+**a**, Experimental design, with three attempts per task, model and execution condition.
+**b**, Agent scores pooled across models, with differences and 95% bootstrap CIs.
+Differences are Galaxy minus custom code in percentage points (pp), calculated before rounding.
+We resampled BixBench data capsules and WorkflowBench tasks across both conditions.
+For CompBioBench, we resampled complete submissions within each model and condition, capturing only variation between runs.
+**c**, Classification of 45 BixBench failures as execution or knowledge errors, excluding four unresolved cases.
+**d**, Analysis steps in three Galaxy histories for BixBench question bix-28-q3.
+Gold shading marks the extra PhyKIT run, its reported value and the resulting grade.
+**e**, Consistency across three attempts.
+Left, counts of question–model or output–model groups by number of correct attempts.
+Right, scores based on reference grades.
+WorkflowBench scores weight tasks equally.](../figures/agent_workbench/fig2_benchmark/output/fig2_benchmark.png){#fig-benchmark width=100% fig-pos="H"}
 
 <!-- Built by analysis/build_brief_figures.py. -->
 
-To learn why agents failed, we examined the incorrect BixBench attempts (Fig. [-@fig-benchmark]c).
-An initial audit attributed 84 of the 133 incorrect attempts to problems with the task, reference answer or evaluator (Methods).
-Of the remaining 49, agents chose an unsuitable method, parameter or interpretation in 27 (knowledge errors) and applied a suitable approach incorrectly in 18 (execution errors), and 4 remained unclassified.
-Knowledge errors numbered 15 with custom code and 12 with Galaxy, and execution errors numbered 6 and 12.
-Most knowledge errors involved a wrong biological or statistical concept or a wrong parameter or threshold (20 of 27), and half of the execution errors were data-handling slips (9 of 18).
-A reviewer who knew the reference answers found 7 of the 12 Galaxy execution errors in the histories (Supplementary Table 2).
-For example, two agents reported 19,160 methylation measurements instead of 19,159.
-Their histories showed that a line count had included the header line, as an independent recount of the input rows confirmed.
+Of 133 incorrect BixBench attempts, the initial audit attributed 84 to problems with the task, reference answer or evaluator (Methods).
+The audit classified 45 of the remaining 49 attempts across 17 questions (Fig. [-@fig-benchmark]c).
+Knowledge errors involved choosing an unsuitable method, parameter or interpretation.
+Execution errors involved applying an appropriate approach incorrectly or failing to return an answer.
+Execution accounted for 12 of 24 classified errors with Galaxy (50%) and 6 of 21 with custom code (29%).
+The reviewer classified the remaining 12 Galaxy errors (50%) and 15 custom-code errors (71%) as knowledge errors.
+Three Galaxy execution errors were missing answers.
 
-Most of these errors occurred on questions that the same model answered correctly in another attempt (Fig. [-@fig-benchmark]d and Extended Data Fig. 1).
+A reviewer who knew the reference answers judged 7 of the 12 Galaxy execution errors identifiable in the histories (Supplementary Table 2).
+For example, two histories showed that the agent counted a header along with 19,159 methylation measurements and reported 19,160.
+An independent count of the input rows confirmed the discrepancy.
+These records can help locate a mistake, but we did not measure how easily users could detect or correct it.
+
+The three Galaxy histories of GPT-5.6 Sol for one question held the same per-taxon PhyKIT scores [@phykit] (Fig. [-@fig-benchmark]d).
+Attempts 2 and 3 reported their median correctly, but attempt 1 reran PhyKIT with verbose output disabled and reported the resulting single value instead (Supplementary Note 1).
+Its own history thus held the correct answer beside the wrong one.
+
+Most classified errors occurred on questions that the same model answered correctly in another attempt (Fig. [-@fig-benchmark]e and Extended Data Fig. 1).
 This held for 34 of the 45 classified errors, including 17 of the 18 execution errors.
 Across all question–model groups, at least one of three BixBench attempts was correct in 92.0% of groups with custom code and 93.0% with Galaxy, 3.7 and 3.5 points above single attempts.
 On WorkflowBench, at least one attempt passed 70.9% and 86.5% of required outputs, 12.2 and 19.0 points above single attempts.
-These upper bounds assume that a reviewer could always pick a correct attempt, and the histories record what such a review needs.
-For example, the three Galaxy histories of GPT-5.6 Sol for one question held the same per-taxon PhyKIT scores [@phykit] (Fig. [-@fig-benchmark]e).
-Two attempts reported their median correctly, but the third reran PhyKIT with verbose output disabled and reported the resulting single value instead (Supplementary Note 1).
-Its own history thus held the correct answer beside the wrong one.
+These upper bounds assume that a reviewer could always pick a correct attempt.
 Agents could therefore often produce a correct answer but did not do so reliably, so their results need a scientist's verification.

@@ -28,6 +28,11 @@ Each derived table needs a note on which script produced it.
 One tool route per paper Galaxy run (only curated tools, mix, only user-defined tools, no analysis jobs), read from the jobs in the run's Galaxy history on usegalaxy.org and checked against the website's exported routes and the run traces.
 Written by `analysis/fetch_galaxy_tool_routes.py` and `analysis/galaxy_tool_routes.py`; method, checks and limits are in its `README.md`.
 
+## Parameter checks (`data/parameter_checks/`)
+
+How the Galaxy MCP server's checks behaved in the Galaxy attempts of BixBench-Verified-50, CompBioBench and WorkflowBench: refusals before submission by kind and input format, calls with the check turned off, refused requests re-sent unchanged with the check off, and the comparison after each job of recorded and requested parameters.
+Written by `analysis/parameter_checks.py` from the git-ignored event-log cache; counts only. Definitions and limits are in its `README.md`.
+
 ## Website data copy (`data/site/`)
 
 `data/site/` is a verbatim copy of the machine-readable results the benchmark results website publishes (https://goeckslab.github.io/galaxy-agent-benchmark/data/index.json), written by `analysis/fetch_site_data.py`.

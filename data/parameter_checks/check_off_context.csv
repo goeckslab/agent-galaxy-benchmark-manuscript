@@ -1,0 +1,21 @@
+benchmark,earlier_call_of_same_tool,first_check_off_calls
+BixBench,no earlier call of this tool,48
+BixBench,not submitted: other failure,14
+BixBench,refused: build error,7
+BixBench,refused: requested parameters omitted only,99
+BixBench,refused: requested value differs,40
+BixBench,submitted: recorded values match,4
+BixBench,submitted: requested parameters omitted only,13
+CompBioBench,no earlier call of this tool,347
+CompBioBench,not submitted: other failure,17
+CompBioBench,refused: build error,21
+CompBioBench,refused: requested parameters omitted only,104
+CompBioBench,refused: requested value differs,60
+CompBioBench,submitted: no explicit parameters to compare,5
+CompBioBench,submitted: recorded values match,27
+CompBioBench,submitted: requested parameters omitted only,10
+WorkflowBench,no earlier call of this tool,114
+WorkflowBench,refused: build error,13
+WorkflowBench,refused: requested parameters omitted only,10
+WorkflowBench,submitted: no explicit parameters to compare,4
+WorkflowBench,submitted: recorded values match,18
