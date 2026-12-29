@@ -1,17 +1,17 @@
-Artificial intelligence (AI) agents are automating computational biomedical analyses [@biomni2026; @cellvoyager2026], yet assessing whether their results can be trusted remains difficult.
-A correct answer alone does not show that the agent used appropriate methods [@qu2026].
-Scientists therefore need to inspect the methods, parameters and intermediate results behind each answer [@sandve2013; @heil2021].
-Agents working locally, however, can spread an analysis across temporary scripts, making it hard to reconstruct [@baker2026].
+Artificial intelligence (AI) agents are automating computational biomedical analyses [@biomni2026; @cellvoyager2026], yet assessing the trustworthiness of their results remains difficult.
+This is because a correct answer alone is not enough to establish that appropriate methods were used [@qu2026].
+Researchers therefore need to inspect the methods, parameters and intermediate results behind each answer [@sandve2013; @heil2021].
+However, agents working locally can spread an analysis across temporary scripts, making it hard to retrieve and understand the complete set of steps [@baker2026].
 
-The Galaxy workbench was developed to make biomedical analyses accessible and reproducible.
-It records the inputs, tool version, parameters and outputs of each analysis step in a history that researchers can inspect, share and rerun from a web browser [@goecks2010].
+The Galaxy workbench (usegalaxy.org) was developed to make biomedical analyses accessible and reproducible.
+To this end, it records the inputs, tool name and version, parameters and outputs of each analysis step in a history that researchers can inspect, share and rerun from a web browser [@goecks2010].
 Galaxy offers nearly 11,000 tools for genomics, proteomics, metabolomics, imaging and other domains [@galaxy2026].
-A community Model Context Protocol (MCP) server gives AI agents programmatic access to Galaxy [@mcp; @galaxymcp; @baker2026].
+Recently, a community Model Context Protocol (MCP) server has given AI agents programmatic access to Galaxy and its features [@mcp; @galaxymcp; @baker2026].
 <!-- Sources (checked 2026-12-15, see memory notes): goecks2010 supports both of its sentences ("accessible, reproducible, and transparent" research; provenance, inputs, parameters and outputs per tool; rerun and share histories). galaxy2026: "All Galaxy instances have access to nearly 11 000 integrated tools". galaxy2026 does not describe what a history records, so it is not cited for that sentence. -->
 
 
 Whether working through Galaxy affects agents' accuracy or token usage remains unclear.
 To find out, we compared agents in two execution conditions on 160 tasks from three benchmarks.
 In the custom-code condition, agents wrote and ran code locally and could install additional software.
-In the Galaxy condition, agents were instructed to run their scientific computation in Galaxy, using predefined tools or their own code packaged as user-defined tools [@galaxyudt].
+In the Galaxy condition, agents were instructed to run their scientific computation steps in Galaxy.
 <!-- The Galaxy prompts differ by benchmark (Methods, "Models and execution conditions"), so the sentence describes the instruction, not verified compliance. -->
